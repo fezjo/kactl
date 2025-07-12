@@ -27,14 +27,15 @@ pair<T, vi> weightedMatching(vector<vector<T>> &C) {
 				c = cols[j], nd = dist[c] - pot[c];
 				if (j == s || d > nd) d = nd, swap(cols[s], cols[j]);
 			}
-			if ((r = rev[c = cols[s++]]) == -1) break;
-			rep(j,0,m) if (dist[j] > (nd = C[r][j]-C[r][c]+dist[c]))
-				dist[j] = nd, prev[j] = r;
-		}
-		cost += dist[c];
-		while (s--) pot[cols[s]] = dist[cols[s]] - d;
-		for (; r != i; swap(c, match[r]))
-			r = rev[c] = prev[c];
-	}
-	return {cost, match};
+			rep(j,0,m) {
+				if (done[j]) u[p[j]] += delta, v[j] -= delta;
+				else dist[j] -= delta;
+			}
+			j0 = j1;
+		} while (p[j0]);
+		while (j0) { // update alternating path
+			int j1 = pre[j0];
+			p[j0] = p[j1], j0 = j1;
+		}} rep(j,1,m) if (p[j]) ans[p[j] - 1] = j - 1;
+	return {-v[0], ans}; // min cost
 }
