@@ -1,45 +1,39 @@
 /**
- * Author: Olaf Surgut
- * Date: 2025-07-13
+ * Author: Ulf Lundstrom
+ * Date: 2009-02-26
  * License: CC0
- * Source: God
- * Description: Point primitives
- * Status: not tested
+ * Source: My head with inspiration from tinyKACTL
+ * Description: Class to handle points in the plane.
+ * 	T can be e.g. double or long long. (Avoid int.)
+ * Status: Works fine, used a lot
  */
 #pragma once
 
-using D=ld;
-using P=pair<D,D>;
-#define x st
-#define y nd
-
-const D eps = 1e-6L;
-int sgn(D v){ return (v > +eps) - (v < -eps); }
-
-P operator+(P a, P b){ return {a.x+b.x,a.y+b.y}; }
-P operator-(P a, P b){ return {a.x-b.x,a.y-b.y}; }
-P operator*(P a, D v){ return {a.x*v,a.y*v}; }
-P operator/(P a, D v){ return {a.x/v,a.y/v}; }
-
-D dot(P a, P b) { return a.x*b.x+a.y*b.y; }
-D det(P a, P b) { return a.x*b.y-a.y*b.x; }
-D det(P a, P b, P c) { return det(b-a, c-a); }
-D len2(P v) { return dot(v, v); }
-D dist2(P a, P b) { return len2(a-b); }
-D len(P v) { return sqrt(len2(v)); }
-D dist(P a, P b) { return len(a-b); }
-P unit(P v) { return v / len(v); }
-P rot90(P v) { return {-v.y, v.x}; }
-P rotate(P v, D alpha) {
-    D c = cos(alpha), s = sin(alpha);
-    return {v.x*c-v.y*s, v.x*s+v.y*c};
-}
-D angle(P v) { return atan2(v.y, v.x); }
-int side(P a, P b, P c) { return sgn(det(a,b,c)); }
-
-bool cmp(P a, P b) {
-    return sgn(a.x-b.x)==0?sgn(a.y-b.y)<0:sgn(a.x-b.x)<0; }
-
-int half(P v) { return sgn(v.y)>0||(sgn(v.y)==0&&sgn(v.x)>=0); }
-bool angle_cmp(P a, P b) {
-    return half(a)!=half(b)?half(a)>half(b):sgn(det(a,b))>0; }
+template <class T> int sgn(T x) { return (x > 0) - (x < 0); }
+template<class T>
+struct Point {
+	typedef Point P;
+	T x, y;
+	explicit Point(T x=0, T y=0) : x(x), y(y) {}
+	bool operator<(P p) const { return tie(x,y) < tie(p.x,p.y); }
+	bool operator==(P p) const { return tie(x,y)==tie(p.x,p.y); }
+	P operator+(P p) const { return P(x+p.x, y+p.y); }
+	P operator-(P p) const { return P(x-p.x, y-p.y); }
+	P operator*(T d) const { return P(x*d, y*d); }
+	P operator/(T d) const { return P(x/d, y/d); }
+	T dot(P p) const { return x*p.x + y*p.y; }
+	T cross(P p) const { return x*p.y - y*p.x; }
+	T cross(P a, P b) const { return (a-*this).cross(b-*this); }
+	T dist2() const { return x*x + y*y; }
+	double dist() const { return sqrt((double)dist2()); }
+	// angle to x-axis in interval [-pi, pi]
+	double angle() const { return atan2(y, x); }
+	P unit() const { return *this/dist(); } // makes dist()=1
+	P perp() const { return P(-y, x); } // rotates +90 degrees
+	P normal() const { return perp().unit(); }
+	// returns point rotated 'a' radians ccw around the origin
+	P rotate(double a) const {
+		return P(x*cos(a)-y*sin(a),x*sin(a)+y*cos(a)); }
+	friend ostream& operator<<(ostream& os, P p) {
+		return os << "(" << p.x << "," << p.y << ")"; }
+};

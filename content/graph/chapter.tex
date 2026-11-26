@@ -36,15 +36,19 @@
 	\kactlimport{DFSMatching.h}
 	\kactlimport{MinimumVertexCover.h}
 	\kactlimport{WeightedMatching.h}
-	\kactlimport{GeneralMatching.h}
+	\kactlimport{GeneralMatchingBlossom.h}
+	% \kactlimport{GeneralMatchingRandomized.h}
 	\kactlimport{GeneralWeightedMatching.h}
 	\kactlimport{MatroidIntersection.h}
 	% \kactlimport{Konig.h}
 
 \section{DFS algorithms}
 	\kactlimport{kShortestWalks.h}
-	\kactlimport{SCC.h}
+	\kactlimport{SCCKosaraju.h}
+	% \kactlimport{SCCTarjan.h}
 	\kactlimport{BBC.h}
+	% \kactlimport{BBCBlocks.h}
+	% \kactlimport{BiconnectedComponents.h}
 	\kactlimport{2sat.h}
 	\kactlimport{Dominators.h}
 	\kactlimport{KthShortest.h}
@@ -67,8 +71,10 @@
 	% \kactlimport{LCA.h}
 	% \kactlimport{LCA2.h}
 	\kactlimport{CompressTree.h}
-	\kactlimport{HLD.h}
+	\kactlimport{HLDPaths.h}
+	% \kactlimport{HLD.h}
 	\kactlimport{DickCumTree.h}
+	% \kactlimport{LinkCutTree.h}
 	\kactlimport{DirectedMST.h}
 	\kactlimport{GreenHackenbush.h}
 	\kactlimport{RedBlueHackenbush.h}
@@ -89,3 +95,6 @@
 		% Test: stress-tests/graph/erdos-gallai.cpp
 		A simple graph with node degrees $d_1 \ge \dots \ge d_n$ exists iff $d_1 + \dots + d_n$ is even and for every $k = 1\dots n$,
 		\[ \sum _{i=1}^{k}d_{i}\leq k(k-1)+\sum _{i=k+1}^{n}\min(d_{i},k). \]
+
+% ---- Archived: present in the repo but not imported into the PDF ----
+% \kactlimport{EulerWalk.h}

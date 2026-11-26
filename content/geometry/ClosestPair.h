@@ -11,6 +11,7 @@
 
 #include "Point.h"
 
+typedef Point<ll> P;
 pair<P, P> closest(vector<P> v) {
 	assert(sz(v) > 1);
 	set<P> S;
@@ -22,7 +23,7 @@ pair<P, P> closest(vector<P> v) {
 		while (v[j].y <= p.y - d.x) S.erase(v[j++]);
 		auto lo = S.lower_bound(p - d), hi = S.upper_bound(p + d);
 		for (; lo != hi; ++lo)
-			ret = min(ret, {len2(*lo - p), {*lo, p}});
+			ret = min(ret, {(*lo - p).dist2(), {*lo, p}});
 		S.insert(p);
 	}
 	return ret.second;

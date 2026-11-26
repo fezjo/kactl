@@ -1,31 +1,79 @@
 \chapter{Geometry}
 
 \section{Primitives}
-	\kactlimport{Point.h}
-	\kactlimport{Line.h}
-	\kactlimport{Segment.h}
-	\kactlimport{Circle.h}
+	\kactlimport{functional/Point.h}
+	\kactlimport{functional/Line.h}
+	\kactlimport{functional/Segment.h}
+	\kactlimport{functional/Circle.h}
 
 \section{Polygons}
-	\kactlimport{Convex.h}
-	\kactlimport{ConvexHullOnline.h}
-	\kactlimport{ConvexHullOnline2.h}
-	\kactlimport{Polygon.h}
-	\kactlimport{DelaunayTriangulation.h}
-	\kactlimport{FastDelaunay.h}
-	\kactlimport{LineHullIntersection.h}
+	\kactlimport{functional/Convex.h}
+	\kactlimport{functional/ConvexHullOnline.h}
+	\kactlimport{functional/ConvexHullOnline2.h}
+	\kactlimport{functional/Polygon.h}
+	\kactlimport{functional/DelaunayTriangulation.h}
+	\kactlimport{functional/FastDelaunay.h}
+	\kactlimport{functional/LineHullIntersection.h}
 
 \section{Misc. }
-	\kactlimport{ClosestPair.h}
-	\kactlimport{PointLocation.h}
-	\kactlimport{SegmentInterDetection.h}
-	\kactlimport{Halfplane.h}
-	\kactlimport{HalfplaneOnline.h}
-	\kactlimport{kdTree.h}
-	\kactlimport{ManhattanMST.h}
-	\kactlimport{RectUnion.h}
+	\kactlimport{functional/ClosestPair.h}
+	\kactlimport{functional/PointLocation.h}
+	\kactlimport{functional/SegmentInterDetection.h}
+	\kactlimport{functional/Halfplane.h}
+	\kactlimport{functional/HalfplaneOnline.h}
+	\kactlimport{functional/kdTree.h}
+	\kactlimport{functional/ManhattanMST.h}
+	\kactlimport{functional/RectUnion.h}
 
 \section{3D}
-	\kactlimport{Point3D.h}
-	\kactlimport{Hull3D.h}
-	\kactlimport{Sphere.h}
+	\kactlimport{functional/Point3D.h}
+	\kactlimport{functional/Hull3D.h}
+	\kactlimport{functional/Sphere.h}
+
+% ---- Alternative geometry library (Point<T> class API), not in the PDF ----
+% Headers are in content/geometry/, the PDF uses content/geometry/functional/ instead.
+% \chapter{Geometry}
+%
+% \section{Geometric primitives}
+% 	\kactlimport{Point.h}
+% 	\kactlimport{lineDistance.h}
+% 	\kactlimport{SegmentDistance.h}
+% 	\kactlimport{SegmentIntersection.h}
+% 	\kactlimport{lineIntersection.h}
+% 	\kactlimport{sideOf.h}
+% 	\kactlimport{OnSegment.h}
+% 	\kactlimport{linearTransformation.h}
+% 	% \kactlimport{LineProjectionReflection.h}
+% 	\kactlimport{Angle.h}
+%
+% \section{Circles}
+% 	\kactlimport{CircleIntersection.h}
+% 	\kactlimport{CircleTangents.h}
+% 	% \kactlimport{CircleLine.h}
+% 	\kactlimport{CirclePolygonIntersection.h}
+% 	\kactlimport{circumcircle.h}
+% 	\kactlimport{MinimumEnclosingCircle.h}
+%
+% \section{Polygons}
+% 	\kactlimport{InsidePolygon.h}
+% 	\kactlimport{PolygonArea.h}
+% 	\kactlimport{PolygonCenter.h}
+% 	\kactlimport{PolygonCut.h}
+% 	% \kactlimport{PolygonUnion.h}
+% 	\kactlimport{ConvexHull.h}
+% 	\kactlimport{HullDiameter.h}
+% 	\kactlimport{PointInsideHull.h}
+% 	\kactlimport{LineHullIntersection.h}
+%
+% \section{Misc. Point Set Problems}
+% 	\kactlimport{ClosestPair.h}
+% 	% \kactlimport{ManhattanMST.h}
+% 	\kactlimport{kdTree.h}
+% 	% \kactlimport{DelaunayTriangulation.h}
+% 	\kactlimport{FastDelaunay.h}
+%
+% \section{3D}
+% 	\kactlimport{PolyhedronVolume.h}
+% 	\kactlimport{Point3D.h}
+% 	\kactlimport{3dHull.h}
+% 	\kactlimport{sphericalDistance.h}
