@@ -1,4 +1,14 @@
-LATEXCMD = pdflatex -shell-escape -output-directory build/
+# LaTeX engine: pdflatex if installed, otherwise tectonic. Override: make ENGINE=tectonic
+ENGINE ?= $(if $(shell command -v pdflatex 2>/dev/null),pdflatex,tectonic)
+ifeq ($(ENGINE),tectonic)
+LATEXCMD = ./doc/scripts/tectonic.sh
+LATEXCMD2 = true # tectonic already reruns until the aux files settle
+ONEPASS = --reruns 0
+else
+LATEXCMD = ./doc/scripts/warm-cache.py && pdflatex -shell-escape -output-directory build/
+LATEXCMD2 = $(LATEXCMD)
+ONEPASS =
+endif
 export TEXINPUTS=.:content/tex/:
 export max_print_line = 1048576
 
@@ -15,14 +25,16 @@ help:
 	@echo "	make help		- to show this information"
 	@echo "	make showexcluded	- to show files that are not included in the doc"
 	@echo ""
+	@echo "LaTeX engine is $(ENGINE) (override with: make ENGINE=pdflatex|tectonic)"
+	@echo ""
 	@echo "For more information see the file 'doc/README'"
 
 fast: | build
-	$(LATEXCMD) content/kactl.tex </dev/null
+	$(LATEXCMD) $(ONEPASS) content/kactl.tex </dev/null
 	cp build/kactl.pdf kactl.pdf
 
 kactl: test-session.pdf | build
-	$(LATEXCMD) content/kactl.tex && $(LATEXCMD) content/kactl.tex
+	$(LATEXCMD) content/kactl.tex && $(LATEXCMD2) content/kactl.tex
 	cp build/kactl.pdf kactl.pdf
 
 clean:

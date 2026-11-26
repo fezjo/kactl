@@ -12,7 +12,12 @@
 \usepackage{tocloft}                    % Custom Table of Contents
 \usepackage{titletoc}                   % Design control over Table of Contents
 \usepackage{ifthen}                     % To enable some conditional programming in LaTeX
+\ifdefined\XeTeXrevision % XeTeX (tectonic) has no Type1 Courier; use the clone TeX Gyre Cursor
+\usepackage{fontspec}
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Ligatures=NoCommon,Kerning=Off]
+\else
 \usepackage{courier}                    % To get bold typewriter typeface
+\fi
 \usepackage{graphicx}                   % To rotate page numbers
 \usepackage{fix-cm}                     % Large font sizes
 \usepackage{paralist}                   % For compact enumerations
@@ -64,7 +69,8 @@
 }
 
 % Remove temp files from old failed runs
-\AtBeginDocument{\immediate\write18{rm -f \@builddir/header.tmp}}
+% (doc/scripts/warm-cache.py pre-generates all imports and the full header list in build/; see \kactlimport)
+\AtBeginDocument{\immediate\write18{if [ -f \@builddir/header.list ]; then cp \@builddir/header.list header.tmp; else rm -f \@builddir/header.tmp; fi}}
 \AtEndDocument{\immediate\write18{rm -f \@builddir/header.tmp}\immediate\write18{rm -f \@builddir/header2.tmp}\immediate\write18{rm -f \@builddir/kactl.tmp}}
 
 % Include a list of source files at the top of every page. For the purpose
@@ -167,7 +173,7 @@
     \string^%
   \endgroup
 }
-\renewcommand*{\tilde}{\raise.17ex\hbox{$\scriptstyle\mathtt{\sim}$}}
+\AtBeginDocument{\renewcommand*{\tilde}{\raise.17ex\hbox{$\scriptstyle\mathtt{\sim}$}}} % after fontspec/amsmath
 
 % Fatter {} which are more distinguishable from ()
 % Makes pdf compile time 5-10% slower, but probably worth it still?
@@ -213,7 +219,7 @@
 \setlength{\columnsep}{7pt} % Multicol separation margin
 \setcounter{tocdepth}{1} % Table of contents depth
 
-\pdfsuppresswarningpagegroup=1
+\ifdefined\pdfsuppresswarningpagegroup\pdfsuppresswarningpagegroup=1\fi % pdfTeX only
 
 \newcommand{\maketeampage}{
 	\pagestyle{empty}
@@ -268,9 +274,14 @@
 	\myneedspace{3\baselineskip}
 	\penalty-100
 	{\large #2}
-	\immediate\write18{rm -f \@builddir/kactl.tmp} % Don't include old kactl.tmp on failure.
-	\immediate\write18{python3 content/tex/preprocessor.py -i "\@kactldir/#2" -o \@builddir/kactl.tmp #1}
-	\immediate\input{\@builddir/kactl.tmp}
+	% Fast path: doc/scripts/warm-cache.py has already preprocessed this file (in parallel, no process spawn here).
+	\IfFileExists{\@builddir/cache/\@kactldir/#2.tex}{%
+		\immediate\input{\@builddir/cache/\@kactldir/#2.tex}%
+	}{%
+		\immediate\write18{rm -f \@builddir/kactl.tmp} % Don't include old kactl.tmp on failure.
+		\immediate\write18{python3 content/tex/preprocessor.py -i "\@kactldir/#2" -o \@builddir/kactl.tmp #1}
+		\immediate\input{\@builddir/kactl.tmp}%
+	}
 }
 
 \newcommand{\import}[1]{
