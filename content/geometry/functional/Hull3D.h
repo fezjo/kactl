@@ -6,15 +6,17 @@
  *  *No four points must be coplanar*, or else random results will be returned.
  *  All faces will point outwards.
  * Time: O(n^2)
- * Status: tested on SPOJ CH3D
+ * Status: tested on SPOJ CH3D, port to the functional Point3D stress-tested (Euler, orientation, containment)
  */
 #pragma once
 
 #include "Point3D.h"
 
+typedef P P3;
+
 struct PR {
-	void ins(int x) { (a == -1 ? a : b) = x; }
-	void rem(int x) { (a == x ? a : b) = -1; }
+	void ins(int t) { (a == -1 ? a : b) = t; } // (X, Y, Z are macros in Point3D.h)
+	void rem(int t) { (a == t ? a : b) = -1; }
 	int cnt() { return (a != -1) + (b != -1); }
 	int a, b;
 };
@@ -55,14 +57,14 @@ vector<F> hull3d(const vector<P3>& A) {
 			C(a, b, c); C(a, c, b); C(b, c, a);
 		}
 	}
-	for (F& it : FS) if (dot(det(A[it.b] - A[it.a]
-		A[it.c] - A[it.a]),it.q) <= 0) swap(it.c, it.b);
+	for (F& it : FS) if (dot(det(A[it.b] - A[it.a],
+		A[it.c] - A[it.a]), it.q) <= 0) swap(it.c, it.b);
 	return FS;
 };
 
 template<class V, class L>
 D signedPolyVolume(const V& p, const L& trilist) {
-	double v = 0;
-	for (auto i : trilist) v += p[i.a].cross(p[i.b]).dot(p[i.c]);
+	D v = 0;
+	for (auto i : trilist) v += dot(det(p[i.a], p[i.b]), p[i.c]);
 	return v / 6;
 }

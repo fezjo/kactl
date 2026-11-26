@@ -4,10 +4,10 @@
  * License: CC0
  * Source: God
  * Description: Sphere primitives
- * Status: not tested
+ * Status: trilaterate spot-checked, sphericalDistance not tested
  */
 
-#include "Point3D.h"
+#include "Point3D.h" // note: X, Y, Z are macros there, don't name variables like that
 
 D sphericalDistance(D f1, D t1, D f2, D t2, D radius) {
 	D dx = sin(t2)*cos(f2) - sin(t1)*cos(f1);
@@ -22,13 +22,13 @@ vector<P> trilaterate(P a, P b, P c, D p, D q, D r) {
 	P e_x = unit(b); D i = dot(e_x, c);
 	P e_y = unit(c - e_x * i), e_z = det(e_x, e_y);
 	D d = len(b), j = dot(e_y,c);
-	D x = (p * p - q * q + d * d) / 2 / d;
-	D y = (p * p - r * r - 2 * i * x + i * i + j * j) / 2 / j;
-	D z2 = p * p - x * x - y * y;
+	D cx = (p * p - q * q + d * d) / 2 / d;
+	D cy = (p * p - r * r - 2 * i * cx + i * i + j * j) / 2 / j;
+	D z2 = p * p - cx * cx - cy * cy;
 	const D EPS = 1e-8;	// take care!
 	if(z2 < -EPS) return {};
-	D z = sqrt(fmax(z2, 0));
-	P sol = a + e_x * x + e_y * y;
+	D cz = sqrt(fmax(z2, 0));
+	P sol = a + e_x * cx + e_y * cy;
 	if(z2 < EPS) return {sol};	
-	return {sol - e_z * z, sol + e_z * z};
+	return {sol - e_z * cz, sol + e_z * cz};
 }
