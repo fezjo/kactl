@@ -1,0 +1,1 @@
+../../../content/combinatorial/multinomial.h

@@ -1,0 +1,1 @@
+../../../content/strings/MinRotation.h

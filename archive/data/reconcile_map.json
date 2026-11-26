@@ -1,0 +1,23 @@
+{
+  "2-sat": "two-sat",
+  "all-substrings-lcs": "all-substring-lcs",
+  "chu-liu-edmonds": "directed-mst",
+  "closest-pair-of-points": "closest-pair",
+  "floor-division-intervals": "constant-intervals",
+  "gaussian-elimination": "linear-system-solver",
+  "gaussian-elimination-gf2": "linear-system-gf2",
+  "konigs-theorem": "konig-theorem",
+  "kuhn": "bipartite-matching",
+  "lca": "lowest-common-ancestor",
+  "line-polygon-intersection": "line-hull-intersection",
+  "lyndon-runs": "runs",
+  "planarity-test": "planarity-testing",
+  "point-line-projection": "line-projection",
+  "rectangle-union-area": "rectangle-union",
+  "run-enumeration": "runs",
+  "schreier-sims": "permutation-group",
+  "stern-brocot-tree": "stern-brocot",
+  "stoer-wagner": "global-min-cut",
+  "sweep-line-segment-intersection": "bentley-ottmann",
+  "zkw-segment-tree": "iterative-segment-tree"
+}

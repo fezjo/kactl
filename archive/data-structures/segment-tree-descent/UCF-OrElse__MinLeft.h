@@ -1,0 +1,29 @@
+// Source: https://github.com/UCF-OrElse/hackpack-v2/blob/4946d34f166ebdccd368479e2e24c91be4404ac4/content/data-structures/MinLeft.h
+/**
+ * Author: Andy Phan
+ * Date: 2025-01-25
+ * License: CC0
+ * Source: me
+ * Description: Minimum l such that g(prod(l, r)). Goes in LazySegmentTree.
+ * Time: O(\log N).
+ */
+#pragma once
+
+int min_left(int r, auto g) {
+	assert(g(ego()));
+	r += size;
+	dip push((r - 1) >> i);
+	S sm = ego();
+	do {
+		for (r--; r > 1 && (r % 2);) r /= 2;
+		if (!g(op(d[r], sm))) {
+			while (r < size) {
+				push(r);
+				if (g(op(d[r = 2*r+1], sm))) sm = op(d[r--], sm);
+			}
+			return r + 1 - size;
+		}
+		sm = op(d[r], sm);
+	} while ((r & -r) != r);
+	return 0;
+}

@@ -1,0 +1,12 @@
+# Source: https://github.com/UPCGM-ICPC/UPCGM-Notebook/blob/be737e5466fe77cec9576b0561820436eedfe78d/content/various/Input.py
+"""
+ * Author: Yago Iglesias
+ * Source: python stdlib
+ * Description: Different reads from stdin.
+ * Usage: ./a.out < input.txt
+"""
+a = int(input())  # Read an int
+raw = input()  # Read a string
+s = "sep :) "; raw = raw.split(s)  # Split the string by the separator s (default is space)
+a, b, c = int(raw[0]), int(raw[1]), int(raw[2])  # Read 3 ints
+ints = [int(x) for x in raw]  # Convert the splitted string to a list of ints

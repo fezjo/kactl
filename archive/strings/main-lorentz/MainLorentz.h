@@ -1,0 +1,1 @@
+../../../content/strings/MainLorentz.h

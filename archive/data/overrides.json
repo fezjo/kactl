@@ -1,0 +1,5 @@
+{
+ "content/strings/Pref.h": "prefix-function",
+ "content/geometry/PointInsideHull.h": "point-in-convex-polygon",
+ "content/graph/GeneralMatchingRandomized.h": "general-matching-randomized"
+}
