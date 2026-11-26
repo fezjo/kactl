@@ -3,6 +3,7 @@
  * Date: 2025-07-13
  * License: CC0
  * Source: Folklore
+ * Description: SCC's
  * Time: O(E + V)
  * Status: Tested on CSES
  */
@@ -17,5 +18,4 @@ void dfs(int v){ vis[v] = 1;
     fill(vis,vis+n,0);
     rep(i,0,n) if(!vis[i]) dfs(i);
     fill(vis,vis+n,0); rev(all(ord));
-    for(auto v : ord) if(!vis[v]) dfs2(v), comp++;
-}
+    for(auto v : ord) if(!vis[v]) dfs2(v), comp++;}
