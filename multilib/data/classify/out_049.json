@@ -1,0 +1,228 @@
+[
+{
+"id": 179,
+"core": "labeled-tree-counting",
+"names": [
+"labeled-tree-counting",
+"labeled tree counting",
+"Cayley's formula",
+"count labeled trees",
+"Prufer sequence counting",
+"tree enumeration by root degree"
+],
+"summary": "Returns the number of labeled trees on n vertices whose specified root has a given degree, computed in O(1) from precomputed factorials via a closed-form Cayley-type formula. It is a single templated arithmetic function with no graph input, returning zero for invalid degrees and otherwise restricted to one root-degree count.",
+"scope": "specialized",
+"specialization": "labeled trees only, counted by vertex count and root degree",
+"also": [],
+"same_as": [
+179
+]
+},
+{
+"id": 2290,
+"core": "prime-signature-counting",
+"names": [
+"prime-signature-counting",
+"prime signature counting",
+"count by factor type",
+"factorization type counting",
+"exponent multiset counting",
+"integers by prime exponents"
+],
+"summary": "Counts how many integers up to a bound N have each factor type, i.e. each descending multiset of exponents in their prime factorization, using a prime sieve and a prime-counting table. It enumerates exponent patterns by DFS with bubble-style insertion into the sorted exponent vector and relies on an external Prime_Sum structure for prime counts.",
+"scope": "specialized",
+"specialization": "counts integers up to a bound grouped by prime-exponent multiset (factor type)",
+"also": [],
+"same_as": [
+2290
+]
+},
+{
+"id": 1507,
+"core": "degree-sequence",
+"names": [
+"degree-sequence",
+"graphic degree sequence",
+"Erdos-Gallai theorem",
+"graphical sequence check",
+"Havel-Hakimi construction",
+"tree from degree sequence"
+],
+"summary": "Checks whether a degree sequence is graphic via the Erdos-Gallai theorem in O(N), constructs a realizing simple graph by a greedy Havel-Hakimi-style procedure in O(N+M), and constructs a tree from a valid tree degree sequence. This header bundles three related degree-sequence routines, using CSR buckets for graph construction and a leaf/non-leaf greedy for tree construction, with the constructors returning a feasibility flag plus an edge list.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"havel-hakimi",
+"tree-from-degree-sequence"
+],
+"same_as": [
+1507
+]
+},
+{
+"id": 2149,
+"core": "tournament-scc",
+"names": [
+"tournament-scc",
+"tournament SCC",
+"strongly connected components of a tournament",
+"tournament condensation by indegrees",
+"tournament strongly connected components"
+],
+"summary": "Given only the indegree sequence of a tournament, computes the number of strongly connected components and an array assigning each vertex to its component in O(N log N). It sorts vertices by indegree and detects component boundaries with a running sum condition, exploiting tournament structure instead of a general SCC algorithm.",
+"scope": "specialized",
+"specialization": "tournament graphs only, given the indegree sequence",
+"also": [],
+"same_as": [
+2149
+]
+},
+{
+"id": 1484,
+"core": "connected-subgraph-counting",
+"names": [
+"connected-subgraph-counting",
+"count connected subgraphs",
+"connected subgraph enumeration",
+"subset convolution logarithm counting",
+"connected subgraph counts by vertex subset"
+],
+"summary": "Counts connected subgraphs of an undirected simple graph by vertex subset in O(N^2 2^N), returning the array of counts indexed by vertex mask. It first computes 2^{E[s]} for every subset via SOS over edge counts and then applies the set-power-series logarithm sps_log, templated on ring type T and a compile-time size limit LIM.",
+"scope": "specialized",
+"specialization": "undirected simple graphs only; connected subgraphs grouped by vertex subset",
+"also": [],
+"same_as": [
+1484
+]
+},
+{
+"id": 1490,
+"core": "cycle-counting",
+"names": [
+"cycle-counting",
+"count cycles",
+"simple cycle counting",
+"cycle enumeration by vertex subset",
+"undirected cycle counting"
+],
+"summary": "Counts simple cycles of an undirected simple graph grouped by vertex subset in O(N^2 2^N), for N at most 32 and cycles of length at least 3. It uses a bitmask-neighbor subset DP that builds paths from a fixed largest vertex and divides the final counts by two to remove double counting.",
+"scope": "specialized",
+"specialization": "undirected simple graphs with N <= 32; simple cycles of length >= 3",
+"also": [],
+"same_as": [
+1490
+]
+},
+{
+"id": 2567,
+"core": "lehmer-prime-counting",
+"names": [
+"lehmer-prime-counting",
+"prime counting function",
+"pi(n)",
+"Lehmer's prime counting algorithm",
+"Meissel-Lehmer prime counting",
+"Legendre prime counting"
+],
+"summary": "Computes the prime counting function pi(n) for n up to a compile-time limit LIM using Lehmer's algorithm with the auxiliary phi and p2 routines. The constructor precomputes a sieve and prefix prime counts up to sqrt(LIM), and the class exposes a single pi() query method templated on a 64-bit limit.",
+"scope": "specialized",
+"specialization": "computes pi(n) only, with n bounded by a compile-time LIM (default 1e11)",
+"also": [],
+"same_as": [
+2567
+]
+},
+{
+"id": 2195,
+"core": "tree-matching-counting",
+"names": [
+"tree-matching-counting",
+"count matchings on tree",
+"matching polynomial",
+"characteristic polynomial of tree adjacency",
+"tree matching enumeration"
+],
+"summary": "Returns ans[k], the number of matchings of size k in a tree, by running a polynomial-valued tree DP accelerated with a Static_TopTree and convolution. It encodes DP states by endpoint parity and uses separate heavy and light merge routines, and for trees the result is equivalent to the matching (adjacency characteristic) polynomial.",
+"scope": "specialized",
+"specialization": "trees only; counts matchings by size",
+"also": [],
+"same_as": [
+2195
+]
+},
+{
+"id": 3645,
+"core": "inversion-counting",
+"names": [
+"inversion-counting",
+"inversion count",
+"count inversions",
+"Fenwick tree inversion count",
+"BIT inversion counting",
+"number of inversions"
+],
+"summary": "Computes the inversion count of a sequence in O(N log N) by coordinate-compressing values and using a Fenwick tree to count smaller elements to the right. It also provides swap_distance(), which returns the minimum number of adjacent swaps needed to transform one array into another, or -1 if they are not permutations of each other, by reducing it to an inversion count on a mapped order.",
+"scope": "specialized",
+"specialization": "sequences of comparable values; inversion count via a Fenwick tree",
+"also": [],
+"same_as": [
+3645
+]
+},
+{
+"id": 1489,
+"core": "k4-counting",
+"names": [
+"k4-counting",
+"count K4",
+"4-clique counting",
+"count 4-cliques",
+"complete subgraph of size 4 counting",
+"K4 subgraph counting"
+],
+"summary": "Counts the K4 (4-clique) subgraphs of an undirected simple graph in O(M^{1.5} + M^2/w) by orienting edges from lower to higher degree and using 64-bit word bitsets. For each source vertex it builds the induced DAG on higher-degree neighbors and counts common neighbors via bitwise AND and popcount.",
+"scope": "specialized",
+"specialization": "undirected simple prepared graphs only; counts 4-cliques",
+"also": [],
+"same_as": [
+1489
+]
+},
+{
+"id": 1483,
+"core": "connected-interval-counting",
+"names": [
+"connected-interval-counting",
+"count connected intervals",
+"connected vertex interval counting on tree",
+"connected interval counting",
+"tree interval connectivity counting"
+],
+"summary": "Counts the number of vertex-index intervals [l,r] whose induced vertex set is connected in a tree, in O(N log N) using a lazy segment tree. It maintains the value |V|-|E| over prefixes with a MinMincnt add acted monoid and adds the count of minima whenever the minimum equals one.",
+"scope": "specialized",
+"specialization": "trees only; connected intervals by contiguous vertex-index range",
+"also": [],
+"same_as": [
+1483
+]
+},
+{
+"id": 2202,
+"core": "spanning-tree-counting",
+"names": [
+"spanning-tree-counting",
+"count spanning trees",
+"spanning tree counting",
+"number of spanning trees",
+"tree subgraph counting",
+"count tree subgraphs"
+],
+"summary": "Computes, for every vertex subset s, the number of tree subgraphs (spanning trees) of the induced subgraph on s in O(N^2 2^N), with dp[all] giving the number of spanning trees of the whole graph. It processes vertices in index order, weights each subset by the number of earlier neighbors, and applies the set-power-series exponential sps_exp via the exponential formula, templated on ring type T and a compile-time limit LIM.",
+"scope": "specialized",
+"specialization": "undirected graphs; counts tree subgraphs of each induced subgraph",
+"also": [],
+"same_as": [
+2202
+]
+}
+]

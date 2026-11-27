@@ -1,0 +1,235 @@
+[
+{
+"id": 48,
+"core": "domino-tableaux",
+"names": [
+"domino-tableaux",
+"domino tableaux",
+"domino standard tableaux",
+"Aitken domino tableau formula",
+"2-quotient hook length formula",
+"domino_tableaux"
+],
+"summary": "Counts domino standard tableaux of a partition shape by computing its 2-quotient (two partitions P and Q) and multiplying a binomial coefficient with the hook-length formula for each partition, in O(H^2) time where H is the number of rows. Distinctive features: it asserts the shape is weakly decreasing, returns 0 when the even/odd-cell balance condition fails, and is hard-wired to domino (two-cell) tableaux modulo a template mint.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+48
+]
+},
+{
+"id": 60,
+"core": "hook-length-formula",
+"names": [
+"hook-length-formula",
+"hook length formula",
+"hook-length formula",
+"Frame-Robinson-Thrall formula",
+"FRT formula",
+"standard Young tableaux count"
+],
+"summary": "Computes the number of standard Young tableaux of a given partition shape using the hook-length formula, in O(H^2) multiplications modulo the template mint where H is the number of rows. Distinctive features: it asserts the input is weakly decreasing, shifts each part by H-1-i, and uses precomputed factorials and inverse factorials.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+60
+]
+},
+{
+"id": 3578,
+"core": "domino-tiling",
+"names": [
+"domino-tiling",
+"domino tiling",
+"domino tiling DP",
+"profile DP",
+"bitmask DP",
+"domino filling"
+],
+"summary": "Counts tilings of an R by C rectangle with 1x2 dominoes using profile bitmask dynamic programming over the cells, taking O(R*C*2^C) time, with three equivalent implementations. Distinctive features: method0 stores a full 3D DP table while methods 1 and 2 use rolling arrays with different mask orientations, and all methods use plain int accumulators without any modulus.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3578
+]
+},
+{
+"id": 2883,
+"core": "geometric-sequence-sum",
+"names": [
+"geometric-sequence-sum",
+"geometric sequence sum formula",
+"finite geometric series sum",
+"geometric-polynomial sum",
+"sum of i^k r^i",
+"geometric sum formula"
+],
+"summary": "For r != 1 and a given K, returns the constant c and the polynomial coefficient vector f such that the sum of i^k r^i from i=0 to n-1 equals c + r^n f(n) for every k up to K, derived by inverting 1 - r*exp(x) as a formal power series. Distinctive features: it asserts r != 1, uses the modular FPS inverse and factorial tables, and handles only finite geometric-polynomial sums.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2883
+]
+},
+{
+"id": 2771,
+"core": "faulhaber-formula",
+"names": [
+"faulhaber-formula",
+"Faulhaber's formula",
+"Faulhaber formula",
+"sum of powers formula",
+"power sum polynomial",
+"Bernoulli sum of powers"
+],
+"summary": "Returns the coefficients of the Faulhaber polynomial for the sum of i^k from 1 to n together with a 2D variant listing all such polynomials up to degree n, both built from Bernoulli numbers. Distinctive features: it overrides Bernoulli B_1 with 1/2, sets the constant term to zero, and requires a modular mint type with factorial support.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2771
+]
+},
+{
+"id": 2900,
+"core": "geometric-polynomial-sum-interpolation",
+"names": [
+"geometric-polynomial-sum-interpolation",
+"interpolate_poly_exp_sum",
+"poly exp sum interpolation",
+"geometric sequence interpolation",
+"rational generating function interpolation",
+"prefix sum extrapolation"
+],
+"summary": "Extrapolates a sequence known to be the prefix sums of r^i times a polynomial in i, returning the value at an arbitrary index n from the first d+1 terms. Distinctive features: it falls back to Lagrange interpolation when r = 1, otherwise it extracts the pole constant c from the (1-x) denominator by multiplying by (1-rx)^d and adds it to interpolate_poly_exp.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2900
+]
+},
+{
+"id": 2798,
+"core": "fast-doubling",
+"names": [
+"fast-doubling",
+"fast doubling",
+"Fibonacci fast doubling",
+"Fibonacci by squaring",
+"matrix exponentiation Fibonacci",
+"binary exponentiation Fibonacci"
+],
+"summary": "Computes the N-th Fibonacci number with F(0)=0 and F(1)=1 in O(log N) using fast doubling, i.e. repeated squaring of the pair representing the Fibonacci transition matrix. Distinctive features: it is restricted to the Fibonacci recurrence and returns a value modulo the template mint rather than an arbitrary integer.",
+"scope": "specialized",
+"specialization": "Fibonacci sequence only (modular arithmetic via mint)",
+"also": [],
+"same_as": [
+2798
+]
+},
+{
+"id": 2671,
+"core": "minimal-linear-recurrence",
+"names": [
+"minimal-linear-recurrence",
+"minimal linear recurrence",
+"linear recurrence finding",
+"find_linear_rec",
+"half-gcd recurrence",
+"Berlekamp-Massey"
+],
+"summary": "Finds the minimal linear recurrence of a given sequence over any field, returning its characteristic polynomial, using the half-gcd algorithm on reversed polynomials. Distinctive features: the active code normalises the result to monic form with poly_divmod when needed and keeps a commented-out iterative Berlekamp-Massey-style alternative.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2671
+]
+},
+{
+"id": 3033,
+"core": "formal-power-series",
+"names": [
+"formal-power-series",
+"formal power series",
+"FPS",
+"power series",
+"fps inversion formula",
+"generating series operations"
+],
+"summary": "Provides four naive quadratic-time formal power series operations over a modular field: inverse, logarithm, exponential and square root, each computed directly from coefficient recurrences with a cached table of modular inverses. Distinctive features: the n2_ prefix marks the O(n^2) implementations, and each function asserts the required constant term (nonzero for inverse, 1 for log and sqrt, 0 for exp).",
+"scope": "multi",
+"specialization": "",
+"also": [
+"fps-inverse",
+"fps-logarithm",
+"fps-exponential",
+"fps-square-root"
+],
+"same_as": [
+3033
+]
+},
+{
+"id": 51,
+"core": "eulerian-number",
+"names": [
+"eulerian-number",
+"Eulerian numbers",
+"Eulerian number",
+"Eulerian polynomial coefficients",
+"permutation ascents count",
+"eulerian_number"
+],
+"summary": "Computes Eulerian numbers, which count permutations by their number of ascents, either as a full A[d][k] table via a double recurrence or as the row for a fixed n using convolution with an alternating binomial sequence. Distinctive features: the 2D variant and the n variant offer different trade-offs, and all arithmetic is performed modulo mint.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+51
+]
+},
+{
+"id": 1208,
+"core": "picks-theorem",
+"names": [
+"picks-theorem",
+"Pick's theorem",
+"Pick theorem",
+"Pick's formula",
+"lattice polygon area",
+"area boundary interior points"
+],
+"summary": "Computes twice the area, the number of interior lattice points and the number of boundary lattice points of a simple lattice polygon in O(N) time using the shoelace formula and Pick's theorem. Distinctive features: the input must be given in counter-clockwise order, edge boundary counts use the gcd of coordinate differences, and all intermediate values use 128-bit integers.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1208
+]
+},
+{
+"id": 2952,
+"core": "linear-recurrence-interpolation",
+"names": [
+"linear-recurrence-interpolation",
+"linear recurrence interpolation",
+"interpolate_linear_rec",
+"k-th term of linear recurrence",
+"sequence extrapolation",
+"Bostan-Mori coefficient extraction"
+],
+"summary": "Returns the N-th term of a sequence from its first values by first recovering its minimal linear recurrence with find_linear_rec and then extracting the coefficient of the resulting rational generating function with coef_of_rational_fps. Distinctive features: an offset parameter discards initial terms before recurrence detection, and inputs where N is smaller than the number of supplied terms are returned directly without any computation.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2952
+]
+}
+]

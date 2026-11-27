@@ -1,0 +1,62 @@
+[
+{
+"id": 197,
+"file": "multilib/data-structures/aggregate-queue/other/brunomaletta__minqueueStack.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 590,
+"file": "multilib/data-structures/monotonic-queue/other/brunomaletta__minqueueDeque.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 879,
+"file": "multilib/data-structures/sparse-table/other/brunomaletta__sparseTable.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 402,
+"file": "multilib/data-structures/fenwick-tree/other/brunomaletta__bit.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 384,
+"file": "multilib/data-structures/fenwick-tree-range-update/other/brunomaletta__bitRange.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 540,
+"file": "multilib/data-structures/linear-rmq/other/brunomaletta__rmq.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 546,
+"file": "multilib/data-structures/merge-sort-tree/other/brunomaletta__bitSortTree.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 658,
+"file": "multilib/data-structures/persistent-meldable-heap/other/brunomaletta__HeapPersistente.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 255,
+"file": "multilib/data-structures/convex-hull-trick/other/brunomaletta__cht.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 535,
+"file": "multilib/data-structures/li-chao-tree/other/brunomaletta__lichaoLazy.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 696,
+"file": "multilib/data-structures/priority-queue-with-updates/other/brunomaletta__priorityQueueDs.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 321,
+"file": "multilib/data-structures/dsu/other/brunomaletta__dsu.cpp",
+"repo": "brunomaletta/Biblioteca"
+}
+]

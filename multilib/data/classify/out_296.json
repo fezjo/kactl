@@ -1,0 +1,228 @@
+[
+{
+"id": 2642,
+"core": "three-triangular",
+"names": [
+"three-triangular",
+"three triangular numbers",
+"sum of three triangular numbers",
+"Gauss three-triangular theorem",
+"three_triangular",
+"triangular number decomposition"
+],
+"summary": "Computes a decomposition of a nonnegative integer N as a sum of three triangular numbers x(x-1)/2, returned as a triple. It is a thin wrapper that maps N to 8N+3, calls the included three_square routine, and halves each resulting square root.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2642
+]
+},
+{
+"id": 3267,
+"core": "matrix-diagonalization",
+"names": [
+"matrix diagonalization",
+"diagonalization",
+"diagonalize triangular matrix",
+"eigendecomposition",
+"similarity diagonalization",
+"P-inverse A P diagonal"
+],
+"summary": "Computes (D, P, P^{-1}) such that P^{-1}AP = diag(D) for an upper- or lower-triangular matrix over a field. It requires pairwise distinct diagonal entries, transposes lower-triangular inputs to the upper case, and obtains P^{-1} through matrix inversion.",
+"scope": "specialized",
+"specialization": "triangular matrices only; requires distinct diagonal entries (non-repeated eigenvalues)",
+"also": [],
+"same_as": [
+3267
+]
+},
+{
+"id": 3591,
+"core": "cube-rotations",
+"names": [
+"cube rotations",
+"cube orientation",
+"rolling cube",
+"cube container",
+"rotX rotY rotZ",
+"die rotations"
+],
+"summary": "Container holding six face labels with rotX, rotY and rotZ quarter-turn operations plus next_roll, which cycles through all 24 spatial orientations. It also provides equality testing up to rotation and a demo that applies rotation queries read from input.",
+"scope": "specialized",
+"specialization": "six-faced cube only; three quarter-turn generators and 24 orientations",
+"also": [],
+"same_as": [
+3591
+]
+},
+{
+"id": 3377,
+"core": "main-lorentz-algorithm",
+"names": [
+"Main-Lorentz",
+"Main Lorentz algorithm",
+"find all squares",
+"square detection",
+"repetition finding",
+"all squares in a string"
+],
+"summary": "Finds all square factors XX of a string in O(n log n) time, returning them as compressed intervals (begin, end, len) so each square is reported once. It uses a divide-and-conquer over midpoints with Z-functions computed on reversed and concatenated substrings.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3377
+]
+},
+{
+"id": 2801,
+"core": "finite-differences",
+"names": [
+"finite differences",
+"Newton forward differences",
+"difference table",
+"polynomial extrapolation",
+"forward differences",
+"finite-difference interpolation"
+],
+"summary": "Builds a forward-difference table from m known polynomial values at consecutive integer points and extrapolates o further values in O(m*o). It is a bare code fragment using global arrays and printf rather than a reusable function interface.",
+"scope": "specialized",
+"specialization": "equally spaced (consecutive integer) evaluation points only; forward differences; prints results",
+"also": [],
+"same_as": [
+2801
+]
+},
+{
+"id": 2908,
+"core": "karatsuba-algorithm",
+"names": [
+"Karatsuba",
+"Karatsuba multiplication",
+"Karatsuba-Ofman",
+"divide and conquer polynomial multiplication",
+"fast polynomial multiplication",
+"karatsuba"
+],
+"summary": "Multiplies two polynomials in O(n^{log2 3}) using recursive Karatsuba splitting with a naive multiplication threshold. It is templated over the coefficient type, pads inputs to a power of two, and reuses a scratch buffer for the cross term.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2908
+]
+},
+{
+"id": 3599,
+"core": "digit-dp",
+"names": [
+"digit DP",
+"digit dynamic programming",
+"digit-DP",
+"digit counting DP",
+"DP on digits",
+"tight DP"
+],
+"summary": "Computes a sum-product over all numbers bounded by a given decimal string whose digits are accepted by a user-supplied automaton, in O(len * 2 * |automaton| * 10). It is templated on a Value monoid and Automaton, uses a Maybe wrapper for undefined states, and includes sumOfDigits as a worked example.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3599
+]
+},
+{
+"id": 3691,
+"core": "longest-zigzag-subsequence",
+"names": [
+"longest zigzag subsequence",
+"wiggle subsequence",
+"zigzag subsequence",
+"LZS",
+"alternating subsequence",
+"longest wiggle subsequence"
+],
+"summary": "Returns the length of the longest zigzag (alternating up/down) subsequence in O(n) by contracting equal runs and counting sign changes. A quadratic two-state DP variant is included for verification against the greedy result.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3691
+]
+},
+{
+"id": 3511,
+"core": "suffix-lcp-change",
+"names": [
+"suffix LCP change",
+"LCP with k-th suffix",
+"LCP range changes",
+"suffix array LCP intervals",
+"LCP change array"
+],
+"summary": "Given a suffix-array structure exposing SA and LCP, returns init[i] = LCP of the lexicographically first suffix with rank i and change[k] = ranges of ranks where the LCP with the k-th suffix takes a given value. It builds the left and right range lists with two monotonic stacks in linear time.",
+"scope": "specialized",
+"specialization": "requires a suffix-array object exposing SA and LCP arrays",
+"also": [],
+"same_as": [
+3511
+]
+},
+{
+"id": 2777,
+"core": "fft",
+"names": [
+"FFT",
+"fast Fourier transform",
+"radix-2 FFT",
+"Cooley-Tukey FFT",
+"convolution via FFT",
+"complex FFT"
+],
+"summary": "Computes the forward FFT of a complex vector in O(n log n) for power-of-two lengths and provides conv, which performs real convolution by packing two real arrays into a single complex transform. Twiddle factors are cached in static arrays built from long-double roots and a hand-rolled complex multiply is used in the inner loop.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2777
+]
+},
+{
+"id": 3371,
+"core": "longest-common-substring",
+"names": [
+"longest common substring",
+"LCSubstr",
+"longest shared substring",
+"LCS substring",
+"longest common contiguous substring"
+],
+"summary": "Finds a longest substring common to two strings and returns its half-open ranges in both, using a suffix array and LCP array in O((|S|+|T|) log(|S|+|T|)). It concatenates the strings with a separator larger than any symbol and scans adjacent suffix pairs that straddle the boundary.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3371
+]
+},
+{
+"id": 3592,
+"core": "date-time",
+"names": [
+"DateTime",
+"date-time",
+"Gregorian calendar",
+"date conversion",
+"day number",
+"weekday computation"
+],
+"summary": "Represents a Gregorian calendar date with conversions to and from a day count, weekday computation, pre/post-increment, comparisons, validation and formatted output. All conversions are O(1) using Gregorian leap-year arithmetic anchored at year 1 day 1.",
+"scope": "specialized",
+"specialization": "Gregorian calendar dates only",
+"also": [],
+"same_as": [
+3592
+]
+}
+]

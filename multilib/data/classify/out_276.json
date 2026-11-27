@@ -1,0 +1,244 @@
+[
+{
+"id": 2302,
+"core": "discrete-logarithm",
+"names": [
+"discrete logarithm",
+"discrete log",
+"modular logarithm",
+"baby-step giant-step",
+"BSGS",
+"mod_log"
+],
+"summary": "Computes the smallest nonnegative x with a^x = b (mod p), reducing composite moduli by gcd and then applying baby-step giant-step in O(sqrt(p)) time. The function accepts signed 64-bit inputs, normalizes them into [0,p), and returns -1 when no solution exists.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2302,
+2304,
+2305
+]
+},
+{
+"id": 2304,
+"core": "discrete-logarithm",
+"names": [
+"discrete logarithm",
+"discrete log",
+"modular logarithm",
+"baby-step giant-step",
+"BSGS",
+"mod_log"
+],
+"summary": "Finds the smallest x with a^x = b (mod p) using a gcd pre-reduction followed by a hash-based baby-step giant-step search in O(sqrt(p)) time. It works for arbitrary 64-bit moduli via std::unordered_map and returns -1 when no solution exists.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2302,
+2304,
+2305
+]
+},
+{
+"id": 2305,
+"core": "discrete-logarithm",
+"names": [
+"discrete logarithm",
+"discrete log",
+"baby-step giant-step",
+"BSGS",
+"discrete log over monoid action",
+"discrete_log_acted"
+],
+"summary": "Solves x^n s = t for the first exponent n in a half-open range [lb,ub) using baby-step giant-step over a monoid acting on a hashed set in O(sqrt(ub-lb)) group operations. It is templated on the monoid, acted set, and hash function, so it handles arbitrary groups and bounded search intervals rather than only modular integers.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2302,
+2304,
+2305
+]
+},
+{
+"id": 2313,
+"core": "modular-kth-root",
+"names": [
+"modular kth root",
+"k-th root modulo prime",
+"kth root mod p",
+"Tonelli-Shanks",
+"BS-GS kth root",
+"prime field kth root"
+],
+"summary": "Computes an integer x with x^k = a (mod p) for prime p by reducing the exponent, factoring gcd(k,p-1) and solving prime-power cases with a BS-GS/Tonelli-Shanks style search. It uses templated ArbitraryMontgomeryModInt types and switches to 64-bit/128-bit arithmetic when inputs exceed 2^30.",
+"scope": "specialized",
+"specialization": "prime modulus only; needs factorization of gcd(k, p-1)",
+"also": [],
+"same_as": [
+2313,
+2314
+]
+},
+{
+"id": 2314,
+"core": "modular-kth-root",
+"names": [
+"modular kth root",
+"k-th root modulo prime",
+"kth root mod p",
+"primitive-root based kth root",
+"Tonelli-Shanks",
+"mod_kth_root"
+],
+"summary": "Computes x with x^k = a (mod prime) by reducing k modulo p-1 and solving each prime-power factor using primitive roots and baby-step giant-step discrete logs. It provides both a 32-bit and a 64-bit variant using 128-bit multiplication and returns -1 when no root exists.",
+"scope": "specialized",
+"specialization": "prime modulus only; requires primality check and a primitive root",
+"also": [],
+"same_as": [
+2313,
+2314
+]
+},
+{
+"id": 2444,
+"core": "modular-arithmetic",
+"names": [
+"modular arithmetic utilities",
+"internal math",
+"modular inverse",
+"binary exponentiation",
+"CRT",
+"extended Euclid"
+],
+"summary": "Collects templated number-theory helpers: modular reduction, extended-GCD inverse (inv_gcd/inv), binary modular exponentiation (modpow), and CRT combination of congruences. It is an internal utility fragment rather than a single stand-alone algorithm, with CRT returning {0,0} when the system is inconsistent.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"modular-inverse",
+"modular-exponentiation",
+"chinese-remainder-theorem",
+"extended-euclidean-algorithm"
+],
+"same_as": [
+2444
+]
+},
+{
+"id": 2493,
+"core": "modint",
+"names": [
+"modint",
+"modular integer",
+"modular arithmetic class",
+"ModInt",
+"static modulus integer class"
+],
+"summary": "Defines a ModInt class with a static global modulus and arithmetic, inverse via extended Euclid, plus helpers for modular exponentiation, inverse tables, quadratic residues, Tonelli-Shanks square roots and quadratic equations. It is a modular-arithmetic toolkit bundled with printing and timing utilities rather than a single focused algorithm.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"modular-exponentiation",
+"modular-inverse",
+"tonelli-shanks",
+"quadratic-equation-solver"
+],
+"same_as": [
+2464,
+2493
+]
+},
+{
+"id": 2521,
+"core": "modular-exponentiation",
+"names": [
+"modular exponentiation",
+"binary exponentiation",
+"exponentiation by squaring",
+"powMod",
+"fast modular power"
+],
+"summary": "Computes a^b mod m by binary exponentiation, using a long-double based mulMod to multiply 64-bit residues without overflow. The implementation targets moduli below 2^63 and also handles m = 1.",
+"scope": "specialized",
+"specialization": "64-bit modulus below 2^63 using long-double modular multiplication",
+"also": [],
+"same_as": [
+2521
+]
+},
+{
+"id": 2586,
+"core": "primitive-root",
+"names": [
+"primitive root",
+"primitive root modulo prime",
+"minimal primitive root",
+"generator of multiplicative group modulo p",
+"primitive_root_ll"
+],
+"summary": "Finds the smallest primitive root modulo a prime p by factoring p-1 and testing candidates with 128-bit modular exponentiation. It special-cases p = 2, uses fast factorization, and exits on failure.",
+"scope": "specialized",
+"specialization": "prime modulus only",
+"also": [],
+"same_as": [
+2586
+]
+},
+{
+"id": 3081,
+"core": "number-theoretic-transform",
+"names": [
+"number theoretic transform",
+"NTT",
+"discrete Fourier transform modulo prime",
+"DFT",
+"fast Fourier transform over finite field"
+],
+"summary": "Computes the forward or inverse discrete Fourier transform over ModInt in O(n log n) with a Cooley-Tukey-style butterfly. It is restricted to power-of-two lengths and primes of the form 2^a b + 1, with the convolution result bounded by 2^a.",
+"scope": "specialized",
+"specialization": "power-of-two transform length; primes of form 2^a*b+1 with small b",
+"also": [],
+"same_as": [
+3081
+]
+},
+{
+"id": 2597,
+"core": "quadratic-equation",
+"names": [
+"quadratic equation",
+"quadratic equation modulo prime",
+"quadratic congruence solver",
+"solve quadratic equation mod p",
+"quadratic formula modulo p"
+],
+"summary": "Solves a x^2 + b x + c = 0 modulo an odd prime, handling linear and degenerate cases and using mod_sqrt for the discriminant. It returns zero, one, or two roots in a vector and asserts an odd modulus.",
+"scope": "specialized",
+"specialization": "odd prime modulus only",
+"also": [],
+"same_as": [
+2597
+]
+},
+{
+"id": 2464,
+"core": "modint",
+"names": [
+"modint",
+"modular integer",
+"static modint",
+"dynamic modint",
+"modular arithmetic class"
+],
+"summary": "Implements AtCoder-style modular integer classes: static_modint<m> with a compile-time modulus and dynamic_modint<id> with a runtime Barrett-reduction modulus. Arithmetic, pow, and inv are provided, with inverse via Fermat for compile-time primes and extended gcd otherwise.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2464,
+2493
+]
+}
+]

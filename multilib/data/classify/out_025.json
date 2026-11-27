@@ -1,0 +1,234 @@
+[
+{
+"id": 73,
+"core": "meet-in-the-middle",
+"names": [
+"meet-in-the-middle",
+"MITM",
+"meet in the middle",
+"bounded composition counting",
+"restricted composition counting",
+"inclusion-exclusion equation counting"
+],
+"summary": "Counts the number of integer solutions to sum x_i = s with 0 <= x_i <= a_i (per-variable upper bounds) in O(2^(n/2) n^2) by meet-in-the-middle, inclusion-exclusion and polynomial evaluation modulo 1e9+7. The implementation splits the variables into two halves, enumerates signed subset sums for each, sorts them, and maintains a polynomial of falling-factorial terms while sweeping the sorted lists.",
+"scope": "specialized",
+"specialization": "counts solutions to a single bounded linear equation with per-variable upper bounds; fixed modulo 1e9+7",
+"also": [],
+"same_as": [
+73,
+3699
+]
+},
+{
+"id": 155,
+"core": "bounded-composition-counting",
+"names": [
+"bounded-composition-counting",
+"bounded composition counting",
+"restricted composition",
+"inclusion-exclusion",
+"bounded linear equation solutions",
+"stars and bars with upper bounds"
+],
+"summary": "Computes the number of integer solutions to x_1 + ... + x_n = s with uniform bounds l <= x_i <= r in O(n) using an inclusion-exclusion sum of binomial coefficients. It relies on a precomputed factorial and inverse-factorial table modulo 1e9+7 and exposes a single yo(n, s, l, r) function with a trivial demo main.",
+"scope": "specialized",
+"specialization": "uniform bounds l <= x_i <= r only; fixed modulo 1e9+7",
+"also": [],
+"same_as": [
+155
+]
+},
+{
+"id": 3699,
+"core": "meet-in-the-middle",
+"names": [
+"meet-in-the-middle",
+"MITM",
+"meet in the middle",
+"bounded composition counting",
+"restricted composition counting",
+"inclusion-exclusion equation counting"
+],
+"summary": "Counts the number of integer solutions to sum x_i = s with 0 <= x_i <= a_i (per-variable upper bounds) in O(2^(n/2) n^2) by meet-in-the-middle, inclusion-exclusion and polynomial evaluation modulo 1e9+7. The implementation splits the variables into two halves, enumerates signed subset sums for each, sorts them, and maintains a polynomial of falling-factorial terms while sweeping the sorted lists.",
+"scope": "specialized",
+"specialization": "counts solutions to a single bounded linear equation with per-variable upper bounds; fixed modulo 1e9+7",
+"also": [],
+"same_as": [
+73,
+3699
+]
+},
+{
+"id": 1823,
+"core": "dag-counting",
+"names": [
+"dag-counting",
+"DAG counting",
+"counting directed acyclic graphs",
+"acyclic orientation counting",
+"subset DP inclusion-exclusion",
+"labeled DAG enumeration"
+],
+"summary": "Counts acyclic orientations (DAGs) of a given graph on n <= 18 vertices in O(3^n n) using subset DP and inclusion-exclusion over independent sets. The implementation uses bitmasks to detect independent subsets, works modulo 998244353, and multiplies the final DP value by m/2 for its specific problem.",
+"scope": "specialized",
+"specialization": "n <= 18 bitmask DAG counting with a fixed edge set; fixed modulo 998244353",
+"also": [],
+"same_as": [
+1823
+]
+},
+{
+"id": 2954,
+"core": "kitamasa",
+"names": [
+"kitamasa",
+"Kitamasa method",
+"linear recurrence",
+"linear recurrence nth term",
+"characteristic polynomial exponentiation",
+"linear recurrence solver"
+],
+"summary": "Returns the k-th term (0-indexed) of a linear recurrence from initial values S and transition coefficients tr in O(n^2 log k) via the Kitamasa method of exponentiating a polynomial modulo the characteristic polynomial. The combine routine multiplies two polynomials and reduces degrees above n with the transition, and all arithmetic is modulo 1e9+7.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2954
+]
+},
+{
+"id": 2189,
+"core": "tree-isomorphism",
+"names": [
+"tree-isomorphism",
+"tree isomorphism",
+"tree hashing",
+"AHU algorithm",
+"canonical tree form",
+"unrooted tree isomorphism"
+],
+"summary": "Tests whether two unrooted trees are isomorphic by locating their centers with BFS and comparing bottom-up hash values of the form sum of P^(child hash) times Q plus R. The implementation uses fixed modular constants 998244353, 1e9+33 and 99999989 with arithmetic modulo 1e9+97 and compares all center pairs.",
+"scope": "specialized",
+"specialization": "unrooted trees only; randomized modular hashing with fixed constants and modulo 1e9+97",
+"also": [],
+"same_as": [
+2189
+]
+},
+{
+"id": 2892,
+"core": "hafnian",
+"names": [
+"hafnian",
+"hafnian of a matrix",
+"perfect matching counting",
+"Bj\u00f6rklund hafnian",
+"square root of permanent",
+"counting perfect matchings in general graphs"
+],
+"summary": "Computes the hafnian of an even-sized matrix, equivalently the number of perfect matchings of a general graph, using a recursive polynomial-based algorithm that eliminates two vertices at a time. The implementation stores polynomial coefficient vectors per matrix entry, follows a Bj\u00f6rklund-style recurrence, and works modulo 998244353 with a practical limit around a 38 by 38 matrix.",
+"scope": "specialized",
+"specialization": "even-sized matrices only; fixed modulo 998244353",
+"also": [],
+"same_as": [
+2892,
+2893
+]
+},
+{
+"id": 1318,
+"core": "unlabeled-rooted-tree-counting",
+"names": [
+"unlabeled-rooted-tree-counting",
+"unlabeled rooted tree counting",
+"number of arborescences",
+"rooted tree enumeration",
+"A000081",
+"Otter recurrence"
+],
+"summary": "Computes the number of unlabeled rooted trees (OEIS A000081, called arborescences here) up to n = 1000 using the divisor-sum recurrence a(n+1) = (1/n) sum_{k=1..n} (sum_{d|k} d a(d)) a(n-k+1). The implementation precomputes divisor lists with a sieve, evaluates the recurrence modulo 1e9+7, and prints the first 20 terms.",
+"scope": "specialized",
+"specialization": "precomputes the fixed unlabeled-rooted-tree sequence up to n=1000; fixed modulo 1e9+7",
+"also": [],
+"same_as": [
+1318
+]
+},
+{
+"id": 2953,
+"core": "berlekamp-massey",
+"names": [
+"berlekamp-massey",
+"Berlekamp-Massey algorithm",
+"minimal linear recurrence",
+"linear recurrence synthesis",
+"BM algorithm",
+"LFSR synthesis"
+],
+"summary": "Recovers the minimal linear recurrence of a sequence with Berlekamp-Massey in O(n^2) and then evaluates the derivative of its generating function at x = 1 as (v*du - u*dv)/v^2. The file additionally builds a random-walk DP sequence modulo 998244353 to demonstrate the expected-value computation.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2953
+]
+},
+{
+"id": 2893,
+"core": "hafnian",
+"names": [
+"hafnian",
+"hafnian of a matrix",
+"perfect matching counting",
+"Bj\u00f6rklund hafnian",
+"square root of permanent",
+"counting perfect matchings in general graphs"
+],
+"summary": "Computes the hafnian of an even-sized matrix, equivalently the number of perfect matchings of a general graph, using a recursive polynomial-based algorithm that eliminates two vertices at a time. The implementation stores polynomial coefficient vectors per matrix entry, follows a Bj\u00f6rklund-style recurrence inside a namespace, and works modulo 998244353 with a practical limit around a 38 by 38 matrix.",
+"scope": "specialized",
+"specialization": "even-sized matrices only; fixed modulo 998244353",
+"also": [],
+"same_as": [
+2892,
+2893
+]
+},
+{
+"id": 3260,
+"core": "thomas-algorithm",
+"names": [
+"thomas-algorithm",
+"Thomas algorithm",
+"tridiagonal matrix algorithm",
+"TDMA",
+"tridiagonal solver",
+"forward elimination backward substitution"
+],
+"summary": "Solves a tridiagonal linear system in O(n) with the Thomas algorithm, i.e. forward elimination followed by back substitution. The implementation works over the field modulo 998244353 using modular inverses instead of divisions, documents instability cases, and applies the solver to a random-walk problem.",
+"scope": "specialized",
+"specialization": "tridiagonal systems only; fixed modulo 998244353",
+"also": [],
+"same_as": [
+3260
+]
+},
+{
+"id": 2298,
+"core": "du-jiao-sieve",
+"names": [
+"du-jiao-sieve",
+"Du Jiao sieve",
+"Dirichlet convolution",
+"summatory totient",
+"prefix sum of multiplicative function",
+"Dirichlet hyperbola method"
+],
+"summary": "Computes the prefix sum of Euler's totient function up to x in O(x^(2/3)) using Du Jiao sieve, i.e. Dirichlet convolution with the identity phi * 1 = Id and memoized recursion. The implementation precomputes phi and its prefix sums up to threshold T = 1e7+9 with a linear sieve, caches larger values in a gp_hash_table, and works modulo 998244353.",
+"scope": "specialized",
+"specialization": "hard-wired to Euler's totient function; fixed modulo 998244353 and threshold 1e7+9",
+"also": [],
+"same_as": [
+2298
+]
+}
+]

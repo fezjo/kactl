@@ -1,0 +1,244 @@
+[
+{
+"id": 256,
+"core": "convex-hull-trick",
+"names": [
+"convex hull trick",
+"CHT",
+"dynamic convex hull trick",
+"dynamic CHT",
+"convex hull optimization",
+"line container"
+],
+"summary": "Maintains a dynamic set of lines a*x+b in a multiset ordered by slope and answers maximum queries at a given x using lower_bound on stored intersection points, with amortized O(log n) insertion and O(log n) per query. Distinctively it stores the left intersection abscissa mutably inside each line, handles duplicate slopes with LINF sentinels and floor division, and accepts lines in arbitrary order but is limited to ll arithmetic with an overflow warning.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+"256",
+"257"
+]
+},
+{
+"id": 1098,
+"core": "dynamic-convex-hull",
+"names": [
+"dynamic convex hull",
+"online convex hull",
+"incremental convex hull",
+"online point hull",
+"dynamic hull of points",
+"convex hull of points"
+],
+"summary": "Maintains the convex hull of a set of 2D points online, supporting point insertion and inside/border/outside testing in O(log n) time by keeping upper and lower hulls as ordered sets. Distinctively it reports a three-valued containment result, exposes size() for the current vertex count, obtains the lower hull by negating coordinates, and relies on an external pt type and ccw predicate.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+"1053",
+"1098"
+]
+},
+{
+"id": 534,
+"core": "li-chao-tree",
+"names": [
+"Li Chao tree",
+"li-chao-tree",
+"Li Chao Tree",
+"LCT",
+"Li Chao segment tree",
+"dynamic Li Chao tree"
+],
+"summary": "Inserts lines a*x+b into a Li Chao tree over a fixed integer domain with template bounds MI and MA and answers minimum-value queries at a point in O(log(MA-MI)) time using O(n) memory. Distinctively it is an implicit array-based tree with lazy child creation, an empty line encoded by b=LINF, and a warning that overflow may require compressing x or switching to a convex hull trick.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+"526",
+"527",
+"534"
+]
+},
+{
+"id": 3731,
+"core": "persistent-li-chao-tree",
+"names": [
+"persistent Li Chao tree",
+"persistent li-chao-tree",
+"persistent Li Chao",
+"persistent LCT",
+"functional Li Chao tree",
+"persistent line container"
+],
+"summary": "A persistent dynamic Li Chao tree inserts lines a*x+b over the template domain x_low..x_high and answers minimum queries at a point, copying every node along an update path so previous versions stay queryable in O(log range) time and memory. Distinctively it is fully functional with pointer nodes reallocated on write, parameterised over type T with compile-time domain and identity id for empty nodes, rather than mutating an ephemeral tree.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+"3731"
+]
+},
+{
+"id": 527,
+"core": "li-chao-tree",
+"names": [
+"Li Chao tree",
+"li-chao-tree",
+"Li Chao Tree",
+"LCT",
+"discrete Li Chao tree",
+"Li Chao segment tree"
+],
+"summary": "A discrete Li Chao tree built from a supplied list of x coordinates supports line insertion a*x+b and minimum queries at those coordinates in O(log n) time using a flat array of lines. Distinctively it sorts, deduplicates and pads the x values to a power of two, and queries by walking from the corresponding leaf up to the root taking minima, so only the provided x coordinates can be queried.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+"526",
+"527",
+"534"
+]
+},
+{
+"id": 526,
+"core": "li-chao-tree",
+"names": [
+"Li Chao tree",
+"li-chao-tree",
+"Li Chao Tree",
+"LCT",
+"dynamic Li Chao tree",
+"Li Chao segment tree"
+],
+"summary": "A dynamic pointer-based Li Chao tree over the template domain x_low..x_high supports online line insertion, insertion of a line restricted to a segment, and minimum queries at a point in O(log range) time. Distinctively it adds an add_segment operation for range-restricted lines, allocates nodes lazily, uses the template id as the empty-line value, and mutates nodes in place rather than being persistent.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+"526",
+"527",
+"534"
+]
+},
+{
+"id": 770,
+"core": "lazy-segment-tree",
+"names": [
+"lazy segment tree",
+"lazy segtree",
+"segment tree with lazy propagation",
+"lazy propagation segment tree",
+"range-update range-query segment tree",
+"lazy seg tree"
+],
+"summary": "A lazy segment tree supports setting or adding an arithmetic progression with values A+R, A+2R, ... to a range and querying the range sum, with O(n) construction and O(log n) per operation. Distinctively it keeps separate set_a/set_r and add_a/add_r tags and shifts the progression offset when pushing to a right child, but is restricted to ll values and progression updates plus sum queries.",
+"scope": "specialized",
+"specialization": "arithmetic-progression range set/add with range sum only; ll values",
+"also": [],
+"same_as": [
+"350",
+"770"
+]
+},
+{
+"id": 257,
+"core": "convex-hull-trick",
+"names": [
+"convex hull trick",
+"CHT",
+"dynamic convex hull trick",
+"convex hull optimization",
+"dynamic CHT",
+"line container"
+],
+"summary": "Provides max-hull convex hull trick structures for m*x+q: Hull is a slope-ordered multiset allowing arbitrary line insertion with O(log n) queries, while MonoHull is a deque variant requiring nondecreasing slopes with amortized constant-time insertion and query. Distinctively each line caches its left intersection abscissa, queries use a sentinel line and a templated intersect_t type for exact arithmetic, and only maximum values are supported.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+"256",
+"257"
+]
+},
+{
+"id": 350,
+"core": "lazy-segment-tree",
+"names": [
+"lazy segment tree",
+"lazy segtree",
+"segment tree with lazy propagation",
+"sparse lazy segment tree",
+"lazy propagation segment tree",
+"lazy seg tree"
+],
+"summary": "A sparse lazy segment tree over a fixed size N supports range flips and range sum queries counting set bits, each in O(log n) time with constant-time build. Distinctively it uses a single XOR lazy flag and allocates child nodes on demand through get_l/get_r so memory is proportional to visited nodes, but it is hard-wired to integer flip and sum semantics in global arrays.",
+"scope": "specialized",
+"specialization": "range flip and count of set bits only; sparse node allocation; fixed size N",
+"also": [],
+"same_as": [
+"350",
+"770"
+]
+},
+{
+"id": 762,
+"core": "segment-tree-of-treaps",
+"names": [
+"segment tree of treaps",
+"2D segment tree of treaps",
+"dynamic 2D segment tree",
+"2D segtree",
+"segment tree with treap nodes",
+"sparse 2D segment tree"
+],
+"summary": "A dynamic 2D segment tree stores a keyed randomized treap at each x node to support point updates at (x,y) and associative-commutative rectangle queries, using O(log(NX)) height and O(log(q) log(NX)) time with O(q log(NX)) memory. Distinctively the treap nodes cache a minimum over y and the combination operation is hard-wired to min with ZERO=INF, making the structure sparse in both coordinates.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"treap"
+],
+"same_as": [
+"762"
+]
+},
+{
+"id": 837,
+"core": "segment-tree",
+"names": [
+"segment tree",
+"segtree",
+"iterative segment tree",
+"bottom-up segment tree",
+"range sum segment tree",
+"array-based segment tree"
+],
+"summary": "An iterative bottom-up segment tree supports point updates and inclusive range-sum queries in O(log n) time, with initial leaves held in seg[n] through seg[2n-1] and an O(n) build. Distinctively it loops with a+n and b+n indices for the query and documents a non-commutative accumulator variant, but the implemented version uses a fixed-size int array and is restricted to sums.",
+"scope": "specialized",
+"specialization": "range sum over int with a fixed-size array; point update only",
+"also": [],
+"same_as": [
+"837"
+]
+},
+{
+"id": 1053,
+"core": "dynamic-convex-hull",
+"names": [
+"dynamic convex hull",
+"online convex hull",
+"incremental convex hull",
+"online point hull",
+"dynamic hull of points",
+"upper hull"
+],
+"summary": "An online upper convex hull of 2D points is implemented as an ordered set that inserts a point in amortized O(log n) time and removes points that cease to be extreme using cross-product tests. Distinctively the header defines only UpperHull with a helper that deletes a non-extreme iterator, keeps the left vertical segment and excludes the right one, and notes that negating coordinates yields the lower hull.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+"1053",
+"1098"
+]
+}
+]

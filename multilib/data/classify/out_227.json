@@ -1,0 +1,238 @@
+[
+{
+"id": 1537,
+"core": "dijkstra",
+"names": [
+"dijkstra",
+"Dijkstra",
+"Dijkstra's algorithm",
+"single-source shortest path",
+"SSSP",
+"Dijkstra with custom heap"
+],
+"summary": "Computes single-source shortest paths and predecessors in a graph using a hand-written indexed binary heap with decrease-key, running in O((V+E) log V). Hard-wired to int weights with fixed maximum array sizes of 200000 nodes and 1000000 edges and forward-star adjacency storage rather than a generic template.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1537
+]
+},
+{
+"id": 2019,
+"core": "prim-algorithm",
+"names": [
+"prim-algorithm",
+"Prim",
+"Prim's algorithm",
+"Jarnik's algorithm",
+"minimum spanning tree Prim",
+"MST Prim"
+],
+"summary": "Computes a minimum spanning tree and its total cost from an adjacency list using a std::priority_queue with lazy deletion, in O(E log V). Returns the cost and a predecessor array as a tuple, indexes edges as (neighbor, cost) pairs, and always starts from vertex 0.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2018,
+2019,
+2014
+]
+},
+{
+"id": 2018,
+"core": "prim-algorithm",
+"names": [
+"prim-algorithm",
+"Prim",
+"Prim's algorithm",
+"Jarnik's algorithm",
+"minimum spanning tree Prim",
+"MST Prim"
+],
+"summary": "Computes a minimum spanning tree cost and predecessor array using a Java PriorityQueue whose long keys pack cost and vertex together, in O(E log V). Takes adjacency lists of Edge objects, seeds only vertex 0, and recovers the vertex from the low bits of the packed key.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2018,
+2019,
+2014
+]
+},
+{
+"id": 1685,
+"core": "floyd-warshall",
+"names": [
+"floyd-warshall",
+"Floyd-Warshall",
+"Floyd Warshall",
+"all-pairs shortest path",
+"APSP",
+"Floyd's algorithm"
+],
+"summary": "Computes all-pairs shortest paths in place with the Floyd-Warshall triple loop in O(V^3), maintaining a predecessor matrix and detecting negative cycles by returning null. Requires d[i][i] to be zero on input and provides a separate restorePath helper to reconstruct a shortest path from the predecessor matrix.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1685
+]
+},
+{
+"id": 1957,
+"core": "min-cost-flow",
+"names": [
+"min-cost-flow",
+"min cost flow",
+"min-cost max-flow",
+"minimum cost flow",
+"MCMF",
+"successive shortest path"
+],
+"summary": "Computes a minimum-cost flow from s to t by successive shortest augmenting paths with Johnson potentials, using SPFA-style Bellman-Ford for initial potentials and an indexed binary heap Dijkstra in O(E V + E log V FLOW). Allows negative edge costs but no negative cycles, augments by the bottleneck flow each iteration, and updates potentials only for finished vertices.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1953,
+1957
+]
+},
+{
+"id": 1953,
+"core": "min-cost-flow",
+"names": [
+"min-cost-flow",
+"min cost flow",
+"min-cost max-flow",
+"minimum cost flow",
+"MCMF",
+"successive shortest path"
+],
+"summary": "Computes a minimum-cost flow from s to t by successive shortest augmenting paths with potentials, providing both a sparse indexed-binary-heap Dijkstra and a dense O(V^2) Dijkstra. Initializes potentials with SPFA-style Bellman-Ford, augments by the bottleneck flow, and includes a commented-out RadixHeapIndexed alternative.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1953,
+1957
+]
+},
+{
+"id": 1629,
+"core": "edmonds-karp",
+"names": [
+"edmonds-karp",
+"Edmonds-Karp",
+"Edmonds Karp",
+"Ford-Fulkerson with BFS",
+"maximum flow Edmonds-Karp",
+"max-flow"
+],
+"summary": "Computes the maximum s-t flow with Edmonds-Karp, repeatedly finding a shortest augmenting path by BFS and saturating its bottleneck, in O(V E^2). Represents residual edges as objects holding source, target, reverse index, capacity and current flow, and uses a plain integer array as the BFS queue with int capacities.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1629
+]
+},
+{
+"id": 2014,
+"core": "prim-algorithm",
+"names": [
+"prim-algorithm",
+"Prim",
+"Prim's algorithm",
+"Jarnik's algorithm",
+"minimum spanning tree Prim",
+"MST Prim"
+],
+"summary": "Computes a minimum spanning tree using Prim's algorithm with a Fibonacci heap that supports decrease-key, returning both total cost and the chosen edges in O(E + V log V). Templated on the weight type, it keeps a handle per vertex to decrease keys, relies on the library Graph and Edges types, and always seeds vertex 0.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2018,
+2019,
+2014
+]
+},
+{
+"id": 3495,
+"core": "suffix-automaton",
+"names": [
+"suffix-automaton",
+"suffix automaton",
+"SAM",
+"DAWG",
+"directed acyclic word graph",
+"minimal DFA for substrings"
+],
+"summary": "Builds a suffix automaton online in O(N) time with a fixed-alphabet transition array, renumbering states into topological order and accumulating endpos occurrence counts plus minimum and maximum positions. Also exposes len_range and build_tree helpers returning the suffix-link tree, with alphabet size as a template parameter defaulting to 26.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3495
+]
+},
+{
+"id": 3417,
+"core": "palindromic-tree",
+"names": [
+"palindromic-tree",
+"palindromic tree",
+"Eertree",
+"eertree",
+"palindromic automaton",
+"tree of palindromes"
+],
+"summary": "Builds an Eertree (palindromic tree) online in linear time, using failure links to find the longest palindromic suffix at each position. Hard-wired to lowercase letters through a 26-column transition table and a fixed static buffer of about one million nodes, with a sentinel character at position 0.",
+"scope": "specialized",
+"specialization": "fixed alphabet of 26 lowercase letters and a fixed static node capacity of about 1e6",
+"also": [],
+"same_as": [
+3417
+]
+},
+{
+"id": 3518,
+"core": "suffix-tree",
+"names": [
+"suffix-tree",
+"suffix tree",
+"Breslauer-Italiano",
+"online suffix tree",
+"compressed suffix trie",
+"suffix-tree construction"
+],
+"summary": "Builds a suffix tree online using the Breslauer-Italiano algorithm, creating and splitting nodes with suffix links as characters are prepended to the string. Uses unordered_map for transitions and links, keeps positions, lengths and parents in fixed arrays of size 1000000, and extends from right to left.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3518
+]
+},
+{
+"id": 3688,
+"core": "longest-increasing-subsequence",
+"names": [
+"longest-increasing-subsequence",
+"longest increasing subsequence",
+"LIS",
+"patience sorting",
+"increasing subsequence DP",
+"strict and non-strict LIS"
+],
+"summary": "Provides several O(n log n) longest-increasing-subsequence routines: strict and non-strict lengths via a multiset, a strict variant that reconstructs indices, and a routine counting the number of longest increasing subsequences. Uses multiset upper_bound and lower_bound for the length versions, patience-style binary search over an auxiliary array for tracing and counting, and plain long long counts that can be exponential.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3688
+]
+}
+]

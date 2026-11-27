@@ -1,0 +1,62 @@
+[
+{
+"id": 1737,
+"file": "multilib/graph/graph-cut-inference/GraphCutInference.h",
+"repo": "this repo"
+},
+{
+"id": 3463,
+"file": "multilib/strings/substring-abundant-string/maspypy__substring_abundant_string.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2845,
+"file": "multilib/numerical/formal-power-series/other/potatoesandfrenchfries__PolyOps.h",
+"repo": "potatoesandfrenchfries/kactl"
+},
+{
+"id": 2224,
+"file": "multilib/graph/two-sat/other/hockyy__2sat.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 2212,
+"file": "multilib/graph/two-sat/2sat.h",
+"repo": "kth/kactl"
+},
+{
+"id": 2267,
+"file": "multilib/number-theory/carmichael-function/other/spaghetti-source__carmichael_lambda.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 2556,
+"file": "multilib/number-theory/power-tower/ei1333__mod-tetration.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 2418,
+"file": "multilib/number-theory/linear-sieve/other/ngthanhtrung23__multiplicative_functions_linear.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 2030,
+"file": "multilib/graph/push-relabel/other/bicsi__EZFlow.h",
+"repo": "bicsi/kactl"
+},
+{
+"id": 2731,
+"file": "multilib/numerical/convolution-arbitrary-mod/FastFourierTransformMod.h",
+"repo": "kth/kactl"
+},
+{
+"id": 2739,
+"file": "multilib/numerical/convolution-arbitrary-mod/other/potatoesandfrenchfries__FastFourierTransformMod.h",
+"repo": "potatoesandfrenchfries/kactl"
+},
+{
+"id": 2971,
+"file": "multilib/numerical/linear-system-solver/SolveLinear.h",
+"repo": "kth/kactl"
+}
+]

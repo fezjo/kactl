@@ -1,0 +1,62 @@
+[
+{
+"id": 1635,
+"file": "multilib/graph/erdos-gallai/other/hockyy__ErdosGallai.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 1636,
+"file": "multilib/graph/erdos-gallai/other/spaghetti-source__is_graphic.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 2864,
+"file": "multilib/numerical/fraction/other/sharaelong__Fraction.h",
+"repo": "sharaelong/kactl"
+},
+{
+"id": 3252,
+"file": "multilib/numerical/sum-over-subsets/other/hockyy__SosDP.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 3639,
+"file": "multilib/various/interval-cover/other/hockyy__IntervalCover.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 3684,
+"file": "multilib/various/longest-increasing-subsequence/other/hockyy__LIS.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 3607,
+"file": "multilib/various/divide-and-conquer-dp/other/hockyy__DivideAndConquerDP.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 2905,
+"file": "multilib/numerical/josephus/other/hockyy__JosephusProblem.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 3653,
+"file": "multilib/various/knapsack/FastKnapsack.h",
+"repo": "kth/kactl"
+},
+{
+"id": 3781,
+"file": "multilib/various/ternary-search/TernarySearch.h",
+"repo": "kth/kactl"
+},
+{
+"id": 3637,
+"file": "multilib/various/interval-cover/IntervalCover.h",
+"repo": "kth/kactl"
+},
+{
+"id": 3676,
+"file": "multilib/various/longest-increasing-subsequence/LIS.h",
+"repo": "kth/kactl"
+}
+]

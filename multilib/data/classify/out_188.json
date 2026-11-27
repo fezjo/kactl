@@ -1,0 +1,230 @@
+[
+{
+"id": 1284,
+"core": "rotating-swaps",
+"names": [
+"rotating swaps",
+"rotating sweep",
+"rotating calipers",
+"angular sweep",
+"rotating sort",
+"rank swap events"
+],
+"summary": "Given a list of 2D points, returns the initial angular order (sorted around direction (-1,-eps)) together with the full O(N^2) list of pairwise rank-swap events encountered while rotating a line through 360 degrees, so that the order at any angle can be reconstructed. Distinctive: it carefully resolves ties for parallel directions and identical coordinates (stable by original index), sorts events by angle with dot-product tie-breaking, and re-maps all indices back to the caller's original ordering.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1284
+]
+},
+{
+"id": 1286,
+"core": "rotating-sweep",
+"names": [
+"rotating sweep",
+"rotational sweep",
+"rotating calipers",
+"halfplane sweep",
+"angular sweep",
+"rotating line sweep"
+],
+"summary": "For each input point used as a pivot, translates all other coloured points around it, sorts them by angle in upper/lower halves, and rotates a line through the point in O(N^2 log N) total time to minimise the number of misclassified points in a halfplane. Distinctive: it is a hard-coded two-colour minimum-mismatch routine for the CodeChef blue-red problem, using global state (ans, initialColor, pivot) and raw arrays rather than a reusable template interface.",
+"scope": "specialized",
+"specialization": "two-colour points; minimises halfplane colour mismatch only",
+"also": [],
+"same_as": [
+1286
+]
+},
+{
+"id": 2150,
+"core": "transitive-closure",
+"names": [
+"transitive closure",
+"Warshall's algorithm",
+"bitset transitive closure",
+"Floyd-Warshall reachability",
+"reachability closure",
+"boolean matrix closure"
+],
+"summary": "Computes the transitive closure of a directed graph given as bitset adjacency rows using the O(N^3 / word_size) Warshall-style loop `if G[i][k] then G[i] |= G[k]`, and returns a reachability matrix with self-loops cleared. Distinctive: it operates directly on `Bit_Array` rows so the inner OR is word-parallel, and takes and returns the graph by value assuming an already-bitset adjacency representation.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2150
+]
+},
+{
+"id": 1309,
+"core": "point-in-triangle-counting",
+"names": [
+"count points in triangles",
+"point in triangle query",
+"triangle point counting",
+"angular sweep point counting",
+"offline triangle queries",
+"halfplane point counting"
+],
+"summary": "Precomputes in O(N M log M) time tables that let `count3(i,j,k)` return in O(1) how many points of set B lie inside the triangle formed by three points of A, with `count2` handling points on a segment. Distinctive: it shifts all points to a random far-away origin O to break collinear degeneracies, angle-sorts both sets, and uses a Fenwick tree with inclusion-exclusion of precomputed triangle and segment counts instead of a per-query geometric test.",
+"scope": "specialized",
+"specialization": "2D integer points; counts points of B inside triangles from A (and on segments); O(1) queries after O(NM log M) preprocessing",
+"also": [],
+"same_as": [
+1309
+]
+},
+{
+"id": 2718,
+"core": "rational-fps-coefficient",
+"names": [
+"rational FPS coefficient",
+"rational generating function coefficient",
+"coefficient of rational formal power series",
+"2D formal power series",
+"FPS coefficient extraction",
+"bivariate rational series"
+],
+"summary": "Computes [y^N] P(x,y)/Q(x,y) truncated to degree M in x by repeatedly halving N with NTT-based parity splitting (P times Q(-y) and the even part of Q(y)Q(-y)), then finishing with fps_div in x. Distinctive: it requires the degree in x to be O(1) (truncating both bivariate arrays to (N+1) by (M+1) each round), assumes an NTT-friendly modular `mint`, and ships a slower alternative `coef_of_rational_fps_2d_old` based on x^N mod reverse(Q).",
+"scope": "specialized",
+"specialization": "2D rational generating functions with O(1) degree in x; coefficient in y up to degree M in x; NTT-friendly modulus",
+"also": [],
+"same_as": [
+2718
+]
+},
+{
+"id": 3088,
+"core": "simpsons-rule",
+"names": [
+"Simpson's rule",
+"composite Simpson's rule",
+"definite integral",
+"numerical integration",
+"parabolic rule",
+"Newton-Cotes quadrature"
+],
+"summary": "Approximates the definite integral of a callable f over [a,b] with composite Simpson's rule on n equal subintervals, evaluating f at endpoints and midpoints in O(n) time. Distinctive: it is a tiny template function parameterised by the return type Re with no error estimate or adaptivity, and it evaluates f(a) once up front then reuses it as the running right endpoint.",
+"scope": "specialized",
+"specialization": "1D definite integral via fixed-n composite Simpson's rule; no adaptivity or error bound",
+"also": [],
+"same_as": [
+3088
+]
+},
+{
+"id": 2959,
+"core": "gf2-matrix",
+"names": [
+"GF(2) matrix",
+"F2 matrix",
+"binary matrix",
+"bitset matrix",
+"matrix over GF(2)",
+"boolean matrix"
+],
+"summary": "Implements matrices over GF(2) with compile-time maximum dimensions, providing (AND,XOR) and (AND,OR) multiplication, Gaussian-elimination rank via `sweep`, inverse via an augmented matrix, and determinant, all on bitset rows. Distinctive: `operator*` is the XOR-semiring product while `and_or_product` is separate, a lexicographic `<` is added for std::bitset, and `sweep` can stop after a given column range to return a partial rank.",
+"scope": "specialized",
+"specialization": "matrices over GF(2) only; compile-time fixed maximum dimensions; bitset rows",
+"also": [],
+"same_as": [
+2959
+]
+},
+{
+"id": 3046,
+"core": "multipoint-evaluation",
+"names": [
+"multipoint evaluation",
+"multi-point evaluation",
+"fast multipoint evaluation",
+"remainder tree",
+"divide and conquer multipoint evaluation",
+"product tree evaluation"
+],
+"summary": "Returns F[0](point[i]) through F[CNT[i]-1](point[i]) for every evaluation point by building a divide-and-conquer product/remainder tree with `convolution_all` and finishing with `fps_div`, in roughly O(M log^2 M) time. Distinctive: it targets the prefix-product variant where each point needs only a prefix of the polynomial sequence, using `Typical_Divide_Conquer` with per-edge L/R products and sorting points by CNT so shared prefixes are processed once.",
+"scope": "specialized",
+"specialization": "evaluates only prefixes F[0..CNT[i]-1] of a polynomial sequence at each point; modular mint type",
+"also": [],
+"same_as": [
+3046
+]
+},
+{
+"id": 2942,
+"core": "fenchel-transform",
+"names": [
+"Fenchel transform",
+"Fenchel conjugate",
+"convex conjugate",
+"Legendre transform",
+"Legendre-Fenchel transform",
+"conjugate function"
+],
+"summary": "Computes the Fenchel (convex) conjugate of a piecewise-linear function given by 2D points, returning for each piece the slope range [L,R) and the point (a,b) it passes through, via the lower convex hull in O(N log N) time (O(N) if already sorted). Distinctive: it offers 'lower' and 'upper' modes (upper is reduced to lower by negating y, transforming slopes, and reversing the result), skips zero-width slope ranges using floor-based cutoffs, and delegates hull construction to an external `convex_hull`.",
+"scope": "specialized",
+"specialization": "piecewise-linear convex/concave functions represented as 2D points; lower or upper conjugate only",
+"also": [],
+"same_as": [
+2942
+]
+},
+{
+"id": 3641,
+"core": "interval-scheduling",
+"names": [
+"interval scheduling",
+"unweighted interval scheduling",
+"activity selection",
+"earliest finish time first",
+"greedy interval scheduling",
+"maximum disjoint intervals"
+],
+"summary": "Finds a maximum-cardinality set of pairwise disjoint intervals by sorting on end time and greedily accepting any interval whose start is at least the current sweep value, in O(n log n) time. Distinctive: it is the unweighted variant only and returns a count rather than the chosen intervals, implemented as a small templated struct whose `max_scheduling` sorts the stored intervals in place and assumes the collection is non-empty.",
+"scope": "specialized",
+"specialization": "unweighted intervals; maximises cardinality only; does not return the selected intervals",
+"also": [],
+"same_as": [
+3641
+]
+},
+{
+"id": 3344,
+"core": "inverse-suffix-array",
+"names": [
+"inverse suffix array",
+"inverse SA",
+"suffix array to string",
+"reconstruct string from suffix array",
+"lexicographically minimal string from SA",
+"ISA"
+],
+"summary": "Reconstructs in O(N) time the lexicographically smallest string S whose suffix array equals the given permutation A, by comparing the ranks of suffixes i+1 and j+1 as k advances. Distinctive: it asserts that the input is exactly a permutation of [0,N), and is tailored to the lexicographically-minimal-string problem rather than being a general inverse suffix-array utility.",
+"scope": "specialized",
+"specialization": "input must be a permutation of [0,N); returns the lexicographically smallest string with that suffix array",
+"also": [],
+"same_as": [
+3344
+]
+},
+{
+"id": 2203,
+"core": "triangle-counting",
+"names": [
+"triangle counting",
+"count triangles and 4-cycles",
+"Chiba-Nishizeki algorithm",
+"forward graph counting",
+"4-cycle counting",
+"C3 C4 counting"
+],
+"summary": "Counts triangles and 4-cycles in a simple undirected graph, either pointwise per vertex or in total, in O(m^{3/2}) time by ordering vertices by decreasing degree and enumerating each wedge once with a forward-neighbour marker array. Distinctive: it uses the degree-ordering/forward-edge orientation trick with `pop_back` to avoid duplicate wedges, exposes both `count_C3_C4_pointwise` and `count_C3_C4`, and statically requires a non-directed graph.",
+"scope": "specialized",
+"specialization": "simple undirected graphs only; counts only 3-cycles and 4-cycles",
+"also": [],
+"same_as": [
+2203
+]
+}
+]

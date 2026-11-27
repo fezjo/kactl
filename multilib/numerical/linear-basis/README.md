@@ -1,0 +1,22 @@
+# linear-basis
+
+numerical · 6 at the top level (kactl / tier 1) · 6 in `other/` (tier 2)
+
+A linear (XOR) basis keeps an echelon basis of bit-vectors over GF(2) for incremental insertion, membership/representability testing, maximum subset XOR (optionally weighted), k-th smallest value, and merging. Use it for subset-XOR problems and maximum-XOR path queries; each insert or query takes O(W) time for W-bit values, or O(W^2/64) with bitset vectors.
+
+Also called: xor-basis, xor-linear-basis, gf2-linear-basis, gaussian-elimination-gf2, binary-basis, subset-xor-basis
+
+| file | source | scope | notes | original |
+|---|---|---|---|---|
+| [NyaanNyaan__sweep-restore.hpp](NyaanNyaan__sweep-restore.hpp) | NyaanNyaan/library | specialized: XOR/GF(2) only; stores and restores the subset of original integer ids for each basis vector |  | [math/sweep-restore.hpp](https://github.com/NyaanNyaan/library/blob/b3981adc80a800b2584980b01821324ea6c77183/math/sweep-restore.hpp) |
+| [NyaanNyaan__sweep.hpp](NyaanNyaan__sweep.hpp) | NyaanNyaan/library | specialized: fixed-width integer keys with compile-time MAX bits; XOR/GF(2) basis indexed by highest set bit |  | [math/sweep.hpp](https://github.com/NyaanNyaan/library/blob/b3981adc80a800b2584980b01821324ea6c77183/math/sweep.hpp) |
+| [ei1333__binary-basis.hpp](ei1333__binary-basis.hpp) | ei1333/library | specialized: vectors over GF(2) only (bitwise XOR basis) |  | [math/matrix/binary-basis.hpp](https://github.com/ei1333/library/blob/5b877b0d84925a027fafa142d3550f3b74efc0ea/math/matrix/binary-basis.hpp) |
+| [maspypy__basis.hpp](maspypy__basis.hpp) | maspypy/library | specialized: XOR (GF(2)) vector space only, dimension at most 128 |  | [linalg/xor/basis.hpp](https://github.com/maspypy/library/blob/107abac23c1bf6037ce592f882b79fbb564a1c2a/linalg/xor/basis.hpp) |
+| [maspypy__maximum_weighted_basis.hpp](maspypy__maximum_weighted_basis.hpp) | maspypy/library | specialized: maximum-weight XOR linear basis over fixed-width unsigned integers with a per-vector weight type |  | [linalg/xor/maximum_weighted_basis.hpp](https://github.com/maspypy/library/blob/107abac23c1bf6037ce592f882b79fbb564a1c2a/linalg/xor/maximum_weighted_basis.hpp) |
+| [maspypy__vector_space.hpp](maspypy__vector_space.hpp) | maspypy/library | general |  | [linalg/xor/vector_space.hpp](https://github.com/maspypy/library/blob/107abac23c1bf6037ce592f882b79fbb564a1c2a/linalg/xor/vector_space.hpp) |
+| [other/ShahjalalShohag__Basis_Vector.cpp](other/ShahjalalShohag__Basis_Vector.cpp) | ShahjalalShohag/code-library | general |  | [Math/Basis Vector.cpp](https://github.com/ShahjalalShohag/code-library/blob/0884be6ab81fce26b8bba76d6013b3fcaadd92fd/Math/Basis%20Vector.cpp) |
+| [other/ShahjalalShohag__Basis_Vector_Reduced_Row_Echelon_Form.cpp](other/ShahjalalShohag__Basis_Vector_Reduced_Row_Echelon_Form.cpp) | ShahjalalShohag/code-library | general |  | [Math/Basis Vector Reduced Row Echelon Form.cpp](https://github.com/ShahjalalShohag/code-library/blob/0884be6ab81fce26b8bba76d6013b3fcaadd92fd/Math/Basis%20Vector%20Reduced%20Row%20Echelon%20Form.cpp) |
+| [other/ShahjalalShohag__Basis_Vector_ft_Weighted_Linearly_Independent_Vectors.cpp](other/ShahjalalShohag__Basis_Vector_ft_Weighted_Linearly_Independent_Vectors.cpp) | ShahjalalShohag/code-library | general |  | [Math/Basis Vector ft Weighted Linearly Independent Vectors.cpp](https://github.com/ShahjalalShohag/code-library/blob/0884be6ab81fce26b8bba76d6013b3fcaadd92fd/Math/Basis%20Vector%20ft%20Weighted%20Linearly%20Independent%20Vectors.cpp) |
+| [other/bqi343__XorBasis.h](other/bqi343__XorBasis.h) | bqi343/cp-notebook | general |  | [Implementations/content/numerical/Matrix (11.3)/XorBasis.h](https://github.com/bqi343/cp-notebook/blob/292c614b7b83c355b188234966b3b336bc009f16/Implementations/content/numerical/Matrix%20(11.3)/XorBasis.h) |
+| [other/brunomaletta__gaussZ2.cpp](other/brunomaletta__gaussZ2.cpp) | brunomaletta/Biblioteca | specialized: GF(2) only; fixed compile-time dimension D; bitset vectors |  | [Codigo/Matematica/gaussZ2.cpp](https://github.com/brunomaletta/Biblioteca/blob/967190dc9973782e9feb3328691ead3168b47f87/Codigo/Matematica/gaussZ2.cpp) |
+| [other/potatoesandfrenchfries__XorBasis.h](other/potatoesandfrenchfries__XorBasis.h) | potatoesandfrenchfries/kactl (adds an algorithm kactl lacks) | general |  | [content/numerical/XorBasis.h](https://github.com/potatoesandfrenchfries/kactl/blob/a5d04e4e14076ca4abfd0a270959d441045bce8b/content/numerical/XorBasis.h) |

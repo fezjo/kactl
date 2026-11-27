@@ -1,0 +1,286 @@
+[
+{
+"id": 241,
+"core": "convex-hull-trick",
+"names": [
+"convex hull trick",
+"CHT",
+"convex-hull-trick",
+"ConvexHullTrick",
+"convex hull optimization",
+"CHT min/max"
+],
+"summary": "Implements a convex hull trick over lines k*x+m with sorted-slope insertion, arbitrary-x min/max queries via binary search, monotone query variants, and helper two-variable linear-program solvers built on top of it. The implementation is templated on value type and a MINIMIZE/MAXIMIZE objective, uses a long-double-based obsoletion test, and exposes getVertices for the linear-program routines.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+241,
+243,
+246,
+247,
+249,
+259,
+260,
+262
+]
+},
+{
+"id": 243,
+"core": "convex-hull-trick",
+"names": [
+"convex hull trick",
+"CHT",
+"convex-hull-trick",
+"ConvexHullTrick with index",
+"CHT with index",
+"convex hull trick with index"
+],
+"summary": "Convex hull trick that stores each line m*x+b with an index and returns the pair of evaluated value and line index from queries, including monotone increasing and decreasing variants that pop obsolete lines. Slopes must be inserted in sorted order, and the included main uses the min version with monotone increasing queries to solve Codeforces 1137E.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+241,
+243,
+246,
+247,
+249,
+259,
+260,
+262
+]
+},
+{
+"id": 246,
+"core": "convex-hull-trick",
+"names": [
+"convex hull trick",
+"CHT",
+"convex-hull-trick",
+"CHT_Monotone",
+"monotone convex hull trick",
+"ConvexHullTrick"
+],
+"summary": "Convex hull trick over lines a*x+b with an associated line index, supporting arbitrary-x queries by binary search and amortized constant-time monotone increasing or decreasing queries. It is templated on type and a min/max flag, requires slopes to be added in sorted order, and restricts T to long long or floating point with a static_assert.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+241,
+243,
+246,
+247,
+249,
+259,
+260,
+262
+]
+},
+{
+"id": 247,
+"core": "convex-hull-trick",
+"names": [
+"convex hull trick",
+"CHT",
+"convex-hull-trick",
+"CHT_Monotone_F",
+"monotone convex hull trick for functions",
+"functional convex hull trick"
+],
+"summary": "A monotone convex hull trick that maintains the lower or upper envelope of arbitrary function objects F over an integer domain, storing each function with the range of x where it wins and supporting push_front, push_back, binary-search queries, and amortized constant-time monotone queries. No line representation is assumed because obsoletion and query tests call F(x) directly, and a pluggable find callback can replace the built-in binary search.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+241,
+243,
+246,
+247,
+249,
+259,
+260,
+262
+]
+},
+{
+"id": 249,
+"core": "convex-hull-trick",
+"names": [
+"convex hull trick",
+"CHT",
+"convex-hull-trick",
+"convex hull optimization",
+"monotone CHT",
+"DP convex hull trick"
+],
+"summary": "A convex hull trick for dynamic-programming optimization that inserts lines in slope order, removes obsolete lines, and evaluates the minimum at x with a moving pointer or binary search. It is hard-wired to long long values, min queries, and increasing query x as noted in its comments, and its main demonstrates dp[i] = min(dp[j] + b[j]*a[i]).",
+"scope": "specialized",
+"specialization": "min only; monotone slope insertion and increasing query x; long long values",
+"also": [],
+"same_as": [
+241,
+243,
+246,
+247,
+249,
+259,
+260,
+262
+]
+},
+{
+"id": 260,
+"core": "convex-hull-trick",
+"names": [
+"convex hull trick",
+"CHT",
+"convex-hull-trick",
+"convex hull trick with monotonicity",
+"monotone CHT",
+"max convex hull trick"
+],
+"summary": "A convex hull trick restricted to maximum queries with separate methods for increasing or decreasing slope insertion and increasing or decreasing query x, using a deque for amortized constant-time operations. An inverted wrapper negates lines and results to provide the corresponding minimum behavior, and assertions enforce the required monotonicity of both slopes and x.",
+"scope": "specialized",
+"specialization": "max only; monotone slope insertion and monotone query x; long long values",
+"also": [],
+"same_as": [
+241,
+243,
+246,
+247,
+249,
+259,
+260,
+262
+]
+},
+{
+"id": 262,
+"core": "convex-hull-trick",
+"names": [
+"convex hull trick",
+"CHT",
+"convex-hull-trick",
+"convex hull optimization",
+"DP convex hull trick",
+"monotone CHT"
+],
+"summary": "A fixed-size convex hull trick for DP that keeps lines with descending slopes and evaluates the minimum at increasing x using an intersection-pointer array and double intersection points. It returns zero for an empty hull and ignores a new line whose slope equals an existing one, matching the documented recurrence dp[i] = min(dp[j] + b[j]*a[i]).",
+"scope": "specialized",
+"specialization": "min only; descending slopes, increasing x, fixed MAXN array",
+"also": [],
+"same_as": [
+241,
+243,
+246,
+247,
+249,
+259,
+260,
+262
+]
+},
+{
+"id": 259,
+"core": "convex-hull-trick",
+"names": [
+"convex hull trick",
+"CHT",
+"convex-hull-trick",
+"convex hull optimization",
+"monotone CHT",
+"DP convex hull trick"
+],
+"summary": "A Java convex hull optimization class that appends lines in descending slope order, removes obsolete lines with an intersection inequality, and answers minimum queries at ascending x using a forward pointer. It uses fixed long arrays of size one million, is min-only, and includes a small main that demonstrates the query behavior.",
+"scope": "specialized",
+"specialization": "min only; descending slopes and ascending x; fixed long arrays",
+"also": [],
+"same_as": [
+241,
+243,
+246,
+247,
+249,
+259,
+260,
+262
+]
+},
+{
+"id": 441,
+"core": "li-chao-tree",
+"names": [
+"Li Chao tree",
+"li-chao-tree",
+"Li Chao segment tree",
+"dynamic convex hull trick",
+"convex hull trick on segment tree",
+"Li Chao tree with range add"
+],
+"summary": "Builds a segment tree over sorted, deduplicated x-coordinates where each node stores one line and range addition uses the endpoint and midpoint Li Chao comparison to decide whether to replace it. Point queries take the min, or max with the objective flag, over the O(log n) stored lines on the root-to-leaf path, and the structure is templated on type and objective.",
+"scope": "specialized",
+"specialization": "discrete sorted x-coordinates; range line addition and point min/max queries only",
+"also": [],
+"same_as": [
+441
+]
+},
+{
+"id": 3730,
+"core": "persistent-convex-hull-trick",
+"names": [
+"persistent convex hull trick",
+"persistent CHT",
+"persistent-convex-hull-trick",
+"persistent convex hull",
+"binary lifting convex hull trick",
+"persistent min dot product hull"
+],
+"summary": "A persistent convex hull of 2D points that inserts a point into a previous version and answers the minimum dot product with a query point in logarithmic time using binary-lifting parent pointers. It is hard-wired to int coordinates and minimization, has a fixed capacity of one million nodes with 22 levels, and returns -1e18 when the queried version is empty.",
+"scope": "specialized",
+"specialization": "persistent; min dot product; int points, fixed capacity",
+"also": [],
+"same_as": [
+3730
+]
+},
+{
+"id": 1058,
+"core": "lower-integer-hull",
+"names": [
+"lower integer hull",
+"lower-integer-hull",
+"integer lower convex hull",
+"lower convex hull",
+"integer convex hull",
+"lower hull with integer slopes"
+],
+"summary": "Given points with integer coordinates, computes the lower hull under integer slopes, represented by at most 2n-1 vertices, by building an integer line-minimum envelope and extracting its breakpoints. The standalone function relies on external geometry and line-minimum helpers and returns the hull vertices as Point<ll> values.",
+"scope": "specialized",
+"specialization": "lower hull only; integer coordinates and integer slopes",
+"also": [],
+"same_as": [
+1058
+]
+},
+{
+"id": 1056,
+"core": "convex-hull",
+"names": [
+"convex hull",
+"convex-hull",
+"monotone chain",
+"Andrew's monotone chain",
+"2D convex hull",
+"convex_hull"
+],
+"summary": "Computes the convex hull of a set of 2D points in O(n log n) with Andrew's monotone chain, sorting by x and building lower and upper chains using cross-product checks. It is a standalone geometry function with a strict flag that controls whether collinear boundary points are excluded, and it returns a Polygon.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1056
+]
+}
+]

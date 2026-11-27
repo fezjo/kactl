@@ -1,0 +1,62 @@
+[
+{
+"id": 1498,
+"file": "multilib/graph/cycle-detection/other/brunomaletta__cycleDetection.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 1500,
+"file": "multilib/graph/cycle-detection/other/indy256__FunctionCycleDetection.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 1499,
+"file": "multilib/graph/cycle-detection/other/hockyy__TortoiseHare.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 2336,
+"file": "multilib/number-theory/euler-totient/other/brunomaletta__totiente.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 3218,
+"file": "multilib/numerical/simpson-rule/other/brunomaletta__integral.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 2431,
+"file": "multilib/number-theory/miller-rabin/other/brunomaletta__millerRabin.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 2222,
+"file": "multilib/graph/two-sat/other/brunomaletta__2sat.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 2549,
+"file": "multilib/number-theory/pollard-rho/other/brunomaletta__pollardrho.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 2310,
+"file": "multilib/number-theory/discrete-logarithm/other/brunomaletta__logDiscreto.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 3049,
+"file": "multilib/numerical/multipoint-evaluation/other/brunomaletta__multipointEvaluation.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 2839,
+"file": "multilib/numerical/formal-power-series/other/brunomaletta__powerSeries.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 2746,
+"file": "multilib/numerical/convolution/other/brunomaletta__convolution.cpp",
+"repo": "brunomaletta/Biblioteca"
+}
+]

@@ -1,0 +1,232 @@
+[
+{
+"id": 2022,
+"core": "labeled-tree-enumeration",
+"names": [
+"labeled-tree-enumeration",
+"labeled tree enumeration",
+"enumerate labeled trees",
+"Prufer sequence enumeration",
+"Pr\u00fcfer code enumeration",
+"Cayley tree enumeration"
+],
+"summary": "Enumerates every labeled tree on N vertices by iterating over all length-(N-2) Pr\u00fcfer sequences and converting each to an edge list passed to a callback. It delegates code-to-tree conversion to an external from_prufer_code routine and uses enumerate_product plus a shared end flag so the callback can stop enumeration early.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2022
+]
+},
+{
+"id": 2026,
+"core": "prufer-sequence",
+"names": [
+"prufer-sequence",
+"Pr\u00fcfer sequence",
+"Prufer code",
+"Pr\u00fcfer code",
+"tree-to-Prufer",
+"Prufer encoding"
+],
+"summary": "Converts a labeled tree adjacency list to its Pr\u00fcfer code and reconstructs the tree from a code, both in O(n), using a linear pointer scan for the smallest leaf instead of a heap. tree2PruferCode assumes n >= 2 and roots its parent DFS at vertex n-1, while the bundled main routine round-trips every repeated arrangement as a self-test.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2026
+]
+},
+{
+"id": 2614,
+"core": "sieve-of-eratosthenes",
+"names": [
+"sieve-of-eratosthenes",
+"prime sieve",
+"enumerate primes",
+"prime enumeration",
+"prime table",
+"Eratosthenes sieve"
+],
+"summary": "Returns the sorted list of all primes up to n by calling the external prime_table(n) for a primality table and collecting the indices that are true. This is a thin wrapper with no sieve logic or wheel optimization of its own, and it returns an empty vector for n <= 1.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2614,
+2611
+]
+},
+{
+"id": 2611,
+"core": "sieve-of-eratosthenes",
+"names": [
+"sieve-of-eratosthenes",
+"prime sieve",
+"prime enumeration",
+"6k\u00b11 wheel sieve",
+"odd-only sieve",
+"enumerate primes"
+],
+"summary": "Enumerates all primes up to N in O(N log log N) using a sieve over only the residues \u00b11 mod 6, marking composites with strides derived from the 6k\u00b11 wheel. It seeds the result with 2 and 3, maps an integer p to sieve index p/3 via q = p*p/3, alternates strides with d = 6 - d, and trims any trailing value above N.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2614,
+2611
+]
+},
+{
+"id": 2525,
+"core": "dirichlet-convolution-prefix-sum",
+"names": [
+"dirichlet-convolution-prefix-sum",
+"multiplicative function prefix sum",
+"sum of multiplicative function",
+"Du Jiao sieve",
+"Dujiao sieve",
+"Dirichlet prefix sum enumeration"
+],
+"summary": "Given fast prefix-sum oracles SG for g and SH for h = f * g (Dirichlet convolution) with g(1) = 1, it computes S(f, N/i) for every distinct quotient floor(N/i) in O(N^{3/4}). It stores results for small arguments in one array and large arguments in another addressed by N/x, dispatches through ref(), and uses double-precision division for N <= 1e12 to speed up indexing.",
+"scope": "specialized",
+"specialization": "requires a multiplicative f, fast computable prefix sums for g and for h = f * g, and g(1) = 1",
+"also": [],
+"same_as": [
+2525
+]
+},
+{
+"id": 2326,
+"core": "floor-division-decomposition",
+"names": [
+"floor-division-decomposition",
+"floor division blocks",
+"quotient enumeration",
+"division blocks",
+"floor-div decomposition",
+"enumerate quotient"
+],
+"summary": "Invokes f(q, l, r) for each maximal half-open interval (l, r] on which floor(N/x) equals the constant q, visiting quotients from small to large in O(sqrt(N)) calls. It switches from a floating-point fast_div to exact integer division once N exceeds 1e12, and documents that the right endpoint is exclusive.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2326
+]
+},
+{
+"id": 3169,
+"core": "product-of-linear-powers",
+"names": [
+"product-of-linear-powers",
+"product of powers of linear polynomials",
+"product of (a+bx)^c",
+"FPS product of linear powers",
+"polynomial power product",
+"linear power product"
+],
+"summary": "Computes the polynomial product of (A_i + B_i x)^{C_i} truncated to degree N in O(N log N + m log^2 m) by forming a sum of rationals, multiplying by the inverse denominator, and applying fps_exp. It asserts that every A_i is nonzero, folds leading constants into cf, and depends on external sum_of_rationals_1, convolution, fps_inv and fps_exp routines over mint.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3169
+]
+},
+{
+"id": 3034,
+"core": "monge-matrix-product",
+"names": [
+"monge-matrix-product",
+"Monge matrix multiplication",
+"min-plus matrix product of Monge matrices",
+"Monge min-plus product",
+"SMAWK matrix product",
+"total-monotone matrix product"
+],
+"summary": "Computes the full matrix C[i][j] = min_k (A[i][k] + B[k][j]) for two upper-triangular Monge matrices in O(N^2) by sweeping diagonals and updating monotone argmin pointers K. It initializes C with infty<T>, sets the diagonal to A(i,i) + B(i,i), and takes matrix entries from caller-supplied functors A and B rather than stored arrays.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3034
+]
+},
+{
+"id": 2719,
+"core": "composed-product",
+"names": [
+"composed-product",
+"polynomial composed product",
+"composed product of polynomials",
+"root-composed product",
+"Kronecker product of polynomials",
+"product of root products"
+],
+"summary": "Given f = product of (1 - a_i x) and g = product of (1 - b_j x), it computes their composed product over all pairs (1 - a_i b_j x) of degree n*m in O(nm log(nm)). It turns both inputs into power sums of their roots with sum_of_power_of_roots, convolves them, rescales by 1/i, and exponentiates with fps_exp, delegating all heavy polynomial work to external routines.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2719
+]
+},
+{
+"id": 3382,
+"core": "manacher",
+"names": [
+"manacher",
+"Manacher's algorithm",
+"palindrome radii",
+"longest palindromic radius array",
+"odd-even palindrome expansion",
+"manacher algorithm"
+],
+"summary": "Computes odd-length palindrome radii for every center of a container in linear time with the standard Manacher mirror and center-expansion technique. Two helpers reuse the radii to enumerate all maximal palindromes per center by inserting a -1 sentinel and to return the left boundary of the longest palindrome ending at each position.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3382
+]
+},
+{
+"id": 3042,
+"core": "multipoint-evaluation",
+"names": [
+"multipoint-evaluation",
+"multi-point evaluation",
+"polynomial multipoint evaluation",
+"fast multipoint evaluation",
+"product tree evaluation",
+"FPS multipoint evaluation"
+],
+"summary": "Evaluates a formal power series at all points of xs in O(M(n) log n) by reducing the series modulo product-tree polynomials and recursing to the leaves. ProductTree is built with plain convolution or, when fps::ntt_ptr is set, with in-place ntt_doubling to halve transform sizes, and the recursion switches to direct a.eval() for subtrees of size at most 64.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3042
+]
+},
+{
+"id": 2849,
+"core": "power-projection",
+"names": [
+"power-projection",
+"enumerate coefficients of powers",
+"coefficients of powers",
+"power projection algorithm",
+"transposed composition",
+"power-sum projection"
+],
+"summary": "For f and g with n = deg f, it returns the coefficients [x^n] f(x)^k g(x) for k = 0, 1, ..., m (defaulting to m = n) in O(n log^2 n + m log m). It implements fast power projection using radix-4 NTT doubling and bivariate padding, and explicitly requires an NTT-friendly modulus with enough root-of-unity power.",
+"scope": "specialized",
+"specialization": "requires an NTT-friendly modulus with sufficient roots of unity",
+"also": [],
+"same_as": [
+2849
+]
+}
+]

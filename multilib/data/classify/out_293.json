@@ -1,0 +1,232 @@
+[
+{
+"id": 2599,
+"core": "range-frequency",
+"names": [
+"range_freq_mod",
+"range frequency by residue",
+"count numbers by residue",
+"residue range count",
+"arithmetic progression count",
+"mod range frequency"
+],
+"summary": "Counts integers x in [L,R) whose residue x mod mod lies in [lo,hi), in O(1) using a closed-form prefix function based on integer division. It is a small stateless templated utility function with no data structure, assuming 0 <= lo <= hi <= mod.",
+"scope": "specialized",
+"specialization": "counts integers in [L,R) with residue modulo mod in [lo,hi) only",
+"also": [],
+"same_as": [
+2599
+]
+},
+{
+"id": 2668,
+"core": "berlekamp-massey",
+"names": [
+"Berlekamp-Massey",
+"BM algorithm",
+"Berlekamp Massey",
+"berlekamp_massey",
+"minimal linear recurrence",
+"linear recurrence synthesis"
+],
+"summary": "Computes the shortest linear recurrence (connection polynomial) generating a given sequence over a field in O(N^2) field operations. This implementation is templated on a modular-integer type mint, works with the leading-coefficient vectors b and c, and returns the reversed connection polynomial.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2668,
+2670
+]
+},
+{
+"id": 2670,
+"core": "berlekamp-massey",
+"names": [
+"Berlekamp-Massey",
+"BM algorithm",
+"Berlekamp Massey",
+"berlekamp_massey",
+"minimal linear recurrence",
+"linear recurrence synthesis"
+],
+"summary": "Computes the minimal linear recurrence generating a sequence over a field in O(N^2) operations via the Berlekamp-Massey algorithm. It is templated on an FPS container and Mint type, initializes with Mint(-1), and returns the connection polynomial directly without reversing.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2668,
+2670
+]
+},
+{
+"id": 2647,
+"core": "modular-square-root",
+"names": [
+"modular square root",
+"mod_sqrt",
+"sqrt modulo prime",
+"Cipolla's algorithm",
+"quadratic residue square root",
+"sqrt mod p"
+],
+"summary": "Computes a square root of a modulo a prime p, returning -1 when none exists, using Cipolla's algorithm with random search and repeated squaring in Z[sqrt(D)] in O(log^2 p) expected time. It provides two overloads, mod_sqrt for int and mod_sqrt_64 for 64-bit values using __int128 intermediates.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2647
+]
+},
+{
+"id": 3335,
+"core": "levenshtein-distance",
+"names": [
+"Levenshtein distance",
+"edit distance",
+"levenstein_distance",
+"string edit distance",
+"minimum edit distance",
+"DP edit distance"
+],
+"summary": "Computes the Levenshtein (edit) distance between two strings with the classic O(m*n) time and memory dynamic program over insertions, deletions and substitutions. The file is a Python snippet whose levenstein_distance function is accompanied by an automatically executed test() that prints distances on random strings.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3335
+]
+},
+{
+"id": 3070,
+"core": "number-theoretic-transform",
+"names": [
+"NTT",
+"number theoretic transform",
+"number-theoretic-transform",
+"NTT convolution",
+"finite field FFT",
+"modular convolution NTT"
+],
+"summary": "Computes the convolution of two integer sequences with a radix-2 number-theoretic transform in O(M log M), using iterative in-place Cooley-Tukey butterflies. It is hard-wired to modulus 998244353 with primitive root 5, JIT-compiled with numba for int64 numpy arrays, and includes its own modular exponentiation helper.",
+"scope": "specialized",
+"specialization": "fixed modulus 998244353 (primitive root 5); numba-jitted int64 numpy arrays; convolution only",
+"also": [],
+"same_as": [
+3070
+]
+},
+{
+"id": 3039,
+"core": "montgomery-multiplication",
+"names": [
+"Montgomery multiplication",
+"Montgomery reduction",
+"Montgomery space",
+"Montgomery form",
+"modular multiplication",
+"reduce"
+],
+"summary": "Implements fast modular multiplication via Montgomery reduction, using a 32-bit modulus and 64-bit intermediate products, wrapped in a ModInt type supporting addition, subtraction, multiplication and Get(). The default modulus is 998244353 with precomputed INV and R2, plus an init routine to set an arbitrary 32-bit modulus.",
+"scope": "specialized",
+"specialization": "32-bit modulus with 64-bit intermediate product; default modulus 998244353; ModInt wrapper supports only +, - and *",
+"also": [],
+"same_as": [
+3039
+]
+},
+{
+"id": 3428,
+"core": "palindromic-tree",
+"names": [
+"palindromic tree",
+"Eertree",
+"palindrome tree",
+"eertree",
+"tree of palindromes",
+"palindromic-tree"
+],
+"summary": "Builds a palindromic tree (eertree) of a string online in near-linear time, recording distinct palindromes and propagating occurrence counts in count(). It is templated on alphabet size MAXC=26, uses suffix links link and series links qlink, and get_palindromes() returns (left, right, frequency) triples.",
+"scope": "specialized",
+"specialization": "fixed alphabet size 26 (lowercase a-z), indexed by c -= 'a'",
+"also": [],
+"same_as": [
+3428
+]
+},
+{
+"id": 2735,
+"core": "arbitrary-mod-convolution",
+"names": [
+"arbitrary mod convolution",
+"arbitrary-mod convolution",
+"FFT convolution arbitrary modulus",
+"FFT packing convolution",
+"three-in-one FFT convolution",
+"convolution modulo arbitrary mod"
+],
+"summary": "Computes the convolution of two sequences under an arbitrary modulus using complex FFT, splitting coefficients into 15-bit chunks and packing three real convolutions into two FFTs in O(n log n). It is templated on modulus type T, relies on FastFourierTransform, has a fast path for a == b, and accepts a need parameter to truncate the result.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2735
+]
+},
+{
+"id": 3784,
+"core": "ternary-search",
+"names": [
+"ternary search",
+"ternarySearch",
+"ternary-search",
+"unimodal function maximum",
+"ternary search integer",
+"ternary search double"
+],
+"summary": "Finds the maximizing argument of a unimodal function with ternary search: two integer variants ternarySearch and ternarySearch2, and a double variant that runs 1000 iterations. The integer variants assume strict increase followed by non-increase and return the leftmost maximum, and the file includes randomized self-tests in main().",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3784
+]
+},
+{
+"id": 3413,
+"core": "disjoint-set-union",
+"names": [
+"DSU",
+"union-find",
+"disjoint set union",
+"disjoint-set-union",
+"union find",
+"palindrome DSU"
+],
+"summary": "Uses a disjoint-set union to determine which characters of an unknown string must be equal given that certain ranges are palindromes, in O(Q + n log n). It allocates 2n mirrored nodes, processes constraints in decreasing power-of-two lengths using doubling and a splicing union, then links each position with its global mirror.",
+"scope": "specialized",
+"specialization": "forces character equalities from given palindromic ranges on a 2n-node mirrored DSU, using splicing union and path compression",
+"also": [],
+"same_as": [
+3413
+]
+},
+{
+"id": 2872,
+"core": "fast-walsh-hadamard-transform",
+"names": [
+"FWHT",
+"fast Walsh-Hadamard transform",
+"Walsh-Hadamard transform",
+"xor convolution",
+"FWHT multiply",
+"fast Walsh transform"
+],
+"summary": "Implements the fast Walsh-Hadamard transform with recursive butterflies for OR, AND and XOR convolution, plus a pow method for repeated convolution, all modulo 1e9+7. It uses fixed static arrays of size 2^20 and a global instance t, and includes a main() solving an AND-closure counting problem.",
+"scope": "specialized",
+"specialization": "fixed modulus 1e9+7 and fixed maximum size 2^20; supports OR/AND/XOR convolution and exponentiation",
+"also": [],
+"same_as": [
+2872
+]
+}
+]

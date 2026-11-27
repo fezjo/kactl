@@ -1,0 +1,260 @@
+[
+{
+"id": 615,
+"core": "treap",
+"names": [
+"treap",
+"randomized binary search tree",
+"randomized-binary-search-tree",
+"RBST",
+"randomized BST",
+"implicit treap"
+],
+"summary": "Implements an ordered map storing key-value pairs with expected logarithmic insertion, lookup by key and order-statistic access through a randomized binary search tree. This file is only a thin wrapper that defines the node and OrderedMap class over OrderedMapBase and RBSTBase, delegating every operation to those included bases.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+615,
+617,
+619,
+931
+]
+},
+{
+"id": 626,
+"core": "fenwick-tree",
+"names": [
+"fenwick-tree",
+"fenwick tree",
+"binary indexed tree",
+"BIT",
+"binary-indexed-tree",
+"prefix sum tree"
+],
+"summary": "Maintains a mapping over the fixed domain 0 to n-1 and supports point updates plus find_by_order(k) in logarithmic time using a Fenwick tree with binary lifting. It is a specialized order-statistics wrapper where values are held in a plain array indexed by the tree, and k is 1-based against a maximum size fixed at init.",
+"scope": "specialized",
+"specialization": "order statistics with point add and 1-based find_by_order over a fixed domain 0..n-1",
+"also": [],
+"same_as": [
+626
+]
+},
+{
+"id": 619,
+"core": "treap",
+"names": [
+"treap",
+"randomized binary search tree",
+"randomized-binary-search-tree",
+"RBST",
+"randomized BST",
+"implicit treap"
+],
+"summary": "Defines OrderedMultiSet and OrderedSet on a randomized binary search tree, giving expected logarithmic insert, erase, count, kth element, lower_bound and upper_bound. It is a thin interface layer that computes ranks by key comparison and then uses the inherited rank-based RBST operations, with OrderedSet additionally rejecting duplicate keys.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+615,
+617,
+619,
+931
+]
+},
+{
+"id": 617,
+"core": "treap",
+"names": [
+"treap",
+"randomized binary search tree",
+"randomized-binary-search-tree",
+"RBST",
+"randomized BST",
+"implicit treap"
+],
+"summary": "Provides an OrderedSet, optionally with duplicates, on top of a randomized binary search tree with logarithmic insert, erase, count, kth element and lower/upper_bound. It is a self-contained older version that allocates one static RBST instance with a preallocated node pool shared by all instances, with capacity S defaulting to 2000000.",
+"scope": "specialized",
+"specialization": "fixed-capacity static node pool S, default 2000000, shared across all sets; single key type with no associated value",
+"also": [],
+"same_as": [
+615,
+617,
+619,
+931
+]
+},
+{
+"id": 1830,
+"core": "link-cut-tree",
+"names": [
+"link-cut-tree",
+"link-cut tree",
+"link cut tree",
+"LCT",
+"dynamic tree",
+"link cut"
+],
+"summary": "Implements the LinkCutBase mixin with expose, link, cut, evert, lca, root and parent queries, kth node and path fold in amortized logarithmic time. It is an abstract fragment parameterized by a Splay type, relying on that argument to supply splay, update and push behaviour.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1830,
+1831,
+1832,
+1833
+]
+},
+{
+"id": 1833,
+"core": "link-cut-tree",
+"names": [
+"link-cut-tree",
+"link-cut tree",
+"link cut tree",
+"LCT",
+"dynamic tree",
+"link cut"
+],
+"summary": "Builds on LinkCutBase to maintain virtual subtree aggregates so the structure can answer subtree queries in addition to ordinary path operations in amortized logarithmic time. It overrides expose, link, toggle, update and set_key on a splay tree whose nodes track key, sum and an invertible virtual aggregate sub.",
+"scope": "specialized",
+"specialization": "subtree aggregate queries requiring an invertible monoid f and inverse finv",
+"also": [],
+"same_as": [
+1830,
+1831,
+1832,
+1833
+]
+},
+{
+"id": 1831,
+"core": "link-cut-tree",
+"names": [
+"link-cut-tree",
+"link-cut tree",
+"link cut tree",
+"LCT",
+"dynamic tree",
+"link cut"
+],
+"summary": "Defines LazyLinkCutTree, which extends LinkCutBase with lazy propagation of updates onto represented paths by everting and exposing before propagate, in amortized logarithmic time. It is templated on the aggregation and update functions f, g, h and ts and uses a lazy reversible splay tree as its balanced tree.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1830,
+1831,
+1832,
+1833
+]
+},
+{
+"id": 890,
+"core": "splay-tree",
+"names": [
+"splay tree",
+"splay-tree",
+"splay",
+"self-adjusting binary search tree",
+"reversible splay tree",
+"lazy splay tree"
+],
+"summary": "Defines ReversibleSplayTree, a splay tree whose nodes carry a reversal flag and a monoid aggregate, providing split and merge based range fold and range reverse in amortized logarithmic time. This file only supplies the node type and the concrete instantiation over SplayTreeBase and the ReversibleBBST mixin, parameterized by T, f and ts.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+748,
+889,
+890
+]
+},
+{
+"id": 1832,
+"core": "link-cut-tree",
+"names": [
+"link-cut-tree",
+"link-cut tree",
+"link cut tree",
+"LCT",
+"dynamic tree",
+"link cut"
+],
+"summary": "Implements a link-cut tree with link, cut, evert, key access and lazy addition over whole represented subtrees using splay rotations and a virtual-subtree lazy and cancel scheme in amortized logarithmic time. It is hard-wired to an additive update interface supplied by the add, sub and mul function pointers rather than a generic lazy node.",
+"scope": "specialized",
+"specialization": "subtree-add lazy updates with additive operations add, sub and mul by long long",
+"also": [],
+"same_as": [
+1830,
+1831,
+1832,
+1833
+]
+},
+{
+"id": 889,
+"core": "splay-tree",
+"names": [
+"splay tree",
+"splay-tree",
+"splay",
+"self-adjusting binary search tree",
+"reversible splay tree",
+"lazy splay tree"
+],
+"summary": "Defines LazyReversibleSplayTree, combining lazy propagation of an update type E with a reversal flag and monoid aggregate over a splay tree. It is a node and typedef layer over LazyReversibleBBST and SplayTreeBase, parameterized by f, g, h and ts, and serves as the base tree for lazy link-cut trees.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+748,
+889,
+890
+]
+},
+{
+"id": 748,
+"core": "splay-tree",
+"names": [
+"splay tree",
+"splay-tree",
+"splay",
+"self-adjusting binary search tree",
+"reversible splay tree",
+"lazy splay tree"
+],
+"summary": "Provides ReversibleBBST, a mixin over any balanced binary search tree that adds a reverse flag, range fold via split and merge, range reverse and aggregate maintenance. It is a fragmentary base class with no standalone algorithm of its own, parameterized by Tree, Node, T and the functions f and ts, and is used here to form reversible splay trees.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+748,
+889,
+890
+]
+},
+{
+"id": 931,
+"core": "treap",
+"names": [
+"treap",
+"randomized binary search tree",
+"randomized-binary-search-tree",
+"RBST",
+"randomized BST",
+"implicit treap"
+],
+"summary": "Implements a randomized binary search tree with merge, split by size, bulk build, insert and erase by rank and monoid range query in expected logarithmic time. It generates priorities with xor128, stores nodes in a preallocated pool of caller-chosen size, and uses rank based implicit keys rather than comparing stored keys.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+615,
+617,
+619,
+931
+]
+}
+]

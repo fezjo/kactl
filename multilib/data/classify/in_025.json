@@ -1,0 +1,62 @@
+[
+{
+"id": 73,
+"file": "multilib/combinatorial/linear-equation-bounded-solutions/other/ShahjalalShohag__Number_of_Solutions_to_a_Basic_Linear_Algebraic_Equation_with_Variable_Upper_Bound_Constraints.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 155,
+"file": "multilib/combinatorial/stars-and-bars/other/ShahjalalShohag__Number_of_Solutions_to_a_Basic_Linear_Algebraic_Equation.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3699,
+"file": "multilib/various/meet-in-the-middle/other/ShahjalalShohag__Number_of_Solutions_of_A_Equation_MITM.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1823,
+"file": "multilib/graph/labeled-dag-counting/other/ShahjalalShohag__Number_of_DAG.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2954,
+"file": "multilib/numerical/linear-recurrence/other/ShahjalalShohag__Linear_Recurrence.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2189,
+"file": "multilib/graph/tree-isomorphism/other/ShahjalalShohag__Tree_Isomorphism.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2892,
+"file": "multilib/numerical/hafnian/other/ShahjalalShohag__Hafnian_of_a_Matrix.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1318,
+"file": "multilib/graph/arborescence-counting/other/ShahjalalShohag__Number_of_Arborescence.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2953,
+"file": "multilib/numerical/linear-recurrence/other/ShahjalalShohag__Generating_Function_of_a_Linear_Recurrence.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2893,
+"file": "multilib/numerical/hafnian/other/ShahjalalShohag__Math__Hafnian_of_a_Matrix.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3260,
+"file": "multilib/numerical/thomas-algorithm/other/ShahjalalShohag__Thomas_Algorithm.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2298,
+"file": "multilib/number-theory/dirichlet-prefix-sum/other/ShahjalalShohag__Dirichlet_Convolution.cpp",
+"repo": "ShahjalalShohag/code-library"
+}
+]

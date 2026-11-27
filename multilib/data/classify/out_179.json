@@ -1,0 +1,246 @@
+[
+{
+"id": 1105,
+"core": "geometry-primitives",
+"names": [
+"geometry-primitives",
+"geometry base",
+"epsilon sign",
+"floating-point comparison",
+"OUT ON IN",
+"computational geometry utilities"
+],
+"summary": "Defines basic 2D computational-geometry primitives: a double Real type, EPS=1e-8, PI, an OUT/ON/IN enum, and epsilon-based sign and equals helpers. It is a header-only utility fragment with hard-coded double precision and no higher-level geometry algorithms.",
+"scope": "specialized",
+"specialization": "double precision with EPS=1e-8",
+"also": [],
+"same_as": [
+1105
+]
+},
+{
+"id": 1236,
+"core": "3d-line-intersection",
+"names": [
+"3d-line-intersection",
+"cross point",
+"line intersection 3D",
+"count cross",
+"3D line-line intersection",
+"cross_point"
+],
+"summary": "Computes the intersection of two 3D lines: count_cross classifies 0, 1, or infinitely many intersections, and cross_point returns the real-valued intersection point when unique. It requires integral (non-floating-point) coordinates and solves for the parameter using cyclic component rotation to avoid a zero denominator.",
+"scope": "specialized",
+"specialization": "integral (non-floating-point) coordinates; 3D lines only",
+"also": [],
+"same_as": [
+1236
+]
+},
+{
+"id": 1237,
+"core": "3d-geometry",
+"names": [
+"3d-geometry",
+"geometry 3D",
+"3D geometry library",
+"plane projection reflection",
+"vector 3D",
+"computational geometry 3D"
+],
+"summary": "Provides a 3D geometry library with 2D and 3D point/vector classes (dot, cross, norms, rotations, angles) plus a plane type supporting side tests, distance, projection, reflection and translation, and a coords frame for coplanar points. It is an EPS-based double-precision collection of primitives intended as a reusable toolkit rather than a single algorithm.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"2d-geometry",
+"plane-geometry",
+"coordinate-frame"
+],
+"same_as": [
+1237,
+1238
+]
+},
+{
+"id": 1115,
+"core": "2d-vector",
+"names": [
+"2d-vector",
+"Vector2d",
+"complex number geometry",
+"2D vector",
+"point 2D",
+"complex plane vector"
+],
+"summary": "Defines a Vector2d class representing 2D vectors as complex numbers, with add/sub/mul/div, norm, dot, cross, rotation about a point, reflection across a line, and polar/exponential constructors. It is hard-wired to double and implements geometric transformations through complex multiplication.",
+"scope": "specialized",
+"specialization": "double-precision 2D vectors; complex-style multiplication",
+"also": [],
+"same_as": [
+1115
+]
+},
+{
+"id": 2973,
+"core": "gaussian-elimination",
+"names": [
+"gaussian-elimination",
+"Gauss-Jordan elimination",
+"linear system solve",
+"solve linear equations",
+"row reduction",
+"partial pivoting solver"
+],
+"summary": "Solves a real square linear system Ax=b by Gauss-Jordan elimination with partial pivoting, returning the solution vector. It assumes a full-rank n-by-n matrix and hard-wires floating-point arithmetic with row scaling and elimination.",
+"scope": "specialized",
+"specialization": "real numbers; square full-rank matrix",
+"also": [],
+"same_as": [
+2973
+]
+},
+{
+"id": 2782,
+"core": "fast-fourier-transform",
+"names": [
+"fast-fourier-transform",
+"FFT",
+"Fast Fourier Transform",
+"polynomial multiplication FFT",
+"Cooley-Tukey FFT",
+"convolution FFT"
+],
+"summary": "Implements a double-precision complex FFT with iterative bit-reversal and cached roots of unity, plus a multiply routine that convolves two integer polynomial vectors into int64 coefficients. The multiply uses a packing trick to compute both real convolutions from a single complex FFT.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2782,
+2784
+]
+},
+{
+"id": 1254,
+"core": "polygon",
+"names": [
+"polygon",
+"polygon geometry",
+"point in polygon",
+"shoelace area",
+"convex polygon test",
+"line polygon intersection"
+],
+"summary": "Implements a Polygon class supporting signed area via area and area_2, convexity testing, point-in-polygon side classification via ray casting in side, side_at and side_segment, and intersection of the polygon with a line as a list of segments via cross_line. It uses integral coordinates for exact predicates and templated real point types for intersection results.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"point-in-polygon",
+"polygon-area",
+"convexity-test",
+"line-polygon-intersection"
+],
+"same_as": [
+1254
+]
+},
+{
+"id": 2784,
+"core": "fast-fourier-transform",
+"names": [
+"fast-fourier-transform",
+"FFT",
+"CFFT",
+"complex FFT",
+"Fast Fourier Transform",
+"radix-2 FFT"
+],
+"summary": "Implements the core iterative complex FFT with cached bit-reversal permutations and roots of unity in ensure_base and fft. It provides only the forward transform in namespace CFFT and leaves convolution and the inverse transform to the caller.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2782,
+2784
+]
+},
+{
+"id": 1238,
+"core": "3d-geometry",
+"names": [
+"3d-geometry",
+"Point3D",
+"basic 3D geometry",
+"3D vector primitives",
+"cross product 3D",
+"line-plane intersection"
+],
+"summary": "Implements basic 3D geometry primitives over a templated coordinate type: vector arithmetic, norm, dot and cross products, unit vectors, collinearity and coplanarity tests, point-segment distance, projection onto lines and planes, rotation about an axis, and line-plane intersection. It is a lightweight header of free functions over AR<T,3> arrays rather than a class-based library.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"triangle-geometry",
+"line-plane-intersection"
+],
+"same_as": [
+1237,
+1238
+]
+},
+{
+"id": 2792,
+"core": "big-integer-multiplication",
+"names": [
+"big-integer-multiplication",
+"bigint multiply",
+"FFT multiplication",
+"large integer multiplication",
+"multiplyBigint",
+"base-10 multiplication"
+],
+"summary": "Computes the product of two big integers represented as base-10 digit arrays using FFT convolution followed by carry propagation. It is a Java application that delegates the actual transform to an external FFT.fft class and formats the result as decimal digits.",
+"scope": "specialized",
+"specialization": "base-10 digit arrays; transform delegated to an external FFT class",
+"also": [],
+"same_as": [
+2792
+]
+},
+{
+"id": 1283,
+"core": "point-line-reflection",
+"names": [
+"point-line-reflection",
+"reflection",
+"mirror point across line",
+"point reflection 2D",
+"line reflection",
+"orthogonal reflection"
+],
+"summary": "Computes the orthogonal reflection of a 2D point across a line, returning the reflected point in a chosen real type. It is a single templated free function that evaluates the line equation at the point and works for both integral and floating-point inputs.",
+"scope": "specialized",
+"specialization": "Cartesian 2D points and lines",
+"also": [],
+"same_as": [
+1283
+]
+},
+{
+"id": 3555,
+"core": "binary-search-real",
+"names": [
+"binary-search-real",
+"real binary search",
+"binary search on doubles",
+"absolute relative error search",
+"parametric search real",
+"binary search epsilon"
+],
+"summary": "Performs binary search on a real interval using a predicate check with known ok and ng endpoints, switching between absolute-error bisection and relative-error geometric-mean bisection to minimize iterations. It assumes ok and ng are nonnegative and optionally probes x=1 when the interval straddles it.",
+"scope": "specialized",
+"specialization": "nonnegative ok/ng endpoints; absolute or relative error target",
+"also": [],
+"same_as": [
+3555
+]
+}
+]

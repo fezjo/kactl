@@ -1,0 +1,62 @@
+[
+{
+"id": 1078,
+"file": "multilib/geometry/delaunay-triangulation/FastDelaunay.h",
+"repo": "kth/kactl"
+},
+{
+"id": 1080,
+"file": "multilib/geometry/delaunay-triangulation/functional__FastDelaunay.h",
+"repo": "kth/kactl"
+},
+{
+"id": 1313,
+"file": "multilib/geometry/voronoi-diagram/other/ShahjalalShohag__Voronoi_Diagram.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1079,
+"file": "multilib/geometry/delaunay-triangulation/functional__DelaunayTriangulation.h",
+"repo": "kth/kactl"
+},
+{
+"id": 1082,
+"file": "multilib/geometry/delaunay-triangulation/maspypy__delaunay_triangulation_of_convex_polygon.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1088,
+"file": "multilib/geometry/delaunay-triangulation/other/bqi343__DelaunayIncremental.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 1086,
+"file": "multilib/geometry/delaunay-triangulation/other/bqi343__Delaunay3.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 1126,
+"file": "multilib/geometry/half-plane-set/HalfplaneOnline.h",
+"repo": "kth/kactl"
+},
+{
+"id": 1196,
+"file": "multilib/geometry/minkowski-sum/other/SathvikKuthuru__MinkowskiSum.h",
+"repo": "SathvikKuthuru/CatalanHackpack"
+},
+{
+"id": 2653,
+"file": "multilib/numerical/adaptive-simpson/IntegrateAdaptive.h",
+"repo": "kth/kactl"
+},
+{
+"id": 1168,
+"file": "multilib/geometry/line-hull-intersection/other/hockyy__LineHullIntersection.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 1165,
+"file": "multilib/geometry/line-hull-intersection/LineHullIntersection.h",
+"repo": "kth/kactl"
+}
+]

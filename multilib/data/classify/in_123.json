@@ -1,0 +1,62 @@
+[
+{
+"id": 577,
+"file": "multilib/data-structures/mo-algorithm/other/ShahjalalShohag__4D_MO.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3704,
+"file": "multilib/various/merge-sort/other/ShahjalalShohag__Merge_Sort.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1509,
+"file": "multilib/graph/dfs/other/ShahjalalShohag__DFS.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 637,
+"file": "multilib/data-structures/persistent-array/other/ShahjalalShohag__Persistent_Array.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1331,
+"file": "multilib/graph/balanced-bracket-tree/other/ShahjalalShohag__Balanced_Bracket_Tree.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 661,
+"file": "multilib/data-structures/persistent-queue/other/ShahjalalShohag__Persistent_Queue.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3590,
+"file": "multilib/various/counting-sort/other/ShahjalalShohag__Counting_Sort.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3412,
+"file": "multilib/strings/online-z-function/maspypy__online_z_algorithm.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2248,
+"file": "multilib/graph/weighted-general-matching/other/ShahjalalShohag__Randomized_Matching_Weighted.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1982,
+"file": "multilib/graph/mo-algorithm-on-tree-with-updates/other/ngthanhtrung23__TreeMoAlgorithmWithUpdates.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 1593,
+"file": "multilib/graph/dsu-on-tree/other/ShahjalalShohag__DSU_on_Tree.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1656,
+"file": "multilib/graph/eulerian-path/other/ShahjalalShohag__Euler_Path_Undirected.cpp",
+"repo": "ShahjalalShohag/code-library"
+}
+]

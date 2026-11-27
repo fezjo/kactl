@@ -1,0 +1,62 @@
+[
+{
+"id": 1382,
+"file": "multilib/graph/bipartite-matching/other/ShahjalalShohag__Kuhns_Algorithm.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1917,
+"file": "multilib/graph/maximum-closure/other/ShahjalalShohag__Maximum_Closure_Problem.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1420,
+"file": "multilib/graph/blossom/other/ShahjalalShohag__Blossom_Algorithm.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1421,
+"file": "multilib/graph/blossom/other/ShahjalalShohag__Matching_Game_On_A_Graph.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1714,
+"file": "multilib/graph/general-matching-randomized/other/ShahjalalShohag__Randomized_Matching_Unweighted.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1387,
+"file": "multilib/graph/bipartite-matching/other/brunomaletta__kuhn.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 1720,
+"file": "multilib/graph/global-min-cut/other/ShahjalalShohag__Stoer_Wagner_Algorithm.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2219,
+"file": "multilib/graph/two-sat/other/ShahjalalShohag__2_SAT.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2231,
+"file": "multilib/graph/unique-min-cut/other/ShahjalalShohag__Unique_Min_Cut.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1388,
+"file": "multilib/graph/bipartite-matching/other/dacin21__heur_matching.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 2008,
+"file": "multilib/graph/perfect-matching-xor/other/ShahjalalShohag__All_Possible_Perfect_Matching_XOR_Values.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1480,
+"file": "multilib/graph/complement-graph/other/ShahjalalShohag__Inverse_Graph.cpp",
+"repo": "ShahjalalShohag/code-library"
+}
+]

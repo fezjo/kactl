@@ -1,0 +1,62 @@
+[
+{
+"id": 843,
+"file": "multilib/data-structures/segment-tree/other/indy256__segment_tree_without_recursion.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 2958,
+"file": "multilib/numerical/linear-recurrence/other/spaghetti-source__linear_recursion.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 2559,
+"file": "multilib/number-theory/power-tower/other/sharaelong__PowerTower.h",
+"repo": "sharaelong/kactl"
+},
+{
+"id": 1301,
+"file": "multilib/geometry/segment-union/other/ngthanhtrung23__segment_union.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 1232,
+"file": "multilib/geometry/point-segment-distance/other/indy256__point_to_segment_distance.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 1288,
+"file": "multilib/geometry/segment-geometry/NyaanNyaan__segment.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 1300,
+"file": "multilib/geometry/segment-segment-distance/ei1333__distance_ss.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 1227,
+"file": "multilib/geometry/point-segment-distance/SegmentDistance.h",
+"repo": "kth/kactl"
+},
+{
+"id": 1534,
+"file": "multilib/graph/dijkstra/other/indy256__DijkstraSegmentTree.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 760,
+"file": "multilib/data-structures/segment-tree-2d/other/bqi343__BITseg__15.2_.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 1228,
+"file": "multilib/geometry/point-segment-distance/ei1333__distance_sp.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 1299,
+"file": "multilib/geometry/segment-intersection/other/sharaelong__SegmentIntersection.h",
+"repo": "sharaelong/kactl"
+}
+]

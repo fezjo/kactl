@@ -1,0 +1,62 @@
+[
+{
+"id": 1345,
+"file": "multilib/graph/betweenness-centrality/other/spaghetti-source__betweenness_centrality.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 1630,
+"file": "multilib/graph/edmonds-karp/other/spaghetti-source__maximum_flow_edmonds_karp.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 1821,
+"file": "multilib/graph/kruskal/other/spaghetti-source__kruskal.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 1736,
+"file": "multilib/graph/gomory-hu-tree/other/spaghetti-source__gomory_hu_tree.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 1558,
+"file": "multilib/graph/dinic/other/kmyk__dinic.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 1634,
+"file": "multilib/graph/eppstein-k-shortest-paths/other/spaghetti-source__k_shortest_walks.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 1962,
+"file": "multilib/graph/min-cost-max-flow/other/spaghetti-source__minimum_cost_maximum_flow_goldberg_tarjan_mmcc.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 2039,
+"file": "multilib/graph/push-relabel/other/spaghetti-source__maximum_flow_goldberg_tarjan.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 1562,
+"file": "multilib/graph/dinic/other/spaghetti-source__maximum_flow_dinic.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 1373,
+"file": "multilib/graph/bipartite-coloring/other/spaghetti-source__is_bipartite.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 1576,
+"file": "multilib/graph/directed-mst/other/spaghetti-source__arborescence.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 1696,
+"file": "multilib/graph/ford-fulkerson/other/spaghetti-source__maximum_flow_ford_fulkerson.cc",
+"repo": "spaghetti-source/algorithm"
+}
+]

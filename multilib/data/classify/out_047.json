@@ -1,0 +1,286 @@
+[
+{
+"id": 153,
+"core": "grundy-number",
+"names": [
+"grundy-number",
+"Grundy number",
+"nimber",
+"nim-value",
+"Sprague-Grundy number",
+"mex"
+],
+"summary": "Computes the Grundy number (nimber) of every vertex of a directed acyclic game graph, where each vertex's value is the mex of its successors' values. Distinctive: it first topologically sorts the graph and then computes each mex in reverse topological order using a counting array, returning an empty vector when the graph is not a DAG.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+153
+]
+},
+{
+"id": 154,
+"core": "impartial-game-solver",
+"names": [
+"impartial-game-solver",
+"Sprague-Grundy solver",
+"impartial game",
+"nimber solver",
+"Grundy number solver",
+"SG theorem"
+],
+"summary": "A generic solver for impartial games with DAG-representable states that memoizes nimbers (Grundy numbers) computed as the mex of successor values, supporting split games via XOR of component values and retrieval of a best move. Distinctive: it is templated on Board, Move and a splittable flag, takes a callable f that generates successor states, and uses std::map for memoization.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+154
+]
+},
+{
+"id": 2146,
+"core": "topological-sort",
+"names": [
+"topological-sort",
+"Topological Sort",
+"topo sort",
+"toposort",
+"Kahn's algorithm",
+"topological ordering"
+],
+"summary": "Computes a topological ordering of a directed graph with Kahn's algorithm by repeatedly removing zero-indegree vertices in O(V+E) time. Distinctive: it returns a pair of a success flag and the order (an empty order if a cycle exists), and notes that replacing the queue with a set gives the lexicographically smallest order.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2131,
+2132,
+2134,
+2138,
+2139,
+2140,
+2143,
+2146
+]
+},
+{
+"id": 2132,
+"core": "topological-sort",
+"names": [
+"topological-sort",
+"Topological Sort",
+"topo sort",
+"toposort",
+"Kahn's algorithm",
+"topological ordering"
+],
+"summary": "Computes a topological ordering of a directed graph via Kahn's algorithm in O(V+E). Distinctive: it uses a vector as the queue with index-based iteration and simply returns the partial order, which is shorter than n when the graph contains a cycle.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2131,
+2132,
+2134,
+2138,
+2139,
+2140,
+2143,
+2146
+]
+},
+{
+"id": 2139,
+"core": "topological-sort",
+"names": [
+"topological-sort",
+"Topological Sort",
+"topo sort",
+"toposort",
+"Kahn's algorithm",
+"topological ordering"
+],
+"summary": "Computes a topological ordering of a directed graph with a DFS-based method in O(n+m) time. Distinctive: it detects cycles through three-color marking and clears the result to an empty vector if the graph is not a DAG, operating on a global adjacency array g[MAX].",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2131,
+2132,
+2134,
+2138,
+2139,
+2140,
+2143,
+2146
+]
+},
+{
+"id": 2140,
+"core": "topological-sort",
+"names": [
+"topological-sort",
+"Topological Sort",
+"topo sort",
+"toposort",
+"Kahn's algorithm",
+"topological ordering"
+],
+"summary": "Computes a topological ordering of a directed graph via Kahn's algorithm with a FIFO queue in O(V+E). Distinctive: it returns only the order (partial when cycles exist) and comments that swapping in a priority_queue yields the lexicographically largest order.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2131,
+2132,
+2134,
+2138,
+2139,
+2140,
+2143,
+2146
+]
+},
+{
+"id": 2138,
+"core": "topological-sort",
+"names": [
+"topological-sort",
+"Topological Sort",
+"topo sort",
+"toposort",
+"Kahn's algorithm",
+"topological ordering"
+],
+"summary": "Computes a topological ordering of a directed graph using Kahn's algorithm in O(V+E). Distinctive: it is encapsulated as a TopoSort struct with init() and ae() for incremental edge addition, and sort() returns a bool indicating whether a complete order was found.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2131,
+2132,
+2134,
+2138,
+2139,
+2140,
+2143,
+2146
+]
+},
+{
+"id": 1744,
+"core": "green-hackenbush",
+"names": [
+"green-hackenbush",
+"Green Hackenbush",
+"Hackenbush",
+"Green Hackenbush game",
+"Hackenbush graph"
+],
+"summary": "Computes the Grundy number of a Green Hackenbush position (a graph attached to a ground vertex) in O(V+E) using the colon and fusion principles. Distinctive: it uses a Tarjan-style low-link DFS to identify bridges, fusing cycles and accounting for self-loops, wrapped in a hackenbush struct whose main() reads the SPOJ/IPSC input and prints whether the first player wins.",
+"scope": "specialized",
+"specialization": "Green Hackenbush graphs rooted at ground vertices only",
+"also": [],
+"same_as": [
+1743,
+1744
+]
+},
+{
+"id": 1743,
+"core": "green-hackenbush",
+"names": [
+"green-hackenbush",
+"Green Hackenbush",
+"Hackenbush",
+"Green Hackenbush game",
+"Hackenbush graph"
+],
+"summary": "Computes the Grundy number of a Green Hackenbush position in O(n+m) via colon and fusion principles with a bridge-finding DFS, then prints Alice or Bob. Distinctive: it relies on global adjacency arrays of fixed size N=3e5+9 with a dfs(u, pre) handling bridges and self-loops, clearing the arrays between test cases.",
+"scope": "specialized",
+"specialization": "Green Hackenbush with at most 3e5+9 vertices and a single ground root",
+"also": [],
+"same_as": [
+1743,
+1744
+]
+},
+{
+"id": 2134,
+"core": "topological-sort",
+"names": [
+"topological-sort",
+"Topological Sort",
+"topo sort",
+"toposort",
+"Kahn's algorithm",
+"topological ordering"
+],
+"summary": "Computes a topological ordering of a directed graph via Kahn's algorithm in O(V+E). Distinctive: it uses a stack (LIFO) as the frontier instead of a queue and is templated over the graph type from graph-template.hpp.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2131,
+2132,
+2134,
+2138,
+2139,
+2140,
+2143,
+2146
+]
+},
+{
+"id": 2143,
+"core": "topological-sort",
+"names": [
+"topological-sort",
+"Topological Sort",
+"topo sort",
+"toposort",
+"Kahn's algorithm",
+"topological ordering"
+],
+"summary": "Computes a topological ordering of a directed graph by DFS post-order followed by reversal in O(V+E). Distinctive: it is a minimal recursive implementation without cycle detection and includes a small main() usage example.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2131,
+2132,
+2134,
+2138,
+2139,
+2140,
+2143,
+2146
+]
+},
+{
+"id": 2131,
+"core": "topological-sort",
+"names": [
+"topological-sort",
+"Topological Sort",
+"topo sort",
+"toposort",
+"Kahn's algorithm",
+"topological ordering"
+],
+"summary": "Computes a topological ordering of a directed graph with a DFS-based approach in O(V+E). Distinctive: it uses a recursive lambda with a temporary-visit marker to detect cycles and returns an empty vector when the graph is not a DAG.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2131,
+2132,
+2134,
+2138,
+2139,
+2140,
+2143,
+2146
+]
+}
+]

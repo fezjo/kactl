@@ -1,0 +1,232 @@
+[
+{
+"id": 178,
+"core": "surreal-number",
+"names": [
+"surreal-number",
+"surreal number",
+"SurrealNumber",
+"surreal numbers",
+"Conway surreal number",
+"dyadic rational"
+],
+"summary": "Represents surreal numbers as dyadic rationals p/2^q and supports addition, subtraction, comparison, and the left/right children, larger/smaller and reduce operations used in combinatorial game theory. This implementation uses a normalized (p, q) pair stored in 64-bit integers with simple shifting, and provides no game solving itself, only the underlying number type.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+178
+]
+},
+{
+"id": 3112,
+"core": "partisan-game-solver",
+"names": [
+"partisan-game-solver",
+"partisan game solver",
+"PartisanGameSolver",
+"partisan game",
+"combinatorial game solver",
+"game value solver"
+],
+"summary": "Computes the surreal-number value of a partisan combinatorial game by recursively taking the maximum left option and minimum right option and reducing them via surreal number operations. It is a memoized solver templated on a callback that returns a game's left and right options, with no handling of loopy games beyond recursion.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3112
+]
+},
+{
+"id": 2490,
+"core": "modint",
+"names": [
+"modint",
+"ModInt",
+"modular integer",
+"modular arithmetic",
+"dynamic modint",
+"runtime modint"
+],
+"summary": "Provides a modular integer type whose modulus is stored in a static variable and can be changed between test cases, supporting construction, addition and multiplication. Only +=, *=, +, * and != are implemented, with no inverse, subtraction or exponentiation, and multiplication is reduced with __int128.",
+"scope": "specialized",
+"specialization": "runtime-configurable modulus; only addition and multiplication provided",
+"also": [],
+"same_as": [
+2490,
+2462
+]
+},
+{
+"id": 1709,
+"core": "maximum-bipartite-matching",
+"names": [
+"maximum bipartite matching",
+"bipartite matching",
+"max bipartite matching",
+"graph path game",
+"matching via maxflow",
+"maximum matching"
+],
+"summary": "Determines the winning vertices of a graph path game with per-vertex reuse limits by building a bipartite flow network and finding a maximum matching with vertex capacities. It requires the input graph to be bipartite, uses max flow with infinite-capacity edges, and reports vertices reachable from the source or able to reach the sink in the residual graph.",
+"scope": "specialized",
+"specialization": "bipartite graphs only; vertex capacities; winning positions via residual reachability",
+"also": [],
+"same_as": [
+1709
+]
+},
+{
+"id": 2043,
+"core": "hackenbush",
+"names": [
+"hackenbush",
+"red-blue hackenbush",
+"RedBlueHackenbush",
+"red-blue hackenbush game",
+"hackenbush stalk",
+"combinatorial game hackenbush"
+],
+"summary": "Computes the surreal-number value sign of a Red-Blue Hackenbush position on a rooted tree whose edges are coloured red or blue with weights -1 and 1. It performs a DFS merging children's surreal values with a dyadic-rational representation and returns only the sign of the resulting value, indicating which player wins.",
+"scope": "specialized",
+"specialization": "rooted trees with edge weights -1/1; returns only the sign of the value",
+"also": [],
+"same_as": [
+2043
+]
+},
+{
+"id": 3113,
+"core": "number-and-star",
+"names": [
+"number and star",
+"number-and-star",
+"Number_And_Star",
+"game value a + *b",
+"surreal number with star",
+"nimber plus number"
+],
+"summary": "Represents combinatorial game values of the form a + *b where a is a dyadic rational and b is a nimber (star), with addition, subtraction, canonical form construction from left/right options, and outcome determination. It restricts to games whose value is a number plus a single star, using mex and the simplest dyadic rational in an interval, and reports failure for values outside that form.",
+"scope": "specialized",
+"specialization": "game values of the form dyadic rational plus star (nimber)",
+"also": [],
+"same_as": [
+3113
+]
+},
+{
+"id": 2563,
+"core": "prime-counting",
+"names": [
+"prime counting",
+"prime counting function",
+"prime-counting",
+"pi(n)",
+"prime counting sieve",
+"Meissel-Lehmer style prime counting"
+],
+"summary": "Computes the number of primes at most N using a sieve over floor(N/i) values with AVX2 and O3 optimizations, running in about O(N^{3/4}/log N) time. It uses double-based division for speed and returns a single count for a 64-bit input without exposing a prime table.",
+"scope": "specialized",
+"specialization": "single 64-bit N, count only; AVX2 target attribute",
+"also": [],
+"same_as": [
+2563
+]
+},
+{
+"id": 2768,
+"core": "dyadic-rational",
+"names": [
+"dyadic rational",
+"dyadic-rational",
+"Dyadic_Rational",
+"dyadic number",
+"binary rational",
+"dyadic fraction"
+],
+"summary": "Represents numbers of the form a + b/2^M with a fixed denominator 2^M and supports comparison, addition, subtraction, construction from a fraction, infinity, and finding the simplest value in an interval. The precision M is derived from the integer type's width and values are normalized only by carrying b into a, with no arbitrary-precision support.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2768
+]
+},
+{
+"id": 2462,
+"core": "modint",
+"names": [
+"modint",
+"modint_2_61m1",
+"modular integer",
+"modular arithmetic",
+"Mersenne prime modint",
+"2^61-1 modint"
+],
+"summary": "Implements modular arithmetic modulo the Mersenne prime 2^61-1 using 128-bit multiplication and Mersenne reduction, with addition, subtraction, multiplication, division via Fermat inverse, and exponentiation. The modulus is a compile-time constant and storage is hard-wired to unsigned 64-bit, so the type cannot be used with other moduli.",
+"scope": "specialized",
+"specialization": "fixed modulus 2^61-1 (Mersenne prime)",
+"also": [],
+"same_as": [
+2462,
+2490
+]
+},
+{
+"id": 2562,
+"core": "black-algorithm",
+"names": [
+"black algorithm",
+"black-algorithm",
+"BlackAlgorithm",
+"prefix sum of multiplicative function",
+"multiplicative function prefix sum",
+"Lucy Hedgehog style sieve"
+],
+"summary": "Provides a framework for computing prefix sums of a multiplicative function up to N by sieving floor(N/i) values and recursively walking prime-power nodes. Only the setup (prime enumeration, value compression, pi table) and the DFS skeleton are present, and run() is left empty, so this is a fragment rather than a finished algorithm.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2562
+]
+},
+{
+"id": 2640,
+"core": "sum-of-totient",
+"names": [
+"sum of totient",
+"sum-of-totient",
+"summatory totient",
+"totient summatory function",
+"sum of phi",
+"Euler totient sum"
+],
+"summary": "Computes the summatory Euler totient function up to N using floor-value compression and a recursive traversal of prime powers based on the totient's multiplicative structure. It is a concrete single-purpose implementation templated on the result type, returning the exact integer sum rather than a generic multiplicative-function framework.",
+"scope": "specialized",
+"specialization": "Euler totient only",
+"also": [],
+"same_as": [
+2640
+]
+},
+{
+"id": 2885,
+"core": "golden-section-search",
+"names": [
+"golden section search",
+"golden-section-search",
+"golden ratio search",
+"Fibonacci search",
+"unimodal function search",
+"golden section minimization"
+],
+"summary": "Finds the integer argument in a closed interval that minimizes or maximizes a unimodal function using golden-section (Fibonacci-ratio) interval reduction. It works on 64-bit integer coordinates with a template parameter selecting min or max, and evaluates the function at integer points rather than real values.",
+"scope": "specialized",
+"specialization": "integer (64-bit) domain; unimodal function; min or max",
+"also": [],
+"same_as": [
+2885
+]
+}
+]

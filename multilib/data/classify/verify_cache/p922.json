@@ -1,0 +1,1 @@
+{"gid": "p922", "outliers": [{"id": 704, "what_it_is": "R-tree \u2014 a spatial index over 2D line segments for nearest-segment queries (kd-tree-like bulk-build, but an R-tree for segments, not a point kd-tree)"}]}

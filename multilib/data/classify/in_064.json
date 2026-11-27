@@ -1,0 +1,62 @@
+[
+{
+"id": 224,
+"file": "multilib/data-structures/block-rmq/other/dacin21__rmq_linear_fast.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 539,
+"file": "multilib/data-structures/linear-rmq/ei1333__linear-rmq.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 611,
+"file": "multilib/data-structures/offline-rmq/other/dacin21__offline.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 886,
+"file": "multilib/data-structures/sparse-table/other/ngthanhtrung23__RMQ.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 876,
+"file": "multilib/data-structures/sparse-table/other/bicsi__RMQ.h",
+"repo": "bicsi/kactl"
+},
+{
+"id": 870,
+"file": "multilib/data-structures/sparse-table/RMQ.h",
+"repo": "kth/kactl"
+},
+{
+"id": 882,
+"file": "multilib/data-structures/sparse-table/other/hockyy__RMQ.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 883,
+"file": "multilib/data-structures/sparse-table/other/indy256__RmqSparseTable.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 887,
+"file": "multilib/data-structures/sparse-table/other/spaghetti-source__sparse_table.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 877,
+"file": "multilib/data-structures/sparse-table/other/bqi343__FasterRMQ.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 609,
+"file": "multilib/data-structures/offline-rmq/ei1333__offline-rmq.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 1881,
+"file": "multilib/graph/lowest-common-ancestor/other/dacin21__lca_linear_rmq.cpp",
+"repo": "dacin21/dacin21_codebook"
+}
+]

@@ -1,0 +1,230 @@
+[
+{
+"id": 37,
+"core": "xor-sequence-count",
+"names": [
+"xor-sequence-count",
+"count sequences with fixed XOR",
+"count_seq_with_fixed_xor",
+"XOR sequence counting",
+"number of arrays with given XOR",
+"fixed-XOR array count"
+],
+"summary": "Counts length-N sequences with elements in [0, LIM) whose bitwise XOR equals X in O(log LIM \u00b7 log N) modular operations, with a variant returning counts for all N up to nmax. It uses a bit-by-bit closed-form with powers of two and modular inverses, templated on a modint type.",
+"scope": "specialized",
+"specialization": "counts only length-N sequences over a range [0, LIM) with a fixed XOR value; requires a template modint",
+"also": [],
+"same_as": [
+37
+]
+},
+{
+"id": 163,
+"core": "stirling-numbers-second-kind",
+"names": [
+"stirling-numbers-second-kind",
+"Stirling numbers of the second kind",
+"S(n,k)",
+"stirling2",
+"partition numbers into k blocks",
+"Stirling set numbers"
+],
+"summary": "Computes Stirling numbers of the second kind S(n,k) as a full 2D table, a single row for fixed n via convolution in O(k log k), or a single column for fixed k via formal power series in O(n log n). All variants are templated on a modint and count partitions of n labeled elements into k unlabeled groups.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+163
+]
+},
+{
+"id": 71,
+"core": "cayley-formula",
+"names": [
+"cayley-formula",
+"Cayley's formula",
+"count labeled trees",
+"number of labeled trees",
+"n^(n-2)",
+"labeled tree counting"
+],
+"summary": "Returns the number of labeled trees on n vertices for all n up to nmax using Cayley's formula n^(n-2), with 1 for n=1. It is a tiny modint-templated generator with no graph input.",
+"scope": "specialized",
+"specialization": "only the count of unrooted labeled trees on n vertices (Cayley's formula n^(n-2))",
+"also": [],
+"same_as": [
+71
+]
+},
+{
+"id": 177,
+"core": "surjection-count",
+"names": [
+"surjection-count",
+"surjection counting",
+"number of surjective functions",
+"onto functions count",
+"k! S(n,k)",
+"surjection numbers"
+],
+"summary": "Counts surjections from an n-element set onto a k-element set as k!\u00b7S(n,k), returned as a fixed-n vector, fixed-k vector, or full 2D table in O(k log k), O(n log n), or O(nk) respectively. Each function is a thin modint-templated wrapper over the corresponding Stirling-number-of-the-second-kind routine.",
+"scope": "specialized",
+"specialization": "counts surjections only, derived as k! times Stirling numbers of the second kind",
+"also": [],
+"same_as": [
+177
+]
+},
+{
+"id": 72,
+"core": "labeled-unicyclic-graph-count",
+"names": [
+"labeled-unicyclic-graph-count",
+"count labeled unicyclic graphs",
+"number of connected labeled unicyclic graphs",
+"unicyclic graph counting",
+"A057500",
+"labeled unicyclic graph enumeration"
+],
+"summary": "Counts connected labeled unicyclic graphs on n vertices for all n up to nmax via rooted-tree exponential generating functions and a formal logarithm. It is a modint-templated implementation specialized to that single sequence (OEIS A057500).",
+"scope": "specialized",
+"specialization": "only the count of connected labeled unicyclic graphs on n vertices",
+"also": [],
+"same_as": [
+72
+]
+},
+{
+"id": 831,
+"core": "xor-monoid",
+"names": [
+"xor-monoid",
+"Monoid_Xor",
+"bitwise XOR monoid",
+"XOR operation monoid",
+"commutative XOR monoid",
+"xor monoid struct"
+],
+"summary": "Defines a monoid for bitwise XOR with identity 0, inverse equal to the value itself, and power returning x for odd exponents and 0 for even ones. It is a single generic struct parameterized by value type X and marked commutative.",
+"scope": "specialized",
+"specialization": "implements only the XOR operation on a generic value type X; commutative and self-inverse",
+"also": [],
+"same_as": [
+831
+]
+},
+{
+"id": 3023,
+"core": "xor-linear-basis",
+"names": [
+"xor-linear-basis",
+"XOR basis",
+"linear basis",
+"maximum weighted XOR basis",
+"Gaussian elimination over GF(2)",
+"bitwise linear basis"
+],
+"summary": "Maintains a reduced XOR basis over LIM-bit unsigned integers where each pivot vector carries a weight, allowing maximum-total-weight basis selection and reporting indices of dependent insertions. It is templated on the unsigned integer type, bit limit, and weight type, and handles 128-bit integers specially.",
+"scope": "specialized",
+"specialization": "maximum-weight XOR linear basis over fixed-width unsigned integers with a per-vector weight type",
+"also": [],
+"same_as": [
+3023
+]
+},
+{
+"id": 989,
+"core": "xor-segment-tree",
+"names": [
+"xor-segment-tree",
+"XOR segment tree",
+"xor-segtree",
+"non-commutative XOR segment tree",
+"Xor_SegTree",
+"XOR-indexed segment tree"
+],
+"summary": "Supports point set/multiply and range product queries on a non-commutative monoid by indexing a segment tree with XOR masks, giving O(sqrt N) time for both updates and queries. It requires power-of-two n, explicitly rejects commutative monoids, and stores only about half of the usual log levels.",
+"scope": "specialized",
+"specialization": "only non-commutative monoids; requires n to be a power of two; O(sqrt N) set and product operations",
+"also": [],
+"same_as": [
+989
+]
+},
+{
+"id": 129,
+"core": "sims-filter",
+"names": [
+"sims-filter",
+"Sims filter",
+"permutation group basis",
+"Schreier-Sims algorithm",
+"base and strong generating set",
+"Permutation_Group_Basis"
+],
+"summary": "Builds a basis of generators for a permutation group of size n using a Sims-filter-style orbit/stabilizer construction, enabling compact representation of generated permutations. It is restricted to permutations of fixed compile-time size NMAX stored as arrays of u8.",
+"scope": "specialized",
+"specialization": "permutations of fixed compile-time size NMAX stored as arrays of u8; builds a generating set via Sims filter",
+"also": [],
+"same_as": [
+129
+]
+},
+{
+"id": 694,
+"core": "prefix-xor",
+"names": [
+"prefix-xor",
+"prefix XOR array",
+"range XOR query",
+"cumulative XOR",
+"XOR prefix sums",
+"pref_xor"
+],
+"summary": "Builds a prefix-XOR array and answers static range XOR queries in O(1) as pref[r] ^ pref[l-1]. It is a standalone program with hard-coded int arrays of maximum size 2e5+9 and no dynamic resizing.",
+"scope": "specialized",
+"specialization": "static int arrays of fixed maximum size, range XOR queries only",
+"also": [],
+"same_as": [
+694
+]
+},
+{
+"id": 211,
+"core": "binary-trie",
+"names": [
+"binary-trie",
+"binary trie",
+"xor trie",
+"compressed binary trie",
+"Patricia trie",
+"radix trie"
+],
+"summary": "Implements a compressed binary trie with add, enumerate, kth/min/max, and prefix/range counting, all optionally under an XOR mask, in O(LOG) per operation. It is templated on bit width, optional persistence via node cloning, unsigned value type, and count type.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+211
+]
+},
+{
+"id": 2488,
+"core": "modint",
+"names": [
+"modint",
+"static modint",
+"modular integer",
+"quotient ring Z/nZ",
+"Zmod",
+"modular arithmetic class"
+],
+"summary": "Implements arithmetic in the quotient ring Z/MOD Z with addition, subtraction, multiplication, exponentiation, inversion, division, and stream I/O. It is a generic modint struct parameterized by a compile-time int32_t modulus and uses 64-bit intermediates for multiplication.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2488
+]
+}
+]

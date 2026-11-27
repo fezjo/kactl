@@ -1,0 +1,244 @@
+[
+{
+"id": 1880,
+"core": "schieber-vishkin-lca",
+"names": [
+"Schieber-Vishkin LCA",
+"Schieber-Vishkin",
+"O(1) LCA",
+"LCA",
+"lowest common ancestor",
+"least common ancestor"
+],
+"summary": "Implements O(1) lowest-common-ancestor queries on a static rooted tree after O(n) preprocessing and includes a static helper that reduces range-minimum queries to LCA by building a Cartesian tree. The distinctive implementation is a templated C++ struct using the Schieber-Vishkin bit-labeling scheme with inlabel, ascendant and inlabel_link arrays, constructible from uint32_t or int parent vectors.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"cartesian-tree",
+"range-minimum-query"
+],
+"same_as": [
+1880,
+1884,
+1886
+]
+},
+{
+"id": 1886,
+"core": "schieber-vishkin-lca",
+"names": [
+"Schieber-Vishkin LCA",
+"Schieber-Vishkin",
+"O(1) LCA",
+"LCA",
+"lowest common ancestor",
+"least common ancestor"
+],
+"summary": "Implements O(1) LCA queries on a rooted tree after O(n) preprocessing using the Schieber-Vishkin labeling scheme and builds a Cartesian tree so that range-minimum queries reduce to LCA. It is a global-array C++ implementation with MAX_NODES = 200000, separate dfs1 and dfs2 passes, an enter_into_strip helper and a randomized main that checks answers against min_element.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"cartesian-tree",
+"range-minimum-query"
+],
+"same_as": [
+1880,
+1884,
+1886
+]
+},
+{
+"id": 1884,
+"core": "schieber-vishkin-lca",
+"names": [
+"Schieber-Vishkin LCA",
+"Schieber-Vishkin",
+"O(1) LCA",
+"LCA",
+"lowest common ancestor",
+"least common ancestor"
+],
+"summary": "Implements O(1) LCA queries on a rooted tree in Java with O(n) preprocessing using the Schieber-Vishkin lowest-one-bit and highest-one-bit labeling. The single class takes an adjacency-list array and a root, fills parent, preOrder, I, head and A arrays via dfs1 and dfs2, and includes a small usage example in main.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1880,
+1884,
+1886
+]
+},
+{
+"id": 1891,
+"core": "heavy-light-decomposition",
+"names": [
+"heavy-light decomposition",
+"HLD",
+"heavy-light",
+"LCA via heavy-light decomposition",
+"least common ancestor",
+"HLD LCA"
+],
+"summary": "Computes lowest common ancestors by heavy-light decomposition: after O(n) rootify preprocessing it repeatedly climbs light edges until both nodes lie on the same heavy path, giving O(log n) per query. It is a self-contained C++ tree class aimed at AOJ GRL_5C-style input that computes subtree sizes, depths, parents and path heads but exposes only the lca operation.",
+"scope": "specialized",
+"specialization": "LCA queries only (no path queries or updates)",
+"also": [],
+"same_as": [
+1891
+]
+},
+{
+"id": 2034,
+"core": "push-relabel",
+"names": [
+"push-relabel",
+"push-relabel max flow",
+"push relabel algorithm",
+"lowest-label push-relabel",
+"Goldberg-Tarjan push-relabel",
+"gap heuristic push-relabel"
+],
+"summary": "Computes maximum flow with a lowest-label push-relabel implementation using the gap heuristic, stated as O(V^2 sqrt(E)) time. The templated C++ struct tracks push_count and arc_scans, keeps active vertices in per-label stacks, relabels vertices upward on gap detection, and the author notes it does not work with unsigned types.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2034
+]
+},
+{
+"id": 2441,
+"core": "min-of-linear-modulo",
+"names": [
+"min-of-linear-modulo",
+"min of linear modulo",
+"minimum of ax+b mod m",
+"min_of_linear",
+"linear-modulo minimum",
+"modular linear minimum"
+],
+"summary": "Finds the minimum value of (a*x+b) mod mod and the argmin over integer x in the half-open range [L,R), using segment information from the included min_of_linear_segments helper. This C++ wrapper normalizes a and b into [0,mod), folds the range start L into b, and returns the pair (L+x, f(x)).",
+"scope": "specialized",
+"specialization": "minimum of a*x+b modulo mod over a half-open integer range",
+"also": [],
+"same_as": [
+2441
+]
+},
+{
+"id": 3251,
+"core": "sos-dp",
+"names": [
+"SOS DP",
+"sum over subsets DP",
+"sum over subsets",
+"subset sum DP",
+"fast zeta transform",
+"sum over supersets DP"
+],
+"summary": "Computes for every mask the sum of f over all submasks, or in the second variant over all supermasks, in O(n*2^n) time for arrays of size 2^n. The file is a fragment presenting two functions both named sos_dp that differ only in whether bit i of the mask is tested set or clear.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3251,
+3254
+]
+},
+{
+"id": 2635,
+"core": "summatory-divisor-function",
+"names": [
+"summatory divisor function",
+"sum of number of divisors",
+"sum sigma0",
+"sum floor(n/i)",
+"divisor summatory function",
+"Dirichlet hyperbola method"
+],
+"summary": "Computes the sum of sigma_0(i) for i from 1 to n, equivalently the sum of floor(n/i), in about O(n^{1/3}) time using a stack-based lattice-point walk credited to zimpha. The standalone C++ function uses sqrtl(n) and pow(n,0.34) cutoffs, 128-bit arithmetic and a final tail loop, with a main for SPOJ DIVCNT1-style input.",
+"scope": "specialized",
+"specialization": "summatory divisor function only, for uint64 n",
+"also": [],
+"same_as": [
+2635
+]
+},
+{
+"id": 2962,
+"core": "gaussian-elimination-gf2",
+"names": [
+"Gaussian elimination over GF(2)",
+"GF(2) Gaussian elimination",
+"bitset Gaussian elimination",
+"binary Gaussian elimination",
+"XOR Gaussian elimination",
+"solve linear system mod 2"
+],
+"summary": "Solves A x = b over GF(2) using bitset rows, returning an empty result if the system is inconsistent and otherwise one particular solution followed by a basis of the nullspace. The compact C++ function performs full elimination across all rows and constructs unit vectors for each free variable, operating on the project's Bit_Array type.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2962
+]
+},
+{
+"id": 3254,
+"core": "sos-dp",
+"names": [
+"SOS DP",
+"sum over subsets DP",
+"sum over subsets",
+"subset sum DP",
+"fast zeta transform",
+"sum over supersets DP"
+],
+"summary": "Computes for every index the sum of D over all subset indices, or in the second function over all superset indices, in O(K*2^K) time. The two C++ functions share the same subset-iteration loop, with the superset version reversing the array before and after the loop.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3251,
+3254
+]
+},
+{
+"id": 3370,
+"core": "longest-common-substring",
+"names": [
+"longest common substring",
+"LCS substring",
+"longest shared substring",
+"longest common substring via suffix array",
+"common substring",
+"suffix-array LCS"
+],
+"summary": "Finds a longest substring common to two sequences by joining them with a separator larger than any symbol, building a suffix array and LCP array, and scanning adjacent suffixes that cross the join. The templated C++ function returns a four-integer tuple of start and end positions in each input and accepts an optional suffix-array compression flag, delegating the suffix array and LCP construction to included headers.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3370
+]
+},
+{
+"id": 3280,
+"core": "linear-basis",
+"names": [
+"linear basis",
+"xor basis",
+"linear basis over GF(2)",
+"xor linear basis",
+"basis vector",
+"Gaussian elimination xor basis"
+],
+"summary": "Maintains a linear basis over GF(2) supporting insertion, representability testing, maximum subset xor, the k-th smallest subset xor and the count of subset xors below a given value. The templated C++ struct has a compile-time bit width B defaulting to 31 and uses the reduced basis structure for the kth and count_lt queries, with a small q-query main.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3280
+]
+}
+]

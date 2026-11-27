@@ -1,0 +1,62 @@
+[
+{
+"id": 1284,
+"file": "multilib/geometry/rotational-sweep/maspypy__rotating_swaps.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1286,
+"file": "multilib/geometry/rotational-sweep/other/hockyy__RotationalSweep.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 2150,
+"file": "multilib/graph/transitive-closure/maspypy__transitive_closure.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1309,
+"file": "multilib/geometry/triangle-point-count/maspypy__count_points_in_triangles.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2718,
+"file": "multilib/numerical/coef-of-rational-fps-2d/maspypy__coef_of_rational_fps_2d.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3088,
+"file": "multilib/numerical/numerical-integration/maspypy__definite_integral.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2959,
+"file": "multilib/numerical/linear-system-gf2/NyaanNyaan__f2-matrix.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3046,
+"file": "multilib/numerical/multipoint-evaluation/maspypy__multipoint_evaluation_for_prefix_product.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2942,
+"file": "multilib/numerical/legendre-transform/maspypy__fenchel.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3641,
+"file": "multilib/various/interval-scheduling/other/spaghetti-source__unweighted_interval_scheduling.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 3344,
+"file": "multilib/strings/inverse-suffix-array/maspypy__inverse_suffix_array.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2203,
+"file": "multilib/graph/triangle-and-4-cycle-counting/maspypy__count_C3_C4.hpp",
+"repo": "maspypy/library"
+}
+]

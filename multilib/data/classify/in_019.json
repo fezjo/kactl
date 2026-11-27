@@ -1,0 +1,62 @@
+[
+{
+"id": 52,
+"file": "multilib/combinatorial/factorial-number-system/maspypy__factorial_digit_system.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2361,
+"file": "multilib/number-theory/factorial-modulo/other/ngthanhtrung23__FactorialMod.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 2356,
+"file": "multilib/number-theory/factorial-modulo/NyaanNyaan__factorial.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3647,
+"file": "multilib/various/inversion-count/maspypy__inversion.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3595,
+"file": "multilib/various/digit-dp/other/ShahjalalShohag__Digit_DP.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 396,
+"file": "multilib/data-structures/fenwick-tree/maspypy__fenwicktree_01.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 54,
+"file": "multilib/combinatorial/factorial-number-system/other/kmyk__factoradic.inc.cpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 53,
+"file": "multilib/combinatorial/factorial-number-system/other/ShahjalalShohag__Factoradic_Number_System.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 390,
+"file": "multilib/data-structures/fenwick-tree/NyaanNyaan__fenwicktree.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3597,
+"file": "multilib/various/digit-dp/other/kmyk__digit-dp.inc.cpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 380,
+"file": "multilib/data-structures/fenwick-tree-range-update/maspypy__dual_fenwicktree.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 391,
+"file": "multilib/data-structures/fenwick-tree/atcoder__fenwicktree.hpp",
+"repo": "atcoder/ac-library"
+}
+]

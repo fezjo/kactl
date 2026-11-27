@@ -1,0 +1,62 @@
+[
+{
+"id": 2022,
+"file": "multilib/graph/prufer-code/maspypy__labeled_tree.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2026,
+"file": "multilib/graph/prufer-code/other/indy256__PruferCode.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 2614,
+"file": "multilib/number-theory/sieve-of-eratosthenes/ei1333__enumerate-primes.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 2611,
+"file": "multilib/number-theory/sieve-of-eratosthenes/NyaanNyaan__prime-enumerate.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2525,
+"file": "multilib/number-theory/multiplicative-function-prefix-sum/NyaanNyaan__enumerate-sum-of-multiplicative-function.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2326,
+"file": "multilib/number-theory/enumerate-quotients/NyaanNyaan__enumerate-quotient.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3169,
+"file": "multilib/numerical/product-of-linear-powers/maspypy__product_of_pow_of_linear.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3034,
+"file": "multilib/numerical/monge-matrix-product/maspypy__monge_matrix_product.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2719,
+"file": "multilib/numerical/composed-product/maspypy__composed_product.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3382,
+"file": "multilib/strings/manacher/NyaanNyaan__manacher.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3042,
+"file": "multilib/numerical/multipoint-evaluation/NyaanNyaan__multipoint-evaluation.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2849,
+"file": "multilib/numerical/fps-power-coefficients/ei1333__enumerate-coefficients-of-powers.hpp",
+"repo": "ei1333/library"
+}
+]

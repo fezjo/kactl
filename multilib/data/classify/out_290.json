@@ -1,0 +1,246 @@
+[
+{
+"id": 2535,
+"core": "pell-equation",
+"names": [
+"pell-equation",
+"Pell equation",
+"Pell's equation",
+"pell solver",
+"x^2 - n y^2 = 1",
+"continued fraction Pell solver"
+],
+"summary": "Computes the fundamental solution (x, y) of x^2 - n y^2 = 1 in O(log n) via continued fractions, returning (0, 0) when no solution exists. The companion all_pell enumerates further solutions by repeatedly composing with the fundamental one, and __int128 arithmetic with 2^62 overflow guards aborts when solutions get too large.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2535,
+2536,
+2538
+]
+},
+{
+"id": 2536,
+"core": "pell-equation",
+"names": [
+"pell-equation",
+"Pell equation",
+"Pell's equation",
+"pell_equation",
+"x^2 - D y^2 = \u00b11",
+"minimal Pell solution"
+],
+"summary": "Finds the minimal positive solution of x^2 - D y^2 = \u00b11, chosen by the RHS_EQUAL_ONE flag, with x bounded by LIM_X in O(log answer), returning (0, 0) if none exists. It uses a doubling-style recursive continued-fraction search over a signed template integer type, with static asserts against unsigned types and an explicit limit to prevent overflow.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2535,
+2536,
+2538
+]
+},
+{
+"id": 2538,
+"core": "pell-equation",
+"names": [
+"pell-equation",
+"Pell equation",
+"Pell's equation",
+"pell",
+"continued fraction Pell solver",
+"minimal Pell solution"
+],
+"summary": "Computes the minimal solution of x^2 - d y^2 = 1 by building the periodic continued fraction of sqrt(d) with pqa and evaluating the appropriate convergents in __int128 arithmetic. The routine is documented for small d (d <= 1000) and uses floating-point estimates plus period detection, returning only the minimal +1 solution.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2535,
+2536,
+2538
+]
+},
+{
+"id": 2763,
+"core": "formal-power-series-differential-equation",
+"names": [
+"formal power series differential equation",
+"formal-power-series-differential-equation",
+"fps ODE",
+"DifferentialEquation",
+"f' = g(f) solver",
+"power series ODE"
+],
+"summary": "Solves the formal power series equation f' = g(f) modulo x^deg by Newton iteration, doubling the precision each round with integral, exp and inverse operations in O(M(n) log n). The interface passes g and its derivative as callbacks together with the constant term f0, and the implementation relies on the accompanying Nyaan FormalPowerSeries toolkit.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2763
+]
+},
+{
+"id": 2969,
+"core": "gaussian-elimination",
+"names": [
+"Gaussian elimination",
+"gaussian-elimination",
+"Gauss elimination",
+"row reduction",
+"sparse linear system solver",
+"Gauss-Jordan elimination"
+],
+"summary": "Solves a linear system A x = b over a modular type with Gaussian elimination, returning one solution vector or an empty vector if the system is inconsistent. Coefficient rows are stored as hash maps, pivoting searches only a band of `upper` rows per pivot, and back-substitution followed by a residual check over the remaining rows detects unsolvable systems.",
+"scope": "specialized",
+"specialization": "sparse coefficient rows stored as hash maps over modular arithmetic; banded elimination bounded by the upper parameter",
+"also": [],
+"same_as": [
+2969
+]
+},
+{
+"id": 2598,
+"core": "quadratic-equation",
+"names": [
+"quadratic equation",
+"quadratic-equation",
+"quadratic formula",
+"quad_eqn",
+"stable quadratic solver",
+"solving ax^2+bx+c=0"
+],
+"summary": "Solves a x^2 + b x + c = 0 in double precision using the discriminant with a sign-stable choice of the first root and Vieta's relation for the second. The reusable helper returns only the larger root and is wrapped in a worked hen-and-egg example that binary-searches the answer for SPOJ22329.",
+"scope": "specialized",
+"specialization": "returns only the larger real root; assumes a != 0 and double precision",
+"also": [],
+"same_as": [
+2598
+]
+},
+{
+"id": 3089,
+"core": "numerical-integration",
+"names": [
+"numerical integration",
+"numerical-integration",
+"quadrature",
+"adaptive quadrature",
+"Gauss quadrature",
+"Newton-Cotes integration"
+],
+"summary": "Supplies several quadrature rules (midpoint, Simpson, two- and three-point Gauss, open Newton-Cotes) together with fixed-step and adaptive integrators that subdivide until the absolute error drops below a tolerance and a depth limit. Each rule is a template class exposing integrate_step, so the caller selects the scheme and whether subdivision is adaptive.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"midpoint-rule",
+"simpsons-rule",
+"gaussian-quadrature",
+"newton-cotes",
+"adaptive-quadrature"
+],
+"same_as": [
+3089,
+3216
+]
+},
+{
+"id": 3261,
+"core": "tridiagonal-matrix-algorithm",
+"names": [
+"tridiagonal matrix algorithm",
+"tridiagonal-matrix-algorithm",
+"Thomas algorithm",
+"TDMA",
+"tridiagonal solver",
+"forward elimination and back substitution"
+],
+"summary": "Solves a tridiagonal linear system in O(n) using forward elimination followed by back substitution, with doubles and an explicit pivot-swap path for zero diagonal entries. The tridiagonal(diag, super, sub, b) interface takes the three diagonals and the right-hand side, and the documentation gives diagonal-dominance conditions under which the pivot checks are unnecessary.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3261,
+3259
+]
+},
+{
+"id": 3259,
+"core": "tridiagonal-matrix-algorithm",
+"names": [
+"tridiagonal matrix algorithm",
+"tridiagonal-matrix-algorithm",
+"Thomas algorithm",
+"TDMA",
+"tridiagonal solver",
+"forward elimination and back substitution"
+],
+"summary": "Solves a tridiagonal linear system in O(n) using forward elimination followed by back substitution, with doubles and an explicit pivot-swap path for zero diagonal entries. The tridiagonal(diag, super, sub, b) interface takes the three diagonals and the right-hand side, and the documentation gives diagonal-dominance conditions under which the pivot checks are unnecessary.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3261,
+3259
+]
+},
+{
+"id": 2836,
+"core": "polynomial-inverse",
+"names": [
+"polynomial inverse",
+"polynomial-inverse",
+"poly inv",
+"power series inverse",
+"inverse modulo x^n",
+"Newton iteration polynomial inverse"
+],
+"summary": "Computes the inverse of a polynomial modulo x^n in O(n log n) by Newton iteration accelerated with NTT, starting from the inverse of the constant term. The code is hard-wired to ModInt coefficients and the accompanying DFT routine, and doubles precision using a 4*step transform buffer at each round.",
+"scope": "specialized",
+"specialization": "ModInt coefficients with the fixed NTT-friendly modulus; inverse modulo x^n only",
+"also": [],
+"same_as": [
+2836
+]
+},
+{
+"id": 3782,
+"core": "ternary-search",
+"names": [
+"ternary search",
+"ternary-search",
+"discrete ternary search",
+"integer ternary search",
+"unimodal maximum search",
+"ternary search on integers"
+],
+"summary": "Finds the smallest integer index in [a, b) maximizing a unimodal function in O(log(b-a)), narrowing until fewer than five candidates remain and then scanning linearly. Comments explain how to flip the comparison at (A) and the final scan to minimize or to reverse which side permits non-strict inequalities.",
+"scope": "specialized",
+"specialization": "integer arguments only; returns the smallest maximizer of a unimodal function",
+"also": [],
+"same_as": [
+3782
+]
+},
+{
+"id": 3216,
+"core": "numerical-integration",
+"names": [
+"Simpson's rule",
+"numerical integration",
+"numerical-integration",
+"composite Simpson's rule",
+"quadrature",
+"Quad"
+],
+"summary": "Approximates the integral of a function over [a, b] with composite Simpson's rule using a fixed 1000 subintervals, costing O(n) function evaluations. It is a single double-precision helper Quad(f, a, b) with no adaptivity, no method choice, and no error estimate.",
+"scope": "specialized",
+"specialization": "Simpson's rule only, fixed 1000 subintervals, double precision",
+"also": [],
+"same_as": [
+3089,
+3216
+]
+}
+]

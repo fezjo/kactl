@@ -1,0 +1,242 @@
+[
+{
+"id": 815,
+"core": "max2-monoid",
+"names": [
+"max2 monoid",
+"Monoid_Max2",
+"top-2 max monoid",
+"two largest values monoid",
+"max with keys monoid",
+"max2"
+],
+"summary": "Defines a commutative monoid whose value holds the two largest values along with their distinct keys, merging two values in O(1) by inserting each incoming (value, key) pair and swapping when the order breaks. This is a generic (T, KEY) algebraic fragment rather than a full data structure: it deduplicates repeated keys, ignores keys left as -1, and uses -infty sentinels for the identity.",
+"scope": "specialized",
+"specialization": "top-two maximum values with distinct keys only",
+"also": [],
+"same_as": [
+815
+]
+},
+{
+"id": 818,
+"core": "min2-monoid",
+"names": [
+"min2 monoid",
+"Monoid_Min2",
+"top-2 min monoid",
+"two smallest values monoid",
+"min with keys monoid",
+"min2"
+],
+"summary": "Defines a commutative monoid whose value holds the two smallest values along with their distinct keys, merging in O(1) by inserting each incoming (key, value) pair and swapping when the order breaks. This generic (T, KEY) fragment deduplicates by key, treats key -1 as absent, and uses +infty sentinels as the identity.",
+"scope": "specialized",
+"specialization": "top-two minimum values with distinct keys only",
+"also": [],
+"same_as": [
+818
+]
+},
+{
+"id": 790,
+"core": "segment-tree-beats",
+"names": [
+"segment-tree-beats",
+"segment tree beats",
+"Segment Tree Beats",
+"segbeats",
+"beats",
+"chmin segment tree"
+],
+"summary": "Implements segment tree beats with range chmin updates (a[i] = min(a[i], x)), range maximum queries and range sum queries, using max1/max2/count/sum fields and a chmin lazy tag for amortized O(log n) operations. This is a standalone 1-indexed program (BOJ 17474) that assumes values lie in [0, 2^31) so -1 can serve as the sentinel for an absent second maximum and pending tag.",
+"scope": "specialized",
+"specialization": "range chmin updates with max and sum queries; long long values in [0, 2^31)",
+"also": [],
+"same_as": [
+790,
+785,
+781,
+783
+]
+},
+{
+"id": 785,
+"core": "segment-tree-beats",
+"names": [
+"segment-tree-beats",
+"segment tree beats",
+"Segment Tree Beats",
+"segbeats",
+"beats",
+"chmin chmax add segment tree"
+],
+"summary": "Implements segment tree beats supporting range chmin, chmax and add updates together with range sum queries, tracking first/second min and max with counts plus an additive lazy tag. This 1-indexed C++ component uses global N/A arrays, runs in O(n log^2 n) (O(n log n) for chmin-only) and uses +/-llINF sentinels for absent second extremes.",
+"scope": "specialized",
+"specialization": "range chmin, chmax and add updates with sum queries",
+"also": [],
+"same_as": [
+790,
+785,
+781,
+783
+]
+},
+{
+"id": 781,
+"core": "segment-tree-beats",
+"names": [
+"segment-tree-beats",
+"segment tree beats",
+"Segment Tree Beats",
+"segbeats",
+"beats",
+"sum-max beats segment tree"
+],
+"summary": "Implements segment tree beats for range chmin and add updates with range sum and maximum queries, parameterised over T and built on the generic SegTree_Beats engine. Its SumMax aggregate stores sum/max/count/second-max, the AddChmin action monoid composes (add, min) pairs, and prod returns only the (sum, max) pair.",
+"scope": "specialized",
+"specialization": "range chmin and add updates with sum and max queries",
+"also": [],
+"same_as": [
+790,
+785,
+781,
+783
+]
+},
+{
+"id": 777,
+"core": "add-chmin-chmax-monoid",
+"names": [
+"add chmin chmax monoid",
+"Monoid_Add_Chmin_Chmax",
+"chmin chmax monoid",
+"clamp function monoid",
+"max-min-add monoid",
+"function composition monoid"
+],
+"summary": "Defines a non-commutative monoid of clamp functions x -> max(min(x+a,b),c) whose composition is computed in O(1), together with an eval method to apply a composed function to a value. This generic (E) algebraic fragment provides named add/chmin/chmax constructors, a (0, +infty, -infty) identity, and sentinel values encoding absent upper/lower bounds.",
+"scope": "specialized",
+"specialization": "composition of clamp functions x -> max(min(x+a,b),c) only",
+"also": [],
+"same_as": [
+777
+]
+},
+{
+"id": 783,
+"core": "segment-tree-beats",
+"names": [
+"segment-tree-beats",
+"segment tree beats",
+"Segment Tree Beats",
+"segbeats",
+"beats",
+"chmin chmax add beats segment tree"
+],
+"summary": "Implements segment tree beats for range chmin, chmax and add updates with range sum, minimum and maximum queries, parameterised over T on the generic SegTree_Beats engine. The SumMinMax aggregate tracks sum/min/max with counts and second extremes, the AddChminChmax action monoid composes the updates, and a fail flag marks nodes that cannot be updated lazily.",
+"scope": "specialized",
+"specialization": "range chmin, chmax and add updates with sum, min and max queries",
+"also": [],
+"same_as": [
+790,
+785,
+781,
+783
+]
+},
+{
+"id": 829,
+"core": "sum-max-monoid",
+"names": [
+"sum max monoid",
+"Monoid_SumMax",
+"summax monoid",
+"sum and max monoid",
+"range sum max monoid",
+"sum-max"
+],
+"summary": "Defines a commutative monoid over pairs (sum, maximum) that combines in O(1) by adding the sums and taking the larger maximum. This generic (E) fragment supplies from_element to build a value from one element and a (0, -infty) identity for use in range-query structures such as segment trees.",
+"scope": "specialized",
+"specialization": "pair of sum and maximum only",
+"also": [],
+"same_as": [
+829
+]
+},
+{
+"id": 830,
+"core": "sum-min-monoid",
+"names": [
+"sum min monoid",
+"Monoid_SumMin",
+"summin monoid",
+"sum and min monoid",
+"range sum min monoid",
+"sum-min"
+],
+"summary": "Defines a commutative monoid over pairs (sum, minimum) that combines in O(1) by adding the sums and taking the smaller minimum. This generic (E) fragment supplies from_element and a (0, +infty) identity for use in range-query structures such as segment trees.",
+"scope": "specialized",
+"specialization": "pair of sum and minimum only",
+"also": [],
+"same_as": [
+830
+]
+},
+{
+"id": 779,
+"core": "add-divide-monoid",
+"names": [
+"add divide monoid",
+"Monoid_Add_Divide",
+"floor-linear function monoid",
+"add and divide monoid",
+"function composition monoid",
+"add-divide"
+],
+"summary": "Defines a non-commutative monoid of floor-linear functions x -> (x+a)/b+c whose composition is computed in O(1) via divmod, with an eval method and 128-bit intermediates to avoid overflow. This ll-specific fragment clamps coefficients near infty/2 so repeated composition stays representable, and provides add/divide constructors plus a (0, 1, 0) identity (motivated by CF 878E).",
+"scope": "specialized",
+"specialization": "composition of floor-linear functions x -> (x+a)/b+c over long long only",
+"also": [],
+"same_as": [
+779
+]
+},
+{
+"id": 819,
+"core": "min-idx-monoid",
+"names": [
+"min idx monoid",
+"Monoid_MinIdx",
+"min with index monoid",
+"minimum and index monoid",
+"argmin monoid",
+"min-index"
+],
+"summary": "Defines a commutative monoid over (value, index) pairs that keeps the smaller value in O(1), with a compile-time tie_is_left flag deciding whether the smaller or larger index wins ties. This generic (T) fragment uses (+infty, -1) as identity and is intended for range-minimum-with-index queries in structures such as segment trees.",
+"scope": "specialized",
+"specialization": "minimum value together with one index, with configurable tie-breaking",
+"also": [],
+"same_as": [
+819
+]
+},
+{
+"id": 816,
+"core": "max-idx-monoid",
+"names": [
+"max idx monoid",
+"Monoid_MaxIdx",
+"max with index monoid",
+"maximum and index monoid",
+"argmax monoid",
+"max-index"
+],
+"summary": "Defines a commutative monoid over (value, index) pairs that keeps the larger value in O(1), with a compile-time tie_is_left flag deciding whether the smaller or larger index wins ties. This generic (T) fragment uses (-infty, -1) as identity and is intended for range-maximum-with-index queries in structures such as segment trees.",
+"scope": "specialized",
+"specialization": "maximum value together with one index, with configurable tie-breaking",
+"also": [],
+"same_as": [
+816
+]
+}
+]

@@ -1,0 +1,268 @@
+[
+{
+"id": 430,
+"core": "implicit-treap",
+"names": [
+"implicit treap",
+"RBST",
+"randomized binary search tree",
+"rope",
+"treap sequence",
+"lazy implicit treap"
+],
+"summary": "Implements an index-addressable sequence with expected O(log n) insert, erase and append operations, plus monoid aggregates and lazy range updates over a randomized-BST-backed shiftable lazy segment tree. The file is a thin Sequence wrapper over the generic RBSTShiftableLazySegmentTree base, with destructive append, pop_back and vector conversion.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+430,
+431,
+432,
+433,
+435,
+437
+]
+},
+{
+"id": 432,
+"core": "implicit-treap",
+"names": [
+"implicit treap",
+"RBST",
+"randomized binary search tree",
+"rope",
+"treap array",
+"array data policy"
+],
+"summary": "Provides node storage and policy helpers for an RBST-backed implicit array: subtree counts, lazy reversal toggling and evaluation, value access and a recursive dump. It is a fragment rather than a standalone structure, since split and merge live in the parent RBST template and no aggregate beyond size is maintained.",
+"scope": "specialized",
+"specialization": "sequence nodes with subtree counts and lazy reversal only; no aggregate queries or split/merge operations",
+"also": [],
+"same_as": [
+430,
+431,
+432,
+433,
+435,
+437
+]
+},
+{
+"id": 932,
+"core": "treap",
+"names": [
+"treap",
+"randomized binary search tree",
+"RBST",
+"keyed treap",
+"randomized treap",
+"treap set"
+],
+"summary": "Stores integer keys in a randomized binary search tree with expected O(log n) insert and key-range erase, plus a treap-union operation that combines two key sets in O(m log(n/m+1)). The file is a CF 911G solution using a fixed global array of treaps, integer keys with no values or subtree aggregates, and priorities from a single mt19937.",
+"scope": "specialized",
+"specialization": "integer keys only, no values or subtree aggregates; fixed global array of treaps and RNG",
+"also": [],
+"same_as": [
+436,
+614,
+932
+]
+},
+{
+"id": 436,
+"core": "treap",
+"names": [
+"treap",
+"randomized binary search tree",
+"RBST",
+"keyed treap",
+"lazy treap",
+"randomized treap"
+],
+"summary": "A keyed treap supporting insert, delete, range add by key and range aggregate queries that return the sum and maximum in expected O(log n) time. It is hard-wired to long long keys and values with a fixed aggregate set and add lazy tag, using recursive pointer-based split/merge and a global mt19937_64.",
+"scope": "specialized",
+"specialization": "long long keys/values with only sum and max aggregates and a range-add lazy tag",
+"also": [],
+"same_as": [
+436,
+614,
+932
+]
+},
+{
+"id": 435,
+"core": "implicit-treap",
+"names": [
+"implicit treap",
+"indexed treap",
+"randomized binary search tree",
+"rope",
+"implicit treap with lazy propagation",
+"treap indexed"
+],
+"summary": "Java implementation of an implicit, index-addressed treap with expected O(log n) insert, remove, range add and range query returning the maximum and sum. It is hard-wired to long long values with fixed max/sum aggregates and an add lazy tag, exposing static split, merge, insert and modify helpers over a package-level Random.",
+"scope": "specialized",
+"specialization": "long long values with only sum and max aggregates and a range-add lazy tag",
+"also": [],
+"same_as": [
+430,
+431,
+432,
+433,
+435,
+437
+]
+},
+{
+"id": 678,
+"core": "persistent-implicit-treap",
+"names": [
+"persistent implicit treap",
+"persistent treap",
+"persistent rope",
+"immutable treap",
+"persistent RBST",
+"versioned treap"
+],
+"summary": "A fully persistent implicit treap whose split and merge clone every visited node, providing O(log n) per insert, erase and range print while keeping one root per version in an array. Values are integer characters and the only subtree state is size, with a linear-time build from a string and a driver for UVA 12538 using 0-indexed positions.",
+"scope": "specialized",
+"specialization": "integer/character values and subtree sizes only; persistent versions indexed by an array",
+"also": [],
+"same_as": [
+677,
+678
+]
+},
+{
+"id": 431,
+"core": "implicit-treap",
+"names": [
+"implicit treap",
+"treap",
+"randomized binary search tree",
+"rope",
+"lazy implicit treap",
+"treap with split and merge"
+],
+"summary": "A compact array-indexed implicit treap with expected O(log n) split, merge, insert, range erase, range modify and range query, maintaining the minimum and sum with lazy flip and add tags. It uses int values, a static RNG for merge bias, commented hooks for persistency and keyed splits, and extra value-addressed join/increase routines.",
+"scope": "specialized",
+"specialization": "int values with only min and sum aggregates; flip and add lazy tags; split by position",
+"also": [],
+"same_as": [
+430,
+431,
+432,
+433,
+435,
+437
+]
+},
+{
+"id": 677,
+"core": "persistent-implicit-treap",
+"names": [
+"persistent implicit treap",
+"persistent RBST",
+"persistent randomized binary search tree",
+"persistent rope",
+"immutable treap",
+"versioned treap"
+],
+"summary": "A persistent RBST wrapper that clones touched nodes and their lazy children on update, with a rebuild routine that repacks the tree when a fixed node budget is nearly exhausted. It is policy-based over a Data type such as an array with lazy reversal or a lazy segment-tree monoid, so the same code serves copy-paste sequence editing and range-add aggregate queries.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+677,
+678
+]
+},
+{
+"id": 437,
+"core": "implicit-treap",
+"names": [
+"implicit treap",
+"indexed treap",
+"randomized binary search tree",
+"rope",
+"treap indexed",
+"lazy implicit treap"
+],
+"summary": "A C++ implicit treap with expected O(log n) insert and remove by index, range add and range query returning the maximum and sum, plus a predicate-driven find_first search. It is hard-wired to long long values with fixed max/sum aggregates and an add lazy tag, using recursive pointer-based split/merge and a global mt19937_64.",
+"scope": "specialized",
+"specialization": "long long values with only sum and max aggregates and a range-add lazy tag",
+"also": [],
+"same_as": [
+430,
+431,
+432,
+433,
+435,
+437
+]
+},
+{
+"id": 433,
+"core": "implicit-treap",
+"names": [
+"implicit treap",
+"lazy implicit treap",
+"randomized binary search tree",
+"rope",
+"indexed treap",
+"treap sequence"
+],
+"summary": "An implicit treap over an array with expected O(log n) range sum/minimum/maximum queries and lazy range add, assign and reverse updates, augmented by a value-to-node map. It is hard-wired to int values with a fixed aggregate set and parent pointers, and the supplied text ends after the lazy-propagation and combine helpers.",
+"scope": "specialized",
+"specialization": "int values with fixed sum/min/max aggregates and add, assign and reverse lazy updates; value-position map",
+"also": [],
+"same_as": [
+430,
+431,
+432,
+433,
+435,
+437
+]
+},
+{
+"id": 614,
+"core": "treap",
+"names": [
+"treap",
+"randomized binary search tree",
+"RBST",
+"ordered map",
+"ordered set",
+"keyed treap"
+],
+"summary": "A keyed ordered map/set base backed by an RBST, providing O(log n) find, lower_bound, upper_bound, count, kth_element and erase by key or node, with a multi flag for multiset semantics. It is a base-class template parameterized by node type and the multi flag, delegating split, merge and allocation to the parent RBST and leaving push as a no-op.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+436,
+614,
+932
+]
+},
+{
+"id": 3763,
+"core": "weighted-slope-trick",
+"names": [
+"slope trick",
+"weighted slope trick",
+"slope trick DP",
+"convex piecewise linear minimization",
+"slope-trick algorithm",
+"weighted breakpoint slope trick"
+],
+"summary": "Maintains a convex piecewise-linear function using two RBST-backed lazy segment trees of weighted breakpoints (coordinate and slope change), supporting argmin/minimum queries, coordinate shifts and breakpoint splitting or merging in logarithmic time. The implementation is integer-typed and parameterizes the slope-change weights, with the shown portion covering shift and minimum operations built on split_min_left, ordered_merge and fast value application.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3763
+]
+}
+]

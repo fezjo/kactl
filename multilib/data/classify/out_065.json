@@ -1,0 +1,252 @@
+[
+{
+"id": 225,
+"core": "cartesian-tree",
+"names": [
+"Cartesian tree",
+"cartesian-tree",
+"min Cartesian tree",
+"min-heap Cartesian tree",
+"monotonic-stack Cartesian tree",
+"Cartesian tree as adjacency list"
+],
+"summary": "Builds a Cartesian tree from an array in O(n) using a monotonic stack, returning the tree as an adjacency-list graph together with its root; the tree satisfies the min-heap property and an inorder traversal recovers the original sequence. Distinctive feature: the result is a pair<vector<vector<int>>, int> (graph plus root) rather than the usual parent array, and the comparison is hard-wired to strict less-than.",
+"scope": "specialized",
+"specialization": "min-heap only (strict less-than comparison); returns an adjacency-list graph and root instead of a parent array",
+"also": [],
+"same_as": [
+225,
+227,
+228,
+229,
+231
+]
+},
+{
+"id": 227,
+"core": "cartesian-tree",
+"names": [
+"Cartesian tree",
+"cartesian-tree",
+"min Cartesian tree",
+"Cartesian tree parent array",
+"monotonic-stack Cartesian tree",
+"min-heap Cartesian tree"
+],
+"summary": "Computes the parent array of the Cartesian tree of a sequence in O(n) with a monotonic stack, where the root is the minimum element and inorder traversal gives back the sequence. Distinctive feature: returns only a vector<int> of parents and pops while v[top] >= v[i], so equal values resolve in favor of the later index.",
+"scope": "specialized",
+"specialization": "min-heap only; ties resolved so a later equal element becomes the ancestor",
+"also": [],
+"same_as": [
+225,
+227,
+228,
+229,
+231
+]
+},
+{
+"id": 231,
+"core": "cartesian-tree",
+"names": [
+"Cartesian tree",
+"cartesian-tree",
+"construct_cartesian_tree",
+"min Cartesian tree",
+"Cartesian tree parent array",
+"comparator-based Cartesian tree"
+],
+"summary": "Constructs the Cartesian tree of a sequence in O(n) and returns the list of parents, with the smallest element as the root and inorder traversal equal to the input order. Distinctive feature: accepts a template Comparator (default std::less) so min or max heaps can be built, while tie-breaking for equal keys is explicitly left undefined.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+225,
+227,
+228,
+229,
+231
+]
+},
+{
+"id": 228,
+"core": "cartesian-tree",
+"names": [
+"Cartesian tree",
+"cartesian-tree",
+"CartesianTree",
+"maximal-rectangle Cartesian tree",
+"min/max Cartesian tree",
+"binary Cartesian tree"
+],
+"summary": "Builds a binary Cartesian tree in linear time with the maximal-rectangle algorithm, storing left/right children, parents, the root and for each node the interval where its value is extremal. Distinctive feature: a boolean IS_MIN template selects min or max heap with lexicographic index tie-breaking for unique heights, and helpers are added for maximum rectangles, largest rectangle area and subrectangle counting.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+225,
+227,
+228,
+229,
+231
+]
+},
+{
+"id": 229,
+"core": "cartesian-tree",
+"names": [
+"Cartesian tree",
+"cartesian-tree",
+"max Cartesian tree",
+"cartesian_tree",
+"heap-ordered binary tree",
+"Cartesian Tree"
+],
+"summary": "Builds a max-heap Cartesian tree in O(n) from an array via a monotonic stack, returning its root with l[]/r[] child arrays where LCA(i,j) corresponds to a range maximum. Distinctive feature: this is a full competitive-programming solution with fixed N=1e5+9, mod=1e9+7 and (value,-index) pairs for distinctness, using the tree plus a DFS with modular inverses to compute an expected isomorphic-array probability.",
+"scope": "specialized",
+"specialization": "max-heap only; fixed N=1e5+9 and mod=1e9+7; values stored as (value, -index) pairs; includes a full main() for an isomorphism probability problem",
+"also": [],
+"same_as": [
+225,
+227,
+228,
+229,
+231
+]
+},
+{
+"id": 230,
+"core": "cartesian-tree-ancestors",
+"names": [
+"Cartesian tree ancestors",
+"cartesian-tree-ancestors",
+"next larger element query",
+"next greater element",
+"Cartesian ancestor",
+"larger-neighbor query"
+],
+"summary": "Preprocesses a keyed sequence in O(n log n) to answer next-larger-element-to-the-left/right queries in O(log n), returning index, key, value and a found flag with configurable equality handling. Distinctive feature: no Cartesian tree is built explicitly; instead a binary search runs over a nested sparse table that answers range-maxqueries.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"sparse-table"
+],
+"same_as": [
+230
+]
+},
+{
+"id": 3513,
+"core": "suffix-tree",
+"names": [
+"Suffix tree",
+"suffix-tree",
+"compressed suffix trie",
+"suffix tree from suffix array",
+"LCP Cartesian-tree suffix tree",
+"weighted suffix tree"
+],
+"summary": "Builds a suffix tree in linear time from a suffix array and LCP array, representing each node as a rectangular interval of suffix-array positions with weighted edges equal to substring lengths. Distinctive feature: the tree is derived from a Cartesian tree over the LCP array, and the class additionally exposes get_suffix_positions to map suffix starts to nodes and a failure-link-free next() traversal.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3513
+]
+},
+{
+"id": 2067,
+"core": "spfa",
+"names": [
+"SPFA",
+"shortest path faster algorithm",
+"queue-based Bellman-Ford",
+"Bellman-Ford-Moore",
+"Moore-Bellman-Ford",
+"subtree-erasure SPFA"
+],
+"summary": "Computes single-source shortest paths with the Shortest Path Faster Algorithm in O(V E) worst case but fast on random graphs, returning distance and parent arrays or an empty vector when a negative cycle is reachable. Distinctive feature: it uses an intrusive doubly linked queue with a subtree-erasure heuristic that deletes an entire relaxed subtree, and works on adjacency lists of pair<int,ll> edges.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2067
+]
+},
+{
+"id": 3409,
+"core": "basic-substring-structure",
+"names": [
+"basic substring structure",
+"basic-substring-structure",
+"substring structure",
+"UOJ 697 substring structure",
+"canonical substring structure",
+"block substring decomposition"
+],
+"summary": "Implements the Basic Substring Structure of arXiv:2312.11873 for a string, decomposing its substrings into rectangular blocks indexed via the forward and reversed suffix arrays with rolling hashes for compact substring queries. Distinctive feature: it is hard-wired to strings and combines suffix arrays of S and reverse(S), 64-bit rolling hashes, hash maps and Cartesian trees over LCP arrays; the provided file contains only the build phase.",
+"scope": "specialized",
+"specialization": "strings only; uses suffix arrays of S and reverse(S), rolling hash (u64) and Cartesian trees; file contains only the build phase",
+"also": [],
+"same_as": [
+3409
+]
+},
+{
+"id": 2158,
+"core": "tree-centers",
+"names": [
+"tree centers",
+"tree-centers",
+"center of tree",
+"tree center",
+"leaf-peeling centers",
+"one-or-two centers of a tree"
+],
+"summary": "Finds the center or two centers of an unweighted tree in O(n) by repeatedly stripping all current leaves until one or two vertices remain. Distinctive feature: it takes an adjacency list and returns the last remaining layer as a vector<int>, seeding the process with all vertices of degree at most one.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2158
+]
+},
+{
+"id": 1718,
+"core": "blossom-algorithm",
+"names": [
+"Blossom algorithm",
+"blossom-algorithm",
+"Edmonds' blossom algorithm",
+"Edmonds matching",
+"general graph maximum matching",
+"maximum matching in general graphs"
+],
+"summary": "Finds a maximum matching in a general (non-bipartite) graph in O(N^3) using Edmonds' blossom algorithm with DSU-based LCA and blossom contraction, returning the matching size and match[] array. Distinctive feature: it uses fixed 1-based arrays of size MAX_N=500 and a seeded randomized greedy pre-matching, and notes that match[] may only be a valid matching ('maybe').",
+"scope": "specialized",
+"specialization": "fixed MAX_N=500, 1-based vertex indices, randomized greedy initialization with a fixed seed",
+"also": [],
+"same_as": [
+1718
+]
+},
+{
+"id": 928,
+"core": "implicit-treap",
+"names": [
+"implicit treap",
+"implicit-treap",
+"treap",
+"sequence treap",
+"lazy implicit treap",
+"reversible treap"
+],
+"summary": "Implements an implicit (position-indexed) treap with randomized priorities supporting O(log n) split by count, merge, insert and erase plus an O(n) build, all in TreapBase. Distinctive feature: it adds a LazyReversibleTreap variant with monoid aggregation, lazy updates and a reverse flag that swaps children, parameterized by template function pointers f/g/h/ts.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+928
+]
+}
+]

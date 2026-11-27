@@ -1,0 +1,234 @@
+[
+{
+"id": 342,
+"core": "dynamic-distinct-range-query",
+"names": [
+"dynamic distinct range query",
+"distinct range query with updates",
+"range distinct count with point updates",
+"dynamic distinct count",
+"BIT of ordered sets distinct query",
+"online distinct range query"
+],
+"summary": "Counts the number of distinct values in a range [a,b] in O(log^2 n) after O(n log n) build, supporting point updates that change one element's value. It stores next-occurrence pairs in a Fenwick tree of PBDS ordered sets and maintains per-value occurrence sets and prev/next links.",
+"scope": "specialized",
+"specialization": "counts distinct values in a range with point updates; Fenwick tree of PBDS ordered sets over next-occurrence pairs",
+"also": [],
+"same_as": [
+342
+]
+},
+{
+"id": 726,
+"core": "distinct-range-query",
+"names": [
+"distinct range query",
+"distinct numbers in a range",
+"distinct count in subarray",
+"number of distinct values in range",
+"offline distinct query",
+"range distinct count"
+],
+"summary": "Answers the number of distinct values in a subarray [l,r] in O(log sigma) after O(n (log n + log sigma)) preprocessing by updating last-occurrence positions. It is a static/offline fragment that relies on an external 'perseg' persistent segment tree and stores prefix distinct counts in qt.",
+"scope": "specialized",
+"specialization": "static/offline; counts distinct values only, using last occurrences and an external persistent segment tree",
+"also": [],
+"same_as": [
+726
+]
+},
+{
+"id": 621,
+"core": "ordered-set",
+"names": [
+"ordered set",
+"order statistic tree",
+"order-statistics tree",
+"GNU PBDS tree",
+"tree with order_of_key/find_by_order",
+"ordered_set"
+],
+"summary": "Demonstrates GNU PBDS tree wrappers o_set/o_map supporting find_by_order (k-th element) and order_of_key (number of keys less than x). It is a templated usage example rather than a standalone algorithm implementation.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+621,
+625
+]
+},
+{
+"id": 618,
+"core": "range-assignment-segment-tree",
+"names": [
+"range assignment segment tree",
+"range assign point query segment tree",
+"segment tree with range assignment",
+"paint segment tree",
+"range set segment tree",
+"timestamped lazy segment tree"
+],
+"summary": "A segment tree fragment that assigns a color c to a range [a,b) and supports point color queries via timestamped dat/upd arrays. It additionally tracks per-color intervals, boundaries and next same-color positions using ordered sets and gtree order-statistic trees, but the source is truncated mid-function.",
+"scope": "specialized",
+"specialization": "range assignment over m colors with point color queries; tracks color intervals and next-occurrence pointers; incomplete fragment",
+"also": [],
+"same_as": [
+618
+]
+},
+{
+"id": 3649,
+"core": "inversion-count",
+"names": [
+"inversion count",
+"inversion number",
+"count inversions",
+"minimum adjacent swaps to transform permutation",
+"permutation inversion distance",
+"Kendall tau distance"
+],
+"summary": "Computes the number of inversions (adjacent swaps) needed to transform array l into array r in O(n log n) using coordinate compression and a Fenwick tree. It defaults r to the sorted copy of l, returns -1 when the multisets differ, and is templated over comparable T.",
+"scope": "specialized",
+"specialization": "inversions between two arrays/permutations only; returns -1 if transformation is impossible",
+"also": [],
+"same_as": [
+3649
+]
+},
+{
+"id": 580,
+"core": "mo-algorithm",
+"names": [
+"Mo's algorithm",
+"Mo algorithm",
+"Hilbert-order Mo",
+"offline range query reordering",
+"sqrt-decomposition range query ordering",
+"Mo's algorithm with Hilbert curve"
+],
+"summary": "Reorders offline [l,r] queries with Hilbert curve keys (or optional sqrt-block order) and moves two pointers with insert/erase to answer each query in O(n sqrt q). The answer and the insert/erase routines are hard-wired to count distinct values via a global freq array, and SQ must be set to n/sqrt(q).",
+"scope": "specialized",
+"specialization": "hard-wired to distinct-value counting in a range; Hilbert order by default with optional block order",
+"also": [],
+"same_as": [
+580
+]
+},
+{
+"id": 625,
+"core": "ordered-set",
+"names": [
+"ordered set",
+"order statistic tree",
+"order-statistics tree",
+"GNU PBDS tree",
+"tree with order_of_key/find_by_order",
+"ordered_set"
+],
+"summary": "Exposes PBDS-based ordered_set/ordered_map aliases with find_by_order and order_of_key, and additionally implements tree2d, a Fenwick tree of ordered sets for point add/remove and rectangle point-count queries. The ordered-set aliases are fixed to int keys with less<>, so the file is largely a usage example with one extra 2D data structure.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"2d-fenwick-tree"
+],
+"same_as": [
+621,
+625
+]
+},
+{
+"id": 382,
+"core": "fenwick-tree",
+"names": [
+"Fenwick tree",
+"binary indexed tree",
+"BIT",
+"range update range query BIT",
+"two-BIT range add/range sum",
+"lazy Fenwick tree"
+],
+"summary": "Supports range add and range sum query in O(log n) with the two-BIT formulation, accumulating multiplier and additive arrays M and A while walking i |= i+1 and (i & (i+1))-1. The capacity is the compile-time constant N, indices are 1-based, and values are long long.",
+"scope": "specialized",
+"specialization": "range add plus range sum only, via two internal Fenwick trees; 1-indexed fixed-capacity long long array",
+"also": [],
+"same_as": [
+382
+]
+},
+{
+"id": 3329,
+"core": "dynamic-suffix-array",
+"names": [
+"dynamic suffix array",
+"online suffix array",
+"suffix array with push_front/pop_front",
+"deque suffix array",
+"suffix array with LCP",
+"dynamic SA"
+],
+"summary": "Maintains the suffix array, LCP and ranks of a string under push_front/pop_front in O(log n) amortized time per operation, with O(n log n) construction. It uses a size-balanced binary tree rebuilt when 3*max(child sizes) > 2*size, plus tags for suffix comparison, so only front-side updates are supported.",
+"scope": "specialized",
+"specialization": "front-only updates (push_front/pop_front of characters); maintains SA, LCP and rank via a weight-balanced tree",
+"also": [],
+"same_as": [
+3329
+]
+},
+{
+"id": 727,
+"core": "segment-tree-of-fenwick-trees",
+"names": [
+"segment tree of Fenwick trees",
+"merge sort tree with BIT",
+"dynamic merge sort tree",
+"2D range counting tree",
+"range tree with compressed BIT",
+"offline-compressed 2D segment tree"
+],
+"summary": "Builds a segment tree whose nodes hold compressed Fenwick trees, supporting point additions (a,x) by z and rectangle-sum queries [a,b) x [x,y) in O(log^2 n). Keys must be collected offline with preupdate before build, making it an offline-compressed structure for online point-update/rectangle-query operations.",
+"scope": "specialized",
+"specialization": "2D rectangle sum/count queries with point additions; second coordinate compressed offline via preupdate/build",
+"also": [],
+"same_as": [
+727
+]
+},
+{
+"id": 3682,
+"core": "longest-increasing-subsequence",
+"names": [
+"LIS",
+"longest increasing subsequence",
+"patience sorting LIS",
+"LIS with reconstruction",
+"longest ascending subsequence",
+"strict LIS"
+],
+"summary": "Computes and returns one longest strictly increasing subsequence in O(n log n) using patience sorting with lower_bound and a predecessor array for reconstruction. It uses INF/-INF sentinels and recovers the sequence backwards, while non-decreasing subsequences require upper_bound instead.",
+"scope": "specialized",
+"specialization": "strictly increasing only and returns one recovered sequence; non-decreasing needs upper_bound",
+"also": [],
+"same_as": [
+3682
+]
+},
+{
+"id": 1292,
+"core": "segment-intersection",
+"names": [
+"segment intersection",
+"any segment intersection detection",
+"sweep line segment intersection",
+"Bentley-Ottmann style sweep",
+"line segment intersection check",
+"intersecting segments test"
+],
+"summary": "Determines in O(n log n) whether any two of n segments intersect by sweeping endpoints and keeping active segments in an ordered set, checking only neighbors on insertion and deletion. It relies on external geometry helpers (ccw, interseg, eq, pt, line) and returns only a boolean rather than the intersection points.",
+"scope": "specialized",
+"specialization": "detects existence of any intersecting pair only, not all intersection points; O(n log n) sweep line",
+"also": [],
+"same_as": [
+1292
+]
+}
+]

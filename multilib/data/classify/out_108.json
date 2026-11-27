@@ -1,0 +1,243 @@
+[
+{
+"id": 451,
+"core": "kinetic-tournament",
+"names": [
+"kinetic tournament",
+"kinetic tournament tree",
+"kinetic heap",
+"kinetic priority queue",
+"KineticTour",
+"kinetic maximum of lines"
+],
+"summary": "Maintains a set of lines f_i(t)=a_i*t+b_i in a tournament tree and answers queries for the maximum value at a time t, supporting line modifications in O(log^2 n) amortized time. Queries must be given in nondecreasing t, and the stored functions are restricted to straight lines with integer coefficients.",
+"scope": "specialized",
+"specialization": "linear functions (lines a*t+b) only; query times must be nondecreasing",
+"also": [],
+"same_as": [
+451
+]
+},
+{
+"id": 2148,
+"core": "hamiltonian-path-in-tournament",
+"names": [
+"Hamiltonian path in tournament",
+"tournament Hamiltonian path",
+"Hamiltonian path of a tournament graph",
+"tournament Hamiltonian path (divide and conquer)",
+"Hamiltonian path in a tournament"
+],
+"summary": "Builds a Hamiltonian path in a tournament graph using a divide-and-conquer merge driven by an edge-oracle predicate, with O(n log n) oracle calls. The same header also reconstructs a tournament adjacency matrix from a sorted outdegree sequence.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"tournament-from-outdegrees"
+],
+"same_as": [
+2148
+]
+},
+{
+"id": 1643,
+"core": "euler-tour",
+"names": [
+"Euler tour",
+"Euler tour technique",
+"DFS order",
+"tree flattening (subtree intervals)",
+"preorder DFS tour",
+"subtree range numbering"
+],
+"summary": "Runs a DFS on an undirected tree to assign each vertex an entry and exit time so that its subtree is the contiguous interval [st[x], en[x]]. The implementation is a small fixed-size template with an adjacency-list array and no explicit tour sequence.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1643,
+1641,
+1648,
+1647
+]
+},
+{
+"id": 1648,
+"core": "euler-tour",
+"names": [
+"Euler tour",
+"Euler tour technique",
+"preorder Euler tour",
+"DFS order",
+"tree flattening (subtree intervals)",
+"Euler tour preorder"
+],
+"summary": "Produces a preorder Euler tour of a rooted tree as a vertex sequence together with left/right positions giving each subtree's contiguous range. It is a recursive function taking an adjacency list and output vectors, with no LCA or RMQ layer.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1643,
+1641,
+1648,
+1647
+]
+},
+{
+"id": 1638,
+"core": "lca",
+"names": [
+"LCA",
+"lowest common ancestor",
+"least common ancestor",
+"Euler tour RMQ",
+"Euler tour + segment tree RMQ",
+"tree LCA"
+],
+"summary": "Flattens a tree into an Euler tour with depth-tagged vertices and uses an RMQ segment tree to answer lowest-common-ancestor queries in O(log n). It additionally exposes generic node, edge and subtree range queries over the tour, reserving 2n tour slots and handling multiple roots.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1638
+]
+},
+{
+"id": 2057,
+"core": "euler-tour-reconstruction",
+"names": [
+"restore Euler tour",
+"Euler tour reconstruction",
+"tree from Euler tour",
+"reconstruct tree from Euler tour",
+"Euler tour with unknowns",
+"CF 1053E"
+],
+"summary": "Given a length 2n-1 vertex sequence with -1 entries marking unknown positions, reconstructs a tree Euler tour consistent with the known entries or reports impossibility. It greedily resolves the smallest gaps using a priority queue and a decremental fast set, allowing an arbitrary starting vertex.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2057
+]
+},
+{
+"id": 1641,
+"core": "euler-tour",
+"names": [
+"Euler tour",
+"Euler tour technique",
+"DFS order",
+"tree flattening (subtree intervals)",
+"subtree range numbering",
+"EulerTourForVertex"
+],
+"summary": "A DFS-based Euler tour for vertices that records entry/exit indices (ls/rs) so a subtree maps to a contiguous range and a callback f(ls[v], rs[v]) can query it. It is a class holding its own adjacency lists with a build(root) step and an idx(v) accessor.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1643,
+1641,
+1648,
+1647
+]
+},
+{
+"id": 568,
+"core": "mos-algorithm-with-updates",
+"names": [
+"Mo's algorithm with updates",
+"Mo's algorithm with modifications",
+"Mo's algorithm with time dimension",
+"Mos algorithm with updates",
+"3D Mo's algorithm",
+"Mo's algorithm with point modifications"
+],
+"summary": "Answers offline range queries on a string under point updates, reporting the number of distinct letters in [l,r] after the preceding updates, using Mo's algorithm with a third time coordinate and block size n^(2/3). Updates carry both the new and previous value so they can be applied or rolled back as the time pointer moves.",
+"scope": "specialized",
+"specialization": "range distinct-count over 26 lowercase letters only; queries and updates are offline",
+"also": [],
+"same_as": [
+568
+]
+},
+{
+"id": 1642,
+"core": "euler-tour-tree",
+"names": [
+"Euler tour tree",
+"ETT",
+"Euler-tour-tree",
+"dynamic Euler tour tree",
+"treap-based Euler tour tree",
+"dynamic forest with ETT"
+],
+"summary": "Maintains a dynamic undirected forest supporting link, cut, reroot and connectivity queries in O(log n) using a treap that represents the Euler tour, with two treap nodes per graph edge. It stores adjacency as maps from neighbours to edge-node ids and notes that component aggregates can be supported via self-loops.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1642
+]
+},
+{
+"id": 3566,
+"core": "bitonic-tsp",
+"names": [
+"bitonic TSP",
+"bitonic tour",
+"bitonic traveling salesman problem",
+"bitonic Euclidean TSP",
+"shortest bitonic tour",
+"bitonic-tour"
+],
+"summary": "Computes the shortest bitonic tour that goes from the leftmost point strictly rightward and then strictly back left, visiting every point once, in O(n^2) DP. The DP state d[i][j] tracks two disjoint paths from point 0 ending at i and j, and the input points are sorted by x-coordinate.",
+"scope": "specialized",
+"specialization": "bitonic tours only; points sorted by x, Euclidean distances returned as double",
+"also": [],
+"same_as": [
+3566
+]
+},
+{
+"id": 787,
+"core": "segment-tree-beats",
+"names": [
+"segment tree beats",
+"SegTreeBeats",
+"range chmin segment tree",
+"Segment Tree Beats!",
+"chmin segment tree",
+"beats segment tree"
+],
+"summary": "Lazy segment tree supporting range chmin updates together with range maximum and range sum queries in O(log n) amortized time using stored maximum, second maximum and maximum count. It is hard-wired to chmin/max/sum, requires the declared SZ to be a power of two, and keeps all arrays globally allocated.",
+"scope": "specialized",
+"specialization": "range chmin updates only with max and sum queries; fixed power-of-two template size",
+"also": [],
+"same_as": [
+787
+]
+},
+{
+"id": 1647,
+"core": "euler-tour",
+"names": [
+"Euler tour",
+"Euler tour technique",
+"full Euler tour",
+"DFS order",
+"preorder Euler tour",
+"BFS Euler tour"
+],
+"summary": "Provides recursive DFS-based Euler tour routines for a rooted tree: a full 2n tour with each vertex pushed on entry and exit, a preorder left tour with subtree ranges, and a level-wise BFS tour with per-depth ancestor ranges. It is a plain utility header of free functions over an adjacency list, with no LCA or update support.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1643,
+1641,
+1648,
+1647
+]
+}
+]

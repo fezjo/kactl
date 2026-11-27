@@ -1,0 +1,62 @@
+[
+{
+"id": 2715,
+"file": "multilib/numerical/chirp-z-transform/NyaanNyaan__chirp-z.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3530,
+"file": "multilib/strings/z-function/maspypy__z_algorithm.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3537,
+"file": "multilib/strings/z-function/other/indy256__z-function.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 3531,
+"file": "multilib/strings/z-function/other/ShahjalalShohag__Z_Algorithm.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3527,
+"file": "multilib/strings/z-function/Zfunc.h",
+"repo": "kth/kactl"
+},
+{
+"id": 3539,
+"file": "multilib/strings/z-function/other/sharaelong__Zfunc.h",
+"repo": "sharaelong/kactl"
+},
+{
+"id": 3532,
+"file": "multilib/strings/z-function/other/ahsoltan__Zfunc.h",
+"repo": "ahsoltan/kactl2"
+},
+{
+"id": 3538,
+"file": "multilib/strings/z-function/other/ngthanhtrung23__zfunc.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 3124,
+"file": "multilib/numerical/polynomial-composition/ei1333__composition-of-formal-power-series.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 3533,
+"file": "multilib/strings/z-function/other/bicsi__ZFunction.h",
+"repo": "bicsi/kactl"
+},
+{
+"id": 2868,
+"file": "multilib/numerical/fwht/NyaanNyaan__walsh-hadamard-transform.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3044,
+"file": "multilib/numerical/multipoint-evaluation/ei1333__multipoint-evaluation.hpp",
+"repo": "ei1333/library"
+}
+]

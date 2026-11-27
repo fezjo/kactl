@@ -1,0 +1,62 @@
+[
+{
+"id": 2674,
+"file": "multilib/numerical/berlekamp-massey/other/bqi343__LinearRecurrence.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 2947,
+"file": "multilib/numerical/linear-recurrence/NyaanNyaan__nth-term.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2837,
+"file": "multilib/numerical/formal-power-series/other/bqi343__PolyInv.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 2934,
+"file": "multilib/numerical/lagrange-interpolation/other/bqi343__PolyInterpolate.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 2951,
+"file": "multilib/numerical/linear-recurrence/ei1333__kth-term-of-linearly-recurrent-sequence.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 2716,
+"file": "multilib/numerical/chirp-z-transform/other/bqi343__ChirpZ.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 2842,
+"file": "multilib/numerical/formal-power-series/other/hockyy__PolyPow.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 3273,
+"file": "multilib/numerical/wiedemann-determinant/other/ahsoltan__FastMulDet.h",
+"repo": "ahsoltan/kactl2"
+},
+{
+"id": 2738,
+"file": "multilib/numerical/convolution-arbitrary-mod/other/bqi343__fftmod_old.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 3158,
+"file": "multilib/numerical/polynomial/other/bicsi__PolyMul.h",
+"repo": "bicsi/kactl"
+},
+{
+"id": 2841,
+"file": "multilib/numerical/formal-power-series/other/hockyy__PolyLogExp.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 3050,
+"file": "multilib/numerical/multipoint-evaluation/other/hockyy__PolyEvaluate.h",
+"repo": "hockyy/kactl"
+}
+]

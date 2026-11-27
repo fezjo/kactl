@@ -1,0 +1,62 @@
+[
+{
+"id": 1020,
+"file": "multilib/geometry/circle-circle-intersection/other/bicsi__CircCircInter.h",
+"repo": "bicsi/kactl"
+},
+{
+"id": 1022,
+"file": "multilib/geometry/circle-circle-intersection/other/hockyy__CircleIntersection.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 1028,
+"file": "multilib/geometry/circle-geometry/other/bqi343__Circle.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 1021,
+"file": "multilib/geometry/circle-circle-intersection/other/bqi343__CircleIsect.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 1171,
+"file": "multilib/geometry/line-intersection/other/bicsi__LineInter.h",
+"repo": "bicsi/kactl"
+},
+{
+"id": 1189,
+"file": "multilib/geometry/minimum-enclosing-circle/other/bqi343__MinEnclosingCirc.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 1042,
+"file": "multilib/geometry/circumcircle/other/bicsi__CircumCirc.h",
+"repo": "bicsi/kactl"
+},
+{
+"id": 1036,
+"file": "multilib/geometry/circle-tangents/other/bqi343__CircleTangents.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 1157,
+"file": "multilib/geometry/line-circle-intersection/CircleLine.h",
+"repo": "kth/kactl"
+},
+{
+"id": 1158,
+"file": "multilib/geometry/line-circle-intersection/ei1333__cross_point_cl.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 1190,
+"file": "multilib/geometry/minimum-enclosing-circle/other/brunomaletta__minCirc.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 1296,
+"file": "multilib/geometry/segment-intersection/other/hockyy__SegmentIntersection.h",
+"repo": "hockyy/kactl"
+}
+]

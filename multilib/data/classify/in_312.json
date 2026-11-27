@@ -1,0 +1,62 @@
+[
+{
+"id": 3186,
+"file": "multilib/numerical/runge-kutta/other/SathvikKuthuru__RungeKutta4.h",
+"repo": "SathvikKuthuru/CatalanHackpack"
+},
+{
+"id": 3296,
+"file": "multilib/strings/aho-corasick/other/SathvikKuthuru__AhoCorasick.h",
+"repo": "SathvikKuthuru/CatalanHackpack"
+},
+{
+"id": 3360,
+"file": "multilib/strings/kmp/other/sharaelong__KMP.h",
+"repo": "sharaelong/kactl"
+},
+{
+"id": 3573,
+"file": "multilib/various/bradley-terry/other/spaghetti-source__bradley_terry.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 3719,
+"file": "multilib/various/nelder-mead/other/spaghetti-source__nelder_mead.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 3405,
+"file": "multilib/strings/minimum-rotation/other/hockyy__MinRotation.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 3399,
+"file": "multilib/strings/minimum-rotation/MinRotation.h",
+"repo": "kth/kactl"
+},
+{
+"id": 3391,
+"file": "multilib/strings/manacher/other/hockyy__Manacher.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 3381,
+"file": "multilib/strings/manacher/Manacher.h",
+"repo": "kth/kactl"
+},
+{
+"id": 3346,
+"file": "multilib/strings/kmp/KMP.h",
+"repo": "kth/kactl"
+},
+{
+"id": 3387,
+"file": "multilib/strings/manacher/other/bicsi__Manacher.h",
+"repo": "bicsi/kactl"
+},
+{
+"id": 3352,
+"file": "multilib/strings/kmp/other/bicsi__KMP.h",
+"repo": "bicsi/kactl"
+}
+]

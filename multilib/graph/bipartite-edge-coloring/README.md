@@ -1,0 +1,17 @@
+# bipartite-edge-coloring
+
+graph · 3 at the top level (kactl / tier 1) · 4 in `other/` (tier 2)
+
+Colors the edges of a bipartite graph with the minimum number of colors, equal to the maximum degree Δ (Kőnig's line coloring theorem), by padding to a Δ-regular multigraph and decomposing it into Δ matchings. Use it whenever a proper edge coloring is needed; implementations run in about O(M log M) or O(nm) using Euler-tour splitting plus a perfect-matching routine.
+
+Also called: edge-coloring, edge-colouring, konig-line-coloring, minimum-edge-coloring, bipartite-edge-colouring, regular-bipartite-decomposition
+
+| file | source | scope | notes | original |
+|---|---|---|---|---|
+| [ei1333__bipartite-graph-edge-coloring.hpp](ei1333__bipartite-graph-edge-coloring.hpp) | ei1333/library | general |  | [graph/others/bipartite-graph-edge-coloring.hpp](https://github.com/ei1333/library/blob/5b877b0d84925a027fafa142d3550f3b74efc0ea/graph/others/bipartite-graph-edge-coloring.hpp) |
+| [maspypy__bipartite_balanced_edge_coloring.hpp](maspypy__bipartite_balanced_edge_coloring.hpp) | maspypy/library | specialized: balanced coloring with K colors for bipartite graphs (per-vertex color count difference at most one) |  | [graph/bipartite_balanced_edge_coloring.hpp](https://github.com/maspypy/library/blob/107abac23c1bf6037ce592f882b79fbb564a1c2a/graph/bipartite_balanced_edge_coloring.hpp) |
+| [maspypy__bipartite_edge_coloring.hpp](maspypy__bipartite_edge_coloring.hpp) | maspypy/library | specialized: bipartite graphs only, colored with Δ = maximum degree colors |  | [graph/bipartite_edge_coloring.hpp](https://github.com/maspypy/library/blob/107abac23c1bf6037ce592f882b79fbb564a1c2a/graph/bipartite_edge_coloring.hpp) |
+| [other/ShahjalalShohag__Edge_Coloring_Bipartite_Graph.cpp](other/ShahjalalShohag__Edge_Coloring_Bipartite_Graph.cpp) | ShahjalalShohag/code-library | specialized: bipartite graphs with the two parts supplied as separate 1-indexed vertex ids; fixed array limits N=5002 and at most 204 colors |  | [Graph Theory/Edge Coloring Bipartite Graph.cpp](https://github.com/ShahjalalShohag/code-library/blob/0884be6ab81fce26b8bba76d6013b3fcaadd92fd/Graph%20Theory/Edge%20Coloring%20Bipartite%20Graph.cpp) |
+| [other/ShahjalalShohag__Edge_Coloring_Bipartite_Graph_Faster.cpp](other/ShahjalalShohag__Edge_Coloring_Bipartite_Graph_Faster.cpp) | ShahjalalShohag/code-library | specialized: regular bipartite graphs only (all degrees equal k on both sides); fixed capacity N=1e5+9 with 1-indexed edge ids |  | [Graph Theory/Edge Coloring Bipartite Graph Faster.cpp](https://github.com/ShahjalalShohag/code-library/blob/0884be6ab81fce26b8bba76d6013b3fcaadd92fd/Graph%20Theory/Edge%20Coloring%20Bipartite%20Graph%20Faster.cpp) |
+| [other/bqi343__EdgeColorBip.h](other/bqi343__EdgeColorBip.h) | bqi343/cp-notebook | specialized: bipartite graphs only; edges split into max-degree matchings |  | [Implementations/content/graphs (12)/Advanced/EdgeColorBip.h](https://github.com/bqi343/cp-notebook/blob/292c614b7b83c355b188234966b3b336bc009f16/Implementations/content/graphs%20(12)/Advanced/EdgeColorBip.h) |
+| [other/ngthanhtrung23__bipartite_edge_coloring.h](other/ngthanhtrung23__bipartite_edge_coloring.h) | ngthanhtrung23/ACM_Notebook_new | specialized: bipartite graphs with equal-sized sides |  | [Graph/bipartite_edge_coloring.h](https://github.com/ngthanhtrung23/ACM_Notebook_new/blob/4bd4c2e20d4504a5465c400c90861aed369f2c1c/Graph/bipartite_edge_coloring.h) |

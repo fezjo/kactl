@@ -1,0 +1,232 @@
+[
+{
+"id": 142,
+"core": "q-binomial-coefficient",
+"names": [
+"q-binomial-coefficient",
+"q-binomial",
+"Gaussian binomial coefficient",
+"q-factorial",
+"q-analogue",
+"Gaussian coefficient"
+],
+"summary": "Precomputes q-factorials up to a limit and answers q-factorial, inverse q-factorial and q-binomial (Gaussian binomial coefficient) queries in O(1) each. The struct builds its table by multiplying by successive factors 1, 1+q, ... until the q-factorial vanishes in the field, uses all_inverse for the inverse table, and switches to a q-Lucas-style product of ordinary binomials when an index exceeds the table length D.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+142
+]
+},
+{
+"id": 3143,
+"core": "polynomial-modular-exponentiation",
+"names": [
+"polynomial-modular-exponentiation",
+"polynomial modular exponentiation",
+"poly mod pow",
+"polynomial power modulo polynomial",
+"modular polynomial exponentiation",
+"binary exponentiation of a polynomial modulo g"
+],
+"summary": "Computes f^n mod g over a modint field by recursive binary exponentiation, squaring with convolution and reducing modulo g with poly_divmod at every step in O(M(n) log n). It takes f by value and g by reference, returns {1} for n = 0 and f for n = 1, and relies on the surrounding convolution and division routines.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3143
+]
+},
+{
+"id": 2359,
+"core": "factorial-table",
+"names": [
+"factorial-table",
+"factorial table",
+"factorial precomputation",
+"precomputed factorials",
+"factorial lookup table",
+"fact table"
+],
+"summary": "Provides a static precomputed table of 1024 factorial values modulo 1000000007 for O(1) lookup. It is a plain global int array with no functions or runtime computation, generated offline as a utility for modular combinatorics.",
+"scope": "specialized",
+"specialization": "fixed modulus 1000000007 and fixed length 1024",
+"also": [],
+"same_as": [
+2359,
+2360
+]
+},
+{
+"id": 2360,
+"core": "factorial-table",
+"names": [
+"factorial-table",
+"factorial table",
+"factorial precomputation",
+"precomputed factorials",
+"factorial lookup table",
+"fact table"
+],
+"summary": "Provides a static precomputed table of 1024 factorial values modulo 998244353 for O(1) lookup. It is a plain global int array with no functions or runtime computation, generated offline as a utility for modular combinatorics.",
+"scope": "specialized",
+"specialization": "fixed modulus 998244353 and fixed length 1024",
+"also": [],
+"same_as": [
+2359,
+2360
+]
+},
+{
+"id": 2928,
+"core": "lagrange-interpolation",
+"names": [
+"lagrange-interpolation",
+"Lagrange interpolation",
+"Lagrange interpolation at consecutive integers",
+"iota Lagrange interpolation",
+"polynomial interpolation",
+"Lagrange interpolation for 0 to n-1"
+],
+"summary": "Evaluates a polynomial given by its values f(0), ..., f(n-1) at a point c, or at a batch of consecutive points c, ..., c+m-1, in O(M(n)) for modint types using factorial weights and convolution. The non-modint overload uses an O(n^2) Newton binomial-basis method restricted to degree below 10, and the batch version falls back to direct lookup when a sliding-window coefficient is zero.",
+"scope": "specialized",
+"specialization": "interpolation nodes fixed to consecutive integers 0..n-1; non-modint overload limited to degree below 10",
+"also": [],
+"same_as": [
+2928
+]
+},
+{
+"id": 3133,
+"core": "polynomial-division",
+"names": [
+"polynomial-division",
+"polynomial division",
+"poly divmod",
+"polynomial quotient and remainder",
+"polynomial remainder",
+"polynomial modulo"
+],
+"summary": "Computes the quotient q and remainder r with f = q*g + r over a modint field by reversing the polynomials, inverting the reversed divisor via fps_inv and doing one convolution, in O(M(n)). It asserts that the leading coefficient of g is nonzero and returns an empty quotient together with f itself when deg f is less than deg g.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3133
+]
+},
+{
+"id": 3194,
+"core": "set-power-series-composition",
+"names": [
+"set-power-series-composition",
+"set power series composition",
+"SPS composition",
+"set function composition",
+"subset convolution composition",
+"sps composition egf"
+],
+"summary": "Computes the set power series sum_i f_i s^i, where s^i denotes subset convolution, in both exponential-generating-function (f_i/i!) and ordinary forms using ranked zeta and M\u00f6bius transforms over 2^N subsets. The egf variant requires s[0] = 0 and builds the answer level by level from degree D down to 0 by convolving ranked-zeta arrays with factorial-truncated term arrays.",
+"scope": "specialized",
+"specialization": "set power series under subset convolution with size a power of two; egf variant requires s[0] = 0",
+"also": [],
+"same_as": [
+3194
+]
+},
+{
+"id": 3115,
+"core": "binomial-transform",
+"names": [
+"binomial-transform",
+"binomial transform",
+"Pascal matrix",
+"Pascal transform",
+"binomial transform via convolution",
+"forward and inverse binomial transform"
+],
+"summary": "Applies the Pascal/binomial transform g[p] = sum_q binom(p,q) f[q], its transpose, or its inverse to a vector using factorials and a single convolution in O(M(n)). The transpose variant multiplies by factorials, reverses, convolves with inverse factorials and rescales, while the inverse variant negates the odd-index entries of the kernel.",
+"scope": "specialized",
+"specialization": "modint vectors and the Pascal/binomial transform only",
+"also": [],
+"same_as": [
+3115
+]
+},
+{
+"id": 3166,
+"core": "power-projection-of-set-power-series",
+"names": [
+"power-projection-of-set-power-series",
+"power projection of set power series",
+"SPS power projection",
+"power projection of set functions",
+"power projection",
+"power_projection_of_sps"
+],
+"summary": "Given a set power series s and weights wt, computes the power projection values sum_i wt_i (s^k)_i for k = 0..N, or up to M-1 in ordinary form, by repeatedly applying transposed subset convolution while halving the subset dimension. It also provides transposed_subset_convolution as the reverse of subset_convolution on reversed inputs, and corrects for nonzero s[0] with a final convolution against the coefficients of (x+c)^k.",
+"scope": "specialized",
+"specialization": "set power series under subset convolution with size a power of two; egf variant assumes s[0] = 0",
+"also": [],
+"same_as": [
+3166
+]
+},
+{
+"id": 2370,
+"core": "floor-sum",
+"names": [
+"floor-sum",
+"floor sum",
+"floor_sum",
+"sum of floors of a linear function",
+"floor sum of an arithmetic progression",
+"AtCoder floor sum"
+],
+"summary": "Computes sum over x in [L,R) of floor((a*x+b)/mod) in O(log mod) time with an Euclidean-style iterative reduction and a 128-bit accumulator to avoid overflow. It shifts b by L*a first, corrects a negative b upward by ceiling division while subtracting the corresponding term, then swaps a and mod on each iteration.",
+"scope": "specialized",
+"specialization": "sum of floors of one linear function over a half-open integer range modulo a positive integer",
+"also": [],
+"same_as": [
+2370
+]
+},
+{
+"id": 3038,
+"core": "montgomery-multiplication",
+"names": [
+"montgomery-multiplication",
+"Montgomery multiplication",
+"Montgomery modular arithmetic",
+"Montgomery reduction",
+"Montgomery form",
+"Montgomery modint"
+],
+"summary": "Implements modular arithmetic in Montgomery form, storing r*x and supporting addition, subtraction, multiplication, equality, valuation and binary exponentiation with one Montgomery reduction per multiplication. It requires an odd modulus bounded by 2^(W-2) set through set_mod and supplies 32-bit and 64-bit aliases built on u32/u64 and u64/u128.",
+"scope": "specialized",
+"specialization": "odd moduli only, with mod at most 2^(W-2) for the underlying integer width W",
+"also": [],
+"same_as": [
+3038
+]
+},
+{
+"id": 3147,
+"core": "polynomial-root-finding",
+"names": [
+"polynomial-root-finding",
+"find roots of polynomial",
+"polynomial root finding",
+"roots of a polynomial over a finite field",
+"finite field polynomial roots",
+"root finding mod prime"
+],
+"summary": "Finds all roots of a polynomial over an odd prime field in expected polynomial time by computing x^p - x mod F to isolate the product of distinct linear factors, then recursively splitting with randomized Cantor-Zassenhaus-style exponentiation and polynomial gcd. It strips trailing zero coefficients first, returns the roots sorted in ascending order, and retries the random split when the splitting polynomial is empty.",
+"scope": "specialized",
+"specialization": "odd prime modulus finite fields; returns roots only, not a full factorization",
+"also": [],
+"same_as": [
+3147
+]
+}
+]

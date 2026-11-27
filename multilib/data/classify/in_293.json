@@ -1,0 +1,62 @@
+[
+{
+"id": 2599,
+"file": "multilib/number-theory/range-frequency-mod/maspypy__range_freq_mod.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2668,
+"file": "multilib/numerical/berlekamp-massey/NyaanNyaan__berlekamp-massey.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2670,
+"file": "multilib/numerical/berlekamp-massey/ei1333__berlekamp-massey.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 2647,
+"file": "multilib/number-theory/tonelli-shanks/maspypy__mod_sqrt.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3335,
+"file": "multilib/strings/edit-distance/other/indy256__string_distances.py",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 3070,
+"file": "multilib/numerical/ntt/NyaanNyaan__ntt-numba.py",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3039,
+"file": "multilib/numerical/montgomery-multiplication/other/bicsi__Montgomery.h",
+"repo": "bicsi/kactl"
+},
+{
+"id": 3428,
+"file": "multilib/strings/palindromic-tree/other/ngthanhtrung23__PalindromeTree_eertree.cpp",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 2735,
+"file": "multilib/numerical/convolution-arbitrary-mod/ei1333__arbitrary-mod-convolution.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 3784,
+"file": "multilib/various/ternary-search/other/indy256__TernarySearch.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 3413,
+"file": "multilib/strings/palindrome-dsu/other/dacin21__palindrome_dsu.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 2872,
+"file": "multilib/numerical/fwht/other/ShahjalalShohag__FWHT.cpp",
+"repo": "ShahjalalShohag/code-library"
+}
+]

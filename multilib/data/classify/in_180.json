@@ -1,0 +1,62 @@
+[
+{
+"id": 1127,
+"file": "multilib/geometry/half-plane-set/other/bqi343__HalfPlaneSet.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 2228,
+"file": "multilib/graph/two-sat/other/sharaelong__2sat.h",
+"repo": "sharaelong/kactl"
+},
+{
+"id": 1244,
+"file": "multilib/geometry/polygon-centroid/other/bqi343__PolygonCenArea.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 1135,
+"file": "multilib/geometry/hull-tangents/other/bqi343__HullTangents.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 1199,
+"file": "multilib/geometry/minkowski-sum/other/bqi343__MinkowskiSum.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 1183,
+"file": "multilib/geometry/max-collinear-points/other/bqi343__MaxCollinear.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 2221,
+"file": "multilib/graph/two-sat/other/bqi343__TwoSAT__12.1_.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 3757,
+"file": "multilib/various/seidel-lp/other/dacin21__lp_seidel_barrierless.hpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 1166,
+"file": "multilib/geometry/line-hull-intersection/functional__LineHullIntersection.h",
+"repo": "kth/kactl"
+},
+{
+"id": 1781,
+"file": "multilib/graph/hungarian-algorithm/other/bicsi__WeightedMatching.h",
+"repo": "bicsi/kactl"
+},
+{
+"id": 1305,
+"file": "multilib/geometry/spherical-geometry/other/hockyy__Sphere.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 3756,
+"file": "multilib/various/seidel-lp/other/dacin21__lp_seidel.hpp",
+"repo": "dacin21/dacin21_codebook"
+}
+]

@@ -1,0 +1,62 @@
+[
+{
+"id": 2779,
+"file": "multilib/numerical/fft/NyaanNyaan__fft_ver1.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2780,
+"file": "multilib/numerical/fft/NyaanNyaan__fft_ver2.cpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2793,
+"file": "multilib/numerical/fft/other/indy256__fft.h",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 2791,
+"file": "multilib/numerical/fft/other/indy256__FFT.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 2790,
+"file": "multilib/numerical/fft/other/dacin21__polynomials_2.0.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 3672,
+"file": "multilib/various/longest-common-subsequence/other/ShahjalalShohag__Bit_LCS.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3175,
+"file": "multilib/numerical/rader-fft/NyaanNyaan__rader-ntt.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2877,
+"file": "multilib/numerical/fwht/other/ngthanhtrung23__xorFFT.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 3190,
+"file": "multilib/numerical/schoenhage-strassen/NyaanNyaan__schoenhage-strassen-radix2.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3076,
+"file": "multilib/numerical/ntt/ei1333__number-theoretic-transform-friendly-mod-int.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 2911,
+"file": "multilib/numerical/karatsuba/other/kmyk__karatsuba.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 2906,
+"file": "multilib/numerical/karatsuba/NyaanNyaan__karatsuba.hpp",
+"repo": "NyaanNyaan/library"
+}
+]

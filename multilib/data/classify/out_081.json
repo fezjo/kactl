@@ -1,0 +1,250 @@
+[
+{
+"id": 323,
+"core": "disjoint-set-union",
+"names": [
+"disjoint-set-union",
+"union-find",
+"DSU",
+"disjoint set",
+"union-find data structure",
+"disjoint-set data structure"
+],
+"summary": "Maintains disjoint sets with createSets, root (find) and unite operations, using recursive path compression for O(log n) average complexity. This Java variant stores parents in a static int array, omits union by rank, and has unite return a boolean telling whether two distinct sets were actually merged.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+323,
+324,
+325,
+327,
+329
+]
+},
+{
+"id": 325,
+"core": "disjoint-set-union",
+"names": [
+"disjoint-set-union",
+"union-find",
+"DSU",
+"disjoint set",
+"union-find data structure",
+"disjoint-set data structure"
+],
+"summary": "Implements find and union over disjoint sets with recursive path compression plus union by rank, giving near-constant amortized operation time. This Java class keeps parent and rank arrays as instance fields and its unite returns void, silently doing nothing when the inputs are already in the same set.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+323,
+324,
+325,
+327,
+329
+]
+},
+{
+"id": 324,
+"core": "disjoint-set-union",
+"names": [
+"disjoint-set-union",
+"union-find",
+"DSU",
+"disjoint set",
+"union-find data structure",
+"disjoint-set data structure"
+],
+"summary": "Provides static disjoint-set operations createSets, root and unite with recursive path compression and O(log n) average complexity. It is a Kotlin object that mirrors the Java DisjointSets implementation almost line for line, again merging by assigning one root to the other instead of using rank.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+323,
+324,
+325,
+327,
+329
+]
+},
+{
+"id": 327,
+"core": "disjoint-set-union",
+"names": [
+"disjoint-set-union",
+"union-find",
+"DSU",
+"disjoint set",
+"union-find data structure",
+"disjoint-set data structure"
+],
+"summary": "Implements disjoint-set union using a parent vector and a rank vector with path compression and union by rank for efficient find and unite. The C++ version exposes free functions create_sets, root and unite that take the vectors by reference, and unite is a no-op when the two elements already belong to one component.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+323,
+324,
+325,
+327,
+329
+]
+},
+{
+"id": 404,
+"core": "fenwick-tree",
+"names": [
+"fenwick-tree",
+"Fenwick tree",
+"binary indexed tree",
+"BIT",
+"prefix sum tree",
+"Fenwick tree (BIT)"
+],
+"summary": "Fenwick tree over a static int array supporting point add and prefix sum in O(log n), plus a second family with set-max and prefix max for prefix maxima. All methods are static and take the backing array as an argument, and both families are hard-wired to addition or maximum on ints rather than a generic monoid.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+404
+]
+},
+{
+"id": 508,
+"core": "lazy-segment-tree",
+"names": [
+"lazy-segment-tree",
+"lazy segment tree",
+"segment tree with lazy propagation",
+"lazy propagation segment tree",
+"segment tree with range update",
+"lazy segtree"
+],
+"summary": "Lazy segment tree whose nodes store maximum, sum and a pending add value, supporting range add updates, range queries returning a combined Node, and findFirst to locate the first position where a predicate on the node fails. It is hard-wired to long values with the merge defined as max plus sum, uses a recursive 2*n-1 array layout with push and pull, and exposes only get, modify and findFirst publicly.",
+"scope": "specialized",
+"specialization": "range add updates and range maximum/sum queries only; long values, no generic monoid",
+"also": [],
+"same_as": [
+508
+]
+},
+{
+"id": 841,
+"core": "segment-tree",
+"names": [
+"segment-tree",
+"segment tree",
+"iterative segment tree",
+"bottom-up segment tree",
+"segtree",
+"range max segment tree"
+],
+"summary": "Non-recursive bottom-up segment tree over an int array supporting point increments and range maximum queries in O(log n). It is specialized to the maximum operation, uses the classic 2*n iterative layout, and exposes static methods that take the tree array directly instead of encapsulating it in an object.",
+"scope": "specialized",
+"specialization": "range maximum with point increments only; iterative fixed-size int array",
+"also": [],
+"same_as": [
+841
+]
+},
+{
+"id": 374,
+"core": "fenwick-tree-2d",
+"names": [
+"fenwick-tree-2d",
+"2D Fenwick tree",
+"2D binary indexed tree",
+"2D BIT",
+"two-dimensional Fenwick tree",
+"2D prefix sum tree"
+],
+"summary": "Two-dimensional Fenwick tree supporting O(log^2 n) point add, prefix sum and rectangular range sum queries, with a get point query and a set operation implemented as an add of the difference. All methods are static and act on a caller-supplied int matrix, and unlike the one-dimensional version this file provides additive sums only with no max variant.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+374
+]
+},
+{
+"id": 1592,
+"core": "dsu-on-tree",
+"names": [
+"dsu-on-tree",
+"DSU on tree",
+"sack",
+"sack algorithm",
+"small-to-large merging on trees",
+"subtree DSU"
+],
+"summary": "Implements DSU-on-tree (sack): given a rooted tree it runs a heavy-child-first DFS that invokes user-supplied expand, shrink and query callbacks so each subtree can be processed efficiently. The templated class derives from a graph, computes subtree sizes and Euler in/out intervals via convert_rooted_tree, and exposes build(root) rather than any find or unite operation despite its misleading name.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1592
+]
+},
+{
+"id": 329,
+"core": "disjoint-set-union",
+"names": [
+"disjoint-set-union",
+"union-find",
+"DSU",
+"disjoint set",
+"union-find data structure",
+"disjoint-set data structure"
+],
+"summary": "Disjoint-set structure parameterized over a Monoid that keeps an aggregated value per component, using union by size and path compression with find_root, unite_trees, tree_size and get/set_value operations. Its interface is templated on the monoid unit and multiplication, and unlike the other variants it lets callers read or overwrite the aggregate stored at a component root.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+323,
+324,
+325,
+327,
+329
+]
+},
+{
+"id": 1220,
+"core": "point-in-polygon",
+"names": [
+"point-in-polygon",
+"ray casting algorithm",
+"point in polygon",
+"crossing number algorithm",
+"even-odd rule",
+"PIP test"
+],
+"summary": "Determines whether a query point is inside, on the boundary of, or outside a polygon in O(n) time using the ray-casting even-odd crossing test with exact integer arithmetic. It returns 1 for interior, 0 for boundary and -1 for exterior, handles horizontal edges and collinear points through cross-product checks, and reads vertices from parallel int coordinate arrays.",
+"scope": "specialized",
+"specialization": "integer coordinates only; returns 1 interior / 0 boundary / -1 exterior",
+"also": [],
+"same_as": [
+1220
+]
+},
+{
+"id": 2857,
+"core": "fraction",
+"names": [
+"fraction",
+"rational number",
+"rational",
+"reduced fraction",
+"exact rational arithmetic",
+"Fraction"
+],
+"summary": "Represents an exact rational number as a reduced long numerator and denominator and supports plus, minus, mul, div, comparison and toString, reducing via Euclidean gcd on every construction. It normalizes the sign into the numerator and implements Comparable by cross-multiplying, but performs all arithmetic in long without any overflow protection.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2857
+]
+}
+]

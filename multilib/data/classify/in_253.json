@@ -1,0 +1,62 @@
+[
+{
+"id": 1920,
+"file": "multilib/graph/maximum-independent-set/NyaanNyaan__max-independent-set.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 1922,
+"file": "multilib/graph/maximum-independent-set/ei1333__maximum-independent-set.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 1926,
+"file": "multilib/graph/maximum-independent-set/other/kmyk__maximum-independent-set.inc.cpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 3636,
+"file": "multilib/various/independent-set-knapsack/maspypy__independent_set_knapsack.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1924,
+"file": "multilib/graph/maximum-independent-set/other/indy256__MisWeighted.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 3269,
+"file": "multilib/numerical/weighted-xor-basis/other/ShahjalalShohag__Basis_Vector_ft_Weighted_Linearly_Independent_Vectors.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1925,
+"file": "multilib/graph/maximum-independent-set/other/indy256__mis.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 3697,
+"file": "multilib/various/maximum-zero-submatrix/other/indy256__MaximumZeroSubmatrix.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 3650,
+"file": "multilib/various/inversion-count/other/indy256__Inversions.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 3586,
+"file": "multilib/various/connected-set-knapsack/maspypy__connected_set_knapsack.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3316,
+"file": "multilib/strings/bitset-string-matching/other/ShahjalalShohag__String_Matching_using_Bitsets.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2564,
+"file": "multilib/number-theory/prime-counting/NyaanNyaan__prime-counting-o2d3.hpp",
+"repo": "NyaanNyaan/library"
+}
+]

@@ -1,0 +1,232 @@
+[
+{
+"id": 75,
+"core": "loopy-nim",
+"names": [
+"Loopy Nim",
+"Smith's rule",
+"nim values of loopy games",
+"loopy game Grundy values",
+"nim-value computation with cycles",
+"loopy nim-values"
+],
+"summary": "Computes nim values (Grundy values) for states of a directed graph that may contain cycles, using Smith's rule, with loopy states marked -1 and an O(M sqrt M) time bound. Distinctive: uses a reverse-adjacency peeling queue per candidate nim value, tracks definitely-infinite values with a separate flag, and handles sums of loopy and non-loopy states per Smith's rules.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+75
+]
+},
+{
+"id": 1807,
+"core": "k-shortest-paths",
+"names": [
+"K-th shortest walk",
+"K shortest paths",
+"k-shortest-paths",
+"Eppstein's algorithm",
+"k-th shortest path",
+"K-th shortest walk with leftist heaps"
+],
+"summary": "Finds the K shortest walks from src to des in a digraph with non-negative edge weights in O((M+N) log N + K log K) time and O((M+N) log N + K) memory. Distinctive: runs Dijkstra on the reversed graph, builds per-vertex candidate leftist heaps melded along the shortest-path tree, and pops the K smallest costs from a global priority queue, printing -1 when fewer walks exist.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1807
+]
+},
+{
+"id": 107,
+"core": "nim-product",
+"names": [
+"Nimber",
+"nim product",
+"nim multiplication",
+"nimber field",
+"Grundy number arithmetic",
+"nimbers"
+],
+"summary": "Defines a templated Nimber<UINT> field type whose addition is XOR, multiplication is the nim product, and which also provides division, inverse, square, square root and exponentiation. Distinctive: parameterized by unsigned integer width with Nimber16/32/64 aliases, delegates the actual nim-product computation to an external NIM_PRODUCT helper, and includes optional FASTIO read/write hooks.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+107,
+110
+]
+},
+{
+"id": 1584,
+"core": "dominator-tree",
+"names": [
+"Dominator tree",
+"dominators",
+"Lengauer-Tarjan",
+"immediate dominator tree",
+"dom tree",
+"dominator tree of a directed graph"
+],
+"summary": "Builds the dominator tree of a directed graph rooted at a given node, where a dominates b iff every path from root to b passes through a, in O(M log N) time. Distinctive: assumes every node is reachable from the root, uses DFS preorder numbering with a DSU-based nearest-semi-dominator ancestor, and stores all arrays in fixed-size SZ templates.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1584
+]
+},
+{
+"id": 3514,
+"core": "suffix-tree",
+"names": [
+"Suffix tree",
+"Ukkonen's algorithm",
+"Ukkonen suffix tree",
+"online suffix tree construction",
+"compressed suffix trie",
+"Ukkonen"
+],
+"summary": "Constructs a suffix tree online with Ukkonen's algorithm in O(N log sigma), supporting queries for the longest prefix of a string that is a substring and also generation of the suffix array by DFS. Distinctive: uses map<char,int> transitions, appends a '$' terminal character during construction, and tracks the longest non-unique suffix via a (node, leftover length) pair.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3514
+]
+},
+{
+"id": 2095,
+"core": "kosaraju-algorithm",
+"names": [
+"Kosaraju",
+"Kosaraju's algorithm",
+"strongly connected components",
+"SCC decomposition",
+"two-pass DFS SCC",
+"SCC Kosaraju"
+],
+"summary": "Finds the strongly connected components of a directed graph in O(N+M) using Kosaraju's two-pass DFS, returning component representatives in topological order. Distinctive: maintains both adjacency and reverse adjacency, records vertices in a todo list that is reversed before the second pass, and uses recursive DFS.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2095
+]
+},
+{
+"id": 2116,
+"core": "three-edge-connected-components",
+"names": [
+"3-edge-connected components",
+"three edge-connected components",
+"3-edge-CC",
+"three-edge-connected-components",
+"3-edge connectivity decomposition",
+"triple-edge-connected components"
+],
+"summary": "Decomposes an undirected graph into three-edge-connected components in O(N+M) using a DFS that counts back-edges across the parent edge and merges vertices with DSU. Distinctive: skips self-loops, keeps a per-vertex path witness to absorb subtrees, and returns the components as a vector of vertex lists built from DSU roots.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2116
+]
+},
+{
+"id": 110,
+"core": "nim-product",
+"names": [
+"Nim product",
+"nimber multiplication",
+"nim multiplication",
+"nim-product",
+"nim product 64",
+"Grundy multiplication"
+],
+"summary": "Computes the nim product of two unsigned 64-bit integers using a recursive doubling formula backed by precomputed 256x256 small-value and 8x8x256 Fermat tables. Distinctive: hard-wired to operands in [0, 2^64), builds both tables at static initialization, and exposes a single mult(x, y) routine.",
+"scope": "specialized",
+"specialization": "unsigned 64-bit operands only (0 <= x,y < 2^64), using precomputed lookup tables",
+"also": [],
+"same_as": [
+107,
+110
+]
+},
+{
+"id": 1422,
+"core": "general-matching",
+"names": [
+"General matching",
+"b-matching",
+"capacitated matching",
+"general graph matching",
+"matching with capacity scaling",
+"degree-constrained subgraph"
+],
+"summary": "Attempts to assign integer flows to edges of a general (non-bipartite) graph so that each vertex demand f_i is met within capacities cap, a capacitated b-matching, using randomized greedy initialization and capacity-scaling augmenting-path search. Distinctive: correctness is explicitly noted as questionable, edges and leftover vertices are randomly shuffled, and scaling runs over powers of two down from 2^13.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1422
+]
+},
+{
+"id": 1615,
+"core": "two-edge-connected-components",
+"names": [
+"2-edge-connected components",
+"two edge-connected components",
+"2-edge-CC",
+"bridge-connected components",
+"two-edge-connected-components",
+"edge-biconnected components"
+],
+"summary": "Computes the two-edge-connected components of an undirected graph in O((M+N) log N) by maintaining a spanning forest with DSU and unioning path ancestors for every non-tree edge. Distinctive: offers ae() to add edges and gen() to finalize components, stores an internal path-compressed DSU, and separates tree edges (added to a DFS tree) from extra edges.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1615
+]
+},
+{
+"id": 2166,
+"core": "tree-decomposition",
+"names": [
+"Tree decomposition",
+"treewidth-2 decomposition",
+"tree decomposition width 2",
+"nice tree decomposition",
+"tree decomposition",
+"treewidth 2 decomposition"
+],
+"summary": "Produces a tree decomposition of width 2 for an undirected graph of treewidth at most 2 by repeatedly removing vertices of degree at most 2 and connecting their two neighbors, and prints -1 if the graph has larger treewidth. Distinctive: a standalone main() reads the graph, builds N bags of size at most 3, and outputs a Yosupo-style decomposition with parent edges.",
+"scope": "specialized",
+"specialization": "treewidth at most 2 (width-2 decomposition only)",
+"also": [],
+"same_as": [
+2166
+]
+},
+{
+"id": 1914,
+"core": "maximum-clique",
+"names": [
+"Maximum clique",
+"MaxClique",
+"maximum clique algorithm",
+"MaxCliqueDyn",
+"clique number",
+"Tomita maximum clique"
+],
+"summary": "Finds a maximum clique of an undirected graph given as a symmetric bitset adjacency matrix using branch-and-bound with greedy coloring (MaxCliqueDyn/Tomita style) and degree-based vertex ordering. Distinctive: fixed to at most 200 vertices via bitset<200>, disallows self-edges, optionally recomputes degrees/colors under a probability limit, and finds maximum independent sets by passing the complement graph.",
+"scope": "specialized",
+"specialization": "graphs with at most 200 vertices (bitset<200> adjacency), symmetric matrix without self-loops",
+"also": [],
+"same_as": [
+1914
+]
+}
+]

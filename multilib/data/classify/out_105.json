@@ -1,0 +1,244 @@
+[
+{
+"id": 438,
+"core": "initializable-array",
+"names": [
+"initializable array",
+"initializable-array",
+"lazy initialization array",
+"constant-time initialization array",
+"timestamped array",
+"initialized array"
+],
+"summary": "Supports init(a), indexed access and set(i,a) in O(1) time by recording modified indices in a chained list and using the chain length as an implicit timestamp instead of clearing the whole array. The templated InitializableArray keeps value, from and to arrays, and chain(i) checks whether index i was modified since the last init before returning the stored value or the current init value.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+438
+]
+},
+{
+"id": 640,
+"core": "persistent-array",
+"names": [
+"persistent array",
+"persistent-array",
+"fully persistent array",
+"versioned array",
+"copy-on-write array",
+"persistent vector"
+],
+"summary": "A persistent array implements get and set in O(sqrt(n)) by keeping a base array plus a short operation log that is folded into a freshly allocated base array once the log length exceeds sqrt(n), which also makes copying O(sqrt(n)). The file additionally provides a namespace slow alternative using a path-copying complete binary tree with O(log n) per operation, noted as theoretically faster but practically slower.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+640,
+639,
+635
+]
+},
+{
+"id": 912,
+"core": "sqrt-decomposition",
+"names": [
+"sqrt decomposition",
+"sqrt-decomposition",
+"sqrt array",
+"square root decomposition",
+"block array",
+"chunked array"
+],
+"summary": "A dynamic array decomposed into O(sqrt(n)) contiguous blocks supports insert, erase and indexed access in O(sqrt(n)) time by walking block sizes and splitting a block when it grows beyond twice sqrt(n). The templated sqrt_array stores blocks in a vector of vectors, removes empty blocks on erase, and is described as competitive with binary search trees when only deletions are needed.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+912
+]
+},
+{
+"id": 3694,
+"core": "matrix-chain-multiplication",
+"names": [
+"matrix chain multiplication",
+"matrix-chain-multiplication",
+"matrix chain ordering",
+"matrix chain multiplication problem",
+"MCM",
+"Yao's matrix chain algorithm"
+],
+"summary": "Computes the minimum number of scalar multiplications needed to multiply a chain of matrices in O(N^2) time using Frances Yao's bridge-based speedup over the cubic interval DP. It rotates the dimension vector by its minimum element, finds bridges with a monotone stack, and computes DP values only for bridge endpoints using a map of child bridges.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3694,
+3696
+]
+},
+{
+"id": 639,
+"core": "persistent-array",
+"names": [
+"persistent array",
+"persistent-array",
+"fully persistent array",
+"versioned array",
+"persistent vector",
+"copy-on-write array"
+],
+"summary": "A persistent array is built as a wide 2^LOG-ary tree where set copies only the nodes on the path to the updated index and returns a new root, giving O(LOG) get and set for each version. The templated struct exposes static get and set helpers taking a Node pointer, builds an initial version from a vector with build, and notes that LOG can be raised to save time or lowered to save memory.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+640,
+639,
+635
+]
+},
+{
+"id": 443,
+"core": "interval-set",
+"names": [
+"interval set",
+"interval-set",
+"disjoint interval set",
+"interval map",
+"range assignment interval set",
+"Chtholly tree"
+],
+"summary": "Maintains a set of disjoint intervals each carrying a value and supports assign(l,r,val) in O(log n) per affected interval by splitting intervals at the query boundaries and returning the ranges that were overwritten. The templated interval_set keys a std::map by the pair (right,left), and the driver sums the final interval lengths times values modulo 1e9+7.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+443
+]
+},
+{
+"id": 3696,
+"core": "matrix-chain-multiplication",
+"names": [
+"matrix chain multiplication",
+"matrix-chain-multiplication",
+"matrix chain ordering",
+"matrix chain multiplication problem",
+"MCM",
+"matrix chain DP"
+],
+"summary": "Solves the classical matrix chain multiplication problem with the standard O(n^3) interval DP, returning the minimum number of scalar multiplications for dimension array s. It provides both iterative and memoized recursive solvers that record split points in p for reconstruction, and main cross-checks the two solvers on random instances.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3694,
+3696
+]
+},
+{
+"id": 1095,
+"core": "decremental-convex-hull",
+"names": [
+"decremental convex hull",
+"decremental-convex-hull",
+"decremental upper hull",
+"semi-dynamic convex hull",
+"online dynamic convex hull",
+"Hershberger-Suri convex hull"
+],
+"summary": "Maintains the upper convex hull of a point set under point deletions in O(n log n) total time using the Hershberger and Suri semi-dynamic hull algorithm. The templated DecrementalUpperHull keeps a segment tree of nodes with linked point chains and a tangent pointer bridging each node's two children, and find_bridge plus fix_chain merge the children when a point is erased.",
+"scope": "specialized",
+"specialization": "upper hull only (no lower hull), with templated coordinate and cross-product types",
+"also": [],
+"same_as": [
+1095,
+1205,
+1206
+]
+},
+{
+"id": 1205,
+"core": "decremental-convex-hull",
+"names": [
+"decremental convex hull",
+"decremental-convex-hull",
+"decremental upper hull",
+"semi-dynamic convex hull",
+"online dynamic convex hull",
+"Hershberger-Suri convex hull"
+],
+"summary": "Implements the same O(n log n) decremental upper convex hull of Hershberger and Suri, with a Point struct, ccw helpers and an Upper_Hull class that removes points by index and can report the current hull. Despite the onion decomposition file name the shown code is only the upper hull component, and it relies on externally defined tree, lists and n variables plus integer point coordinates.",
+"scope": "specialized",
+"specialization": "upper hull only; long long integer point coordinates",
+"also": [],
+"same_as": [
+1095,
+1205,
+1206
+]
+},
+{
+"id": 1764,
+"core": "heavy-light-decomposition",
+"names": [
+"heavy-light decomposition",
+"heavy-light-decomposition",
+"HLD",
+"heavy light",
+"heavy-path decomposition",
+"HLD decomposition"
+],
+"summary": "Decomposes a rooted tree into disjoint heavy paths mapped to contiguous dfn positions so that a path query between u and v becomes O(log n) segment tree range queries. This fragment computes subtree sizes, depths, parents, top chains and dfn in dfs1 and dfs2, leaves querySeg as a stub returning zero, and assumes vertices are indexed from one.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1764
+]
+},
+{
+"id": 1206,
+"core": "decremental-convex-hull",
+"names": [
+"decremental convex hull",
+"decremental-convex-hull",
+"decremental upper hull",
+"semi-dynamic convex hull",
+"online dynamic convex hull",
+"Hershberger-Suri convex hull"
+],
+"summary": "Provides an online dynamic upper convex hull supporting point deletion in O(n log n) total time with the Hershberger and Suri algorithm, plus get_hull and get_hull_points to read the surviving hull. It keeps a segment tree of tangent-linked chains rather than rebuilding from scratch, assumes sorted integer points and relies on global Point, ccw, tree and lists definitions from the surrounding KACTL library.",
+"scope": "specialized",
+"specialization": "upper hull only; sorted long long integer point coordinates",
+"also": [],
+"same_as": [
+1095,
+1205,
+1206
+]
+},
+{
+"id": 635,
+"core": "persistent-array",
+"names": [
+"persistent array",
+"persistent-array",
+"fully persistent array",
+"versioned array",
+"persistent vector",
+"copy-on-write array"
+],
+"summary": "A persistent array uses a 2^LOG-ary path-copying tree with get(Node*,k) and a mutable_get that returns a writable pointer after copying the path and reattaching it to the root. The LOG template parameter controls branching, and build() inserts all elements of a vector to form the initial version.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+640,
+639,
+635
+]
+}
+]

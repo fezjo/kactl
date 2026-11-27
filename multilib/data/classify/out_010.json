@@ -1,0 +1,248 @@
+[
+{
+"id": 34,
+"core": "complete-graph-decomposition",
+"names": [
+"complete graph decomposition",
+"Hamiltonian decomposition",
+"Hamiltonian path decomposition",
+"Hamiltonian cycle decomposition",
+"1-factorization",
+"round-robin scheduling"
+],
+"summary": "Computes decompositions of an undirected complete graph into K Hamiltonian paths (even N), K Hamiltonian cycles (odd N), or N-1 perfect matchings (a 1-factorization). This implementation provides four closed-form constructors with O(N^2) output size and asserts the required parity and range of N and K.",
+"scope": "specialized",
+"specialization": "complete graphs only: even N for Hamiltonian paths and matchings, odd N for Hamiltonian cycles",
+"also": [],
+"same_as": [
+34
+]
+},
+{
+"id": 39,
+"core": "permutation-cycle-decomposition",
+"names": [
+"permutation cycle decomposition",
+"cycle decomposition",
+"disjoint cycles of a permutation",
+"cycle factorization",
+"permutation cycles",
+"decompose permutation into cycles"
+],
+"summary": "Decomposes a 0-indexed permutation into disjoint cycles, rebuilds a permutation from its cycles, and returns the cycle decomposition of the k-th power in linear time. This self-contained C++ utility also includes a main that computes the order of the permutation as the LCM of its cycle lengths.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+39
+]
+},
+{
+"id": 2005,
+"core": "path-cycle-decomposition",
+"names": [
+"path cycle decomposition",
+"decompose graph into paths and cycles",
+"paths and cycles decomposition",
+"degree at most 2 graph decomposition",
+"path/cycle decomposition",
+"component path decomposition"
+],
+"summary": "Decomposes an undirected graph whose maximum degree is at most 2 into vertex-disjoint paths and cycles, returning both as lists of vertex sequences in O(V+E). This generic template requires the library's undirected graph type and treats isolated vertices as single-vertex paths.",
+"scope": "specialized",
+"specialization": "undirected graphs with maximum degree at most 2",
+"also": [],
+"same_as": [
+2005
+]
+},
+{
+"id": 3375,
+"core": "lyndon-factorization",
+"names": [
+"Lyndon factorization",
+"Lyndon decomposition",
+"Duval's algorithm",
+"Chen-Fox-Lyndon factorization",
+"Lyndon words",
+"Lyndon word factorization"
+],
+"summary": "Factorizes a string into Lyndon words in linear time with Duval's algorithm and also returns the lexicographically smallest cyclic shift of a string in O(n). This Java class exposes both as static methods decompose and minCyclicShift operating on char arrays and substrings.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"minimal-cyclic-shift",
+"booths-algorithm"
+],
+"same_as": [
+3375
+]
+},
+{
+"id": 133,
+"core": "k-th-root-of-permutation",
+"names": [
+"k-th root of a permutation",
+"permutation k-th root",
+"permutation root",
+"k-th root",
+"root of a permutation",
+"minimum cycle permutation root"
+],
+"summary": "Constructs a k-th root of a permutation with the fewest disjoint cycles, reports failure when none exists, and provides power, restore and transposition helpers. This implementation can toggle the parity of the cycle count to meet a required number of swaps and verifies the result by recomputing the k-th power in main.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+133
+]
+},
+{
+"id": 1455,
+"core": "centroid-decomposition",
+"names": [
+"centroid decomposition",
+"centroid decomposition of a tree",
+"divide and conquer on trees",
+"tree centroid decomposition",
+"centroid tree",
+"tree separator decomposition"
+],
+"summary": "Builds a centroid decomposition of an undirected tree by recursively stripping subtree-size centroids, visiting each component in O(n log n) total. This C++ implementation prints every centroid as it is deleted and provides a commented hook for per-centroid processing.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1449,
+1454,
+1455,
+2200
+]
+},
+{
+"id": 2200,
+"core": "centroid-decomposition",
+"names": [
+"centroid decomposition",
+"centroid decomposition of a tree",
+"divide and conquer on trees",
+"tree centroid decomposition",
+"centroid tree",
+"tree separator decomposition"
+],
+"summary": "Counts the number of simple paths of each length in a tree by combining centroid decomposition with FFT-based squaring of distance-count histograms. This implementation contains a hand-written radix-2 complex FFT and is hard-wired to the input format of Codeforces Gym 101991 A.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"fast-fourier-transform",
+"polynomial-multiplication"
+],
+"same_as": [
+1449,
+1454,
+1455,
+2200
+]
+},
+{
+"id": 1449,
+"core": "centroid-decomposition",
+"names": [
+"centroid decomposition",
+"centroid decomposition of a tree",
+"divide and conquer on trees",
+"tree centroid decomposition",
+"centroid tree",
+"tree separator decomposition"
+],
+"summary": "Computes a centroid decomposition of a tree and records each centroid's parent in the induced centroid tree, then prints vertex labels given by depth in that tree. This implementation uses fixed global arrays and 1-indexed input and is tailored to Codeforces 321C.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1449,
+1454,
+1455,
+2200
+]
+},
+{
+"id": 1454,
+"core": "centroid-decomposition",
+"names": [
+"centroid decomposition",
+"centroid decomposition of a tree",
+"divide and conquer on trees",
+"tree centroid decomposition",
+"centroid tree",
+"tree separator decomposition"
+],
+"summary": "Finds subtree sizes and centroids recursively, deletes each centroid and recurses on the remaining components in O(n log n) to build a centroid decomposition. This Java version exposes centroidDecomposition(List<Integer>[] tree) and prints centroids, with a commented hook for processing them.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1449,
+1454,
+1455,
+2200
+]
+},
+{
+"id": 1450,
+"core": "persistent-centroid-decomposition",
+"names": [
+"persistent centroid decomposition",
+"persistent centroid tree",
+"centroid decomposition with persistent trees",
+"persistent tree centroid decomposition",
+"weighted persistent centroid decomposition",
+"binarized centroid decomposition"
+],
+"summary": "Supports point updates and weighted path-sum queries on a tree by maintaining persistent version trees over the ancestors of a binarized centroid decomposition. This implementation precomputes distances per centroid level and walks O(log n) centroid ancestors for each update or query.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1450
+]
+},
+{
+"id": 1390,
+"core": "kuhn-algorithm",
+"names": [
+"Kuhn's algorithm",
+"Kuhn algorithm",
+"augmenting path algorithm",
+"bipartite matching",
+"maximum bipartite matching",
+"DFS-based bipartite matching"
+],
+"summary": "Computes a maximum bipartite matching by DFS augmenting-path searches from unmatched left vertices, taking O(VE) in the worst case. This implementation allows edge insertion/removal, randomized edge shuffling, partial search from one vertex and direct match accessors.",
+"scope": "specialized",
+"specialization": "bipartite graphs only (left vertices 0..n-1, right vertices offset by n)",
+"also": [],
+"same_as": [
+1390
+]
+},
+{
+"id": 2103,
+"core": "kosaraju-algorithm",
+"names": [
+"Kosaraju's algorithm",
+"Kosaraju algorithm",
+"strongly connected components",
+"SCC decomposition",
+"strongly connected component decomposition",
+"two-pass DFS SCC"
+],
+"summary": "Decomposes a directed graph into strongly connected components in O(V+E) using a DFS finishing-order pass and a second DFS on the transpose graph. This implementation returns the number of components plus a vertex-to-component map, with an overload that constructs the transpose internally.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2103
+]
+}
+]

@@ -1,0 +1,30 @@
+# lca
+
+graph · 7 at the top level (kactl / tier 1) · 13 in `other/` (tier 2)
+
+Answers lowest-common-ancestor queries on a static rooted tree in O(1) after O(n) preprocessing using the Schieber-Vishkin inlabel/ascendant bit-labeling scheme. It can also answer static range-minimum queries by building a Cartesian tree and reducing RMQ to LCA. Use when many LCA (or RMQ) queries must be answered in constant time on a fixed tree or array.
+
+Also called: lowest-common-ancestor, schieber-vishkin, schieber-vishkin-lca, rmq, range-minimum-query, cartesian-tree-rmq, lowest common ancestor, least common ancestor
+
+| file | source | scope | notes | original |
+|---|---|---|---|---|
+| [LCA.h](LCA.h) | kth/kactl | general |  | [content/graph/LCA.h](../../../content/graph/LCA.h) |
+| [NyaanNyaan__euler-tour.hpp](NyaanNyaan__euler-tour.hpp) | NyaanNyaan/library | general |  | [tree/euler-tour.hpp](https://github.com/NyaanNyaan/library/blob/b3981adc80a800b2584980b01821324ea6c77183/tree/euler-tour.hpp) |
+| [beet-aizu__lca.cpp](beet-aizu__lca.cpp) | beet-aizu/library | specialized: at most 4096 vertices (hard-coded lg=12, block size 12) |  | [tree/lca.cpp](https://github.com/beet-aizu/library/blob/4f26a088ff995dd9fc2612dbbafef9b56bdb0c61/tree/lca.cpp) |
+| [beet-aizu__lowestcommonancestor.cpp](beet-aizu__lowestcommonancestor.cpp) | beet-aizu/library | general |  | [tree/lowestcommonancestor.cpp](https://github.com/beet-aizu/library/blob/4f26a088ff995dd9fc2612dbbafef9b56bdb0c61/tree/lowestcommonancestor.cpp) |
+| [ei1333__pmormq-lowest-common-ancestor.hpp](ei1333__pmormq-lowest-common-ancestor.hpp) | ei1333/library | general |  | [graph/tree/pmormq-lowest-common-ancestor.hpp](https://github.com/ei1333/library/blob/5b877b0d84925a027fafa142d3550f3b74efc0ea/graph/tree/pmormq-lowest-common-ancestor.hpp) |
+| [ei1333__rmq-lowest-common-ancestor.hpp](ei1333__rmq-lowest-common-ancestor.hpp) | ei1333/library | general |  | [graph/tree/rmq-lowest-common-ancestor.hpp](https://github.com/ei1333/library/blob/5b877b0d84925a027fafa142d3550f3b74efc0ea/graph/tree/rmq-lowest-common-ancestor.hpp) |
+| [maspypy__fast_lca.hpp](maspypy__fast_lca.hpp) | maspypy/library | general |  | [graph/fast_lca.hpp](https://github.com/maspypy/library/blob/107abac23c1bf6037ce592f882b79fbb564a1c2a/graph/fast_lca.hpp) |
+| [other/ShahjalalShohag__LCA_in_O_1_.cpp](other/ShahjalalShohag__LCA_in_O_1_.cpp) | ShahjalalShohag/code-library | multi | also: sparse-table | [Graph Theory/LCA in O(1).cpp](https://github.com/ShahjalalShohag/code-library/blob/0884be6ab81fce26b8bba76d6013b3fcaadd92fd/Graph%20Theory/LCA%20in%20O(1).cpp) |
+| [other/ShahjalalShohag__Virtual_Tree.cpp](other/ShahjalalShohag__Virtual_Tree.cpp) | ShahjalalShohag/code-library | multi | multi-purpose file, main folder: virtual-tree | [Graph Theory/Virtual Tree.cpp](https://github.com/ShahjalalShohag/code-library/blob/0884be6ab81fce26b8bba76d6013b3fcaadd92fd/Graph%20Theory/Virtual%20Tree.cpp) |
+| [other/bicsi__LCA.h](other/bicsi__LCA.h) | bicsi/kactl (rewrite of the kactl file) | general |  | [content/graph/LCA.h](https://github.com/bicsi/kactl/blob/eed10bfe157207e25ae22d6a2830044dda8d4073/content/graph/LCA.h) |
+| [other/bqi343__LCArmq__10.2_.h](other/bqi343__LCArmq__10.2_.h) | bqi343/cp-notebook | multi | also: virtual-tree | [Implementations/content/graphs (12)/Trees (10)/LCArmq (10.2).h](https://github.com/bqi343/cp-notebook/blob/292c614b7b83c355b188234966b3b336bc009f16/Implementations/content/graphs%20(12)/Trees%20(10)/LCArmq%20(10.2).h) |
+| [other/brunomaletta__lca.cpp](other/brunomaletta__lca.cpp) | brunomaletta/Biblioteca | multi | also: range-minimum-query | [Codigo/Grafos/LCA-HLD/lca.cpp](https://github.com/brunomaletta/Biblioteca/blob/967190dc9973782e9feb3328691ead3168b47f87/Codigo/Grafos/LCA-HLD/lca.cpp) |
+| [other/dacin21__lca_linear.cpp](other/dacin21__lca_linear.cpp) | dacin21/dacin21_codebook | multi | also: cartesian-tree, range-minimum-query | [rmq/lca_linear.cpp](https://github.com/dacin21/dacin21_codebook/blob/87ebbeddab3f09fbfe8e52366458ffbc1b342da4/rmq/lca_linear.cpp) |
+| [other/hockyy__LCA.h](other/hockyy__LCA.h) | hockyy/kactl (rewrite of the kactl file) | general |  | [content/graph/LCA.h](https://github.com/hockyy/kactl/blob/79cb98d6b986692300778dbb82d0e4239ccbfbc5/content/graph/LCA.h) |
+| [other/indy256__Lca.java](other/indy256__Lca.java) | indy256/codelibrary | general |  | [java/graphs/lca/Lca.java](https://github.com/indy256/codelibrary/blob/3f9b810e4043260aab8127465fc392c0a81c21b4/java/graphs/lca/Lca.java) |
+| [other/indy256__LcaSchieberVishkin.java](other/indy256__LcaSchieberVishkin.java) | indy256/codelibrary | general |  | [java/graphs/lca/LcaSchieberVishkin.java](https://github.com/indy256/codelibrary/blob/3f9b810e4043260aab8127465fc392c0a81c21b4/java/graphs/lca/LcaSchieberVishkin.java) |
+| [other/indy256__lca_rmq_schieber_vishkin.cpp](other/indy256__lca_rmq_schieber_vishkin.cpp) | indy256/codelibrary | multi | also: cartesian-tree, range-minimum-query | [cpp/graphs/lca/lca_rmq_schieber_vishkin.cpp](https://github.com/indy256/codelibrary/blob/3f9b810e4043260aab8127465fc392c0a81c21b4/cpp/graphs/lca/lca_rmq_schieber_vishkin.cpp) |
+| [other/kmyk__lowest_common_ancestor.hpp](other/kmyk__lowest_common_ancestor.hpp) | kmyk/competitive-programming-library | general |  | [graph/lowest_common_ancestor.hpp](https://github.com/kmyk/competitive-programming-library/blob/77efa23a69f06202bb43f4dc6b0550e4cdb48e0b/graph/lowest_common_ancestor.hpp) |
+| [other/ngthanhtrung23__LCA.h](other/ngthanhtrung23__LCA.h) | ngthanhtrung23/ACM_Notebook_new | general |  | [DataStructure/LCA.h](https://github.com/ngthanhtrung23/ACM_Notebook_new/blob/4bd4c2e20d4504a5465c400c90861aed369f2c1c/DataStructure/LCA.h) |
+| [other/spaghetti-source__least_common_ancestor_sparsetable.cc](other/spaghetti-source__least_common_ancestor_sparsetable.cc) | spaghetti-source/algorithm | general |  | [graph/least_common_ancestor_sparsetable.cc](https://github.com/spaghetti-source/algorithm/blob/4fdac8202e26def25c1baf9127aaaed6a2c9f7c7/graph/least_common_ancestor_sparsetable.cc) |

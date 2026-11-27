@@ -1,0 +1,62 @@
+[
+{
+"id": 975,
+"file": "multilib/data-structures/wavelet-tree/other/brunomaletta__waveletTree.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 2319,
+"file": "multilib/number-theory/divisor-count-sum/maspypy__sigma_0_sum.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1704,
+"file": "multilib/graph/gale-shapley/other/brunomaletta__stableMarriage.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 3303,
+"file": "multilib/strings/aho-corasick/other/brunomaletta__ahocorasick.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 2636,
+"file": "multilib/number-theory/sum-of-divisors/other/spaghetti-source__divisor_sigma.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 2398,
+"file": "multilib/number-theory/k-divisors-count/other/ShahjalalShohag__K_Divisors.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3414,
+"file": "multilib/strings/palindrome-range-count/other/ShahjalalShohag__Number_of_Palindromes_in_Range.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3535,
+"file": "multilib/strings/z-function/other/brunomaletta__z.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 2288,
+"file": "multilib/number-theory/coprime-basis/other/brunomaletta__coprimeBasis.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 3354,
+"file": "multilib/strings/kmp/other/brunomaletta__kmp.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 1758,
+"file": "multilib/graph/heavy-light-decomposition/other/brunomaletta__hldVertice.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 3314,
+"file": "multilib/strings/all-substring-lcs/maspypy__prefix_substring_LCS.hpp",
+"repo": "maspypy/library"
+}
+]

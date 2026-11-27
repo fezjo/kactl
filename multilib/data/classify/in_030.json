@@ -1,0 +1,62 @@
+[
+{
+"id": 85,
+"file": "multilib/combinatorial/maxmin-partition/maspypy__maxmin_partition.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 116,
+"file": "multilib/combinatorial/partition-numbers/ei1333__partition-table.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 120,
+"file": "multilib/combinatorial/partition-numbers/other/kmyk__partition_number.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 121,
+"file": "multilib/combinatorial/partition-numbers/other/potatoesandfrenchfries__PartitionNumbers.cpp",
+"repo": "potatoesandfrenchfries/kactl"
+},
+{
+"id": 2666,
+"file": "multilib/numerical/and-convolution/maspypy__and_convolution.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3288,
+"file": "multilib/numerical/xor-convolution/maspypy__xor_convolution.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3196,
+"file": "multilib/numerical/set-power-series-exp/maspypy__sps_exp.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3198,
+"file": "multilib/numerical/set-power-series-log/maspypy__sps_log.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 176,
+"file": "multilib/combinatorial/surjection-count/maspypy__count_surjection.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3197,
+"file": "multilib/numerical/set-power-series-inverse/maspypy__sps_inv.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3106,
+"file": "multilib/numerical/or-convolution/maspypy__online_or_convolution.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 152,
+"file": "multilib/combinatorial/sperner/maspypy__sperner.hpp",
+"repo": "maspypy/library"
+}
+]

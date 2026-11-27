@@ -1,0 +1,238 @@
+[
+{
+"id": 632,
+"core": "permutation-tree",
+"names": [
+"permutation-tree",
+"permutation tree",
+"Permutation Tree",
+"PermTree",
+"perm tree",
+"good intervals tree"
+],
+"summary": "Builds a permutation tree that represents all contiguous index ranges whose permutation values are also contiguous, using a lazy min-segment tree during construction in O(n log n) time. This implementation uses fixed arrays for up to 1e5 elements with 1-indexed values and explicit cut, increasing-join and decreasing-join node types.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+632,
+633
+]
+},
+{
+"id": 633,
+"core": "permutation-tree",
+"names": [
+"permutation-tree",
+"permutation tree",
+"Permutation Tree",
+"PermTree",
+"perm tree",
+"good intervals tree"
+],
+"summary": "Builds a permutation tree whose nodes group all contiguous subsequences with contiguous values, supporting construction in O(n log n) with join nodes and cut nodes. This version works for both 0- and 1-indexed permutations, records loc for element-to-node mapping, and uses a lazy segment tree tracking max minus min minus length.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+632,
+633
+]
+},
+{
+"id": 3498,
+"core": "suffix-automaton",
+"names": [
+"suffix-automaton",
+"suffix automaton",
+"Suffix Automaton",
+"SAM",
+"DAWG",
+"suffix automaton with first occurrences"
+],
+"summary": "Builds a suffix automaton recording first occurrence positions and uses it with a link-cut tree and a range-add segment tree to answer distinct-substring queries over substrings of a text. The file is a truncated solution fragment combining three data structures, with terminal, dp and suffix-link adjacency arrays defined but not fully used in the shown code.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"link-cut-tree",
+"lazy-segment-tree"
+],
+"same_as": [
+3498
+]
+},
+{
+"id": 1526,
+"core": "dijkstra",
+"names": [
+"dijkstra",
+"Dijkstra",
+"Dijkstra's algorithm",
+"shortest path",
+"Dijkstra on segment tree",
+"segment tree graph"
+],
+"summary": "Runs Dijkstra with a priority queue to compute shortest paths in a graph whose auxiliary nodes model a segment tree, so each query adds directed range edges from or to any interval in O(log n) edges. The implementation is a standalone program hard-wired to 9*N graph nodes that prints distances from a fixed source vertex.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1526
+]
+},
+{
+"id": 2199,
+"core": "segment-tree",
+"names": [
+"segment-tree",
+"segment tree",
+"Segment Tree",
+"segtree",
+"range tree",
+"segment tree with custom monoid"
+],
+"summary": "Uses a segment tree whose monoid merges two tree paths into their union, with point updates that swap two labels and a descent query that finds the largest prefix whose paths still form one path. Binary lifting supplies LCA and ancestor tests for the merge operation, with all arrays fixed at size 2e5.",
+"scope": "specialized",
+"specialization": "custom monoid of union of two tree paths using binary lifting LCA, with point swaps and a prefix search",
+"also": [],
+"same_as": [
+2199
+]
+},
+{
+"id": 664,
+"core": "persistent-segment-tree",
+"names": [
+"persistent-segment-tree",
+"persistent segment tree",
+"Persistent Segment Tree",
+"pseg",
+"persistent segtree",
+"versioned segment tree"
+],
+"summary": "Implements a fully persistent segment tree with range-add lazy updates and no propagation, returning a new root for every update so old versions stay queryable in O(log n) time and O(N+Q log N) memory. It is hard-wired to minimum queries with additive lazy values over a fixed-capacity static node pool.",
+"scope": "specialized",
+"specialization": "min combine with range-add lazy values and a fixed node pool, no propagation",
+"also": [],
+"same_as": [
+664
+]
+},
+{
+"id": 1602,
+"core": "euler-tour-tree",
+"names": [
+"euler-tour-tree",
+"Euler Tour Tree",
+"euler tour tree",
+"ETT",
+"dynamic connectivity tree",
+"treap-based Euler tour tree"
+],
+"summary": "Provides dynamic connectivity for an undirected graph using Euler tour trees built from randomized treaps, supporting link, cut and connectivity queries in O(log^2 N). The implementation tracks special nodes and edges and organizes non-spanning edges by level to maintain connectivity decrementally.",
+"scope": "specialized",
+"specialization": "undirected dynamic connectivity via link, cut and connectivity queries over treap-based Euler tours",
+"also": [],
+"same_as": [
+1602
+]
+},
+{
+"id": 3443,
+"core": "rolling-hash",
+"names": [
+"rolling-hash",
+"rolling hash",
+"polynomial rolling hash",
+"string hashing",
+"double hashing",
+"hash with updates"
+],
+"summary": "Maintains a double polynomial hash of a string in a segment tree, supporting point character updates, forward and reversed substring hashes, and palindrome checks by binary search in O(log n) per operation. It fixes two moduli 127657753 and 987654319 with bases 137 and 277 and uses 1-indexed positions.",
+"scope": "specialized",
+"specialization": "double polynomial hash with fixed moduli 127657753 and 987654319, bases 137 and 277, and point updates",
+"also": [],
+"same_as": [
+3443
+]
+},
+{
+"id": 1841,
+"core": "link-cut-tree",
+"names": [
+"link-cut-tree",
+"Link-Cut Tree",
+"link cut tree",
+"LCT",
+"dynamic tree",
+"splay-based dynamic tree"
+],
+"summary": "Implements a link-cut tree over a dynamic forest with make-root, access, link, cut, find-root, connected, LCA, depth and path or subtree aggregate queries using splay trees with lazy reversal and range addition. The node structure maintains path sums plus virtual-subtree and subtree sums over a fixed 1e5-node vector.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1841
+]
+},
+{
+"id": 2561,
+"core": "prime-basis",
+"names": [
+"prime-basis",
+"prime basis",
+"PrimeBasis",
+"coprime basis",
+"multiplicative basis",
+"factorization basis"
+],
+"summary": "Maintains a basis of pairwise coprime integers for a set S such that every element and all products, quotients, gcds and lcms of elements remain representable, with O(n^2 log A) construction and factorization by the basis. It is templated over the integer type and also solves ARC122 E by repeatedly removing an element not covered by the lcm of the others.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2561
+]
+},
+{
+"id": 2154,
+"core": "centroid-decomposition",
+"names": [
+"centroid-decomposition",
+"centroid decomposition",
+"Centroid Decomposition",
+"CD",
+"centroid tree",
+"divide and conquer on trees"
+],
+"summary": "Binarizes an arbitrary weighted tree, builds a centroid decomposition with per-level distance tables, and creates persistent versions of centroid-tree nodes to answer distance-sum queries from one node to a prefix of activated vertices. The single file combines tree binarization, centroid decomposition and path-copying persistent updates, with XOR-obfuscated queries and a truncated main.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"tree-binarization",
+"persistent-path-copying-updates"
+],
+"same_as": [
+2154
+]
+},
+{
+"id": 1356,
+"core": "bfs",
+"names": [
+"bfs",
+"BFS",
+"breadth-first search",
+"Breadth First Search",
+"queue BFS",
+"shortest path in unweighted graph"
+],
+"summary": "Runs breadth-first search from vertex 1 on an undirected unweighted graph to compute shortest distances and reconstruct a path to vertex n, printing IMPOSSIBLE when n is unreachable. It is a complete standalone program with fixed adjacency arrays of size 1e5 and 1-based input, not a reusable class.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1356
+]
+}
+]

@@ -1,0 +1,244 @@
+[
+{
+"id": 3186,
+"core": "runge-kutta-4",
+"names": [
+"RK4",
+"Runge-Kutta 4",
+"fourth-order Runge-Kutta",
+"classical Runge-Kutta method",
+"Runge-Kutta method",
+"RK 4"
+],
+"summary": "Numerically integrates a system of differential equations forward by taking a fixed number of steps of size time/iters with the classical fourth-order Runge-Kutta update, using four derivative evaluations per step. The templated solveSystem(F f, T x, ld time, int iters) works on any state type supporting addition and scalar multiplication, though three of the stage variables are declared with an undeclared type A instead of T.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3186
+]
+},
+{
+"id": 3296,
+"core": "aho-corasick",
+"names": [
+"Aho-Corasick",
+"Aho-Corasick automaton",
+"AC automaton",
+"Aho-Corasick algorithm",
+"multiple pattern matching automaton",
+"failure-link trie"
+],
+"summary": "Builds a trie of the inserted patterns with failure links and memoized automaton transitions so a text can be scanned for all patterns in amortized O(1) per character. This implementation hard-wires the alphabet to 26 lowercase English letters and stores next, go, and link arrays per vertex, with get_link and go computed recursively and cached.",
+"scope": "specialized",
+"specialization": "lowercase English letters only (alphabet size 26)",
+"also": [],
+"same_as": [
+3296
+]
+},
+{
+"id": 3360,
+"core": "knuth-morris-pratt",
+"names": [
+"KMP",
+"Knuth-Morris-Pratt",
+"prefix function",
+"prefix table",
+"PMT",
+"failure function"
+],
+"summary": "Computes a prefix table for a string and uses it to find all starting positions where a needle occurs in a haystack in O(n + m) time. This 0-based implementation exposes separate get_pmt and KMP(hay, needle) functions, defines pmt[i] as the longest proper prefix of s[0..i] that is also a suffix, and advances by m - pmt[m-1] after a mismatch.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3360,
+3346,
+3352
+]
+},
+{
+"id": 3573,
+"core": "bradley-terry-model",
+"names": [
+"Bradley-Terry model",
+"Bradley-Terry",
+"BT model",
+"pairwise comparison model",
+"Bradley-Terry ranking",
+"Bradley-Terry estimation"
+],
+"summary": "Estimates player strengths for the Bradley-Terry pairwise-comparison model by maximizing the log-likelihood with a minorization-maximization iteration costing O(n^2) per round. This implementation stores win counts in an n-by-n matrix with a regularization that seeds every pair with one pseudo-match, normalizes strengths to sum to one, and stops after at most 100 iterations once the total change falls below 1e-6.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3573
+]
+},
+{
+"id": 3719,
+"core": "nelder-mead",
+"names": [
+"Nelder-Mead",
+"Nelder-Mead method",
+"downhill simplex",
+"Nelder-Mead simplex",
+"simplex method",
+"amoeba method"
+],
+"summary": "Minimizes a function over a small-dimensional continuous domain using the Nelder-Mead downhill-simplex method, which requires only function evaluations and applies reflection, expansion, contraction, and shrink steps. This templated minimize(F f, vector<double> x0, double R) uses the adaptive parameters of Gao and Han, caps running at 10,000 iterations, and checks convergence with EPS = 1e-8 on both values and coordinates.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3719
+]
+},
+{
+"id": 3405,
+"core": "minimal-rotation",
+"names": [
+"minimal rotation",
+"minimum rotation",
+"min rotation",
+"lexicographically smallest rotation",
+"least rotation",
+"Booth's algorithm"
+],
+"summary": "Finds in O(N) the index of the lexicographically smallest rotation of a string by comparing candidates against the string concatenated with itself. This implementation takes the string by value, appends a copy to it, uses a two-pointer loop with a skip of max(0, k-1), and returns an index intended for use with rotate(v.begin(), v.begin()+minRotation(v), v.end()).",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3405,
+3399
+]
+},
+{
+"id": 3399,
+"core": "minimal-rotation",
+"names": [
+"minimal rotation",
+"minimum rotation",
+"min rotation",
+"lexicographically smallest rotation",
+"least rotation",
+"Booth's algorithm"
+],
+"summary": "Finds in O(N) the index of the lexicographically smallest rotation of a string by comparing candidates against the string concatenated with itself. This implementation takes the string by value, appends a copy to it, uses a two-pointer loop with a skip of max(0, k-1), and returns an index intended for use with rotate(v.begin(), v.begin()+minRotation(v), v.end()).",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3399,
+3405
+]
+},
+{
+"id": 3391,
+"core": "manacher",
+"names": [
+"Manacher",
+"Manacher's algorithm",
+"Manacher algorithm",
+"palindrome radii",
+"palindromic radius",
+"longest palindromic substring radii"
+],
+"summary": "Computes in O(n) the radius of the longest palindrome centered at every position for both even and odd lengths. This implementation returns an array of two vectors where p[0][i] is the even half-length around position i and p[1][i] is the odd half-length rounded down, with sizes n+1 and n respectively.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3391,
+3381,
+3387
+]
+},
+{
+"id": 3381,
+"core": "manacher",
+"names": [
+"Manacher",
+"Manacher's algorithm",
+"Manacher algorithm",
+"palindrome radii",
+"palindromic radius",
+"longest palindromic substring radii"
+],
+"summary": "Computes in O(n) the radius of the longest palindrome centered at every position for both even and odd lengths. This implementation returns an array of two vectors where p[0][i] is the even half-length around position i and p[1][i] is the odd half-length rounded down, with sizes n+1 and n respectively.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3381,
+3391,
+3387
+]
+},
+{
+"id": 3346,
+"core": "knuth-morris-pratt",
+"names": [
+"KMP",
+"Knuth-Morris-Pratt",
+"prefix function",
+"pi function",
+"failure function",
+"prefix table"
+],
+"summary": "Computes the prefix function pi, the length of the longest proper prefix ending at each position, and uses it to find all occurrences of a pattern in a text in linear time. This implementation runs the standard pi[i-1] fallback loop and, for match(s, pat), builds one combined string of pattern, a null separator, and text, reading occurrences off the resulting prefix array.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3346,
+3360,
+3352
+]
+},
+{
+"id": 3387,
+"core": "manacher",
+"names": [
+"Manacher",
+"Manacher's algorithm",
+"Manacher algorithm",
+"palindrome radii",
+"palindromic radius",
+"longest palindromic substring radii"
+],
+"summary": "Computes in O(n) the radii of the longest palindromes centered at each character (parity true) or between adjacent characters (parity false). This implementation exposes a single Manacher(string s, bool parity) returning one vector of length n or n-1, and uses the mirror index l + r - i - !z with expansion while the neighbors match.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3387,
+3391,
+3381
+]
+},
+{
+"id": 3352,
+"core": "knuth-morris-pratt",
+"names": [
+"KMP",
+"Knuth-Morris-Pratt",
+"prefix function",
+"pi function",
+"failure function",
+"prefix table"
+],
+"summary": "Computes the KMP prefix function pi and uses it in Match to report all positions where a pattern occurs in a text in O(n + m). This implementation stores pi as a vector of size n+1 with a -1 sentinel at index 0, and scans the text with a running state j that falls back through pi[j] on mismatch and resets after a full match.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3352,
+3360,
+3346
+]
+}
+]

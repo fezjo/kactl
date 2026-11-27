@@ -1,0 +1,62 @@
+[
+{
+"id": 277,
+"file": "multilib/data-structures/deque-with-min-max/maspypy__double_ended_queue.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 278,
+"file": "multilib/data-structures/deque-with-min-max/maspypy__double_ended_queue_const_add.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 290,
+"file": "multilib/data-structures/double-ended-priority-queue/other/kmyk__double-ended-priority-queue.inc.cpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 3421,
+"file": "multilib/strings/palindromic-tree/maspypy__double_ended_palindromic_tree.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3442,
+"file": "multilib/strings/string-hashing-dynamic/maspypy__deque_rolling_hash.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 697,
+"file": "multilib/data-structures/priority-queue-with-updates/other/indy256__BinaryHeapIndexed.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 2006,
+"file": "multilib/graph/path-matching/maspypy__path_matching.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 698,
+"file": "multilib/data-structures/priority-queue-with-updates/other/indy256__binary_heap_indexed.h",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 859,
+"file": "multilib/data-structures/slope-trick/maspypy__slope_trick_1.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3167,
+"file": "multilib/numerical/power-query/maspypy__power_query.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 317,
+"file": "multilib/data-structures/dsu/maspypy__unionfind.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 758,
+"file": "multilib/data-structures/segment-tree-2d/maspypy__segtree_2d_dense.hpp",
+"repo": "maspypy/library"
+}
+]

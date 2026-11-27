@@ -1,0 +1,252 @@
+[
+{
+"id": 2190,
+"core": "tree-isomorphism",
+"names": [
+"tree isomorphism",
+"tree hashing",
+"AHU algorithm",
+"canonical form of a tree",
+"centroid hash",
+"tree canonical labeling"
+],
+"summary": "Computes a canonical hash of an unrooted tree so two trees are isomorphic iff their hashes match, in O(|V| log |V|), by combining centroids with sorted child hashes. The file holds two alternative tree structs: an exact version that interns sorted child-hash vectors in a global map, and a faster randomized modular version with a forbidden-vertex mask supporting subtree, tree and forest hashes.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2190
+]
+},
+{
+"id": 3448,
+"core": "rolling-hash",
+"names": [
+"rolling hash",
+"rolling-hash",
+"polynomial hash",
+"Rabin-Karp hash",
+"string hash",
+"power hash"
+],
+"summary": "Supports O(1) substring hash retrieval over a sequence plus push_front/push_back, lcp, combine and merge using a random base modulo 2^61-1. Distinctively it keeps symmetric front and back prefix arrays so the object behaves like a hashable deque, with statically cached base powers shared across instances.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3448,
+3457,
+3445,
+3455,
+3450
+]
+},
+{
+"id": 3457,
+"core": "rolling-hash",
+"names": [
+"rolling hash",
+"rolling-hash",
+"polynomial hash",
+"Rabin-Karp hash",
+"multiplicative hash",
+"power hash"
+],
+"summary": "Precomputes four independent polynomial hashes of a string modulo 2^31-1 with random bases and returns the hash vector of any substring in O(1). Distinctively it uses four hash dimensions at once to reduce collisions, with the bases generated once and shared statically across instances.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3448,
+3457,
+3445,
+3455,
+3450
+]
+},
+{
+"id": 3742,
+"core": "random-number-generator",
+"names": [
+"random number generator",
+"RNG",
+"mt19937",
+"Mersenne Twister",
+"uniform_int_distribution wrapper",
+"random int"
+],
+"summary": "A small utility wrapping std::mt19937 seeded from steady_clock to return uniform integers in [a, b) or [0, b) through operator(). It is not an algorithm itself but a convenience helper with a single engine per object and no configurable distribution.",
+"scope": "specialized",
+"specialization": "uniform integer generation in a half-open range",
+"also": [],
+"same_as": [
+3742
+]
+},
+{
+"id": 3338,
+"core": "rolling-hash-2d",
+"names": [
+"2D rolling hash",
+"rolling-hash-2d",
+"two-dimensional rolling hash",
+"matrix rolling hash",
+"submatrix hash",
+"grid hash"
+],
+"summary": "Builds a two-dimensional prefix hash table for a grid of strings so the hash of any subrectangle (u, l, d, r) is retrieved in O(1) using two random bases. Distinctively it templates on the element type and number of bases through an internal multi-base Hash type and also exposes a static get_hash for whole grids.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3338,
+3340
+]
+},
+{
+"id": 3445,
+"core": "rolling-hash",
+"names": [
+"rolling hash",
+"rolling-hash",
+"polynomial hash",
+"Rabin-Karp hash",
+"string hash",
+"power hash"
+],
+"summary": "Computes polynomial hashes of a sequence with a random base, giving O(1) substring hashes plus find, lcp, strcmp and a static unite for concatenating hashes. Distinctively it templates on the sequence type and the number of bases (BASE_NUM) and uses an internal multi-base Hash type with random bases.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3448,
+3457,
+3445,
+3455,
+3450
+]
+},
+{
+"id": 3455,
+"core": "rolling-hash",
+"names": [
+"rolling hash",
+"rolling-hash",
+"polynomial hash",
+"string hash",
+"power hash",
+"range hash"
+],
+"summary": "Precomputes polynomial hashes of an integer array under several fixed primes so a range hash [l, r] is returned in O(1). Distinctively it is hard-wired to integer sequences with three bases (goodPrimes), relies on globally precomputed power tables up to LIM, and warns callers to map characters to nonzero values.",
+"scope": "specialized",
+"specialization": "integer sequences only, with three fixed bases and a fixed modulus",
+"also": [],
+"same_as": [
+3448,
+3457,
+3445,
+3455,
+3450
+]
+},
+{
+"id": 3340,
+"core": "rolling-hash-2d",
+"names": [
+"2D rolling hash",
+"rolling-hash-2d",
+"two-dimensional rolling hash",
+"matrix rolling hash",
+"submatrix hash",
+"grid hash"
+],
+"summary": "Builds a two-dimensional prefix hash of a grid with two independently generated random bases so the hash of a rectangle (xl, xr, yl, yr) is answered in O(1). Distinctively it uses modint61 arithmetic, draws bases from an RNG, and exposes separate build() and query() methods with power vectors expanded lazily.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3338,
+3340
+]
+},
+{
+"id": 3151,
+"core": "laguerre-method",
+"names": [
+"Laguerre's method",
+"Laguerre method",
+"polynomial root finding",
+"find all roots of polynomial",
+"numerical root finding",
+"Horner deflation"
+],
+"summary": "Finds all complex roots of a polynomial by repeatedly applying Laguerre's iteration from random starting points and deflating the polynomial with Horner's method. Distinctively it works with complex<double>, caps each iteration at 10000 steps, compares magnitudes with an EPS threshold and reseeds a random complex guess for every root.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3151
+]
+},
+{
+"id": 3450,
+"core": "rolling-hash",
+"names": [
+"rolling hash",
+"rolling-hash",
+"polynomial hash",
+"power hash",
+"Rabin-Karp hash",
+"field rolling hash"
+],
+"summary": "Computes a polynomial hash of a sequence over an arbitrary field with a random base, supporting O(1) range queries, concatenation via combine and binary-search lcp. Distinctively it is templated on any field type providing addition, subtraction and multiplication, and stores only the base and its powers while prefix hashes are built and passed in externally.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3448,
+3457,
+3445,
+3455,
+3450
+]
+},
+{
+"id": 3675,
+"core": "hirschberg-algorithm",
+"names": [
+"Hirschberg's algorithm",
+"Hirschberg algorithm",
+"longest common subsequence",
+"LCS",
+"linear-space LCS",
+"divide and conquer LCS"
+],
+"summary": "Recovers one longest common subsequence of two sequences in O(n*m) time and O(n+m) memory using Hirschberg's divide-and-conquer split with forward and backward DP rows. Distinctively it relies on global fixed-size arrays holding int elements and a recursive solve() that reuses a two-row DP buffer for each subproblem.",
+"scope": "specialized",
+"specialization": "integer sequences stored in fixed-size global arrays",
+"also": [],
+"same_as": [
+3675
+]
+},
+{
+"id": 3476,
+"core": "suffix-array",
+"names": [
+"suffix array",
+"SA",
+"SA-IS",
+"suffix array with LCP",
+"Kasai algorithm",
+"LCP array"
+],
+"summary": "Constructs a suffix array in O(n) using SA-IS, derives the LCP array with Kasai's method and supports O(1) LCP queries plus O(|t| log n) substring occurrence counting. Distinctively it uses a compact bitmask-based RMQ over LCP values and provides a next(L, R, i, c) helper that narrows the suffix interval by a character.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3476
+]
+}
+]

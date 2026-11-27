@@ -1,0 +1,62 @@
+[
+{
+"id": 59,
+"file": "multilib/combinatorial/greedy-coin-counterexample/maspypy__greedy_coin_counter_example.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3581,
+"file": "multilib/various/coin-change/other/ngthanhtrung23__coin_exchange.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 415,
+"file": "multilib/data-structures/greedy-subtract-segtree/maspypy__greedy_subtract_segtree.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3582,
+"file": "multilib/various/coin-change/other/spaghetti-source__minimum_coin_change.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 1469,
+"file": "multilib/graph/chromatic-number/other/indy256__GraphColoringGreedy.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 3570,
+"file": "multilib/various/bounded-knapsack/other/indy256__knapsack.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 3661,
+"file": "multilib/various/knapsack/other/kmyk__knapsack-problem-branch-and-bound.inc.cpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 3638,
+"file": "multilib/various/interval-cover/other/bqi343__Interval_Cover__4.1_.cpp",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 725,
+"file": "multilib/data-structures/range-count-distinct/ei1333__static-range-count-distinct.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 3727,
+"file": "multilib/various/parallel-binary-search/maspypy__parallel_binary_search.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2234,
+"file": "multilib/graph/vertex-biconnected-components/other/ngthanhtrung23__BiconnectedComponent.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 3705,
+"file": "multilib/various/misc-dp/other/potatoesandfrenchfries__DPClassics.h",
+"repo": "potatoesandfrenchfries/kactl"
+}
+]

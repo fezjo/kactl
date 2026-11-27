@@ -1,0 +1,62 @@
+[
+{
+"id": 236,
+"file": "multilib/data-structures/compressed-sparse-row/maspypy__csr.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 873,
+"file": "multilib/data-structures/sparse-table/maspypy__sparse_table.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 282,
+"file": "multilib/data-structures/disjoint-sparse-table/maspypy__disjoint_sparse_table.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 285,
+"file": "multilib/data-structures/disjoint-sparse-table/maspypy__xor_disjoint_sparse_table.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 866,
+"file": "multilib/data-structures/sparse-table-2d/maspypy__sparse_table_on_segtree.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3221,
+"file": "multilib/numerical/sparse-fps-exp/maspypy__sparse_exp_of_div.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1439,
+"file": "multilib/graph/cactus-cycles/maspypy__cactus.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 875,
+"file": "multilib/data-structures/sparse-table/other/ShahjalalShohag__Sparse_Table.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 586,
+"file": "multilib/data-structures/monotonic-queue/maspypy__range_min_change.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 869,
+"file": "multilib/data-structures/sparse-table/NyaanNyaan__sparse-table.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 585,
+"file": "multilib/data-structures/monotonic-queue/maspypy__range_max_change.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 363,
+"file": "multilib/data-structures/fenwick-tree-2d/ei1333__abstract-2d-binary-indexed-tree-compressed.hpp",
+"repo": "ei1333/library"
+}
+]

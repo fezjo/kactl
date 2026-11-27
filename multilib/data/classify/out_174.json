@@ -1,0 +1,262 @@
+[
+{
+"id": 1043,
+"core": "closest-pair-of-points",
+"names": [
+"closest-pair-of-points",
+"closest pair",
+"closest pair of points",
+"closest-pair",
+"nearest pair",
+"minimum distance pair"
+],
+"summary": "Computes the closest pair of points in O(n log n) by sweeping points in increasing y and querying an x-ordered set of nearby active points. This kactl version hard-wires Point<ll> with dist2() and returns the two closest points as a pair<P,P>.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1043,
+1044,
+1047,
+1046,
+1045,
+1052
+]
+},
+{
+"id": 1044,
+"core": "closest-pair-of-points",
+"names": [
+"closest-pair-of-points",
+"closest pair",
+"closest pair of points",
+"closest-pair",
+"nearest pair",
+"minimum distance pair"
+],
+"summary": "Computes the closest pair of points in O(n log n) by sweeping in y and querying an x-ordered set of active points. This variant uses the free function len2() for squared distance and a Point type P defined outside the function.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1043,
+1044,
+1047,
+1046,
+1045,
+1052
+]
+},
+{
+"id": 1047,
+"core": "closest-pair-of-points",
+"names": [
+"closest-pair-of-points",
+"closest pair",
+"closest pair of points",
+"closest-pair",
+"nearest pair",
+"minimum distance pair"
+],
+"summary": "Computes the closest pair of points in O(N log N) by sweeping on the imaginary coordinate and querying an x-ordered std::set. It returns a tuple of the minimum squared distance and the two points, and requires a suitable operator< for Point.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1043,
+1044,
+1047,
+1046,
+1045,
+1052
+]
+},
+{
+"id": 1046,
+"core": "closest-pair-of-points",
+"names": [
+"closest-pair-of-points",
+"closest pair",
+"closest pair of points",
+"closest-pair",
+"nearest pair",
+"minimum distance pair"
+],
+"summary": "Computes the closest pair of points in O(n log n) by sorting by x and scanning a sliding window of candidates within the current best squared distance. This self-contained version uses pair<int,int> coordinates, returns the original indices of the two closest points, and includes a main driver that prints indices and distance.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1043,
+1044,
+1047,
+1046,
+1045,
+1052
+]
+},
+{
+"id": 1045,
+"core": "closest-pair-of-points",
+"names": [
+"closest-pair-of-points",
+"closest pair",
+"closest pair of points",
+"closest-pair",
+"nearest pair",
+"minimum distance pair"
+],
+"summary": "Computes the closest pair of points with two routines: a randomized grid-hash sweepline with expected linear behaviour and a divide-and-conquer closest_pair_dc running in O(n log n). It returns indices into an internally shuffled or rearranged point array and depends on custom hashmap and hashing helpers.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1043,
+1044,
+1047,
+1046,
+1045,
+1052
+]
+},
+{
+"id": 1052,
+"core": "closest-pair-of-points",
+"names": [
+"closest-pair-of-points",
+"closest pair",
+"closest pair of points",
+"closest-pair",
+"nearest pair",
+"minimum distance pair"
+],
+"summary": "Computes the closest pair of points in O(n log n) with a divide-and-conquer that merges by y and checks points near the split line. It is templated on coordinate type T and returns a double distance along with the two points.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1043,
+1044,
+1047,
+1046,
+1045,
+1052
+]
+},
+{
+"id": 1137,
+"core": "kd-tree",
+"names": [
+"kd-tree",
+"KD-tree",
+"k-d tree",
+"k-dimensional tree",
+"kdtree",
+"kd tree"
+],
+"summary": "Builds a 2D KD-tree and answers nearest-neighbour queries by recursively visiting the child with the smaller bounding-box distance first. This version uses Point<ll> with explicit 2D bounding boxes and returns a pair of squared distance and the nearest point.",
+"scope": "specialized",
+"specialization": "2-dimensional points only (Point<T>)",
+"also": [],
+"same_as": [
+1137,
+1147
+]
+},
+{
+"id": 1147,
+"core": "kd-tree",
+"names": [
+"kd-tree",
+"KD-tree",
+"k-d tree",
+"k-dimensional tree",
+"kdtree",
+"kd tree"
+],
+"summary": "Builds a KD-tree over points of arbitrary dimension DIM (set to 2) stored as std::array and answers nearest-neighbour queries with bounding-box pruning. It splits each node along the dimension of largest spread and returns a pair of squared distance and nearest point from nearest().",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1137,
+1147
+]
+},
+{
+"id": 1084,
+"core": "delaunay-triangulation",
+"names": [
+"delaunay-triangulation",
+"Delaunay triangulation",
+"Delaunay",
+"delaunay",
+"Delaunay triangulations",
+"DT"
+],
+"summary": "Computes the Delaunay triangulation in O(N^2) by lifting each 2D point to (x, y, x^2+y^2) and extracting the lower faces of a 3D convex hull. This thin wrapper delegates to D3::Hull3D, filters faces by orientation, and returns counter-clockwise index triples.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1084
+]
+},
+{
+"id": 1201,
+"core": "minkowski-sum",
+"names": [
+"minkowski-sum",
+"Minkowski sum",
+"Minkowski addition",
+"convex polygon Minkowski sum",
+"minkowski-sum-of-convex-polygons",
+"polygon Minkowski sum"
+],
+"summary": "Computes the Minkowski sum of two convex polygons in O(n + m) by rotating each to its lowest vertex and walking both edge sequences. It assumes counter-clockwise input without collinear points, returns a polygon in the same form, and notes that the polygons intersect exactly when 0 lies in A + (-B).",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1201
+]
+},
+{
+"id": 2284,
+"core": "continued-fractions",
+"names": [
+"continued-fractions",
+"continued fraction",
+"continued fractions",
+"closest rational approximation",
+"best rational approximation",
+"CF"
+],
+"summary": "Finds the closest rational approximation p/q to a real x >= 0 with p, q <= N in O(log N) via continued fractions, guaranteeing |p/q - x| <= 1/(qN). This implementation accepts double or long double input, compares semi-convergents, and returns the numerator and denominator as a pair.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2284
+]
+},
+{
+"id": 1167,
+"core": "line-hull",
+"names": [
+"line-hull",
+"lineHull",
+"line hull",
+"line hull intersection",
+"line-convex-polygon intersection",
+"polygon-line intersection"
+],
+"summary": "Provides lineHull in O(log N) to locate the intersection of a line with a convex polygon, returning closest vertices and orientation when the polygon lies on one side or the range of vertices on or below the line otherwise. It also implements extrVertex for the extreme projection vertex and uses a counter-clockwise convex polygon with cmp and cmpL macros.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1167
+]
+}
+]

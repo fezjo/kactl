@@ -1,0 +1,62 @@
+[
+{
+"id": 1134,
+"file": "multilib/geometry/hull-tangents/other/SathvikKuthuru__HullTangents.h",
+"repo": "SathvikKuthuru/CatalanHackpack"
+},
+{
+"id": 1218,
+"file": "multilib/geometry/point-in-polygon/other/bicsi__InsidePoly.h",
+"repo": "bicsi/kactl"
+},
+{
+"id": 1202,
+"file": "multilib/geometry/onion-decomposition/ei1333__convex-layers.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 1258,
+"file": "multilib/geometry/polygon-stabbing/other/hockyy__PolygonStab.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 1197,
+"file": "multilib/geometry/minkowski-sum/other/ahsoltan__Minkowski.h",
+"repo": "ahsoltan/kactl2"
+},
+{
+"id": 2347,
+"file": "multilib/number-theory/extended-euclid/other/SathvikKuthuru__euclid.h",
+"repo": "SathvikKuthuru/CatalanHackpack"
+},
+{
+"id": 1266,
+"file": "multilib/geometry/polygon-visibility/other/hockyy__AllPairPolygonStab.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 2903,
+"file": "multilib/numerical/josephus/other/SathvikKuthuru__Josephus.h",
+"repo": "SathvikKuthuru/CatalanHackpack"
+},
+{
+"id": 1315,
+"file": "multilib/geometry/voronoi-diagram/other/ngthanhtrung23__voronoi.cpp",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 3496,
+"file": "multilib/strings/suffix-automaton/other/SathvikKuthuru__SuffixAutomaton.h",
+"repo": "SathvikKuthuru/CatalanHackpack"
+},
+{
+"id": 2902,
+"file": "multilib/numerical/jacobian-matrix/other/SathvikKuthuru__JacobianMatrix.h",
+"repo": "SathvikKuthuru/CatalanHackpack"
+},
+{
+"id": 1312,
+"file": "multilib/geometry/voronoi-diagram/maspypy__convex_polygon_edge_voronoi.hpp",
+"repo": "maspypy/library"
+}
+]

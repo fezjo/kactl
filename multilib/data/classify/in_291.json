@@ -1,0 +1,62 @@
+[
+{
+"id": 2554,
+"file": "multilib/number-theory/power-tower/NyaanNyaan__tetration.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2557,
+"file": "multilib/number-theory/power-tower/maspypy__tetration.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3122,
+"file": "multilib/numerical/polynomial-composition/NyaanNyaan__fps-composition-old.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3718,
+"file": "multilib/various/multi-armed-bandit/NyaanNyaan__multi-armed-bandit.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3072,
+"file": "multilib/numerical/ntt/NyaanNyaan__ntt.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2946,
+"file": "multilib/numerical/linear-recurrence/NyaanNyaan__kitamasa.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2583,
+"file": "multilib/number-theory/prime-sum-mod-6/maspypy__prime_sum_mod6.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3032,
+"file": "multilib/numerical/misc-polynomial/NyaanNyaan__fps-utility.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3239,
+"file": "multilib/numerical/sum-of-power-of-roots/maspypy__sum_of_power_of_roots.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3123,
+"file": "multilib/numerical/polynomial-composition/NyaanNyaan__fps-composition.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3120,
+"file": "multilib/numerical/polynomial-coefficient-recurrence/other/ShahjalalShohag__Linear_Recurrence_With_Polynomial_Coefficients.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2918,
+"file": "multilib/numerical/lagrange-interpolation/NyaanNyaan__lagrange-interpolation-point.hpp",
+"repo": "NyaanNyaan/library"
+}
+]

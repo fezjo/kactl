@@ -1,0 +1,244 @@
+[
+{
+"id": 2413,
+"core": "linear-diophantine-equation",
+"names": [
+"linear Diophantine equation",
+"Diophantine equation",
+"ax+by=c solver",
+"bounded linear Diophantine",
+"Bezout equation",
+"extended Euclidean solver"
+],
+"summary": "Solves ax + by = c with lower and upper bounds on both x and y, returning the number of solutions, the extreme x values with their paired y values, and gcd(a, b) in logarithmic time. It is templated over any signed integer type, applies the extended Euclidean solution with sign corrections, and intersects the x-intervals implied by the x-bounds and the y-bounds.",
+"scope": "specialized",
+"specialization": "two-variable equation ax+by=c with bounds on both variables",
+"also": [],
+"same_as": [
+2413
+]
+},
+{
+"id": 2977,
+"core": "gaussian-elimination",
+"names": [
+"Gaussian elimination",
+"Gauss-Jordan elimination",
+"row echelon form",
+"row reduction",
+"solve linear system",
+"linear system solver"
+],
+"summary": "Solves Mx = b from the augmented block matrix [M|b] by row reduction, returning one solution with all free variables set to zero in O(M^2 N) time. It delegates elimination to the external RowEchelon routine, works in long double arithmetic, and returns an empty vector if the system is inconsistent.",
+"scope": "specialized",
+"specialization": "long double arithmetic; returns one solution with free variables set to zero",
+"also": [],
+"same_as": [
+2977
+]
+},
+{
+"id": 2972,
+"core": "gauss-jordan-elimination",
+"names": [
+"Gauss-Jordan elimination",
+"Gaussian elimination",
+"reduced row echelon form",
+"RREF",
+"solution space basis",
+"nullspace basis"
+],
+"summary": "Solves a linear system over an arbitrary field by Gauss-Jordan elimination, returning one particular solution followed by basis vectors of the full solution space. It normalizes each pivot row and eliminates that column from every other row, so pivot positions can be read directly and the nullspace basis is built from the non-pivot columns.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2972
+]
+},
+{
+"id": 3266,
+"core": "forward-substitution",
+"names": [
+"forward substitution",
+"triangular solve",
+"lower triangular solve",
+"forward solve",
+"L solve",
+"substitution method"
+],
+"summary": "Solves a lower triangular linear system by forward substitution, normalizing each diagonal entry and eliminating it from later rows in quadratic time. It assumes the matrix is both lower triangular and regular, asserting a nonzero diagonal and zero entries above the diagonal before computing.",
+"scope": "specialized",
+"specialization": "lower triangular, regular (nonzero diagonal) matrix",
+"also": [],
+"same_as": [
+3266
+]
+},
+{
+"id": 2442,
+"core": "min-of-mod-of-linear",
+"names": [
+"min of mod of linear",
+"minimum of modular linear function",
+"modular linear minimum",
+"min of (a*x+b) mod m",
+"linear function minimum modulo",
+"Stern-Brocot search"
+],
+"summary": "Computes the breakpoints where the prefix minimum of (a*x + b) modulo mod for x >= 0 stays flat, returning the arithmetic-progression boundaries and the step between them. It reduces by gcd(a, mod) and runs a Stern-Brocot style fraction search with determinant tracking, assuming 0 <= a, b < mod.",
+"scope": "specialized",
+"specialization": "single linear function (a*x+b) mod mod over nonnegative integers",
+"also": [],
+"same_as": [
+2442
+]
+},
+{
+"id": 2956,
+"core": "kitamasa",
+"names": [
+"Kitamasa",
+"Kitamasa method",
+"linear recurrence kth term",
+"linear recurrence exponentiation",
+"polynomial exponentiation modulo characteristic polynomial",
+"linear recurrence solver"
+],
+"summary": "Computes the k-th term of an n-th order linear recurrence from its first n terms and transition coefficients in O(N^2 log K) time. It binary-exponentiates polynomials modulo the characteristic polynomial with a custom O(N^2) combine routine, is templated on ModInt, and uses exponent k+1 for zero-based indexing.",
+"scope": "specialized",
+"specialization": "ModInt coefficients only (modular arithmetic)",
+"also": [],
+"same_as": [
+2956,
+2948,
+2949
+]
+},
+{
+"id": 2948,
+"core": "kitamasa",
+"names": [
+"Kitamasa",
+"Kitamasa method",
+"semiring linear recurrence",
+"k-th term of linear recurrence",
+"linear recurrence doubling",
+"linear recursive sequence"
+],
+"summary": "Computes the k-th term of a linear recurrence over a semiring by binary doubling of a coefficient vector in O(N^2 log k) time. It uses the semiring's id0() and id1() elements and implements increment and doubling with a shift-and-add rule instead of a general polynomial convolution.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2948,
+2956,
+2949
+]
+},
+{
+"id": 3182,
+"core": "reeds-sloane-algorithm",
+"names": [
+"Reeds-Sloane",
+"Reeds Sloane algorithm",
+"shortest LFSR over arbitrary modulus",
+"linear recurrence over Z_m",
+"minimal polynomial synthesis",
+"Reeds-Sloane LFSR"
+],
+"summary": "Finds the shortest linear feedback shift register (minimal linear recurrence) of a sequence over an arbitrary modulus using the Reeds-Sloane algorithm. The file also contains a prime-modulus Berlekamp-Massey routine, extended gcd, and a CRT-based recombination of per-prime-power results, all on vector<long long> coefficients.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"berlekamp-massey",
+"chinese-remainder-theorem",
+"extended-euclidean-algorithm"
+],
+"same_as": [
+3182
+]
+},
+{
+"id": 2740,
+"core": "fast-modulo-transform",
+"names": [
+"fast modulo transform",
+"FMT",
+"number theoretic transform",
+"NTT",
+"modular DFT",
+"convolution in arbitrary modulus"
+],
+"summary": "Computes the fast modulo transform, a DFT over Z_p using an n-th root of unity h = 3^((p-1)/n), and builds forward and inverse transforms plus convolution in O(n log n). It assumes n is a power of two below 2^23, uses compile-time moduli for the core transform, and reconstructs arbitrary-modulus convolution by CRT over 167772161, 469762049, and 1224736769.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"chinese-remainder-theorem"
+],
+"same_as": [
+2740
+]
+},
+{
+"id": 2676,
+"core": "berlekamp-massey",
+"names": [
+"Berlekamp-Massey",
+"Berlekamp Massey",
+"BM algorithm",
+"minimal linear recurrence",
+"shortest LFSR",
+"linear recurrence synthesis"
+],
+"summary": "Finds the minimal linear recurrence of a given sequence with Berlekamp-Massey in quadratic time and provides a Kitamasa-style solve() that returns the k-th term in O(d^2 log k). Berlekamp-Massey requires modular inverses and therefore ModInt with a prime modulus, while solve() is templated and works with any coefficient type supporting multiplication and addition.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"kitamasa"
+],
+"same_as": [
+2676
+]
+},
+{
+"id": 2949,
+"core": "kitamasa",
+"names": [
+"Kitamasa",
+"Kitamasa method",
+"linear recurrence kth term",
+"polynomial exponentiation modulo recurrence",
+"linear recurrent sequence",
+"linear recurrence solver"
+],
+"summary": "Computes the n-th term of a linear recurrence from initial values by exponentiating the transition polynomial modulo the recurrence in O(m^2 log n) time. It is templated on a ring with add_identity() and mul_identity(), caches the squared transition polynomials, and reverses the coefficient order when building the recurrence.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2949,
+2956,
+2948
+]
+},
+{
+"id": 2691,
+"core": "bigint",
+"names": [
+"BigInt",
+"big integer",
+"bignum",
+"arbitrary precision integer",
+"multiple precision integer",
+"big integer arithmetic"
+],
+"summary": "Implements a signed arbitrary-precision integer using a vector of base-10^9 limbs, with constructors from long long and string, stream I/O, comparisons, negation, and arithmetic starting with addition and subtraction. It uses sign-magnitude representation with BASE_DIGITS fixed at 9, and its header notes tested multiplication, division, and square root routines in the full file.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2691
+]
+}
+]

@@ -1,0 +1,62 @@
+[
+{
+"id": 99,
+"file": "multilib/combinatorial/ncr-mod-arbitrary-modulus/NyaanNyaan__arbitrary-mod-binomial-large.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3201,
+"file": "multilib/numerical/simd/NyaanNyaan__vectorize-modint.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2467,
+"file": "multilib/number-theory/modint/NyaanNyaan__vectorize-modint.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3224,
+"file": "multilib/numerical/strassen-matrix-multiplication/NyaanNyaan__strassen.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3036,
+"file": "multilib/numerical/montgomery-multiplication/NyaanNyaan__simd-montgomery.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3202,
+"file": "multilib/numerical/simd/ei1333__vectorize-mod-int.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 3228,
+"file": "multilib/numerical/subset-convolution/NyaanNyaan__subset-convolution.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3223,
+"file": "multilib/numerical/strassen-matrix-multiplication/NyaanNyaan__mat-prod-strassen.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3244,
+"file": "multilib/numerical/sum-over-subsets/ei1333__superset-zeta-moebius-transform-simd.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 826,
+"file": "multilib/data-structures/segment-tree/maspypy__range_min.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2967,
+"file": "multilib/numerical/linear-system-solver/NyaanNyaan__gauss-elimination-fast.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 827,
+"file": "multilib/data-structures/segment-tree/maspypy__range_minmax.hpp",
+"repo": "maspypy/library"
+}
+]

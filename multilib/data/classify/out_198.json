@@ -1,0 +1,241 @@
+[
+{
+"id": 1346,
+"core": "bfs-numbering",
+"names": [
+"bfs-numbering",
+"BFS numbering",
+"BFS_Numbering",
+"breadth-first numbering",
+"level-order numbering",
+"BFS-tree numbering"
+],
+"summary": "Builds a BFS numbering of a tree together with DFS subtree intervals, depths, parent pointers and depth-bucket boundaries so it can return the contiguous BFS-order range of same-depth descendants of a vertex and collect ranges for all vertices within distance r. Distinctive: it holds a Graph reference, calc_range takes an absolute depth and returns an empty range beyond the deepest level, and disk_range walks up ancestors.",
+"scope": "specialized",
+"specialization": "unweighted tree rooted at a given vertex; BFS-tree depth and subtree range queries only",
+"also": [],
+"same_as": [
+1346,
+1639
+]
+},
+{
+"id": 2071,
+"core": "st-numbering",
+"names": [
+"st-numbering",
+"st numbering",
+"ST numbering",
+"s-t numbering",
+"bipolar orientation",
+"bipolar numbering"
+],
+"summary": "Computes an st-numbering (bipolar orientation) of an undirected graph: a permutation with s first, t last, and every other vertex having a neighbor on each side. Distinctive: it uses a lowlink DFS started at t plus a linked-list insertion pass, and returns an empty vector when no valid numbering exists.",
+"scope": "specialized",
+"specialization": "undirected graphs only, requires s != t; returns empty if no bipolar orientation exists",
+"also": [],
+"same_as": [
+2071,
+2072
+]
+},
+{
+"id": 2072,
+"core": "st-numbering",
+"names": [
+"st-numbering",
+"st numbering",
+"ST numbering",
+"s-t numbering",
+"bipolar orientation",
+"bipolar numbering"
+],
+"summary": "Computes an st-numbering of an undirected graph by adding the edge (s,t), checking 2-vertex-connectivity with a lowlink DFS, then inserting vertices into a linked list to obtain the bipolar order. Distinctive: it uses global arrays capped at N=3e5+9 with one-based vertices and includes a main that prints the numbering or -1 (Codeforces 1916F).",
+"scope": "specialized",
+"specialization": "undirected graphs, one-based vertices, fixed maximum N=3e5+9; graph must be biconnected after adding edge (s,t)",
+"also": [],
+"same_as": [
+2071,
+2072
+]
+},
+{
+"id": 1872,
+"core": "lca",
+"names": [
+"lca",
+"LCA",
+"lowest common ancestor",
+"least common ancestor",
+"lowest-common-ancestor",
+"Euler-tour RMQ LCA"
+],
+"summary": "Preprocesses an undirected tree with an Euler tour and a sparse-table RMQ over (depth,node) pairs to answer lowest-common-ancestor queries and tree distances. Distinctive: the generic templated RMQ works on half-open ranges with a customizable infinity, and the file exposes a global lca object with an empty main.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"sparse-table"
+],
+"same_as": [
+1864,
+1872
+]
+},
+{
+"id": 3775,
+"core": "subset-sum",
+"names": [
+"subset-sum",
+"subset sum",
+"subset sum DP",
+"boolean subset sum",
+"0/1 subset sum",
+"sqrt-decomposition subset sum"
+],
+"summary": "Solves subset sum: given integer item values and a target s, it finds a subset of item ids summing to s in O(s sqrt(s)) using square-root decomposition over equal values. Distinctive: it reconstructs the chosen ids through a last[] array and the file applies the routine to a tree-depth selection problem (Codeforces 1481F) with a fixed maximum size.",
+"scope": "specialized",
+"specialization": "integer item values with a numeric target sum, sqrt-decomposition over repeated equal values, returns subset ids or {-1}",
+"also": [],
+"same_as": [
+3775
+]
+},
+{
+"id": 2065,
+"core": "shortest-nonzero-path",
+"names": [
+"shortest-nonzero-path",
+"shortest nonzero path",
+"ShortestNonzeroPath",
+"group-label shortest path",
+"shortest path with group labels",
+"nonzero-label shortest path"
+],
+"summary": "Computes shortest paths whose accumulated label under a group operation f is nonzero, combining Dijkstra from a source with DSU merging of shortest-path-tree edges to fill all remaining distances. Distinctive: it is templated on cost, label and operation types, supports directed and undirected edges, and build() returns only the distance vector.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2065
+]
+},
+{
+"id": 1639,
+"core": "bfs-numbering",
+"names": [
+"bfs-numbering",
+"BFS numbering",
+"Euler tour for BFS",
+"breadth-first numbering",
+"level-order BFS tour",
+"BFS level order"
+],
+"summary": "Assigns BFS-level indices ls[v], groups vertices by depth in H[d], and locates contiguous index ranges of descendants of v at a given depth using level-ancestor jumps and binary search. Distinctive: it derives from LevelAncestor, with find(v,d,a) returning a boundary and exec(v,d,f) invoking a callback on the resulting range.",
+"scope": "specialized",
+"specialization": "unweighted tree rooted at a given vertex; BFS-level subtree range queries via level ancestor",
+"also": [],
+"same_as": [
+1346,
+1639
+]
+},
+{
+"id": 1485,
+"core": "centroid-decomposition",
+"names": [
+"centroid-decomposition",
+"centroid decomposition",
+"centroid decomposition tree",
+"CD on tree",
+"centroid-based distance query",
+"tree centroid decomposition"
+],
+"summary": "Builds a centroid decomposition of a tree and linearizes centroid-component pairs into per-distance contiguous ranges so get_contour_range(v,l,r) returns the ranges of vertices whose distance to v lies in [l,r). Distinctive: it is templated on the graph and a WEIGHTED flag that is currently asserted off, keeps an index from each vertex to its entries, and excludes distance zero.",
+"scope": "specialized",
+"specialization": "unweighted tree (WEIGHTED asserted off); distance-range contour queries over linearized centroid components",
+"also": [],
+"same_as": [
+1485
+]
+},
+{
+"id": 2240,
+"core": "virtual-tree",
+"names": [
+"virtual-tree",
+"virtual tree",
+"compressed tree",
+"virtual tree construction",
+"auxiliary tree",
+"Steiner tree compression"
+],
+"summary": "Constructs the virtual (compressed) tree of a given set of marked vertices by adding their pairwise LCAs and linking nodes by ancestor order, returning the tree nodes with edges stored in t[]. Distinctive: it also provides binary-lifting LCA, kth ancestor, depth, distance and Euler-interval ancestor tests, and demonstrates the construction on Codeforces 613D.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"binary-lifting-lca",
+"level-ancestor"
+],
+"same_as": [
+2240
+]
+},
+{
+"id": 1754,
+"core": "heavy-light-decomposition",
+"names": [
+"heavy-light-decomposition",
+"heavy light decomposition",
+"heavy-light decomposition",
+"HLD",
+"heavy path decomposition",
+"path decomposition"
+],
+"summary": "Decomposes a tree into vertex-disjoint heavy paths with O(log n) light edges per root-to-leaf path and gives a callback over the inclusive linearized ranges covering a path, plus the range of a subtree. Distinctive: it uses C++20 auto parameters, reorders adjacency entries during the two DFS passes, and exposes Get(node) for the linearized label.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1754
+]
+},
+{
+"id": 1864,
+"core": "lca",
+"names": [
+"lca",
+"LCA",
+"lowest common ancestor",
+"least common ancestor",
+"binary lifting LCA",
+"ancestor table LCA"
+],
+"summary": "Builds a binary-lifting ancestor table from a DFS and answers lowest-common-ancestor and distance queries in O(log n). Distinctive: it stores an undirected tree as an adjacency list, takes an optional root in build(), and lifts the deeper vertex before climbing both pointers together.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1864,
+1872
+]
+},
+{
+"id": 1539,
+"core": "dijkstra",
+"names": [
+"dijkstra",
+"Dijkstra",
+"Dijkstra's algorithm",
+"single-source shortest path",
+"shortest path",
+"dijkstra-algorithm"
+],
+"summary": "Computes single-source shortest distances in a weighted graph given as adjacency lists of (vertex,cost) pairs in O((E+V) log V). Distinctive: it is templated on a numeric type defaulting to int64_t and uses a negated-distance priority queue with a stale-entry check, returning only the distance vector.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1539
+]
+}
+]

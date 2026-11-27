@@ -1,0 +1,244 @@
+[
+{
+"id": 2050,
+"core": "rerooting-dp",
+"names": [
+"rerooting DP",
+"reroot DP",
+"re-rooting DP",
+"all-root tree DP",
+"rerooting tree DP",
+"tree rerooting"
+],
+"summary": "Computes a DP value for every vertex of an undirected weighted tree with a subtree pass and an all-root pass in O(N) time. Distinctive: fully generic over the sum type, edge-key type and the join and map functions, including asymmetric edges via add_edge_bi, with the identity element supplied by the caller.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2050,
+2054,
+2056
+]
+},
+{
+"id": 2054,
+"core": "rerooting-dp",
+"names": [
+"rerooting DP",
+"reroot DP",
+"re-rooting DP",
+"rerooted tree DP",
+"all-root tree DP",
+"rerooting tree DP"
+],
+"summary": "Computes an all-root DP on a tree in O(sum of degrees log degree) time using a user-defined state with init, join and push operations. Distinctive: a doubling-based exclusion aggregate rebuilds each vertex's outside contributions, and a BFS parent order drives the bottom-up and top-down passes.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2050,
+2054,
+2056
+]
+},
+{
+"id": 2056,
+"core": "rerooting-dp",
+"names": [
+"rerooting DP",
+"reroot DP",
+"reroot tree DP",
+"re-rooting tree DP",
+"all-root tree DP",
+"tree DP from every root"
+],
+"summary": "Computes f[u], the longest downward path inside u's subtree, and g[u], the longest path starting at u and going outside its subtree, in O(N) time with two DFS passes. Distinctive: hard-wired to this max-plus longest-path DP on an unweighted tree, using prefix and suffix maxima over the parent and children contributions to exclude one neighbor at a time.",
+"scope": "specialized",
+"specialization": "longest-path and tree-height DP with maximum only, unweighted tree, fixed arrays of size 200111 and a fixed root",
+"also": [],
+"same_as": [
+2050,
+2054,
+2056
+]
+},
+{
+"id": 2075,
+"core": "static-top-tree",
+"names": [
+"static top tree",
+"static top tree DP",
+"top tree DP",
+"STT",
+"top-tree dynamic DP",
+"static toptree"
+],
+"summary": "Maintains a DP over the clusters of a prebuilt static top tree and returns the root path value after each vertex or edge update in O(log N) time. Distinctive: it wraps an externally constructed StaticTopTree and a TreeDPInfo object whose vertex, add_vertex, add_edge, rake and compress callbacks define the DP, storing Path and Point variants per cluster.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2075,
+2118,
+2180
+]
+},
+{
+"id": 2118,
+"core": "static-top-tree",
+"names": [
+"static top tree",
+"vertex-based static top tree",
+"static top tree DP",
+"top tree DP",
+"STT",
+"DP on static top tree"
+],
+"summary": "Builds a vertex-based static top tree from a rooted tree using heavy-light decomposition and supports point updates of vertex DP values in O(log N) time. Distinctive: it includes the top-tree construction itself, with compress and rake clusters merged by size-balanced splitting, and a DP wrapper with separate Path and Point arrays plus user-supplied callbacks.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2075,
+2118,
+2180
+]
+},
+{
+"id": 2180,
+"core": "static-top-tree",
+"names": [
+"static top tree",
+"top tree",
+"top-tree DP",
+"tree distance sum",
+"distance sum data structure",
+"static toptree"
+],
+"summary": "Maintains a set of weighted vertices on a static tree and answers the sum of distances from any vertex and the all-pairs weighted distance sum in O(log N) per update or query. Distinctive: it specializes top-tree DP to a five-field Data holding the answer, count and three path aggregates with fixed rake and compress formulas, and answers a query by temporarily inserting one unit of weight at the vertex.",
+"scope": "specialized",
+"specialization": "weighted-vertex-set distance sums only, on a static top tree, supporting point weight changes and distance-sum queries",
+"also": [],
+"same_as": [
+2075,
+2118,
+2180
+]
+},
+{
+"id": 3623,
+"core": "recursive-descent-parser",
+"names": [
+"recursive descent parser",
+"recursive descent parsing",
+"top-down parser",
+"LL parser",
+"hand-written parser",
+"predictive parser"
+],
+"summary": "Tokenizes an input string and recursively parses arithmetic and comparison expressions, assignments, if/else, while and do statements, and brace-delimited sequences into a Node AST. Distinctive: it is a self-contained Java lexer plus parser for a fixed toy language with single-letter variables and integer literals, throwing RuntimeException on lexer or parser errors.",
+"scope": "specialized",
+"specialization": "fixed toy-language grammar with single-letter variables, decimal integer constants, operators + - < =, if/else/while/do, braces and semicolons",
+"also": [],
+"same_as": [
+3623
+]
+},
+{
+"id": 3601,
+"core": "divide-and-conquer-dp-optimization",
+"names": [
+"divide and conquer DP optimization",
+"divide-and-conquer optimization",
+"D&C optimization",
+"D&C DP",
+"monotone opt DP",
+"divide and conquer DP"
+],
+"summary": "Computes a full (H+1) by (W+1) DP table where dp[i][j] equals the minimum over k of dp[i-1][k] plus f(k,j) with k less than j, using monotone_minima per row. Distinctive: it exposes a generic cost function and comparator, layers through INF-initialized rows, and delegates the split-point search to the monotone_minima helper.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3600,
+3601
+]
+},
+{
+"id": 3709,
+"core": "monge-dp-update",
+"names": [
+"Monge DP update",
+"Monge DP optimization",
+"monotone minima DP",
+"SMAWK DP update",
+"Monge array DP",
+"totally monotone DP update"
+],
+"summary": "Performs one DP layer update where each newdp[j] is the minimum over i less than j of dp[i] plus f(i,j), found by computing all row minima of the Monge cost matrix. Distinctive: it takes the cost as a callback, uses a custom comparator enforcing index tie-breaking, and leaves SMAWK as a commented drop-in alternative to monotone_minima.",
+"scope": "specialized",
+"specialization": "single-layer update only, requiring a Monge or totally monotone cost matrix, with strictly forward transitions",
+"also": [],
+"same_as": [
+3709
+]
+},
+{
+"id": 3602,
+"core": "divide-and-conquer-polynomial-dp",
+"names": [
+"typical divide and conquer",
+"divide and conquer polynomial DP",
+"CDQ polynomial DP",
+"product tree DP",
+"divide-and-conquer convolution DP",
+"segment tree of polynomial products"
+],
+"summary": "For each index it computes a coefficient of f(x) times the product of all later R polynomials and all earlier L polynomials by building a balanced tree of polynomial products and descending it with middle_product. Distinctive: set_L and set_R supply per-gap polynomials that default to 1, the product tree is built once inside calc, and the descent uses reversed polynomials and middle_product instead of explicit convolutions.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3602
+]
+},
+{
+"id": 3600,
+"core": "divide-and-conquer-dp-optimization",
+"names": [
+"divide and conquer DP optimization",
+"divide-and-conquer optimization",
+"D&C optimization",
+"D&C DP",
+"monotone opt DP",
+"divide and conquer DP"
+],
+"summary": "Computes a[i] as the minimum over lo(i) up to hi(i) of f(i,k) for a range of i by recursive divide-and-conquer on i with monotone optimal split points in O((N + hi-lo) log N) time. Distinctive: it is a small struct with overridable lo, hi, f and store methods for long long minima that stores the chosen k together with the value in a pair.",
+"scope": "specialized",
+"specialization": "long long costs, minimum only, the minimal optimal k must be monotone, and lo, hi, f and store are user-overridable",
+"also": [],
+"same_as": [
+3600,
+3601
+]
+},
+{
+"id": 3725,
+"core": "palindrome-decomposition-dp",
+"names": [
+"palindrome decomposition DP",
+"palindromic decomposition DP",
+"palindrome partition DP",
+"palindromic factorization DP",
+"eertree DP",
+"palindromic tree DP"
+],
+"summary": "Computes a DP over all palindromic decompositions of a string in O(N log N) time and O(N) space by grouping transitions that share the same suffix palindrome using a palindromic tree. Distinctive: user callbacks F and G define the DP monoid and its grouped update, the alphabet is fixed to 26 letters starting at 'a', and transitions can optionally be limited to even-length palindromes.",
+"scope": "specialized",
+"specialization": "strings over letters a through z with fixed alphabet 26, a generic DP monoid supplied through F and G callbacks, and an optional even-length-only restriction",
+"also": [],
+"same_as": [
+3725
+]
+}
+]

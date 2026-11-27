@@ -1,0 +1,62 @@
+[
+{
+"id": 2659,
+"file": "multilib/numerical/adjugate-matrix/maspypy__adjugate_matrix.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2711,
+"file": "multilib/numerical/characteristic-polynomial/maspypy__characteristic_poly.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2710,
+"file": "multilib/numerical/characteristic-polynomial/NyaanNyaan__characteristric-polynomial.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3047,
+"file": "multilib/numerical/multipoint-evaluation/maspypy__vandermonde.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2890,
+"file": "multilib/numerical/hafnian/NyaanNyaan__hafnian.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3015,
+"file": "multilib/numerical/matrix-inverse/other/hockyy__MatrixInverse.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 3270,
+"file": "multilib/numerical/wiedemann-determinant/ei1333__sparse-matrix.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 3108,
+"file": "multilib/numerical/p-recursive-sequence/NyaanNyaan__find-p-recursive.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3016,
+"file": "multilib/numerical/matrix-inverse/other/kmyk__matrix-modinv.py",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 3132,
+"file": "multilib/numerical/polynomial-derivative/maspypy__differentiate.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2720,
+"file": "multilib/numerical/composed-sum/maspypy__composed_sum.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3053,
+"file": "multilib/numerical/multivariate-convolution/maspypy__multivar_convolution_cyclic.hpp",
+"repo": "maspypy/library"
+}
+]

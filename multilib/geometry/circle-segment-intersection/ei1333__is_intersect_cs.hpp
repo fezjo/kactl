@@ -1,0 +1,24 @@
+// Source: https://github.com/ei1333/library/blob/5b877b0d84925a027fafa142d3550f3b74efc0ea/geometry/is_intersect_cs.hpp
+#pragma once
+
+#include <complex>
+
+#include "base.hpp"
+#include "circle.hpp"
+#include "point.hpp"
+#include "projection.hpp"
+#include "segment.hpp"
+
+namespace geometry {
+int is_intersect_cs(const Circle& c, const Segment& l) {
+  Point h = projection(l, c.p);
+  if (sign(std::norm(h - c.p) - std::norm(c.r)) > 0) return 0;
+  auto d1 = std::abs(c.p - l.a), d2 = std::abs(c.p - l.b);
+  if (sign(c.r - d1) >= 0 && sign(c.r - d2) >= 0) return 0;
+  if (sign(c.r - d1) < 0 && sign(d2 - c.r) > 0 ||
+      sign(d1 - c.r) > 0 && sign(c.r - d2) < 0)
+    return 1;
+  if (sign(dot(l.a - h, l.b - h)) < 0) return 2;
+  return 0;
+}
+}  // namespace geometry

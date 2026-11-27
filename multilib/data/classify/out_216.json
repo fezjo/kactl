@@ -1,0 +1,247 @@
+[
+{
+"id": 1464,
+"core": "chromatic-number",
+"names": [
+"chromatic number",
+"chromatic-number",
+"minimum number of colors",
+"graph coloring number",
+"chromatic polynomial inclusion-exclusion",
+"k-colorability test"
+],
+"summary": "Computes the chromatic number of a graph on at most 30 vertices by counting independent sets and applying inclusion-exclusion over colorings, testing successive k modulo two fixed primes 1077563119 and 1e9+7 until the count of proper k-colorings is nonzero. Distinctive: bitmask adjacency representation, O(n 2^n) work per k, and a probabilistic two-modulo correctness check, returning the smallest k directly.",
+"scope": "specialized",
+"specialization": "graphs with at most 30 vertices using bitmask adjacency and two hardcoded moduli",
+"also": [],
+"same_as": [
+1464,
+1465
+]
+},
+{
+"id": 1465,
+"core": "chromatic-number",
+"names": [
+"chromatic number",
+"chromatic-number",
+"minimum number of colors",
+"graph coloring number",
+"chromatic polynomial",
+"independent set inclusion-exclusion"
+],
+"summary": "Computes the chromatic number by counting independent sets per subset, histogramming those counts with inclusion-exclusion parity, and finding the smallest k for which the sum of counts times k to the power c is nonzero modulo 1000000007, 1000000011, and 1000000021. Distinctive: accepts a generic matrix and uses a sparse histogram of independent-set counts instead of per-subset powers, with three moduli for high-probability correctness.",
+"scope": "specialized",
+"specialization": "bitmask adjacency matrix, practically at most 30 vertices, three fixed moduli",
+"also": [],
+"same_as": [
+1464,
+1465
+]
+},
+{
+"id": 3452,
+"core": "rolling-hash",
+"names": [
+"rolling hash",
+"rolling-hash",
+"polynomial rolling hash",
+"Rabin-Karp hash",
+"double hashing",
+"string hashing"
+],
+"summary": "Builds a double polynomial rolling hash with two fixed modulus and base pairs, 127657753 with base 137 and 987654319 with base 277, and supports O(1) substring hash queries plus whole-string pattern matching in the included driver. Distinctive: precomputes forward and inverse powers up to 1e6 for 1-indexed retrieval and returns a pair of residues to reduce collisions.",
+"scope": "specialized",
+"specialization": "double hash with fixed moduli 127657753 and 987654319, bases 137 and 277, maximum length 1e6",
+"also": [],
+"same_as": [
+3447,
+3452,
+3456
+]
+},
+{
+"id": 1471,
+"core": "chromatic-polynomial",
+"names": [
+"chromatic polynomial",
+"chromatic-polynomial",
+"chromatic function",
+"coloring polynomial",
+"P(G,k)",
+"chromatic polynomial via subset convolution"
+],
+"summary": "Computes the chromatic polynomial values P(0) through P(n) of a graph on at most 18 vertices using OR-convolution via fast Mobius transform and repeated polynomial multiplication, then evaluates P(c) for arbitrary c by Lagrange interpolation modulo 998244353. Distinctive: fixed modulus, fixed vertex limit with bitsets, and returns the full polynomial coefficient vector rather than just the chromatic number.",
+"scope": "specialized",
+"specialization": "fixed modulus 998244353, at most 18 vertices, values P(0) to P(n) only",
+"also": [],
+"same_as": [
+1471
+]
+},
+{
+"id": 2184,
+"core": "tree-rolling-hash",
+"names": [
+"tree rolling hash",
+"tree-rolling-hash",
+"rolling hash on tree",
+"tree hashing",
+"tree path hash",
+"tree polynomial hash"
+],
+"summary": "Assigns random-base polynomial hashes to tree vertices or edges and supports O(log n) hash of any path through LCA plus longest-common-prefix and lexicographic comparison of two paths using heavy-light decomposition. Distinctive: templated on a tree type, switches between vertex and edge labelling with a bool parameter, and uses modint61 with a randomly generated base.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2184
+]
+},
+{
+"id": 3771,
+"core": "subsequence-product-counting",
+"names": [
+"subsequence product counting",
+"subsequence-product-counting",
+"count subsequences with product at least k",
+"product subsequence DP",
+"sqrt-decomposition DP",
+"meet-in-the-middle DP"
+],
+"summary": "Counts subsequences whose element product is at least K modulo 1e9+7 using memoized DP that switches between suffix counting and a square-root threshold product decomposition, then subtracts the count of products below K from 2 to the n. Distinctive: problem-specific solver for n up to 1009 using two hard-coded DP tables and a threshold derived from the modulus, with no general-purpose interface.",
+"scope": "specialized",
+"specialization": "counts subsequences with product at least K modulo 1e9+7 for n up to 1009, hardcoded square-root threshold",
+"also": [],
+"same_as": [
+3771
+]
+},
+{
+"id": 2744,
+"core": "polynomial-convolution",
+"names": [
+"polynomial convolution",
+"polynomial-convolution",
+"convolution",
+"fast polynomial multiplication",
+"NTT convolution",
+"fast Fourier-style convolution"
+],
+"summary": "Computes the convolution of integer or modular-coefficient sequences, dispatching to NTT, Karatsuba, Garner CRT reconstruction, or naive multiplication depending on size and whether the modulus supports NTT. Distinctive: supports arbitrary modint types through can_ntt, includes three-prime Garner and two-prime CRT paths for 64-bit integer convolution, and reuses the transform when both inputs are identical.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"ntt",
+"karatsuba-multiplication",
+"chinese-remainder-theorem",
+"naive-convolution"
+],
+"same_as": [
+2744
+]
+},
+{
+"id": 2645,
+"core": "modular-square-root",
+"names": [
+"modular square root",
+"modular-square-root",
+"Tonelli-Shanks",
+"sqrt modulo prime",
+"quadratic residue",
+"Jacobi symbol"
+],
+"summary": "Computes the modular square roots of a modulo a prime MOD using a Jacobi-symbol test and Tonelli-Shanks with a randomly chosen quadratic non-residue, returning both roots or an empty set. Distinctive: also exposes a Jacobi symbol routine, handles MOD equal to 2 separately, and relies on randomness to find the non-residue.",
+"scope": "specialized",
+"specialization": "prime modulus only, randomized Tonelli-Shanks non-residue search",
+"also": [],
+"same_as": [
+2645
+]
+},
+{
+"id": 3773,
+"core": "subset-sum",
+"names": [
+"subset sum",
+"subset-sum",
+"subset sum with solution reconstruction",
+"0/1 knapsack decision",
+"meet-in-the-middle subset sum",
+"bitset subset sum"
+],
+"summary": "Provides several subset-sum solvers that return the indices of a subset summing to a target, using plain DP with parent pointers, bitset DP, grouping of duplicate values into triples, and meet-in-the-middle. Distinctive: four alternative implementations with different complexities, O(N times MAX), O(N times target over word size), O(sum to the 1.5 over word size), and meet-in-the-middle, all reconstructing an actual subset rather than a boolean answer.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"meet-in-the-middle",
+"bitset-dp",
+"binary-splitting"
+],
+"same_as": [
+3773
+]
+},
+{
+"id": 3456,
+"core": "rolling-hash",
+"names": [
+"rolling hash",
+"rolling-hash",
+"polynomial rolling hash",
+"Rabin-Karp hash",
+"double hashing",
+"substring hash"
+],
+"summary": "Implements a double polynomial rolling hash over two randomly chosen prime moduli with a fixed multiplier of 131, supporting O(1) hash of any substring given a start index and length. Distinctive: Java implementation with per-object prefix hash and power arrays and moduli generated at class-load time for randomized collision resistance.",
+"scope": "specialized",
+"specialization": "two random prime moduli near 1e9 with fixed multiplier 131",
+"also": [],
+"same_as": [
+3447,
+3452,
+3456
+]
+},
+{
+"id": 3154,
+"core": "polynomial-arithmetic",
+"names": [
+"polynomial arithmetic",
+"polynomial-arithmetic",
+"polynomial",
+"polynomial gcd",
+"polynomial division",
+"Euclidean algorithm for polynomials"
+],
+"summary": "Implements a generic Polynomial over a coefficient type with addition, subtraction, multiplication, pseudo-division with remainder, printing, and Euclidean gcd. Distinctive: integer-oriented coefficient handling using absolute value and gcd, sign normalization for printing, and division that clears denominators instead of requiring field inverses.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3154
+]
+},
+{
+"id": 3447,
+"core": "rolling-hash",
+"names": [
+"rolling hash",
+"rolling-hash",
+"polynomial hash",
+"prefix hash",
+"substring hash",
+"Rabin-Karp hash"
+],
+"summary": "Template RollingHash over a value type, modulus, and base builds prefix polynomial hashes and powers so the hash of any substring range can be returned in O(1). Distinctive: modulus and base are compile-time template parameters and the constructor accepts either a vector of values or a string, returning a single residue modulo the chosen modulus.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3447,
+3452,
+3456
+]
+}
+]

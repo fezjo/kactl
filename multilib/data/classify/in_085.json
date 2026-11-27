@@ -1,0 +1,62 @@
+[
+{
+"id": 334,
+"file": "multilib/data-structures/dual-segment-tree/beet-aizu__dual.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 336,
+"file": "multilib/data-structures/dual-segment-tree/maspypy__dual_segtree.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 470,
+"file": "multilib/data-structures/lazy-segment-tree/beet-aizu__lazy.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 335,
+"file": "multilib/data-structures/dual-segment-tree/ei1333__dual-segment-tree.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 460,
+"file": "multilib/data-structures/lazy-segment-tree/NyaanNyaan__lazy-segment-tree.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 712,
+"file": "multilib/data-structures/randomized-bst/beet-aizu__dual.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 466,
+"file": "multilib/data-structures/lazy-segment-tree/NyaanNyaan__range-update-range-min-lazyseg.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 463,
+"file": "multilib/data-structures/lazy-segment-tree/NyaanNyaan__range-add-range-min-lazyseg.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 464,
+"file": "multilib/data-structures/lazy-segment-tree/NyaanNyaan__range-add-range-sum-lazyseg.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 467,
+"file": "multilib/data-structures/lazy-segment-tree/NyaanNyaan__range-update-range-sum-lazyseg.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 462,
+"file": "multilib/data-structures/lazy-segment-tree/NyaanNyaan__range-add-range-max-lazyseg.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 465,
+"file": "multilib/data-structures/lazy-segment-tree/NyaanNyaan__range-update-range-max-lazyseg.hpp",
+"repo": "NyaanNyaan/library"
+}
+]

@@ -1,0 +1,232 @@
+[
+{
+"id": 237,
+"core": "consecutive-pairs",
+"names": [
+"ConsecutivePairs",
+"consecutive pairs",
+"consecutive differences set",
+"adjacent differences multiset",
+"sorted set with consecutive pairs",
+"set of consecutive differences"
+],
+"summary": "Maintains a sorted set of elements together with a multiset of the differences between every pair of consecutive elements, supporting insert, erase and toggle in O(log N). Distinctively it updates the difference multiset incrementally by removing and splicing adjacent pairs on each change, with differences stored as ints and membership asserted on every operation.",
+"scope": "specialized",
+"specialization": "maintains a sorted set plus a multiset of all consecutive differences (stored as ints), O(log N) insert/erase/toggle",
+"also": [],
+"same_as": [
+237
+]
+},
+{
+"id": 542,
+"core": "pareto-frontier",
+"names": [
+"pareto-frontier",
+"Pareto frontier",
+"skyline query",
+"monotone max map",
+"dominance frontier",
+"max-query"
+],
+"summary": "Maintains a skyline of (a,b) pairs under insertion and answers, in O(log N), the maximum b among all pairs with a >= x by keeping a map whose keys and values are both strictly increasing. Distinctively it prunes dominated pairs on insertion, skipping when a later key already has larger b and erasing earlier keys whose b is no greater than the new b, and returns 0 when no pair qualifies.",
+"scope": "specialized",
+"specialization": "2D Pareto skyline of (int a, ll b) pairs for suffix max-b queries, returns 0 if none",
+"also": [],
+"same_as": [
+542
+]
+},
+{
+"id": 3311,
+"core": "all-pairs-lcp",
+"names": [
+"all-pairs-lcp",
+"all pairs LCP",
+"LCP DP",
+"longest common prefix DP",
+"all-pairs longest common prefix",
+"LCP dynamic programming"
+],
+"summary": "Computes dp[i][j] = longest common prefix length of suffixes S[i:] and T[j:] for all pairs in O(|S|*|T|) time and memory using a backward DP recurrence. Distinctively it is a plain generic DP over two strings with no suffix automaton or tree, where equal characters extend the diagonal cell by one.",
+"scope": "specialized",
+"specialization": "two input strings, O(N*M) all-pairs LCP via DP, no suffix structure",
+"also": [],
+"same_as": [
+3311
+]
+},
+{
+"id": 447,
+"core": "range-set",
+"names": [
+"range-set",
+"RangeSet",
+"interval set",
+"disjoint interval set",
+"ordered set of ranges",
+"merged intervals"
+],
+"summary": "Maintains a set of disjoint integer intervals in an ordered map, supporting membership, find-range, range insert and erase that return the count of added or removed integers, and min/max excluded queries, all in amortized O(log N). Distinctively adjacent intervals can optionally be merged into one via a template flag that defaults to true, which is required by the minimum_excluded and maximum_excluded methods.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+447
+]
+},
+{
+"id": 399,
+"core": "fenwick-tree",
+"names": [
+"fenwick-tree",
+"Fenwick tree",
+"BIT",
+"Binary Indexed Tree",
+"Fenwick",
+"prefix sum tree"
+],
+"summary": "Fenwick tree supporting point add and prefix or range sum in O(log N), plus a lower_bound that finds the smallest index whose prefix sum reaches a given value in O(log N). Distinctively it is zero-indexed externally, uses a fixed bit-lift limit of 2^25 for the descent, and is templated over any additive type.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+399
+]
+},
+{
+"id": 836,
+"core": "segment-tree",
+"names": [
+"segment-tree",
+"segment tree",
+"SegTree",
+"1D segment tree",
+"point update range query",
+"iterative segment tree"
+],
+"summary": "Iterative segment tree over an array padded to a power of two, supporting point updates and inclusive range queries in O(log N) for any associative operation. Distinctively cmb defaults to addition with identity T{}, and an optional commented first_at_least routine shows how to find the leftmost position with value at least v when the tree stores maxima.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+836
+]
+},
+{
+"id": 349,
+"core": "sparse-segment-tree",
+"names": [
+"sparse-segment-tree",
+"sparse segment tree",
+"dynamic segment tree",
+"SparseSeg",
+"implicit segment tree",
+"sparse segtree"
+],
+"summary": "Sparse dynamic segment tree over a fixed domain of size 2^17 that allocates nodes only along touched paths, supporting point add and range-sum query in logarithmic time. Distinctively each node recomputes its value as the sum of its children, and an extra UPD method rebuilds a node from two other trees so the same node type can serve as a 2D segment tree.",
+"scope": "specialized",
+"specialization": "range sum only, fixed domain size 2^17, nodes allocated lazily",
+"also": [],
+"same_as": [
+349
+]
+},
+{
+"id": 371,
+"core": "multi-dimensional-fenwick-tree",
+"names": [
+"multi-dimensional-fenwick-tree",
+"N-dimensional BIT",
+"BITnd",
+"2D BIT",
+"multi-dimensional Fenwick tree",
+"N-D binary indexed tree"
+],
+"summary": "Variadic-template N-dimensional Fenwick tree providing point updates and box or range sum queries in O((log N)^D) for arbitrary compile-time dimension sizes, plus a get_kth helper on the leading dimension. Distinctively dimensions are encoded as template parameters so BIT<int,10,10> is a 2D tree, and the base case is a plain accumulator with a single value.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+371
+]
+},
+{
+"id": 287,
+"core": "disjoint-sparse-table",
+"names": [
+"disjoint-sparse-table",
+"sparse table",
+"disjoint sparse table",
+"DSPT",
+"static range query O(1)",
+"sparse table for associative operations"
+],
+"summary": "Disjoint sparse table for static arrays supporting range queries under any associative operation in O(n log n) build time and O(1) query time. Distinctively it stores at each level the suffix product of every left block and the prefix product of every right block, then answers a query by combining the two entries selected by the highest differing bit of l and r, with comb defaulting to multiplication.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+287
+]
+},
+{
+"id": 401,
+"core": "offline-fenwick-tree",
+"names": [
+"offline-fenwick-tree",
+"offline BIT",
+"offline Fenwick tree",
+"compressed BIT",
+"coordinate-compressed Fenwick tree",
+"BIToff"
+],
+"summary": "Offline coordinate-compressed Fenwick tree supporting point add and prefix or range sum in O(log M) after a two-phase setup. Distinctively updates made in mode zero only collect coordinates, init sorts and unique-compresses them and allocates the tree, and all later updates and sums require mode one with assertions.",
+"scope": "specialized",
+"specialization": "offline two-phase use, coordinate-compressed, point add and prefix/range sum only",
+"also": [],
+"same_as": [
+401
+]
+},
+{
+"id": 1278,
+"core": "rectangle-union-area",
+"names": [
+"rectangle-union-area",
+"rectangle union area",
+"union of rectangles area",
+"sweep line rectangle union",
+"area of rectangle union",
+"rectangle union"
+],
+"summary": "Computes the area of the union of axis-aligned rectangles by sweeping over x-coordinates with a lazy segment tree over compressed y-intervals that tracks the minimum cover count and how many times it occurs. Distinctively the segment tree operator combines (min, count-of-min) pairs with range add applied lazily, and the covered length is derived as the total span minus the root's minimum-count length.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"lazy-segment-tree"
+],
+"same_as": [
+1278
+]
+},
+{
+"id": 579,
+"core": "mo-algorithm",
+"names": [
+"mo-algorithm",
+"Mo's algorithm",
+"Mo's",
+"sqrt decomposition range queries",
+"Mo's algorithm (odd-even order)",
+"offline range query sqrt decomposition"
+],
+"summary": "Mo's algorithm answering offline static array range queries in O((N+Q)sqrt(N)) by sorting queries into sqrt-sized blocks with alternating right-end order and moving two pointers with add and remove modifications. Distinctively it is a concrete skeleton hardcoded to the globals A, oc and cans, where modify adjusts a frequency count and the answer is returned as the current cans.",
+"scope": "specialized",
+"specialization": "offline static array with frequency-count answer and odd-even block ordering",
+"also": [],
+"same_as": [
+579
+]
+}
+]

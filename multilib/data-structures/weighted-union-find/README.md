@@ -1,0 +1,21 @@
+# weighted-union-find
+
+data-structures · 6 at the top level (kactl / tier 1) · 5 in `other/` (tier 2)
+
+A disjoint-set union that stores a potential (weight) at each element, letting you merge components under a relative-difference constraint and query an element's potential or the difference between two elements. Use it for dynamic weighted connectivity, difference constraints (y - x = w) and consistency/contradiction detection; operations run in O(α(n)) amortized near-constant time.
+
+Also called: union-find-with-potentials, potential-union-find, weighted-dsu, potential-dsu, dsu-with-potentials, weighted-disjoint-set-union, parity-union-find, parity dsu
+
+| file | source | scope | notes | original |
+|---|---|---|---|---|
+| [NyaanNyaan__union-find-with-potential.hpp](NyaanNyaan__union-find-with-potential.hpp) | NyaanNyaan/library | general |  | [data-structure/union-find-with-potential.hpp](https://github.com/NyaanNyaan/library/blob/b3981adc80a800b2584980b01821324ea6c77183/data-structure/union-find-with-potential.hpp) |
+| [beet-aizu__weightedunionfind.cpp](beet-aizu__weightedunionfind.cpp) | beet-aizu/library | general |  | [datastructure/weightedunionfind.cpp](https://github.com/beet-aizu/library/blob/4f26a088ff995dd9fc2612dbbafef9b56bdb0c61/datastructure/weightedunionfind.cpp) |
+| [ei1333__weighted-union-find.hpp](ei1333__weighted-union-find.hpp) | ei1333/library | general |  | [structure/union-find/weighted-union-find.hpp](https://github.com/ei1333/library/blob/5b877b0d84925a027fafa142d3550f3b74efc0ea/structure/union-find/weighted-union-find.hpp) |
+| [maspypy__bipartite_vertex_coloring.hpp](maspypy__bipartite_vertex_coloring.hpp) | maspypy/library | general |  | [graph/bipartite_vertex_coloring.hpp](https://github.com/maspypy/library/blob/107abac23c1bf6037ce592f882b79fbb564a1c2a/graph/bipartite_vertex_coloring.hpp) |
+| [maspypy__potentialized_unionfind.hpp](maspypy__potentialized_unionfind.hpp) | maspypy/library | general |  | [ds/unionfind/potentialized_unionfind.hpp](https://github.com/maspypy/library/blob/107abac23c1bf6037ce592f882b79fbb564a1c2a/ds/unionfind/potentialized_unionfind.hpp) |
+| [maspypy__rollback_potentialized_unionfind.hpp](maspypy__rollback_potentialized_unionfind.hpp) | maspypy/library | general |  | [ds/unionfind/rollback_potentialized_unionfind.hpp](https://github.com/maspypy/library/blob/107abac23c1bf6037ce592f882b79fbb564a1c2a/ds/unionfind/rollback_potentialized_unionfind.hpp) |
+| [other/ShahjalalShohag__Augmented_DSU.cpp](other/ShahjalalShohag__Augmented_DSU.cpp) | ShahjalalShohag/code-library | specialized: integer potentials; difference constraints y - x = d only; fixed global capacity N = 10000 |  | [Data Structures/Augmented DSU.cpp](https://github.com/ShahjalalShohag/code-library/blob/0884be6ab81fce26b8bba76d6013b3fcaadd92fd/Data%20Structures/Augmented%20DSU.cpp) |
+| [other/ShahjalalShohag__DSU_with_Rollbacks.cpp](other/ShahjalalShohag__DSU_with_Rollbacks.cpp) | ShahjalalShohag/code-library | multi | also: rollback-queue, offline-dynamic-bipartiteness | [Data Structures/DSU with Rollbacks.cpp](https://github.com/ShahjalalShohag/code-library/blob/0884be6ab81fce26b8bba76d6013b3fcaadd92fd/Data%20Structures/DSU%20with%20Rollbacks.cpp) |
+| [other/ShahjalalShohag__Queue_Undo_Trick.cpp](other/ShahjalalShohag__Queue_Undo_Trick.cpp) | ShahjalalShohag/code-library | specialized: parity-weighted DSU for bipartiteness only; offline sliding-window usage |  | [Data Structures/Queue Undo Trick.cpp](https://github.com/ShahjalalShohag/code-library/blob/0884be6ab81fce26b8bba76d6013b3fcaadd92fd/Data%20Structures/Queue%20Undo%20Trick.cpp) |
+| [other/brunomaletta__dsu.cpp](other/brunomaletta__dsu.cpp) | brunomaletta/Biblioteca | multi | tested: ok; speed: 0.87x kactl time (seg_dsu); multi-purpose file, main folder: disjoint-set-union | [Codigo/Estruturas/dsu.cpp](https://github.com/brunomaletta/Biblioteca/blob/967190dc9973782e9feb3328691ead3168b47f87/Codigo/Estruturas/dsu.cpp) |
+| [other/ngthanhtrung23__DSU_weighted.h](other/ngthanhtrung23__DSU_weighted.h) | ngthanhtrung23/ACM_Notebook_new | general |  | [DataStructure/DSU/DSU_weighted.h](https://github.com/ngthanhtrung23/ACM_Notebook_new/blob/4bd4c2e20d4504a5465c400c90861aed369f2c1c/DataStructure/DSU/DSU_weighted.h) |

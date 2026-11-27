@@ -1,0 +1,236 @@
+[
+{
+"id": 1553,
+"core": "dinic",
+"names": [
+"dinic",
+"Dinic",
+"Dinic's algorithm",
+"dinitz",
+"Dinitz's algorithm",
+"blocking flow"
+],
+"summary": "Computes maximum s-t flow in a directed graph using BFS level graphs followed by DFS blocking flows, running in O(min(m*F, n^2*m)) with better bounds for unit capacities and degree-one graphs. Distinctive features are an optional capacity-scaling mode (O(n*m*log U)) and a get_cut helper that recovers the edges of a minimum s-t cut after the flow is computed.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1553
+]
+},
+{
+"id": 1676,
+"core": "lower-bound-max-flow",
+"names": [
+"lower-bound max flow",
+"lower bounded max flow",
+"max flow with lower bounds",
+"feasible circulation",
+"circulation with lower bounds",
+"lower-bounded max flow"
+],
+"summary": "Computes whether a feasible flow exists and the maximum s-t flow when edges have lower-bound requirements, by converting demands into a super-source/super-sink circulation solved with Dinic at the same complexity as Dinic. Distinctive is that it inherits from the Dinic class, adds edges as (l, r) ranges plus optional lower-bound-free edges, and reports -1 when no feasible flow exists.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1676
+]
+},
+{
+"id": 2097,
+"core": "kosaraju",
+"names": [
+"Kosaraju",
+"Kosaraju's algorithm",
+"Kosaraju-Sharir",
+"strongly connected components",
+"SCC",
+"reverse graph DFS"
+],
+"summary": "Finds the strongly connected components of a directed graph in O(n + m) by a first DFS that records vertices in finishing order and a second DFS over the reversed graph in that order. Distinctive is the use of global arrays and a stack with a void kosaraju() routine that writes component ids into comp[v], rather than a reusable object.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2097
+]
+},
+{
+"id": 1944,
+"core": "min-cost-circulation",
+"names": [
+"min cost circulation",
+"capacity scaling",
+"min cost flow",
+"min-cost flow",
+"MCMF",
+"cost scaling"
+],
+"summary": "Computes a minimum-cost circulation satisfying supplies and demands in O(M^2 log U log M) using capacity scaling, node potentials, and Dijkstra-style shortest-path searches. Distinctive is that feasibility is encoded by imbalance edges to/from a dummy node N, and incremental add_cap() calls use pin() and backtrack() to restore optimality while an optional edge index supports result tracking.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1944
+]
+},
+{
+"id": 1688,
+"core": "ford-fulkerson",
+"names": [
+"Ford-Fulkerson",
+"Ford Fulkerson",
+"Ford-Fulkerson algorithm",
+"Ford-Fulkerson method",
+"augmenting path algorithm",
+"FF"
+],
+"summary": "Computes maximum flow via Ford-Fulkerson DFS augmenting paths in O(F*E), templated over the flow type and a directed flag. Distinctive is a used[] array that is reset on every augmentation phase, an optional flow-limit parameter, and undirected-edge support controlled by the directed template argument.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1688,
+1689,
+1693
+]
+},
+{
+"id": 2098,
+"core": "tarjan",
+"names": [
+"Tarjan",
+"Tarjan's algorithm",
+"Tarjan SCC",
+"strongly connected components",
+"SCC",
+"low-link DFS"
+],
+"summary": "Finds the strongly connected components of a directed graph in O(n + m) using a single DFS that maintains discovery ids and low-link values and pops a stack at each root. Distinctive is the one-pass formulation and the comment explaining that skipping the DFS-tree parent makes the same routine find bridges in undirected graphs.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2098
+]
+},
+{
+"id": 1770,
+"core": "hopcroft-karp",
+"names": [
+"Hopcroft-Karp",
+"Hopcroft Karp",
+"Hopcroft-Karp algorithm",
+"maximum bipartite matching",
+"bipartite matching",
+"HK"
+],
+"summary": "Computes a maximum matching in a bipartite graph with partitions of sizes n and m in O(E*sqrt(V)) using BFS layering of unmatched left vertices followed by DFS augmenting paths. Distinctive is that adjacency lists are shuffled by a random engine before each phase for speed on sparse random graphs, and the public interface is just add(a,b) and matching().",
+"scope": "specialized",
+"specialization": "bipartite graphs only (two fixed partitions of sizes n and m)",
+"also": [],
+"same_as": [
+1770
+]
+},
+{
+"id": 1693,
+"core": "ford-fulkerson",
+"names": [
+"Ford-Fulkerson",
+"Ford Fulkerson",
+"Ford-Fulkerson algorithm",
+"augmenting path algorithm",
+"FF",
+"max flow simple"
+],
+"summary": "Computes maximum flow with the classic Ford-Fulkerson augmenting-path method in O(V^2*flow), keeping integer capacities in an adjacency matrix. Distinctive is the minimal recursive augment_path() that changes capacities by one per step and an included main() usage example on a 4-vertex graph.",
+"scope": "specialized",
+"specialization": "integer capacities in an adjacency matrix, with unit-capacity augmentations",
+"also": [],
+"same_as": [
+1688,
+1689,
+1693
+]
+},
+{
+"id": 1660,
+"core": "eulerian-path",
+"names": [
+"Euler path",
+"Eulerian path",
+"Euler cycle",
+"Eulerian circuit",
+"Euler tour",
+"eulerian path"
+],
+"summary": "Finds an Eulerian path or cycle in a directed or undirected graph in O(n + m), returning a success flag together with the sequence of vertices and edge ids. Distinctive is the directed/undirected template parameter, the edge ids used to reconstruct the trail, and separate get_path(src) and get_cycle() entry points.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1660
+]
+},
+{
+"id": 2025,
+"core": "prufer-code",
+"names": [
+"Pr\u00fcfer code",
+"Prufer code",
+"Pr\u00fcfer sequence",
+"Prufer sequence",
+"tree encoding",
+"Pr\u00fcfer coding"
+],
+"summary": "Converts a labeled tree between edge-list form and Pr\u00fcfer code in O(n) using a degree-based leaf-peeling procedure. Distinctive is that labels are 0-based, vertex n-1 is always used as the root/placeholder during encoding and decoding, and both directions are provided as free functions to_prufer and from_prufer.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2025
+]
+},
+{
+"id": 1689,
+"core": "ford-fulkerson",
+"names": [
+"Ford-Fulkerson",
+"Ford Fulkerson",
+"Ford-Fulkerson algorithm",
+"augmenting path algorithm",
+"FF",
+"Ford-Fulkerson method"
+],
+"summary": "Computes maximum flow using Ford-Fulkerson DFS augmenting paths in O(F*E), templated over the flow type. Distinctive is a timestamp-based visited marker that avoids clearing the used array each phase, an optional index stored on each edge, and an output() helper that prints each forward edge's flow and capacity.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1688,
+1689,
+1693
+]
+},
+{
+"id": 1817,
+"core": "kruskal",
+"names": [
+"Kruskal",
+"Kruskal's algorithm",
+"Kruskal MST",
+"minimum spanning tree",
+"MST",
+"DSU-based MST"
+],
+"summary": "Computes a minimum spanning tree and its total cost in O(m log m + m*alpha(n)) by sorting edges and merging components with DSU. Distinctive is that edges live in a global vector of (weight, u, v) tuples and the DSU routines dsu_build(), find(), and unite() are expected to be supplied externally.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1817
+]
+}
+]

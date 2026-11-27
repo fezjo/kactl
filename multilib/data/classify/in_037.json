@@ -1,0 +1,62 @@
+[
+{
+"id": 106,
+"file": "multilib/combinatorial/nim-product/NyaanNyaan__nimber.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 108,
+"file": "multilib/combinatorial/nim-product/maspypy__nimber_impl.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3060,
+"file": "multilib/numerical/nimber-log/maspypy__nimber_log.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3220,
+"file": "multilib/numerical/solve-quadratic-nimber/maspypy__solve_quadratic.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3059,
+"file": "multilib/numerical/nimber-field-mapping/NyaanNyaan__nimber-to-field.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2475,
+"file": "multilib/number-theory/modint/maspypy__modfast.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2270,
+"file": "multilib/number-theory/chinese-remainder-theorem/NyaanNyaan__garner.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 874,
+"file": "multilib/data-structures/sparse-table/maspypy__static_rmq.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2585,
+"file": "multilib/number-theory/primitive-root/NyaanNyaan__constexpr-primitive-root.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 210,
+"file": "multilib/data-structures/binary-trie/maspypy__binary_trie.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2461,
+"file": "multilib/number-theory/modint/NyaanNyaan__arbitrary-montgomery-modint.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2509,
+"file": "multilib/number-theory/modular-inverse/NyaanNyaan__inv.hpp",
+"repo": "NyaanNyaan/library"
+}
+]

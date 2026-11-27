@@ -1,0 +1,232 @@
+[
+{
+"id": 1710,
+"core": "retrograde-analysis",
+"names": [
+"retrograde-analysis",
+"retrograde analysis",
+"games on graphs",
+"game on graph",
+"win-lose-draw analysis",
+"reverse BFS game solving"
+],
+"summary": "Determines for every vertex whether the player to move wins (1), loses (-1), or draws (0) in a token-moving game on a directed graph with cycles, in O(V+E) time. Distinctively it uses retrograde BFS from nodes with no moves over the reversed graph, leaving draw vertices unlabelled rather than running a DFS with memoisation.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1710
+]
+},
+{
+"id": 3548,
+"core": "alpha-beta-pruning",
+"names": [
+"alpha-beta-pruning",
+"alpha-beta pruning",
+"alphabeta",
+"fail-soft alpha-beta",
+"alpha-beta search",
+"alpha-beta with transposition table"
+],
+"summary": "Finds the game value of a state by fail-soft alpha-beta pruning with a transposition table, here instantiated for 3x3 tic-tac-toe. Distinctively it hard-wires the tic-tac-toe board, evaluation and move loop, memoises via an unordered_map keyed by the whole state, and returns both value and best move.",
+"scope": "specialized",
+"specialization": "tic-tac-toe only (fixed 3x3 board with hard-coded scoring)",
+"also": [],
+"same_as": [
+3548
+]
+},
+{
+"id": 3114,
+"core": "partizan-game-solving",
+"names": [
+"partizan-game-solving",
+"partizan game",
+"combinatorial game theory",
+"number and star",
+"CGT value",
+"surreal number plus star"
+],
+"summary": "Computes combinatorial-game-theory values, expressed as a number plus an optional star, for every state of a partizan game from its left/right options, returning an empty map when the values are not representable. Distinctively it is a generic memoised DFS over arbitrary STATE and a get_options callback, with a success flag that aborts if any position cannot be expressed in the number-and-star form.",
+"scope": "specialized",
+"specialization": "positions whose CGT value is expressible as a number plus a star",
+"also": [],
+"same_as": [
+3114
+]
+},
+{
+"id": 3551,
+"core": "backtracking",
+"names": [
+"backtracking",
+"N-queens",
+"bitmask backtracking",
+"n queens",
+"brute force with pruning",
+"DFS enumeration"
+],
+"summary": "Counts the number of solutions to the n-queens problem by depth-first backtracking with pruning, where columns and both diagonals are tracked as bitmasks and the lowest free bit is chosen at each row. Distinctively the code is a single recursive queens(n,row,cols,d1,d2) function limited to n <= 31 and serves as an example of bitmask backtracking rather than a reusable framework.",
+"scope": "specialized",
+"specialization": "n-queens counting with bitmask columns/diagonals (n <= 31)",
+"also": [],
+"same_as": [
+3551
+]
+},
+{
+"id": 3625,
+"core": "recursive-descent-parser",
+"names": [
+"recursive-descent-parser",
+"recursive descent parser",
+"expression parser",
+"arithmetic expression parser",
+"operator precedence parsing",
+"expression evaluation"
+],
+"summary": "Parses and evaluates integer arithmetic expressions with +, -, *, /, unary signs and parentheses in O(n) using a recursive-descent parser with one function per precedence level. Distinctively it strips spaces on construction, uses truncating integer division with the caller responsible for avoiding division by zero, and skips the closing parenthesis without checking it.",
+"scope": "specialized",
+"specialization": "integer expressions with + - * /, unary signs and parentheses only",
+"also": [],
+"same_as": [
+3625
+]
+},
+{
+"id": 1820,
+"core": "kruskal-algorithm",
+"names": [
+"kruskal-algorithm",
+"Kruskal's algorithm",
+"Kruskal",
+"minimum spanning tree",
+"minimum spanning forest",
+"MST"
+],
+"summary": "Computes a minimum spanning tree (or forest) of a weighted graph in O(E log E), returning both the total weight and the indices of the chosen edges. Distinctively it sorts an index permutation of edges {weight,a,b} and uses a union-find with recursive path compression, rather than exposing a reusable DSU interface.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1820
+]
+},
+{
+"id": 1742,
+"core": "green-hackenbush",
+"names": [
+"green-hackenbush",
+"Green Hackenbush",
+"Hackenbush",
+"nimber",
+"Sprague-Grundy",
+"fusion principle"
+],
+"summary": "Computes the nimber (Sprague-Grundy value) of a Green Hackenbush position on a rooted graph in O(N), applying the tree rule that a son's nimber is incremented for bridge edges and contracting vertices that lie on cycles. Distinctively it uses a single DFS with pre/low timestamps to detect bridges and back edges, adjusting the xor term to son^1 or 1 inside cycles, and returns the value at root 0.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1742
+]
+},
+{
+"id": 2627,
+"core": "divisor-counting",
+"names": [
+"divisor-counting",
+"divisor counting",
+"number of divisors",
+"tau function",
+"divisor function",
+"smallest prime factor sieve"
+],
+"summary": "Builds a smallest-prime-factor sieve up to N and then computes the divisor-counting function tau(x) as the product of (exponent+1) over the prime factorisation in O(log x) per query. Distinctively the two free functions are split into a sieve precomputation and a query routine that assumes the precomputed spf table, with no class or other factorisation utilities.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"smallest-prime-factor-sieve"
+],
+"same_as": [
+2627
+]
+},
+{
+"id": 3579,
+"core": "broken-profile-dp",
+"names": [
+"broken-profile-dp",
+"broken profile DP",
+"profile DP",
+"bitmask DP",
+"plug DP",
+"domino tiling DP"
+],
+"summary": "Counts domino tilings of an n x m board in O(n m 2^m) with broken-profile dynamic programming: cells are processed row-major and a bitmask describes the coverage status of the next m cells. Distinctively it stores counts in two arrays swapped per cell, uses only the three vertical/horizontal transitions for dominoes, and advises keeping m as the smaller dimension.",
+"scope": "specialized",
+"specialization": "domino tilings only (n x m board, vertical/horizontal placements)",
+"also": [],
+"same_as": [
+3579
+]
+},
+{
+"id": 2002,
+"core": "optimal-product-on-tree",
+"names": [
+"optimal-product-on-tree",
+"optimal product on tree",
+"tree product maximisation",
+"greedy merge on tree",
+"AGC023 F",
+"monoid product on tree"
+],
+"summary": "Finds a topological order of the vertices of a rooted tree that maximises the product of monoid values accumulated along that order in O(N log N), returning the order and the final value. Distinctively it repeatedly takes the best current component from a segment tree used as an indexed priority queue, merges components with union-find, and requires a totally ordered monotone monoid plus a comparison callback.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2002
+]
+},
+{
+"id": 2023,
+"core": "prufer-code",
+"names": [
+"prufer-code",
+"Pr\u00fcfer code",
+"Prufer sequence",
+"Pr\u00fcfer sequence",
+"tree encoding",
+"tree decoding"
+],
+"summary": "Encodes a labelled tree on n vertices as a Pr\u00fcfer sequence of length n-1 whose last element is n-1, and reconstructs the tree from such a code in O(n). Distinctively it fixes the canonical tail by rooting at vertex n-1 and taking smallest leaves with a moving pointer p, rather than using a priority queue of all leaves.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2023
+]
+},
+{
+"id": 2915,
+"core": "knight-distance",
+"names": [
+"knight-distance",
+"knight distance",
+"minimum knight moves",
+"knight moves on infinite board",
+"knight shortest path",
+"chess knight distance"
+],
+"summary": "Returns the minimum number of knight moves between two squares of an infinite chessboard in O(1) via a closed-form formula plus three exceptional cases. Distinctively it is a pure static arithmetic dx/dy computation with hardcoded fixes for (1,0), (0,1) and (2,2), and performs no graph search.",
+"scope": "specialized",
+"specialization": "infinite chessboard, no obstacles, closed-form only",
+"also": [],
+"same_as": [
+2915
+]
+}
+]

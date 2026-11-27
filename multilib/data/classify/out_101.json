@@ -1,0 +1,229 @@
+[
+{
+"id": 414,
+"core": "fully-indexable-dictionary",
+"names": [
+"Fully Indexable Dictionary",
+"FID",
+"Succinct Indexable Dictionary",
+"rank-select bit vector",
+"complete dictionary",
+"bit vector with rank/select"
+],
+"summary": "Supports O(1) rank and access and O(log N) select (k-th occurrence) on a bit string using about 1.5N bits. It builds from any truthy vector into 64-bit blocks with a blocked cumulative-rank array and provides rank/select overloads for both bit values plus an l-offset select.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+414,
+922
+]
+},
+{
+"id": 922,
+"core": "fully-indexable-dictionary",
+"names": [
+"Succinct Indexable Dictionary",
+"fully indexable dictionary",
+"FID",
+"rank bit vector",
+"complete dictionary",
+"succinct bit vector"
+],
+"summary": "Supports O(1) rank and access on a bit string using 32-bit blocks and a cumulative popcount array. It is a lightweight rank-only dictionary with a set/build/rank interface and a value-parameterized rank, and it omits select.",
+"scope": "specialized",
+"specialization": "rank and access only, no select; 32-bit blocks",
+"also": [],
+"same_as": [
+414,
+922
+]
+},
+{
+"id": 966,
+"core": "wavelet-matrix",
+"names": [
+"Wavelet Matrix",
+"wavelet matrix",
+"WM",
+"wavelet matrix rank/select",
+"succinct wavelet matrix"
+],
+"summary": "Builds a wavelet matrix over fixed-width integers with O(MAXLOG) access, rank, select, quantile and range-frequency queries, backed by an inline FullyIndexableDictionary. It uses MSB-first levels with a static MAXLOG template parameter and additionally includes an experimental freq_dfs range-frequency routine.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+966,
+969,
+983
+]
+},
+{
+"id": 969,
+"core": "wavelet-matrix",
+"names": [
+"Wavelet Matrix",
+"wavelet matrix",
+"WM",
+"compressed wavelet matrix",
+"succinct wavelet matrix"
+],
+"summary": "Builds a wavelet matrix over non-negative integers with O(MAXLOG) access, rank, k-th smallest/largest, range frequency and predecessor/successor queries. It stores a SuccinctIndexableDictionary per MSB-first level and also provides a CompressedWaveletMatrix wrapper for arbitrary comparable value types.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+966,
+969,
+983
+]
+},
+{
+"id": 968,
+"core": "wavelet-matrix-rectangle-sum",
+"names": [
+"Wavelet Matrix Rectangle Sum",
+"weighted wavelet matrix",
+"wavelet matrix with weights",
+"rectangle sum wavelet matrix",
+"WM rectangle sum"
+],
+"summary": "Answers O(MAXLOG) rectangle-sum queries for the total weight D at points (index i, value v[i]) with l <= i < r and lower <= v[i] < upper. It stores a per-level prefix-sum array of the permuted weights and provides a CompressedWaveletMatrixRectangleSum wrapper for arbitrary value types.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+968
+]
+},
+{
+"id": 967,
+"core": "wavelet-matrix-point-add-rectangle-sum",
+"names": [
+"Wavelet Matrix Point Add Rectangle Sum",
+"dynamic wavelet matrix",
+"point-add wavelet matrix",
+"weighted wavelet matrix with updates",
+"WM point add rectangle sum"
+],
+"summary": "Answers O(MAXLOG log N) rectangle-sum queries over weighted points (index, value) and applies point additions that update the weight at one index. It replaces per-level prefix sums with per-level BinaryIndexedTrees and provides a compressed wrapper for arbitrary value types.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+967
+]
+},
+{
+"id": 970,
+"core": "wavelet-tree",
+"names": [
+"Wavelet Tree",
+"wavelet tree",
+"WT",
+"balanced wavelet tree"
+],
+"summary": "Builds a binary wavelet tree over non-negative integers with O(MAXLOG) rank, k-th smallest/largest, range frequency and predecessor/successor queries. It stores a SuccinctIndexableDictionary in a dynamically allocated Node at each level and also provides a CompressedWaveletTree wrapper for arbitrary comparable value types.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+970
+]
+},
+{
+"id": 983,
+"core": "wavelet-matrix",
+"names": [
+"Wavelet Matrix",
+"wavelet matrix",
+"non-succinct wavelet matrix",
+"WM",
+"wavelet matrix rank/select"
+],
+"summary": "Implements a non-succinct wavelet matrix over integers in [0, 2^16) with O(BIT) rank and select queries. It trades memory for speed by storing full per-level rank and select tables, fixes BIT to 16, and includes a benchmark main that checks rank/select consistency.",
+"scope": "specialized",
+"specialization": "fixed alphabet 2^16 (BIT=16); rank and select only",
+"also": [],
+"same_as": [
+966,
+969,
+983
+]
+},
+{
+"id": 906,
+"core": "square-root-decomposition",
+"names": [
+"Square Root Decomposition",
+"sqrt decomposition",
+"sqrt-dec",
+"block decomposition",
+"square-root decomposition"
+],
+"summary": "Provides a generic square-root decomposition framework that splits an array into blocks of size B and supports range update and range query by merging partial and whole blocks with a user-supplied MERGE operation. It is a template parameterized by MERGE, a block type providing init/update_part/update_all/query_part/query_all, and B, delegating all block-level work to that block type.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+906,
+907
+]
+},
+{
+"id": 907,
+"core": "square-root-decomposition",
+"names": [
+"Square Root Decomposition",
+"sqrt decomposition",
+"sqrt-dec",
+"block decomposition",
+"bucket decomposition"
+],
+"summary": "Supports range add/sub of integer offsets to array elements and O(sqrt N) queries for the sum of data whose current value is at least L or exactly x. It is specialized: each sqrt-sized block keeps buckets keyed by current value with per-bucket sums plus a lazy block offset used to answer threshold queries.",
+"scope": "specialized",
+"specialization": "range add/sub of integer offsets; queries only for value >= L or value == x",
+"also": [],
+"same_as": [
+906,
+907
+]
+},
+{
+"id": 3489,
+"core": "suffix-array",
+"names": [
+"Suffix Array",
+"suffix array",
+"SA",
+"suffix array construction",
+"Manber-Myers algorithm"
+],
+"summary": "Computes in O(N log^2 N) the suffix array sa of a string (indices of suffixes in lexicographic order, including the trailing empty suffix) and the inverse rank array. It uses the Manber-Myers doubling method, sorting suffixes by (rank[i], rank[i+k]) pairs with std::sort at each doubling step.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3489
+]
+},
+{
+"id": 3018,
+"core": "matrix-rank",
+"names": [
+"Matrix Rank",
+"matrix rank",
+"rank of a matrix",
+"Gaussian elimination",
+"row reduction"
+],
+"summary": "Computes the rank of a matrix over a field in O(n m min(n,m)) by Gaussian elimination with partial pivoting. It takes a 2D vector by value, normalizes each pivot row and eliminates all rows below it, and requires division by pivot entries so T must be a field type.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3018
+]
+}
+]

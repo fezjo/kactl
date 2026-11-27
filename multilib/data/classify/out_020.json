@@ -1,0 +1,238 @@
+[
+{
+"id": 56,
+"core": "gray-code",
+"names": [
+"Gray code",
+"gray-code",
+"binary-reflected Gray code",
+"BRGC",
+"reflected binary code",
+"inverse Gray code"
+],
+"summary": "Computes gray(i) = i ^ (i>>1) to map integers to the binary-reflected Gray code, and invg(i) to recover the original integer from a Gray code in O(1). Distinctive: both directions use fixed sequences of xor-shift operations on unsigned long long, with the inverse shifting by 1, 2, 4, 8, 16 and 32.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+56,
+57,
+58
+]
+},
+{
+"id": 57,
+"core": "gray-code",
+"names": [
+"Gray code",
+"gray-code",
+"binary-reflected Gray code",
+"BRGC",
+"Gray code sequence",
+"inverse Gray code"
+],
+"summary": "Builds the full vector of 2^n n-bit Gray codes, with entry i equal to i ^ (i>>1), so consecutive codes differ in exactly one bit. Distinctive: it returns the whole sequence as a vector<int> for a given n rather than converting a single value, limiting n to what fits in int (about 30).",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+56,
+57,
+58
+]
+},
+{
+"id": 58,
+"core": "gray-code",
+"names": [
+"Gray code",
+"gray-code",
+"binary-reflected Gray code",
+"BRGC",
+"reflected binary code",
+"inverse Gray code"
+],
+"summary": "Provides g(n) = n ^ (n>>1) to convert an integer to its Gray code and rev_g(g) to invert it, along with the noted property g(i) = g(i-1) ^ (1 << lsb(i)). Distinctive: the inverse is computed by xoring the successive set-bit prefixes of g in a loop, and the file ends with a trivial main() stub.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+56,
+57,
+58
+]
+},
+{
+"id": 105,
+"core": "nim-product",
+"names": [
+"Nim product",
+"nim-product",
+"nimber multiplication",
+"nimber product",
+"nim multiplication",
+"nimber arithmetic"
+],
+"summary": "Computes the nim product (nimber multiplication) of two uint64_t nimbers by decomposing them into powers of two and xoring memoized nimProd2(i, j) values. Distinctive: it uses a 64x64 memo table for power-of-two products and a naive double loop over the set bits, with no operator overloading.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+105,
+109
+]
+},
+{
+"id": 136,
+"core": "permutation-ranking",
+"names": [
+"Permutation ranking",
+"permutation-ranking",
+"factoradic",
+"Lehmer code",
+"permutation unranking",
+"rank and unrank permutation"
+],
+"summary": "Encodes a permutation of 0..N-1 as an integer in [0, N!) and decodes it back in O(N) using a factoradic / Lehmer-code style mixed-radix representation. Distinctive: it is marked 'Unused' with unknown verification, and tracks the remaining elements by swapping with the last element and popping.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+136
+]
+},
+{
+"id": 1467,
+"core": "chromatic-number",
+"names": [
+"Chromatic number",
+"chromatic-number",
+"graph coloring",
+"minimum graph coloring",
+"coloring number",
+"Bj\u00f6rklund-Husfeldt inclusion-exclusion"
+],
+"summary": "Computes the chromatic number of an undirected graph on n <= 20 vertices in O(n*2^n) using inclusion-exclusion over independent-set counts, iterating subsets in Gray-code order. Distinctive: the algorithm is randomized/hashed with a single fixed modulus 1e9+7 and reads the graph into a global adjacency array from stdin.",
+"scope": "specialized",
+"specialization": "graphs with n <= 20 vertices (bitmask adjacency), randomized single modulus 1e9+7",
+"also": [],
+"same_as": [
+1467
+]
+},
+{
+"id": 3283,
+"core": "linear-basis",
+"names": [
+"Linear basis",
+"linear-basis",
+"XOR basis",
+"basis over F2",
+"xor linear basis",
+"binary linear basis"
+],
+"summary": "Maintains a linear basis of unsigned 64-bit integers over GF(2) with insert (true if x was independent), has (span membership) and best(x) (maximum x XOR a span element), each in O(64). Distinctive: it uses a 64-entry array indexed by top bit, and best(0) yields the maximum subset XOR of the inserted values.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3283
+]
+},
+{
+"id": 2377,
+"core": "mod-sum",
+"names": [
+"Mod sum",
+"mod-sum",
+"sum of modular arithmetic progression",
+"floor sum",
+"floor_sum",
+"sum of floors"
+],
+"summary": "Computes sum_{i=0}^{to-1} (k*i+c) mod m via ModSum, reducing it to DivSum, the recursively computed sum of floored quotients floor((k*i+c)/m), in O(log m). Distinctive: it provides SumSq and DivSum helpers, normalizes signed k and c, and trades a large constant factor for logarithmic time.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2377
+]
+},
+{
+"id": 2514,
+"core": "modular-inverse",
+"names": [
+"Modular inverse",
+"modular-inverse",
+"mod inverse",
+"modinv",
+"multiplicative inverse modulo",
+"Newton iteration inverse"
+],
+"summary": "Computes the modular inverse of a 64-bit unsigned integer by six Newton/Hensel iterations x := x*(2 - a*x), doubling the number of correct bits each step. Distinctive: it is hardcoded to u64 arithmetic modulo 2^64, asserts the input is odd, and asserts a*x == 1 before returning.",
+"scope": "specialized",
+"specialization": "odd 64-bit unsigned integers, inverse modulo 2^64",
+"also": [],
+"same_as": [
+2514
+]
+},
+{
+"id": 3547,
+"core": "alpha-beta-pruning",
+"names": [
+"Alpha-beta pruning",
+"alpha-beta-pruning",
+"negamax",
+"negamax with alpha-beta",
+"alpha-beta search",
+"minimax with alpha-beta"
+],
+"summary": "Implements depth-limited negamax with alpha-beta pruning for two-player zero-sum games, returning the exact game value when inside the window (a, b) and a bound otherwise. Distinctive: it is templated on a state providing moves(), make(), undo() and eval(), and relies on trying good moves first for O(b^{d/2}) behavior.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3547
+]
+},
+{
+"id": 109,
+"core": "nim-product",
+"names": [
+"Nim product",
+"nim-product",
+"nimber multiplication",
+"nimber product",
+"nimber arithmetic",
+"nim multiplication"
+],
+"summary": "Implements nimber arithmetic through a nimber struct with + as xor, * as nim product, and pow and inverse operations, backed by precomputed small-product tables. Distinctive: Precalc builds a 256x256 byte table and an 8x8x256 table so multFast multiplies 64-bit nimbers without the naive 64x64 loop.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+105,
+109
+]
+},
+{
+"id": 2517,
+"core": "modular-multiplication",
+"names": [
+"Modular multiplication",
+"modular-multiplication",
+"modmul",
+"modular exponentiation",
+"modpow",
+"floating-point modular reduction"
+],
+"summary": "Computes a*b mod c for 0 <= a, b <= c around 7.2e18 in O(1) using a long double approximation with correction, and provides modpow in O(log b) built on it. Distinctive: it runs about 2x faster than __int128 but is valid over the full range only when long double is x87 80-bit, otherwise limiting c to below 2^52.",
+"scope": "specialized",
+"specialization": "unsigned 64-bit a, b, c up to about 7.2e18; relies on x87 80-bit long double for the full range",
+"also": [],
+"same_as": [
+2517
+]
+}
+]

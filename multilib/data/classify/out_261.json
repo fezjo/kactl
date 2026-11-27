@@ -1,0 +1,231 @@
+[
+{
+"id": 2124,
+"core": "top-tree",
+"names": [
+"top-tree",
+"top tree",
+"lazy top tree",
+"LazyTopTree",
+"dynamic tree DP",
+"top tree with lazy propagation"
+],
+"summary": "Implements a lazy top tree, a dynamic tree data structure supporting link and cut updates with aggregated tree DP queries under lazy propagation. The implementation is templated on a TreeDPInfo supplying Point and Lazy types plus rake and propagate operations, and uses a dedicated splay tree to manage dashed edges.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2124
+]
+},
+{
+"id": 3301,
+"core": "aho-corasick",
+"names": [
+"aho-corasick",
+"Aho-Corasick",
+"AC automaton",
+"Aho-Corasick automaton",
+"AC fixed",
+"trie with failure links"
+],
+"summary": "Builds an Aho-Corasick automaton over a fixed alphabet, storing for each prefix the link to the longest proper suffix that is also a prefix and completing all transitions in BFS order in O(N times ASZ). The alphabet size ASZ is a compile-time template parameter and characters are mapped as c minus a, restricting it to a small fixed lowercase alphabet.",
+"scope": "specialized",
+"specialization": "fixed alphabet size ASZ, lowercase letters only",
+"also": [],
+"same_as": [
+3301
+]
+},
+{
+"id": 3474,
+"core": "suffix-array",
+"names": [
+"suffix-array",
+"suffix array",
+"SA-IS",
+"SAIS",
+"linear suffix array",
+"induced sorting suffix array"
+],
+"summary": "Constructs a suffix array in O(N) time with the SA-IS induced-sorting algorithm by recursively sorting LMS substrings and then inducing L-type and S-type suffixes. The implementation requires every input symbol to be in the range 0 to upper-1 and exposes the interface sa_is(s, upper), following the AtCoder ac-library formulation.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3474
+]
+},
+{
+"id": 3453,
+"core": "rolling-hash",
+"names": [
+"rolling-hash",
+"rolling hash",
+"polynomial hash",
+"double hashing",
+"string hash",
+"Rabin-Karp hash"
+],
+"summary": "Computes polynomial hashes of arbitrary substrings in O(1) using two independent randomly chosen bases modulo a fixed MOD, a prefix hash array and precomputed powers. The HashRange interface is append only through add and extend followed by hash(l,r), and stores each hash as an int pair.",
+"scope": "specialized",
+"specialization": "two random bases modulo a fixed MOD; substring hash queries only, append-only build",
+"also": [],
+"same_as": [
+3453,
+3459
+]
+},
+{
+"id": 3459,
+"core": "rolling-hash",
+"names": [
+"rolling-hash",
+"rolling hash",
+"polynomial hash",
+"double hashing",
+"string hash",
+"Rabin-Karp hash"
+],
+"summary": "Provides polynomial substring hashing through a HashGenerator that precomputes powers and prefix hashes and supports getHash, equals, maxCommonPrefix LCP by binary search and lexicographic cmp. It uses a two component hash made of a long long and a ModInt modulo 1e9+7 with a fixed base 311 and requires a maximum length at construction.",
+"scope": "specialized",
+"specialization": "two-component hash with fixed base 311 and modulus 1e9+7; requires maxLen at construction",
+"also": [],
+"same_as": [
+3453,
+3459
+]
+},
+{
+"id": 2778,
+"core": "fft",
+"names": [
+"fft",
+"FFT",
+"Fast Fourier Transform",
+"complex FFT",
+"Cooley-Tukey FFT",
+"arbitrary mod convolution"
+],
+"summary": "Implements a Cooley-Tukey fast Fourier transform over complex double and long double values and uses it to compute convolution under an arbitrary modulus by splitting coefficients and reconstructing results. It is a self contained arbitrary-mod convolution routine that precomputes a bit reversed twiddle table in long double for numerical accuracy.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2778
+]
+},
+{
+"id": 3652,
+"core": "counting-inversions",
+"names": [
+"counting-inversions",
+"count inversions",
+"inversion count",
+"inversion counting",
+"inversions with Fenwick tree"
+],
+"summary": "Counts inversions of a vector in O(n log n) by coordinate compressing values and scanning with a Fenwick tree to count larger preceding elements. It is a single templated helper over any comparable type returning a long long, relying on external CompressorBuilder and Fenwick headers.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3652
+]
+},
+{
+"id": 3425,
+"core": "palindromic-tree",
+"names": [
+"palindromic-tree",
+"palindromic tree",
+"eertree",
+"palindromic automaton",
+"PalTree",
+"palindromic tree series link"
+],
+"summary": "A palindromic tree that counts occurrences of every distinct palindrome in a string online as characters are appended and also computes the minimum number of even or odd length palindromes splitting each prefix. It is hard wired to a 26 letter lowercase alphabet and augments nodes with series links and diff values to answer the split queries in O(N log N).",
+"scope": "specialized",
+"specialization": "fixed 26-letter lowercase alphabet (ASZ=26)",
+"also": [],
+"same_as": [
+3425
+]
+},
+{
+"id": 3074,
+"core": "ntt",
+"names": [
+"ntt",
+"NTT",
+"number theoretic transform",
+"number-theoretic transform",
+"polynomial convolution",
+"ACL convolution"
+],
+"summary": "Implements O(n log n) polynomial convolution modulo a compile time modulus using an in place number theoretic transform with radix 2 and radix 4 butterfly stages over static modints. This is the AtCoder Library generic convolution for any static_modint whose modulus has a primitive root, using precomputed root and rate tables.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3074,
+3065
+]
+},
+{
+"id": 2424,
+"core": "miller-rabin",
+"names": [
+"miller-rabin",
+"Miller-Rabin",
+"Miller-Rabin primality test",
+"primality test",
+"MR test"
+],
+"summary": "Provides a Miller-Rabin primality test with deterministic witness sets for 64 bit integers and generic templated variants using either __int128 modular arithmetic or arbitrary Montgomery modints. The is_prime wrapper selects witnesses and modulus type by magnitude of n, using 2, 7, 61 below 2^30 and the seven witness set below 2^62.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2424
+]
+},
+{
+"id": 3065,
+"core": "ntt",
+"names": [
+"ntt",
+"NTT",
+"number theoretic transform",
+"number-theoretic transform",
+"polynomial convolution",
+"ACL convolution"
+],
+"summary": "Implements O(n log n) polynomial convolution modulo a compile time modulus using an in place number theoretic transform with radix 2 and radix 4 butterfly stages over static modints. This is NyaanNyaan's vendored copy of the AtCoder Library convolution, using ceil_pow2 and bsf bit helpers instead of countr_zero.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3074,
+3065
+]
+},
+{
+"id": 3706,
+"core": "modular-subset-sum",
+"names": [
+"modular-subset-sum",
+"modular subset sum",
+"subset sum modulo",
+"ShiftTree",
+"deterministic modular subset sum"
+],
+"summary": "Implements deterministic modular subset sum in O((|vals| + mod) log mod), determining which residues modulo a given modulus are representable as subset sums and restoring a witness subset. It maintains representable sets with a ShiftTree, a segment tree with lazy rotation driven by a random 61 bit base, and exposes diff to enumerate newly reachable residues.",
+"scope": "specialized",
+"specialization": "subset sums modulo a caller-supplied modulus; values restricted to [0, mod)",
+"also": [],
+"same_as": [
+3706
+]
+}
+]

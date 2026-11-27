@@ -1,0 +1,62 @@
+[
+{
+"id": 219,
+"file": "multilib/data-structures/bitset/maspypy__bit_array.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 220,
+"file": "multilib/data-structures/bitset/maspypy__bit_vector.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 358,
+"file": "multilib/data-structures/fast-set/maspypy__fastset.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 422,
+"file": "multilib/data-structures/hash-map/maspypy__hashmap.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 357,
+"file": "multilib/data-structures/fast-set/maspypy__decremental_fastset.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 636,
+"file": "multilib/data-structures/persistent-array/maspypy__dynamic_array.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 477,
+"file": "multilib/data-structures/lazy-segment-tree/maspypy__lazy_segtree.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 749,
+"file": "multilib/data-structures/rollback-array/maspypy__rollback_array.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 267,
+"file": "multilib/data-structures/coordinate-compression/maspypy__index_compression.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 395,
+"file": "multilib/data-structures/fenwick-tree/maspypy__fenwicktree.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2698,
+"file": "multilib/numerical/binary-vector-space/maspypy__vector_space.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 925,
+"file": "multilib/data-structures/sum-over-bit-positions/maspypy__sum_over_bit_positions.hpp",
+"repo": "maspypy/library"
+}
+]

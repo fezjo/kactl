@@ -1,0 +1,62 @@
+[
+{
+"id": 48,
+"file": "multilib/combinatorial/domino-standard-tableaux/maspypy__domino_standard_tableaux.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 60,
+"file": "multilib/combinatorial/hook-length-formula/maspypy__hook_length_formula.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3578,
+"file": "multilib/various/broken-profile-dp/other/indy256__DominoFill.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 2883,
+"file": "multilib/numerical/geometric-series-sum/maspypy__geometric_sequence_sum_formula.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2771,
+"file": "multilib/numerical/faulhaber-sums/maspypy__faulhaber.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2900,
+"file": "multilib/numerical/interpolate-poly-exp-sum/maspypy__interpolate_poly_exp_sum.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2798,
+"file": "multilib/numerical/fibonacci/maspypy__fibonacci.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2671,
+"file": "multilib/numerical/berlekamp-massey/maspypy__find_linear_rec.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3033,
+"file": "multilib/numerical/misc-polynomial/NyaanNyaan__inversion-formula.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 51,
+"file": "multilib/combinatorial/eulerian-numbers/maspypy__eulerian_number.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1208,
+"file": "multilib/geometry/pick-formula/maspypy__pick_formula.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2952,
+"file": "multilib/numerical/linear-recurrence/maspypy__interpolate_linear_rec.hpp",
+"repo": "maspypy/library"
+}
+]

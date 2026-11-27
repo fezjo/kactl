@@ -1,0 +1,1 @@
+../../various/polynomial-interpolation/NyaanNyaan__fast-interpolate.hpp

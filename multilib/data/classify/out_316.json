@@ -1,0 +1,78 @@
+[
+{
+"id": 3322,
+"core": "longest-common-subsequence",
+"names": [
+"LCS",
+"longest common subsequence",
+"circular LCS",
+"cyclic LCS",
+"longest common subsequence of rotations",
+"longest-common-subsequence"
+],
+"summary": "Computes the longest common subsequence of string A with every rotation of string B (circular LCS) in O(|A|*|B|) time. It doubles B and uses boolean dif_left/dif_up difference arrays instead of a full DP table, then scans each rotation column in turn.",
+"scope": "specialized",
+"specialization": "LCS only against all rotations of one string (circular LCS), for string inputs",
+"also": [],
+"same_as": [
+3322
+]
+},
+{
+"id": 3678,
+"core": "longest-increasing-subsequence",
+"names": [
+"LIS",
+"longest increasing subsequence",
+"longest strictly increasing subsequence",
+"longest non-decreasing subsequence",
+"LNDS",
+"patience sorting"
+],
+"summary": "Returns the length of the longest subsequence of a vector using binary search over a tails array in O(n log n), with a flag selecting strict (lower_bound) or non-strict (upper_bound) comparison. It is templated over any comparable element type but returns only the length, not the subsequence itself.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3678
+]
+},
+{
+"id": 3594,
+"core": "die-rotations",
+"names": [
+"die",
+"dice",
+"die rotations",
+"dice rotations",
+"die orientation",
+"dice state enumeration"
+],
+"summary": "Provides a six-sided die abstraction with left/right/up/down rotations that permute its six face labels, plus an encrypt()/decrypt() mapping over its 24 orientations with openDie() enumerating all states by DFS. This is a utility/data structure rather than a classic algorithm, and it is hard-wired to one face-indexing scheme with exactly four moves.",
+"scope": "specialized",
+"specialization": "six-sided die, four rotation directions, 24 discrete orientations",
+"also": [],
+"same_as": [
+3594
+]
+},
+{
+"id": 3793,
+"core": "two-pointers",
+"names": [
+"two pointers",
+"two-pointer technique",
+"sliding window",
+"sliding-window technique",
+"moving window",
+"window scan"
+],
+"summary": "Uses a two-pointer/sliding-window scan in O(n) to find the shortest substring [l, r] satisfying a predicate while minimizing a user-supplied cost, returning (best cost, l, r) or (-1, -1) if none exists. The window only ever expands via add() and shrinks via rem(), relying on the assumption that expanding keeps the predicate valid.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3793
+]
+}
+]

@@ -1,1 +1,0 @@
-../../../content/geometry/functional/Polygon.h

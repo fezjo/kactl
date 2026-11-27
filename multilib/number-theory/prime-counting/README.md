@@ -1,0 +1,22 @@
+# prime-counting
+
+number-theory · 5 at the top level (kactl / tier 1) · 7 in `other/` (tier 2)
+
+Computes π(n), the number of primes ≤ n, for large n where a full sieve is infeasible, using Legendre/Meissel–Lehmer counting or a Min_25/Lucy–Hedgehog variant over the distinct floor(n/i) values. Runs in sublinear time, typically O(n^(2/3)) to O(n^(3/4)/log n).
+
+Also called: prime counting function, pi(n), count primes up to n, Legendre prime counting, Meissel-Lehmer, Lucy Hedgehog sieve, legendre-prime-counting, lehmer-prime-counting
+
+| file | source | scope | notes | original |
+|---|---|---|---|---|
+| [NyaanNyaan__prime-counting-faster.hpp](NyaanNyaan__prime-counting-faster.hpp) | NyaanNyaan/library | specialized: single 64-bit N, count only; AVX2 target attribute |  | [multiplicative-function/prime-counting-faster.hpp](https://github.com/NyaanNyaan/library/blob/b3981adc80a800b2584980b01821324ea6c77183/multiplicative-function/prime-counting-faster.hpp) |
+| [NyaanNyaan__prime-counting-o2d3.hpp](NyaanNyaan__prime-counting-o2d3.hpp) | NyaanNyaan/library | general |  | [multiplicative-function/prime-counting-o2d3.hpp](https://github.com/NyaanNyaan/library/blob/b3981adc80a800b2584980b01821324ea6c77183/multiplicative-function/prime-counting-o2d3.hpp) |
+| [NyaanNyaan__prime-counting.hpp](NyaanNyaan__prime-counting.hpp) | NyaanNyaan/library | general |  | [multiplicative-function/prime-counting.hpp](https://github.com/NyaanNyaan/library/blob/b3981adc80a800b2584980b01821324ea6c77183/multiplicative-function/prime-counting.hpp) |
+| [Pi.h](Pi.h) | kth/kactl | specialized: queries restricted to divisors of the fixed n supplied to the constructor |  | [content/number-theory/Pi.h](../../../content/number-theory/Pi.h) |
+| [ei1333__prime-count.hpp](ei1333__prime-count.hpp) | ei1333/library | specialized: computes pi(n) only, with n bounded by a compile-time LIM (default 1e11) |  | [math/number-theory/prime-count.hpp](https://github.com/ei1333/library/blob/5b877b0d84925a027fafa142d3550f3b74efc0ea/math/number-theory/prime-count.hpp) |
+| [other/ShahjalalShohag__K_Divisors.cpp](other/ShahjalalShohag__K_Divisors.cpp) | ShahjalalShohag/code-library | multi | also: lehmer-prime-counting, legendre-prime-counting, count-numbers-with-exactly-k-divisors | [Number Theory/K Divisors.cpp](https://github.com/ShahjalalShohag/code-library/blob/0884be6ab81fce26b8bba76d6013b3fcaadd92fd/Number%20Theory/K%20Divisors.cpp) |
+| [other/ShahjalalShohag__Prime_Counting_Function.cpp](other/ShahjalalShohag__Prime_Counting_Function.cpp) | ShahjalalShohag/code-library | multi | also: legendre-prime-counting, sieve-of-erathosthenes, legendre-phi-function | [Number Theory/Prime Counting Function.cpp](https://github.com/ShahjalalShohag/code-library/blob/0884be6ab81fce26b8bba76d6013b3fcaadd92fd/Number%20Theory/Prime%20Counting%20Function.cpp) |
+| [other/bqi343__PrimeCnt.h](other/bqi343__PrimeCnt.h) | bqi343/cp-notebook | general |  | [Implementations/content/number-theory (11.1)/Primality/PrimeCnt.h](https://github.com/bqi343/cp-notebook/blob/292c614b7b83c355b188234966b3b336bc009f16/Implementations/content/number-theory%20(11.1)/Primality/PrimeCnt.h) |
+| [other/bqi343__PrimeCntMin25.h](other/bqi343__PrimeCntMin25.h) | bqi343/cp-notebook | general |  | [Implementations/content/number-theory (11.1)/Primality/PrimeCntMin25.h](https://github.com/bqi343/cp-notebook/blob/292c614b7b83c355b188234966b3b336bc009f16/Implementations/content/number-theory%20(11.1)/Primality/PrimeCntMin25.h) |
+| [other/bqi343__PrimeCntNeal.h](other/bqi343__PrimeCntNeal.h) | bqi343/cp-notebook | general |  | [Implementations/content/number-theory (11.1)/Primality/PrimeCntNeal.h](https://github.com/bqi343/cp-notebook/blob/292c614b7b83c355b188234966b3b336bc009f16/Implementations/content/number-theory%20(11.1)/Primality/PrimeCntNeal.h) |
+| [other/bqi343__primeCntOld.h](other/bqi343__primeCntOld.h) | bqi343/cp-notebook | multi | also: divisor-sum | [Implementations/content/number-theory (11.1)/Primality/primeCntOld.h](https://github.com/bqi343/cp-notebook/blob/292c614b7b83c355b188234966b3b336bc009f16/Implementations/content/number-theory%20(11.1)/Primality/primeCntOld.h) |
+| [other/ngthanhtrung23__PrimePi.h](other/ngthanhtrung23__PrimePi.h) | ngthanhtrung23/ACM_Notebook_new | general |  | [Math/Prime/PrimePi.h](https://github.com/ngthanhtrung23/ACM_Notebook_new/blob/4bd4c2e20d4504a5465c400c90861aed369f2c1c/Math/Prime/PrimePi.h) |

@@ -1,0 +1,234 @@
+[
+{
+"id": 511,
+"core": "lazy-segment-tree",
+"names": [
+"lazy-segment-tree",
+"lazy segment tree",
+"Lazy Segment Tree",
+"lazy propagation segment tree",
+"range add range max segment tree",
+"segtree with lazy propagation"
+],
+"summary": "Supports range-add updates and range-maximum queries in O(log n) using a recursive 4*n array representation with a lazy propagation tag. It is hard-wired to maximum queries with additive increments and initializes all leaves to zero, with no support for arbitrary monoids or other update types.",
+"scope": "specialized",
+"specialization": "range add and range maximum only; all values start at zero",
+"also": [],
+"same_as": [
+511
+]
+},
+{
+"id": 797,
+"core": "segment-tree",
+"names": [
+"segment-tree",
+"Segment Tree",
+"segment tree",
+"segtree",
+"AtCoder segment tree",
+"iterative segment tree"
+],
+"summary": "Implements an iterative monoid segment tree with point assignment, build, point update, and half-open range query in O(log n), parameterized by a combining function and an identity element. This version stores the supplied values directly without defensive copying, assuming they are safe to share.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+797,
+798
+]
+},
+{
+"id": 798,
+"core": "segment-tree",
+"names": [
+"segment-tree",
+"Segment Tree",
+"segment tree",
+"segtree",
+"AtCoder segment tree",
+"iterative segment tree"
+],
+"summary": "Implements an iterative monoid segment tree with point assignment, build, point update, and half-open range query in O(log n), parameterized by a combining function and an identity element. This version deep-copies the combining function, identity, and every stored value on assignment and update.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+797,
+798
+]
+},
+{
+"id": 3073,
+"core": "number-theoretic-transform",
+"names": [
+"number-theoretic-transform",
+"NTT",
+"Number Theoretic Transform",
+"modular FFT",
+"finite-field DFT",
+"fast NTT"
+],
+"summary": "Computes the number theoretic transform and its inverse over a caller-supplied modulus and primitive root, and multiplies two integer polynomials in O(n log n) with modular reduction. The class precomputes and caches twiddle factors for power-of-two lengths and exposes fft, ifft, and multiply as its interface.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3073
+]
+},
+{
+"id": 3561,
+"core": "binary-search",
+"names": [
+"binary-search",
+"binary search",
+"Binary Search",
+"first true binary search",
+"bisection",
+"predicate binary search"
+],
+"summary": "Finds the first integer in an inclusive range where a monotone predicate becomes true, in O(log n) predicate evaluations. It uses a sentinel interval with lo set one below the lower bound and hi one above the upper bound, and returns hi.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3561,
+3563
+]
+},
+{
+"id": 1557,
+"core": "dinic",
+"names": [
+"dinic",
+"Dinic",
+"Dinic's algorithm",
+"Dinic max flow",
+"blocking flow algorithm",
+"level graph max flow"
+],
+"summary": "Computes the maximum flow in a directed graph by repeatedly building a BFS level graph and sending blocking flows with DFS, using residual reverse edges and a per-phase pointer array. The interface is functional rather than class-based, with add_edge and max_flow operating on an adjacency list of Edge objects.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1557
+]
+},
+{
+"id": 1538,
+"core": "dijkstra",
+"names": [
+"dijkstra",
+"Dijkstra",
+"Dijkstra's algorithm",
+"Dijkstra with priority queue",
+"heap-based Dijkstra",
+"shortest path Dijkstra"
+],
+"summary": "Computes single-source shortest path distances and predecessors in a weighted directed graph using a binary heap, in O(E log V) time with lazy skipping of stale entries. The function returns both the distance array and a predecessor array, and assumes nonnegative edge costs for correctness.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1538
+]
+},
+{
+"id": 1117,
+"core": "point",
+"names": [
+"point",
+"Point",
+"2D point",
+"Cartesian point",
+"point struct",
+"coordinate pair"
+],
+"summary": "Defines a minimal two-dimensional Point class storing x and y, with ordering by x-coordinate and a string representation, plus a test that sorts two points. Despite the filename mentioning angles, areas, orientations, rotations, and perpendiculars, the file contains no such geometry operations and is only a small utility fragment.",
+"scope": "specialized",
+"specialization": "2D Cartesian coordinates only; comparison by x and printing, with no geometric computations",
+"also": [],
+"same_as": [
+1117
+]
+},
+{
+"id": 2504,
+"core": "exponentiation-by-squaring",
+"names": [
+"exponentiation-by-squaring",
+"binary exponentiation",
+"square and multiply",
+"modular exponentiation",
+"fast power",
+"powmod"
+],
+"summary": "Computes a to the power b modulo a supplied modulus by repeatedly squaring the base and multiplying when the current exponent bit is set, in O(log b) time. The implementation is a single function named pow that shadows the builtin and requires an explicit modulus rather than supporting exact integer exponentiation.",
+"scope": "specialized",
+"specialization": "modular exponentiation only; requires an explicit modulus",
+"also": [],
+"same_as": [
+2504
+]
+},
+{
+"id": 1955,
+"core": "min-cost-flow",
+"names": [
+"min-cost-flow",
+"minimum cost flow",
+"min cost max flow",
+"MCMF",
+"successive shortest augmenting path",
+"min-cost flow with potentials"
+],
+"summary": "Sends up to maxf units of flow at minimum total cost using successive shortest augmenting paths, with Bellman-Ford initial potentials and Dijkstra on reduced costs for each augmentation. The functional interface operates on an Edge adjacency list and returns the achieved flow and its total cost, stopping early if the sink becomes unreachable.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1955
+]
+},
+{
+"id": 2621,
+"core": "sieve-of-eratosthenes",
+"names": [
+"sieve-of-eratosthenes",
+"Sieve of Eratosthenes",
+"prime sieve",
+"Eratosthenes sieve",
+"boolean prime sieve",
+"generate primes up to n"
+],
+"summary": "Generates all primes up to n by striking out multiples of each prime starting from its square in a boolean sieve. It returns a list of primes through a single generate_primes function and uses slice assignment to clear composite entries.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2621
+]
+},
+{
+"id": 3563,
+"core": "binary-search",
+"names": [
+"binary-search",
+"binary search",
+"Binary Search",
+"binsearch",
+"bisection",
+"first true binary search"
+],
+"summary": "Finds the first integer in a half-open range satisfying a predicate in O(log n) steps, and also provides a fixed-iteration floating-point bisection variant. Both functions assume a monotone predicate and return the right boundary r as the first true position.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3561,
+3563
+]
+}
+]

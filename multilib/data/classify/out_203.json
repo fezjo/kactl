@@ -1,0 +1,249 @@
+[
+{
+"id": 1384,
+"core": "kuhn-algorithm",
+"names": [
+"Kuhn's algorithm",
+"Kuhn algorithm",
+"DFS augmenting path matching",
+"naive bipartite matching",
+"bipartite matching DFS",
+"kuhn-algorithm"
+],
+"summary": "Computes a maximum-cardinality matching in a bipartite graph by repeatedly searching for augmenting paths with DFS in O(NM) time. Distinctive: a compact 1-based MaxMatch struct with a vis bitset, separate match and rmatch arrays, and an init routine that clears state and returns the matching size.",
+"scope": "specialized",
+"specialization": "bipartite graphs only",
+"also": [],
+"same_as": [
+1384
+]
+},
+{
+"id": 1769,
+"core": "hopcroft-karp",
+"names": [
+"Hopcroft-Karp",
+"Hopcroft-Karp algorithm",
+"HK algorithm",
+"hopcroft-karp",
+"fast bipartite matching",
+"Hopcroft-Karp bipartite matching"
+],
+"summary": "Computes a maximum-cardinality bipartite matching in O(M sqrt N) by BFS layering followed by vertex-disjoint shortest augmenting path DFS searches. Distinctive: a free function taking left and right sizes plus an edge list, returning the matched pairs, with the BFS cut short as soon as a free right vertex is reached.",
+"scope": "specialized",
+"specialization": "bipartite graphs only",
+"also": [],
+"same_as": [
+1769,
+1773,
+1772,
+1775
+]
+},
+{
+"id": 1386,
+"core": "lexicographically-minimum-matching",
+"names": [
+"lexicographically least matching",
+"lexicographically minimum matching",
+"lex-min matching",
+"lexicographically smallest maximum matching",
+"lexicographically-minimum-matching"
+],
+"summary": "Computes the lexicographically smallest maximum-cardinality matching with respect to the left vertices via divide and conquer, using alternating reachability sets at O(log |L|) invocations of an underlying matching routine. Distinctive: a recursive solve(L,R,x) that relies on externally supplied maxMatch and gen oracles and asserts that the remaining subproblem has a perfect matching.",
+"scope": "specialized",
+"specialization": "bipartite graphs only, assumes a perfect matching of the left side",
+"also": [],
+"same_as": [
+1386
+]
+},
+{
+"id": 1425,
+"core": "blossom-algorithm",
+"names": [
+"Blossom algorithm",
+"Edmonds' blossom algorithm",
+"Edmonds' matching algorithm",
+"blossom-algorithm",
+"Gabow's blossom implementation",
+"general graph maximum matching"
+],
+"summary": "Computes a maximum-cardinality matching in a general unweighted graph using Edmonds' blossom algorithm in O(N^3) time. Distinctive: a 1-based UnweightedMatch struct with explicit lca, blossom, and augment routines that first seeds a random greedy matching and reports vertices absent from every maximum matching via the BFS result.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1425,
+1423
+]
+},
+{
+"id": 1715,
+"core": "randomized-general-matching",
+"names": [
+"Randomized general matching",
+"randomized-general-matching",
+"Mucha-Sankowski algorithm",
+"algebraic matching",
+"Tutte matrix matching",
+"Monte Carlo matching"
+],
+"summary": "Computes a maximum matching in a general graph with the randomized algebraic method of Mucha and Sankowski by inverting a random skew-symmetric matrix modulo a fixed modulus in O(N^3) time. Distinctive: a free function that may fail with probability N/MOD, pads the matrix with random entries to force a perfect matching, and reads the resulting edges from the inverse.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1715
+]
+},
+{
+"id": 1773,
+"core": "hopcroft-karp",
+"names": [
+"Hopcroft-Karp",
+"Hopcroft-Karp algorithm",
+"HK algorithm",
+"hopcroft-karp",
+"fast bipartite matching",
+"Hopcroft-Karp bipartite matching"
+],
+"summary": "Computes a maximum-cardinality bipartite matching in O(E sqrt V) using BFS distance layers and DFS augmentation of a maximal set of shortest augmenting paths. Distinctive: a standalone max_matching(graph,n2) that returns both the cardinality and the right-to-left mapping, with a vis array reinitialized for each BFS phase.",
+"scope": "specialized",
+"specialization": "bipartite graphs only",
+"also": [],
+"same_as": [
+1769,
+1773,
+1772,
+1775
+]
+},
+{
+"id": 1772,
+"core": "hopcroft-karp",
+"names": [
+"Hopcroft-Karp",
+"Hopcroft-Karp algorithm",
+"HK algorithm",
+"hopcroft-karp",
+"fast bipartite matching",
+"Hopcroft-Karp bipartite matching"
+],
+"summary": "Computes a maximum-cardinality bipartite matching in O(E sqrt V) using BFS level assignment and recursive DFS over shortest augmenting paths. Distinctive: a Java static implementation taking an adjacency list array and the right-side size, returning only the matching cardinality.",
+"scope": "specialized",
+"specialization": "bipartite graphs only",
+"also": [],
+"same_as": [
+1769,
+1773,
+1772,
+1775
+]
+},
+{
+"id": 1775,
+"core": "hopcroft-karp",
+"names": [
+"Hopcroft-Karp",
+"Hopcroft-Karp algorithm",
+"HK algorithm",
+"hopcroft-karp",
+"fast bipartite matching",
+"Hopcroft-Karp bipartite matching"
+],
+"summary": "Computes the maximum-cardinality bipartite matching in O(m sqrt n) by BFS levelizing to the sink and DFS for vertex-disjoint shortest augmenting paths, described in the file as a specialization of Dinic's max flow. Distinctive: a graph(L,R) class with add_edge offsetting right vertices by L and a maximum_matching method reading L, R and the edge list from standard input.",
+"scope": "specialized",
+"specialization": "bipartite graphs only",
+"also": [],
+"same_as": [
+1769,
+1773,
+1772,
+1775
+]
+},
+{
+"id": 1423,
+"core": "blossom-algorithm",
+"names": [
+"Blossom algorithm",
+"Edmonds' blossom algorithm",
+"Edmonds' matching algorithm",
+"blossom-algorithm",
+"Gabow's blossom implementation",
+"general graph maximum matching"
+],
+"summary": "Computes a maximum-cardinality matching in a general unweighted graph using a Gabow-style variant of Edmonds' blossom algorithm in O(NM) time. Distinctive: a MaxMatching struct using white, first, and label arrays to contract blossoms, where a white value of zero after solve certifies that a vertex belongs to every maximum matching.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1425,
+1423
+]
+},
+{
+"id": 1786,
+"core": "hungarian-algorithm",
+"names": [
+"Hungarian algorithm",
+"Hungarian method",
+"Kuhn-Munkres algorithm",
+"Kuhn-Munkres",
+"hungarian-algorithm",
+"minimum weight perfect matching"
+],
+"summary": "Computes the minimum-weight perfect matching in a bipartite cost matrix in O(n^2 m) using the Hungarian algorithm with potentials and alternating paths. Distinctive: min_weight_perfect_matching(a) assumes row and column zero are zero, requires n at most m, and returns both the cost and the per-column matching.",
+"scope": "specialized",
+"specialization": "minimum-weight perfect matching on bipartite graphs with integer costs, n at most m",
+"also": [],
+"same_as": [
+1786,
+1784,
+1785
+]
+},
+{
+"id": 1784,
+"core": "hungarian-algorithm",
+"names": [
+"Hungarian algorithm",
+"Hungarian method",
+"Kuhn-Munkres algorithm",
+"Kuhn-Munkres",
+"hungarian-algorithm",
+"minimum weight perfect matching"
+],
+"summary": "Computes a minimum-cost perfect matching pairing every left node with a distinct right node in a weighted bipartite graph in O(N^2 M) using the Hungarian algorithm. Distinctive: KACTL's hungarian(a) takes cost[N][M] with N at most M, returns the minimum cost and an array mapping each left node to its matched right node, and supports maximum cost by negating weights.",
+"scope": "specialized",
+"specialization": "minimum-cost perfect matching on bipartite graphs with integer costs, N at most M",
+"also": [],
+"same_as": [
+1786,
+1784,
+1785
+]
+},
+{
+"id": 1785,
+"core": "hungarian-algorithm",
+"names": [
+"Hungarian algorithm",
+"Hungarian method",
+"Kuhn-Munkres algorithm",
+"Kuhn-Munkres",
+"hungarian-algorithm",
+"minimum weight perfect matching"
+],
+"summary": "Computes the minimum-weight perfect matching in a bipartite cost matrix in O(n^2 m) using the Hungarian algorithm. Distinctive: a Java MinBipartiteWeightedMatchingHungarian class whose minWeightPerfectMatching method assumes row and column zero are zero and returns only the minimal cost.",
+"scope": "specialized",
+"specialization": "minimum-weight perfect matching on bipartite graphs with integer costs, n at most m",
+"also": [],
+"same_as": [
+1786,
+1784,
+1785
+]
+}
+]

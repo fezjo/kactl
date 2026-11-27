@@ -1,0 +1,239 @@
+[
+{
+"id": 1326,
+"core": "biconnectivity",
+"names": [
+"Biconnectivity",
+"Tarjan's biconnectivity algorithm",
+"articulation points and bridges",
+"biconnected components",
+"cut vertices and bridges",
+"DFS low-link biconnectivity"
+],
+"summary": "Computes vertex-biconnected components, edge-biconnected components, articulation points (cut vertices), and bridges of an undirected graph in a single O(V+E) DFS using discovery times and low-link values, plus a condensation tree of the edge components. It exposes all results as public lists on a mutable class and expects the caller to build the undirected adjacency list of Integer lists.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1326
+]
+},
+{
+"id": 1613,
+"core": "two-edge-connected-components",
+"names": [
+"2-edge-connected components",
+"two-edge-connected components",
+"edge-biconnected components",
+"bridge-connected components",
+"2-edge-component decomposition",
+"two edge component"
+],
+"summary": "Returns the number and per-vertex assignment of 2-edge-connected components of an undirected graph in O(V+E), also handling disconnected graphs. It is templated over the library graph type, assumes edge IDs are exactly 0..M-1 in registration order, and uses a DFS with a subtree back-edge counter.",
+"scope": "specialized",
+"specialization": "undirected graphs with contiguous edge IDs 0..M-1",
+"also": [],
+"same_as": [
+1613
+]
+},
+{
+"id": 1501,
+"core": "cycle-detection",
+"names": [
+"Cycle detection",
+"DFS cycle detection",
+"find cycle in undirected graph",
+"back-edge cycle detection",
+"detect cycle in graph",
+"graph cycle detection"
+],
+"summary": "Finds one cycle in a graph in O(V+E) using a three-color DFS and a next-pointer array to reconstruct the cycle, returning null if the graph is acyclic. It is a static method taking an adjacency list of Integer lists and returns a closed vertex path with the starting vertex repeated at the end.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1501
+]
+},
+{
+"id": 1394,
+"core": "bipartite-matching",
+"names": [
+"Maximum bipartite matching",
+"Kuhn's algorithm",
+"augmenting path algorithm",
+"bipartite matching",
+"DFS-based bipartite matching",
+"matching in bipartite graph"
+],
+"summary": "Computes the size of a maximum-cardinality matching in a bipartite graph in O(V\u00b7E) by running a DFS augmenting-path search from each vertex on the left side. The left side is the graph's first dimension and the right side size is passed explicitly as n2, and only the matching count is returned rather than the actual pairing.",
+"scope": "specialized",
+"specialization": "bipartite graphs only",
+"also": [],
+"same_as": [
+1394
+]
+},
+{
+"id": 1532,
+"core": "dijkstra",
+"names": [
+"Dijkstra's algorithm",
+"Dijkstra",
+"shortest path with non-negative weights",
+"single-source shortest paths",
+"Dijkstra algorithm",
+"dense Dijkstra"
+],
+"summary": "Computes single-source shortest paths and predecessors in O(V^2) by repeatedly scanning all vertices for the unvisited one with minimum distance and then relaxing its edges. It uses a plain edge list and caller-supplied prio/pred arrays instead of a priority queue, making it suitable for dense graphs.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1532,
+1531,
+1533
+]
+},
+{
+"id": 1531,
+"core": "dijkstra",
+"names": [
+"Dijkstra's algorithm",
+"Dijkstra",
+"shortest path with non-negative weights",
+"single-source shortest paths",
+"Dijkstra algorithm",
+"indexed heap Dijkstra"
+],
+"summary": "Computes single-source shortest paths and predecessors in O(E log V) time and O(V) memory using a custom index-addressable binary heap that supports decrease-key on relaxation. The heap is the separate structures.BinaryHeapIndexed class and results are written into caller-supplied prio/pred arrays.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1532,
+1531,
+1533
+]
+},
+{
+"id": 1533,
+"core": "dijkstra",
+"names": [
+"Dijkstra's algorithm",
+"Dijkstra",
+"shortest path with non-negative weights",
+"single-source shortest paths",
+"Dijkstra algorithm",
+"priority queue Dijkstra"
+],
+"summary": "Computes single-source shortest paths and predecessors in O(E log V) using a java.util.PriorityQueue with lazy deletion, packing (distance, vertex) into a long and skipping stale entries by comparing the packed distance against prio. It writes results into caller-supplied prio/pred arrays and uses O(E) memory for queued entries.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1531,
+1532,
+1533
+]
+},
+{
+"id": 1341,
+"core": "bellman-ford",
+"names": [
+"Bellman-Ford",
+"Bellman-Ford algorithm",
+"shortest paths with negative edges",
+"negative cycle detection",
+"Bellman Ford",
+"single-source shortest paths with negative weights"
+],
+"summary": "Computes single-source shortest paths in O(V\u00b7E) and reports whether a negative cycle is reachable by returning false in that case. It additionally provides findNegativeCycle, which performs the same n relaxation passes and then walks predecessors n times to extract an actual negative cycle.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1341
+]
+},
+{
+"id": 1554,
+"core": "dinic",
+"names": [
+"Dinic's algorithm",
+"Dinic",
+"max flow with blocking flows",
+"blocking flow algorithm",
+"Dinic max flow",
+"level graph max flow"
+],
+"summary": "Computes maximum flow in O(V^2\u00b7E) using BFS-built level graphs and recursive DFS blocking flows, with residual edges represented implicitly via a reverse-index field on each edge. It is an object-oriented class offering addEdge, maxFlow, a minCut method that reads reachability from the final BFS, and clearFlow to reset accumulated flow.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1554
+]
+},
+{
+"id": 2225,
+"core": "2-sat",
+"names": [
+"2-SAT",
+"2-satisfiability",
+"two satisfiability",
+"implication graph SCC",
+"Kosaraju 2SAT",
+"2-SAT solver"
+],
+"summary": "Decides a 2-SAT instance in O(V+E) by finding strongly connected components of the implication graph with two DFS passes (Kosaraju) and checking that no variable shares a component with its negation. It returns a satisfying boolean assignment or null if unsatisfiable, taking the implication graph directly with complementary literals at indices i and i^1.",
+"scope": "specialized",
+"specialization": "2-CNF boolean formulas represented as implication graphs with paired literals at i and i^1",
+"also": [],
+"same_as": [
+2225
+]
+},
+{
+"id": 2157,
+"core": "tree-centers",
+"names": [
+"Tree centers",
+"tree center",
+"graph center of a tree",
+"leaf-stripping tree center",
+"find tree centers",
+"tree centroid and diameter"
+],
+"summary": "Finds the one or two centers of a tree in O(V) by repeatedly peeling all current leaves, and additionally provides a centroid finder and a two-DFS diameter computation. It is a static-method utility over adjacency lists of Integer lists, with the centroid routine taking a starting vertex and parent argument.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"tree-centroid",
+"tree-diameter"
+],
+"same_as": [
+2157
+]
+},
+{
+"id": 1431,
+"core": "blossom-algorithm",
+"names": [
+"Blossom algorithm",
+"Edmonds' blossom algorithm",
+"maximum matching in general graphs",
+"general graph matching",
+"blossom contraction",
+"Edmonds' matching algorithm"
+],
+"summary": "Finds a maximum-cardinality matching in a general (non-bipartite) graph in O(V^3) using Edmonds' blossom algorithm with BFS augmenting paths, blossom detection via LCA, and base contraction. It returns only the matching size, using arrays for match, parent, and blossom bases, and assumes an undirected adjacency list as input.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1431
+]
+}
+]

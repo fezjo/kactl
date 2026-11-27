@@ -1,0 +1,230 @@
+[
+{
+"id": 233,
+"core": "coefficient-query-2d",
+"names": [
+"coefficient-query-2d",
+"Coefficient_Query_2D",
+"2D coefficient query",
+"offline 2D coefficient query",
+"bivariate coefficient query",
+"sparse Laurent polynomial coefficient query"
+],
+"summary": "Answers offline queries for coefficients [x^p y^q] of f(x,y)/((1-x)^A(1-y)^B) for a sparse Laurent polynomial with point additions, in O(A B N log N). Distinctive: compile-time constants A and B (with A,B < 4 in this code) drive binomial-basis arrays, y-coordinate compression, and either sorted-static or divide-and-conquer offline scheduling.",
+"scope": "specialized",
+"specialization": "coefficients of f(x,y)/((1-x)^A(1-y)^B) only; compile-time A,B < 4; sparse point updates",
+"also": [],
+"same_as": [
+233
+]
+},
+{
+"id": 740,
+"core": "rectangle-add-rectangle-sum",
+"names": [
+"rectangle-add-rectangle-sum",
+"Rectangle_Add_Rectangle_Sum",
+"2D range add range sum",
+"rectangle range add rectangle sum",
+"offline rectangle add rectangle sum",
+"2D imos query"
+],
+"summary": "Supports adding w to an axis-aligned rectangle and querying the sum over a rectangle offline, using four-point inclusion-exclusion per query. Distinctive: it is a thin wrapper that instantiates Coefficient_Query_2D<2,2> and maps rectangle adds/sums to four corner events before combining the results.",
+"scope": "specialized",
+"specialization": "offline 2D rectangles only; fixed A=B=2 coefficient-query instantiation",
+"also": [],
+"same_as": [
+740
+]
+},
+{
+"id": 3278,
+"core": "range-linear-basis",
+"names": [
+"range-linear-basis",
+"range XOR basis query",
+"Range_Xor_Basis_Query",
+"range xor basis",
+"offline range linear basis",
+"prefix linear basis with positions"
+],
+"summary": "For a static integer array, computes the XOR linear basis of subarray A[L..R) for all offline queries and passes it to a callback. Distinctive: prefix bases keep the vector with the largest index at each bit, so a query collects only vectors whose position is at least L; the array and all queries must be known in advance.",
+"scope": "specialized",
+"specialization": "XOR basis over integers; static array and offline queries only",
+"also": [],
+"same_as": [
+3278
+]
+},
+{
+"id": 566,
+"core": "mo-algorithm-3d",
+"names": [
+"mo-algorithm-3d",
+"3D Mo's algorithm",
+"Mo_3D",
+"three-dimensional Mo algorithm",
+"Mo with modifications",
+"time-l-r Mo"
+],
+"summary": "Solves 3D queries (time t, left l, right r) by ordering them with a block key on t and l plus alternating r, then moving t, l, r with add/remove callbacks. Distinctive: modifications are handled by two time-change callbacks that also receive the current l and r, block size is chosen automatically as a cube root of Q^2, and local pair-swaps refine the order.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+566
+]
+},
+{
+"id": 561,
+"core": "rollback-mo",
+"names": [
+"rollback-mo",
+"Rollback_Mo",
+"rollback Mo's algorithm",
+"Mo with rollback",
+"Mo algorithm without removal",
+"rollback-based range query ordering"
+],
+"summary": "Processes static [L,R) range queries with rollback Mo: left-endpoint blocks are sorted by right endpoint, the right end is extended monotonically, and the left end is extended temporarily with save/rollback. Distinctive: it needs rollback-capable additions rather than removals (only O(sqrt Q) resets), handles queries inside one block naively, and exposes add_left/add_right/reset/save/rollback/query callbacks.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+561
+]
+},
+{
+"id": 598,
+"core": "add-remove-query",
+"names": [
+"add-remove-query",
+"Add_Remove_Query",
+"event to interval conversion",
+"add/remove event intervals",
+"active interval reconstruction",
+"lifetime interval query"
+],
+"summary": "Converts timed add(x) and remove(x) events into active intervals [add_time, remove_time) for each key, in both monotone and general modes. Distinctive: it is a map-based utility keyed by element X; the general mode sorts add and remove times, pads with the final time, and asserts that counts match.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+598
+]
+},
+{
+"id": 2041,
+"core": "range-edge-connected-component-query",
+"names": [
+"range-edge-connected-component-query",
+"Range_Edge_Connected_Component_Query",
+"range edge connectivity query",
+"edge range components",
+"offline dynamic forest component query",
+"link-cut-tree range edge query"
+],
+"summary": "For an undirected graph, answers offline queries for the number of connected components obtained by using only edges whose indices lie in [l,r). Distinctive: it scans edges in index order, maintains a spanning forest with a Link-Cut Tree (cutting the smallest-index edge on each formed cycle) and a Fenwick tree of active edges, and returns N minus active edges in [l,r).",
+"scope": "specialized",
+"specialization": "undirected graphs; edge-index range queries; counts components via link-cut tree",
+"also": [],
+"same_as": [
+2041
+]
+},
+{
+"id": 494,
+"core": "range-add-range-sum",
+"names": [
+"range-add-range-sum",
+"Range_Add_Range_Sum",
+"lazy Fenwick range add range sum",
+"dual Fenwick tree",
+"range add range prod monoid",
+"imos Fenwick"
+],
+"summary": "Implements range add and range query over any commutative monoid with inverse and power in O(log N) per operation using two Fenwick trees of (value, identity) pairs. Distinctive: genericity comes from Monoid::inverse and Monoid::power applied at positions L and R, so the same code covers sums, products, or other groups rather than only integers.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+494
+]
+},
+{
+"id": 960,
+"core": "wavelet-matrix-2d",
+"names": [
+"wavelet-matrix-2d",
+"Wavelet_Matrix_2D_Range",
+"2D wavelet matrix",
+"2D wavelet tree",
+"rectangle wavelet query",
+"2D range count and aggregate structure"
+],
+"summary": "Builds a 2D point set (x,y) with monoid weights and answers rectangle count/sum/product queries in O(log n) via x-coordinate compression plus a wavelet matrix over y. Distinctive: it also supports point set/multiply/add and max_right over x-ranges, requires the weight monoid to be commutative, and exposes prefix and count variants.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+960
+]
+},
+{
+"id": 607,
+"core": "static-monoid-products",
+"names": [
+"static-monoid-products",
+"static monoid products",
+"offline static range monoid query",
+"disjoint sparse table style offline products",
+"topbit grouping monoid query",
+"static range product query"
+],
+"summary": "An offline routine that answers static range monoid-product queries by calling f(q, product A[L..M), product A[M..R)) with a split point M derived from the highest differing bit of L and R-1. Distinctive: it groups all queries sharing the same M and computes both one-sided prefix products outward from M in linear time per group, while ranges of length at most 16 are handled directly.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+607
+]
+},
+{
+"id": 576,
+"core": "mo-algorithm",
+"names": [
+"mo-algorithm",
+"Mo's algorithm",
+"Mo",
+"sqrt decomposition range queries",
+"Mo ordering",
+"offline range query reordering"
+],
+"summary": "Answers static [L,R) range queries by Mo's algorithm, sorting by left-endpoint blocks with alternating right-endpoint direction and sweeping l,r with add/remove callbacks. Distinctive: it picks block size sqrt(3)*N/sqrt(2Q), asserts N*sqrt(Q) <= 1e9, and applies forward and backward local pair-swap heuristics to reduce pointer movement.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+576
+]
+},
+{
+"id": 366,
+"core": "fenwick-tree-2d",
+"names": [
+"fenwick-tree-2d",
+"FenwickTree_2D_Dense",
+"2D Fenwick tree",
+"2D binary indexed tree",
+"2D BIT",
+"dense 2D BIT"
+],
+"summary": "A dense 2D Fenwick tree supporting point add and rectangle product/sum queries in O(log H log W) with an O(H W) build. Distinctive: it stores one flat H*W array and requires a commutative monoid with inverse so rectangular (non-prefix) ranges can be formed; prefix-only sums are offered as well.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+366
+]
+}
+]

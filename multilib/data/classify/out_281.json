@@ -1,0 +1,241 @@
+[
+{
+"id": 2390,
+"core": "finite-field-arithmetic",
+"names": [
+"finite field arithmetic",
+"Galois field",
+"GF(2^k)",
+"GF2",
+"binary field",
+"carry-less multiplication"
+],
+"summary": "Implements arithmetic in the binary extension field GF(2^K) with addition, subtraction, multiplication, division, inversion and exponentiation. Multiplication uses PCLMUL carry-less products reduced through precomputed 16-bit tables, and K is a template parameter capped at 64 with hard-coded irreducible polynomials.",
+"scope": "specialized",
+"specialization": "characteristic-2 fields GF(2^K) only, K <= 64, with hard-coded irreducible polynomials",
+"also": [],
+"same_as": [
+2390,
+2802
+]
+},
+{
+"id": 2477,
+"core": "modint",
+"names": [
+"modint",
+"modular integer",
+"modular arithmetic",
+"Z_m",
+"modint61",
+"Mersenne prime modulus"
+],
+"summary": "Provides a modular integer type over the fixed prime modulus 2^61 - 1 with addition, subtraction, multiplication, division, inverse, pow and comparisons. Multiplication is reduced by a Mersenne fold using unsigned __int128 and inversion uses the extended Euclidean algorithm.",
+"scope": "specialized",
+"specialization": "fixed modulus 2^61 - 1 (Mersenne prime)",
+"also": [],
+"same_as": [
+2463,
+2477
+]
+},
+{
+"id": 3071,
+"core": "number-theoretic-transform",
+"names": [
+"NTT",
+"number theoretic transform",
+"number-theoretic transform",
+"fast Fourier transform over a finite field",
+"modular FFT",
+"NTT-SSE4.2"
+],
+"summary": "Computes the forward and inverse number theoretic transform of a vector modulo a suitable prime in O(n log n). The implementation uses SSE4.2 intrinsics with Montgomery modular arithmetic, two static aligned buffers of 2^23 words, and a primitive root derived from the modulus.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3068,
+3071,
+3078
+]
+},
+{
+"id": 2963,
+"core": "gaussian-elimination",
+"names": [
+"Gaussian elimination over GF(2)",
+"GF(2) linear solver",
+"XOR linear equations",
+"row reduction",
+"bit-packed Gaussian elimination",
+"linear system solver over F2"
+],
+"summary": "Solves A x = b over GF(2), with A supplied as bit-packed rows, returning one solution together with a basis of the null space. It performs in-place XOR elimination while carrying the right-hand side alongside and then transposes the basis to enumerate free variables.",
+"scope": "specialized",
+"specialization": "linear systems over GF(2) only, with equations bit-packed into unsigned integers",
+"also": [],
+"same_as": [
+2963
+]
+},
+{
+"id": 3068,
+"core": "number-theoretic-transform",
+"names": [
+"NTT",
+"number theoretic transform",
+"number-theoretic transform",
+"fast Fourier transform over a finite field",
+"modular FFT",
+"NTT-AVX2"
+],
+"summary": "Computes the forward and inverse number theoretic transform modulo a suitable prime in O(n log n). The implementation uses AVX2 intrinsics, falling back to SSE4.2 for radix-4 stages, with Montgomery arithmetic, two static aligned buffers of 2^23 words and a primitive root derived from the modulus.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3068,
+3071,
+3078
+]
+},
+{
+"id": 2802,
+"core": "finite-field-arithmetic",
+"names": [
+"finite field arithmetic",
+"Galois field",
+"GF(2^30)",
+"binary field",
+"carry-less multiplication",
+"polynomial identity testing"
+],
+"summary": "Implements GF(2^30) arithmetic with add, subtract, multiply and power, then uses randomized evaluation and a determinant test to classify polynomials. The field uses the fixed reduction polynomial x^30 + x + 1 with a shift-and-XOR multiply, and the checker runs 20 random assignments before performing determinant elimination.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"gaussian-elimination",
+"determinant",
+"randomized-polynomial-identity-testing"
+],
+"same_as": [
+2390,
+2802
+]
+},
+{
+"id": 2990,
+"core": "matrix-multiplication",
+"names": [
+"matrix multiplication",
+"matrix multiply",
+"matmul",
+"matrix product",
+"matrix times matrix",
+"MM"
+],
+"summary": "Multiplies two matrices over any type supporting addition and multiplication, including modint types, in O(n^3) with optional dimension arguments. It provides both vector-of-vectors and fixed-size std::array overloads, using a transposed accumulation with u64 for small moduli and u128 otherwise.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2990
+]
+},
+{
+"id": 2463,
+"core": "modint",
+"names": [
+"modint",
+"Montgomery modular integer",
+"modular arithmetic",
+"modint998244353",
+"Z_m",
+"Montgomery representation"
+],
+"summary": "Provides a modular integer type for the fixed prime modulus 998244353 with addition, subtraction, multiplication, division, inverse, pow and stream I/O. Values are stored in Montgomery form in 32 bits, with static assertions checking that the modulus is odd and below 2^30.",
+"scope": "specialized",
+"specialization": "fixed modulus 998244353, Montgomery representation",
+"also": [],
+"same_as": [
+2463,
+2477
+]
+},
+{
+"id": 3078,
+"core": "number-theoretic-transform",
+"names": [
+"NTT",
+"number theoretic transform",
+"number-theoretic transform",
+"fast Fourier transform over a finite field",
+"modular FFT",
+"radix-4 NTT"
+],
+"summary": "Performs an in-place iterative radix-2 and radix-4 number theoretic transform and its inverse over a modint exposing ntt_info, in O(n log n). Root and rate tables are cached per modulus and butterflies use 64-bit intermediate products.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3068,
+3071,
+3078
+]
+},
+{
+"id": 3264,
+"core": "transposed-ntt",
+"names": [
+"transposed NTT",
+"transposed number theoretic transform",
+"TNT",
+"adjoint NTT",
+"transposed FFT"
+],
+"summary": "Computes the transposed (adjoint) number theoretic transform and its inverse over a modint exposing ntt_info, in O(n log n). The butterfly loops are ordered opposite to the ordinary NTT while reusing the same cached radix-2 and radix-4 root and rate tables.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3264
+]
+},
+{
+"id": 3009,
+"core": "matrix-inverse",
+"names": [
+"matrix inversion",
+"matrix inverse",
+"Gauss-Jordan elimination",
+"Gaussian elimination inversion",
+"inverse of a matrix"
+],
+"summary": "Computes the inverse of a square matrix modulo a supplied modulus and reports whether the matrix is singular. It uses full pivoting with column swaps, Fermat inversion of each pivot, back-substitution and finally undoes the column permutation.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3009
+]
+},
+{
+"id": 3000,
+"core": "matrix-exponentiation",
+"names": [
+"matrix exponentiation",
+"matrix power",
+"matrix powering",
+"binary exponentiation of a matrix",
+"fast matrix power"
+],
+"summary": "Computes A^n for a square matrix over any type supporting multiplication in O(N^3 log n) via binary exponentiation. Multiplication is delegated to matrix_mul and overloads exist for dynamic vectors and fixed-size std::array matrices.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3000
+]
+}
+]

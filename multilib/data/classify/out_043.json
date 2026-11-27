@@ -1,0 +1,253 @@
+[
+{
+"id": 144,
+"core": "mixed-radix-counter",
+"names": [
+"mixed-radix-counter",
+"mixed radix counter",
+"next_radix",
+"odometer",
+"base-N counter",
+"digitwise increment"
+],
+"summary": "Enumerates the next value of a digit sequence in a given base by incrementing the least significant digit and carrying zeros on overflow, returning false after the last value in O(number of digits) worst case per call. It is a standalone iterator-based template utility rather than a full algorithm or data structure, demonstrated by printing all three-digit base-2 numbers.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+"144"
+]
+},
+{
+"id": 1522,
+"core": "dijkstra-algorithm",
+"names": [
+"dijkstra-algorithm",
+"Dijkstra",
+"Dijkstra's algorithm",
+"single-source shortest path",
+"SSSP",
+"dijkstra"
+],
+"summary": "Computes single-source shortest-path distances in a weighted graph with a radix heap as the priority queue, running in O((V+E) log C) for non-negative integer weights. It returns a distance vector using numeric_limits<T>::max() for unreachable vertices and ignores stale heap entries.",
+"scope": "specialized",
+"specialization": "non-negative integer edge weights (radix heap requires integral monotonic keys); INF encoded as numeric_limits<T>::max()",
+"also": [],
+"same_as": [
+"1515",
+"1516",
+"1522"
+]
+},
+{
+"id": 1516,
+"core": "dijkstra-algorithm",
+"names": [
+"dijkstra-algorithm",
+"Dijkstra",
+"Dijkstra's algorithm",
+"single-source shortest path",
+"SSSP",
+"dijkstra"
+],
+"summary": "Computes single-source shortest-path distances from a start vertex using a radix heap, marking unreachable vertices with -1. It accepts a WeightedGraph by reference, defaults the start to vertex 0, and skips outdated queue entries.",
+"scope": "specialized",
+"specialization": "non-negative integer edge weights (radix heap integral keys); unreachable distances encoded as -1",
+"also": [],
+"same_as": [
+"1515",
+"1516",
+"1522"
+]
+},
+{
+"id": 707,
+"core": "radix-heap",
+"names": [
+"radix-heap",
+"radix heap",
+"RadixHeap",
+"monotone priority queue",
+"bucket heap",
+"radix priority queue"
+],
+"summary": "Implements a min radix heap that stores key/value pairs in per-bit buckets, with O(word bits) push/pop and O(1) amortized pop for monotonically non-decreasing keys. It selects buckets via __builtin_clz on key XOR last and is templated over both key and value types.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+"705",
+"707",
+"708",
+"709"
+]
+},
+{
+"id": 705,
+"core": "radix-heap",
+"names": [
+"radix-heap",
+"radix heap",
+"RadixHeap",
+"monotone priority queue",
+"bucket heap",
+"radix priority queue"
+],
+"summary": "Implements a templated radix heap with unsigned key buckets and per-bucket minimum tracking, using an lzcnt-targeted getbit for bucket selection. It maps signed keys to unsigned and requires pushed keys to be monotonically non-decreasing.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+"705",
+"707",
+"708",
+"709"
+]
+},
+{
+"id": 160,
+"core": "stirling-numbers-second-kind",
+"names": [
+"stirling-numbers-second-kind",
+"Stirling numbers of the second kind",
+"stirling_number_second",
+"S(n,k)",
+"Stirling2",
+"second-kind Stirling numbers"
+],
+"summary": "Computes the Stirling number of the second kind S(n,k) via the inclusion-exclusion formula (1/k!) times the sum over i of (-1)^(k-i) C(k,i) i^n. It obtains binomial coefficients and inverse factorials from a precomputed Enumeration<T> table.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+"160"
+]
+},
+{
+"id": 3740,
+"core": "radix-sort",
+"names": [
+"radix-sort",
+"radix sort",
+"radix_sort",
+"LSD radix sort",
+"32-bit radix sort",
+"counting-sort radix"
+],
+"summary": "Sorts 32-bit unsigned integers in O(n) with two stable counting-sort passes over the low and high 16-bit halves. It uses two frequency arrays and one temporary vector, and explicitly does not handle negative numbers.",
+"scope": "specialized",
+"specialization": "uint32_t keys only; exactly two 16-bit LSD passes; does not handle negatives",
+"also": [],
+"same_as": [
+"3739",
+"3740"
+]
+},
+{
+"id": 709,
+"core": "radix-heap",
+"names": [
+"radix-heap",
+"radix heap",
+"RadixHeap",
+"monotone priority queue",
+"bucket heap",
+"radix priority queue"
+],
+"summary": "Implements an unsigned 32-bit radix heap with top, push, and pop as its principal data structure, and additionally builds a weighted graph with Dijkstra and bidirectional-Dijkstra solvers on top of it. The heap keeps 33 buckets indexed by bit-scan of key XOR last and documents O(bits) operations with O(1) amortized pop.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"dijkstra-algorithm",
+"bidirectional-dijkstra"
+],
+"same_as": [
+"705",
+"707",
+"708",
+"709"
+]
+},
+{
+"id": 1515,
+"core": "dijkstra-algorithm",
+"names": [
+"dijkstra-algorithm",
+"Dijkstra",
+"Dijkstra's algorithm",
+"single-source shortest path",
+"SSSP",
+"dijkstra"
+],
+"summary": "Provides three Dijkstra variants on a StaticGraph using a radix heap: all distances, early-exit distance to a single goal, and distances with predecessor restoration. All three use -1 for unreachable vertices and are restricted to non-negative integer edge weights.",
+"scope": "specialized",
+"specialization": "non-negative integer edge weights (radix heap); StaticGraph representation; -1 sentinel for unreachable vertices",
+"also": [],
+"same_as": [
+"1515",
+"1516",
+"1522"
+]
+},
+{
+"id": 708,
+"core": "radix-heap",
+"names": [
+"radix-heap",
+"indexed radix heap",
+"RadixHeapIndexed",
+"decrease-key radix heap",
+"monotone priority queue",
+"bucket heap"
+],
+"summary": "Implements an indexed radix heap whose entries are addressed by integer ids, supporting add, changeValue for decrease-key, and removeMin. It is hard-wired to int keys and ids and discards stale entries by comparing values against minValues when buckets are pulled.",
+"scope": "specialized",
+"specialization": "int keys and integer item ids; indexed decrease-key via changeValue; provides only removeMin rather than a min accessor",
+"also": [],
+"same_as": [
+"705",
+"707",
+"708",
+"709"
+]
+},
+{
+"id": 3739,
+"core": "radix-sort",
+"names": [
+"radix-sort",
+"radix sort",
+"radix_sort",
+"LSD radix sort",
+"byte-wise radix sort",
+"IntSort"
+],
+"summary": "Sorts unsigned 32-bit integers in O(n) with four stable counting-sort passes over individual bytes using global scratch buffers sized N = 10,000,000. It is hard-wired to unsigned int keys and that fixed maximum array size.",
+"scope": "specialized",
+"specialization": "unsigned int keys only; four 8-bit LSD passes; fixed global capacity N = 10,000,000",
+"also": [],
+"same_as": [
+"3739",
+"3740"
+]
+},
+{
+"id": 2925,
+"core": "lagrange-interpolation",
+"names": [
+"lagrange-interpolation",
+"Lagrange interpolation",
+"Lagrange polynomial",
+"polynomial interpolation",
+"lagrange_polynomial",
+"interpolating polynomial"
+],
+"summary": "Evaluates the interpolating polynomial through points (i, y[i]) for i = 0..N at one point t in O(N), using prefix and suffix products with precomputed inverse factorials. It returns y[t] directly when t is within 0..N and otherwise applies the Lagrange formula with alternating signs.",
+"scope": "specialized",
+"specialization": "x-coordinates fixed to consecutive integers 0..N; evaluates at a single point t only",
+"also": [],
+"same_as": [
+"2925"
+]
+}
+]

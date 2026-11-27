@@ -1,0 +1,236 @@
+[
+{
+"id": 752,
+"core": "rope",
+"names": [
+"rope",
+"GNU rope",
+"__gnu_cxx::rope",
+"PBDS rope",
+"string rope",
+"persistent rope"
+],
+"summary": "Uses GNU PBDS rope<char> to append a string, move a substring to the front or back by reassembling three substrings, and print individual characters by index. Distinctive: it is a thin main() wrapper around __gnu_cxx::rope with no custom tree implementation, written as a solution to a substring-moving problem.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+752
+]
+},
+{
+"id": 2741,
+"core": "polynomial-convolution",
+"names": [
+"polynomial convolution",
+"convolution",
+"convolution_leq",
+"FFT convolution",
+"restricted convolution",
+"convolution with index constraint"
+],
+"summary": "Computes h[k] = sum over i+j=k with i<=j of f[i]*g[j], or i<j when strict is true, in O(N log N) using a divide-and-conquer scheme with a naive threshold. Distinctive: it restricts pairs by index inequality and adds the diagonal terms separately, delegating large sub-blocks to an external generic convolution<T> routine.",
+"scope": "specialized",
+"specialization": "only pairs with i<=j (i<j when strict flag is true)",
+"also": [],
+"same_as": [
+2741
+]
+},
+{
+"id": 3408,
+"core": "minimal-string-rotation",
+"names": [
+"minimal string rotation",
+"Booth's algorithm",
+"lexicographically smallest rotation",
+"least rotation",
+"min cyclic string",
+"minimal rotation"
+],
+"summary": "Returns the lexicographically smallest cyclic rotation of a string in O(N) using two-pointer Duval-style scanning of the doubled string. Distinctive: it is a single standalone function requiring no auxiliary data structures and operating directly on std::string.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3408
+]
+},
+{
+"id": 2365,
+"core": "floor-sum",
+"names": [
+"floor sum",
+"floor_sum",
+"sum of floors",
+"ACL floor sum",
+"floor-sum of a linear function",
+"AtCoder floor sum"
+],
+"summary": "Computes sum_{i=0}^{n-1} floor((a*i+b)/c) in O(log c) via Euclidean-style recursive reduction. Distinctive: it is a single recursive function using 64-bit integers and assumes 0 <= a,b < c with 1 <= c,n <= 10^9.",
+"scope": "specialized",
+"specialization": "64-bit inputs with 0 <= a,b < c and 1 <= c,n <= 10^9",
+"also": [],
+"same_as": [
+2365
+]
+},
+{
+"id": 3435,
+"core": "runs-enumeration",
+"names": [
+"runs enumeration",
+"find runs",
+"string runs",
+"runs",
+"Kolpakov-Kucherov runs",
+"repetition enumeration"
+],
+"summary": "Enumerates all runs (l,r,p) of a string, i.e. maximal intervals having period p, in O(N log N) using suffix-array LCP queries and RMQ. Distinctive: it builds a custom LCPQuery wrapper over an external SuffixArray plus sparse-table RMQ and skips runs whose same-period intervals would intersect or touch.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3435,
+3438
+]
+},
+{
+"id": 3438,
+"core": "runs-enumeration",
+"names": [
+"runs enumeration",
+"find runs",
+"string runs",
+"runs",
+"Kolpakov-Kucherov runs",
+"tandem repeats via suffix array"
+],
+"summary": "Enumerates all runs (l,r,p) of a string, i.e. intervals with period p satisfying s.substr(i,p) == s.substr(i+p,p), in O(N log N) using suffix-array LCP queries. Distinctive: it constructs two SuffixArray instances (one on the reversed string) and iterates over periods with an O(N/p) inner loop while discarding overlapping same-period intervals.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3435,
+3438
+]
+},
+{
+"id": 3469,
+"core": "suffix-array",
+"names": [
+"suffix array",
+"suffix-array",
+"SA",
+"prefix doubling suffix array",
+"doubling suffix array",
+"counting-sort suffix array"
+],
+"summary": "Builds the suffix array of a sequence in O(N log N) by prefix doubling with counting sort, including the sentinel suffix, and supports lower_bound, upper_bound and count of substrings. Distinctive: it is templated over any sequence (defaulting to string), appends the empty suffix at position n, and implements upper_bound by incrementing the last character of the pattern.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3469,
+3470
+]
+},
+{
+"id": 3470,
+"core": "suffix-array",
+"names": [
+"suffix array",
+"suffix-array",
+"SA",
+"SA-IS",
+"induced sorting suffix array",
+"suffix array (ei1333)"
+],
+"summary": "Constructs the suffix array of a sequence in O(N) using the SA-IS induced-sorting algorithm, with either alphabet compression or shift normalization of the input. Distinctive: the structure inherits from std::vector<int>, is templated, and additionally provides output() plus substring comparison and lower_bound helpers.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3469,
+3470
+]
+},
+{
+"id": 3378,
+"core": "main-lorentz-algorithm",
+"names": [
+"Main-Lorentz algorithm",
+"tandem repeats",
+"tandem repeat enumeration",
+"repeated substrings",
+"Main-Lorentz",
+"divide-and-conquer tandem repeats"
+],
+"summary": "Finds all tandem repeats (x,y) with s.substr(x,y) == s.substr(x+y,y) in O(N log N) via divide and conquer using prefix-function and Z-function values. Distinctive: it also provides genLen() to derive the minimal repeating length at each index with a priority queue, and the header marks it as an older, seldom-used implementation.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3378
+]
+},
+{
+"id": 2193,
+"core": "tree-isomorphism",
+"names": [
+"tree isomorphism",
+"tree hashing",
+"tree hash",
+"randomized tree hashing",
+"centroid tree hash",
+"tree canonical hash"
+],
+"summary": "Computes a 64-bit randomized hash of a tree so that isomorphic trees can be detected, by rooting at a centroid and combining sorted child hashes with depth-dependent random values. Distinctive: it is limited to at most 33 nodes with 1-based indexing, inserts a dummy centroid when two centroids exist, and relies on collision-prone random hashes.",
+"scope": "specialized",
+"specialization": "trees of at most 33 nodes, 1-indexed, probabilistic 64-bit hashing",
+"also": [],
+"same_as": [
+2193
+]
+},
+{
+"id": 2337,
+"core": "euler-totient",
+"names": [
+"Euler's totient function",
+"euler totient",
+"phi function",
+"Euler phi",
+"phi sieve",
+"totient sieve"
+],
+"summary": "Precomputes Euler's phi(n) for all n up to LIM = 5,000,000 with a sieve, initializing phi[i] = i for odds and i/2 for evens then subtracting multiples of each prime. Distinctive: the limit is a fixed compile-time constant, values are stored in a global int array, and only the precomputation routine is provided.",
+"scope": "specialized",
+"specialization": "fixed limit LIM = 5,000,000, global int table, sieve precomputation only",
+"also": [],
+"same_as": [
+2337,
+2341
+]
+},
+{
+"id": 2341,
+"core": "euler-totient",
+"names": [
+"Euler's totient function",
+"euler totient",
+"phi function",
+"Euler phi",
+"phi sieve",
+"totient sieve"
+],
+"summary": "Precomputes Euler's phi(n) for all n up to LIM = 5,000,000 with a sieve, initializing phi[i] = i for odds and i/2 for evens then subtracting multiples of each prime. Distinctive: the limit is a fixed compile-time constant, values are stored in a global int array, and only the precomputation routine is provided.",
+"scope": "specialized",
+"specialization": "fixed limit LIM = 5,000,000, global int table, sieve precomputation only",
+"also": [],
+"same_as": [
+2337,
+2341
+]
+}
+]

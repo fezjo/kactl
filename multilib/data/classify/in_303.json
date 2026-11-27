@@ -1,0 +1,62 @@
+[
+{
+"id": 2770,
+"file": "multilib/numerical/faulhaber-sums/NyaanNyaan__fualhuber.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2776,
+"file": "multilib/numerical/fft-2d/NyaanNyaan__fft2d.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2850,
+"file": "multilib/numerical/fps-trigonometric/NyaanNyaan__fps-circular.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2917,
+"file": "multilib/numerical/lagrange-interpolation/NyaanNyaan__fast-interpolate.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3057,
+"file": "multilib/numerical/newton-method/NyaanNyaan__newton-method.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3701,
+"file": "multilib/various/meet-in-the-middle/other/potatoesandfrenchfries__MeetInTheMiddle.h",
+"repo": "potatoesandfrenchfries/kactl"
+},
+{
+"id": 3418,
+"file": "multilib/strings/palindromic-tree/PalindromicTree.h",
+"repo": "kth/kactl"
+},
+{
+"id": 3323,
+"file": "multilib/strings/count-distinct-subsequences/NyaanNyaan__number-of-subsequences.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3064,
+"file": "multilib/numerical/ntt/NyaanNyaan__arbitrary-ntt-mod18446744069414584321.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3067,
+"file": "multilib/numerical/ntt/NyaanNyaan__ntt-64bit.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3066,
+"file": "multilib/numerical/ntt/NyaanNyaan__cooley-tukey-ntt.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3069,
+"file": "multilib/numerical/ntt/NyaanNyaan__ntt-cpp11.hpp",
+"repo": "NyaanNyaan/library"
+}
+]

@@ -1,0 +1,232 @@
+[
+{
+"id": 1442,
+"core": "caterpillar-tree",
+"names": [
+"caterpillar-tree",
+"caterpillar tree",
+"caterpillar graph",
+"caterpillar spine",
+"central path",
+"catapillar graph"
+],
+"summary": "Computes the central path (spine, i.e. a longest path) of a caterpillar tree in O(n) by removing leaves and checking that the remaining non-leaf induced subgraph is a path. It takes an undirected adjacency list, returns an empty vector when the tree is not a caterpillar, and handles n=1 and n=2 as special cases.",
+"scope": "specialized",
+"specialization": "trees that are caterpillars only (returns an empty vector otherwise); undirected adjacency-list input",
+"also": [],
+"same_as": [
+1442
+]
+},
+{
+"id": 2112,
+"core": "tree-dfs",
+"names": [
+"tree-dfs",
+"tree DFS",
+"subtree sizes",
+"subtree height",
+"rooted tree preprocessing",
+"tree DP"
+],
+"summary": "Prepares parent, depth, subtree size and subtree height for every vertex of a rooted tree in O(n) time and O(n) heap space using an iterative traversal order and a reverse pass. It is a fixed-purpose tree preprocessing utility that takes the tree adjacency list and a root, with no template parameters.",
+"scope": "specialized",
+"specialization": "unweighted trees; only parent, depth, subtree size and subtree height are computed",
+"also": [],
+"same_as": [
+2112
+]
+},
+{
+"id": 1929,
+"core": "min-cost-circulation",
+"names": [
+"min-cost-circulation",
+"minimum cost circulation",
+"min cost circulation",
+"negative cycle canceling",
+"cycle canceling algorithm",
+"min-cost flow circulation"
+],
+"summary": "Finds a minimum-cost circulation in a directed graph with capacities and costs (including negative ones) by repeatedly detecting negative-cost cycles in the residual graph and canceling them, in O(E^2 V MAX_FLOW MAX_COST). It is implemented as a class with add_edge and calc_min_cost_circulation, uses Bellman-Ford-style relaxed passes, and only handles integral capacities/costs with unit cancellations.",
+"scope": "specialized",
+"specialization": "pure circulations with integer capacities and costs, no source/sink demands; unit negative-cycle cancellations",
+"also": [],
+"same_as": [
+1929
+]
+},
+{
+"id": 2145,
+"core": "topological-sort",
+"names": [
+"topological-sort",
+"topological sort",
+"toposort",
+"topological ordering",
+"topological order",
+"top-sort"
+],
+"summary": "Returns a topological ordering of a directed graph in O(V+E) using a recursive DFS that pushes vertices in postorder and then reverses the order. It returns an empty vector if a cycle is detected and relies on the REP/ALL macros from the library.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2145
+]
+},
+{
+"id": 1700,
+"core": "cycle-detection",
+"names": [
+"cycle-detection",
+"cycle detection",
+"find cycle",
+"unique cycle",
+"unicyclic graph cycle",
+"Namori cycle"
+],
+"summary": "Finds the unique cycle of a connected undirected graph with exactly |V| edges (a unicyclic or Namori graph) in O(n) by DFS with a stack, extracting the cycle when a back edge hits an already-used vertex. It asserts the edge-count condition, uses recursion with a deque as the stack, and trims the deque from the front to start at the repeated vertex.",
+"scope": "specialized",
+"specialization": "connected undirected graphs with exactly |V| edges (unicyclic/Namori graphs)",
+"also": [],
+"same_as": [
+1700
+]
+},
+{
+"id": 1763,
+"core": "heavy-light-decomposition",
+"names": [
+"heavy-light-decomposition",
+"heavy light decomposition",
+"HLD",
+"Heavy-Light Decomposition",
+"\u91cd\u8efd\u5206\u89e3",
+"tree path decomposition"
+],
+"summary": "Decomposes a rooted tree into vertex-disjoint paths by following the child of maximum subtree height, builds the compressed path tree and provides a callback-based reduction of tree path queries to per-path range queries in O(n) preprocessing. It also supplies a segment-tree edge adapter parameterized by a commutative monoid and endomorphism, and requires an external LCA implementation.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1763
+]
+},
+{
+"id": 1808,
+"core": "yen-algorithm",
+"names": [
+"yen-algorithm",
+"Yen's algorithm",
+"Yen algorithm",
+"K shortest simple paths",
+"k-shortest paths",
+"KSP"
+],
+"summary": "Computes the k shortest simple paths from start to goal in an undirected weighted graph using Yen's algorithm with Dijkstra as the subpath solver, in O(K V (E+V) log V). It returns all paths in increasing-cost order when fewer than K exist, and explicitly tracks removed vertices/edges and prunes its candidate set to K results.",
+"scope": "specialized",
+"specialization": "undirected simple graphs with nonnegative costs (Dijkstra); simple paths only",
+"also": [],
+"same_as": [
+1808
+]
+},
+{
+"id": 2244,
+"core": "virtual-tree",
+"names": [
+"virtual-tree",
+"virtual tree",
+"virtual tree construction",
+"compressed tree",
+"auxiliary tree",
+"VTree"
+],
+"summary": "Constructs a virtual (compressed) tree for a set of marked vertices of a rooted tree in O(|X| log |X|) by sorting marked nodes by Euler preorder and linking them through their LCAs with a stack. It returns the involved vertex indices and an adjacency list indexed by positions in that returned list, and offers an overload that builds the LCA and preorder tour itself.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2244
+]
+},
+{
+"id": 2024,
+"core": "prufer-code",
+"names": [
+"prufer-code",
+"Pr\u00fcfer code",
+"Prufer code",
+"Pr\u00fcfer sequence",
+"Prufer sequence",
+"tree encoding"
+],
+"summary": "Encodes a labeled tree as a Pr\u00fcfer sequence of length n-2 and decodes such a sequence back into its edge list in O(n) using the smallest-leaf rule and fixed global arrays. It is hard-coded for 0-indexed trees with n at most 3e5+9, roots the encoding DFS at vertex n-1, and contains a trivial empty main.",
+"scope": "specialized",
+"specialization": "0-indexed labeled trees with hard-coded maximum N = 3e5+9; smallest-leaf rule",
+"also": [],
+"same_as": [
+2024
+]
+},
+{
+"id": 1456,
+"core": "tree-centroid",
+"names": [
+"tree-centroid",
+"tree centroid",
+"centroid",
+"find centroids",
+"centroid finding",
+"\u91cd\u5fc3"
+],
+"summary": "Computes one or both centroids of a tree (excluding a set of forbidden vertices) in O(n) by subtree-size DFS and checking the n/2 split condition. Despite the file name it only finds the centroid(s) rather than performing a recursive centroid decomposition, and it uses map/set containers to remap available vertices.",
+"scope": "specialized",
+"specialization": "trees only, with a forbidden-vertex set; returns 1 or 2 centroids rather than a recursive decomposition",
+"also": [],
+"same_as": [
+1456
+]
+},
+{
+"id": 1677,
+"core": "floyd-warshall",
+"names": [
+"floyd-warshall",
+"Floyd-Warshall",
+"Floyd Warshall",
+"Floyd\u2013Warshall",
+"FW",
+"all-pairs shortest paths"
+],
+"summary": "Computes all-pairs shortest paths in a directed weighted matrix, setting m[i][j] to the shortest distance, inf if unreachable, or -inf if the path passes through a negative cycle, in O(N^3). It is the standard kactl Floyd-Warshall with a saturation guard at -inf and a final negative-cycle propagation pass, hard-wired to long long and inf = 1<<62.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1677,
+1684
+]
+},
+{
+"id": 1684,
+"core": "floyd-warshall",
+"names": [
+"floyd-warshall",
+"Floyd-Warshall",
+"Floyd Warshall",
+"Floyd\u2013Warshall",
+"FW",
+"all-pairs shortest paths"
+],
+"summary": "Computes all-pairs shortest paths in a directed weighted matrix, setting m[i][j] to the shortest distance, inf if unreachable, or -inf if the path passes through a negative cycle, in O(N^3). It is the standard kactl Floyd-Warshall with a saturation guard at -inf and a final negative-cycle propagation pass, hard-wired to long long and inf = 1<<62.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1677,
+1684
+]
+}
+]

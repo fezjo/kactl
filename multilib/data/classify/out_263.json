@@ -1,0 +1,253 @@
+[
+{
+"id": 2209,
+"core": "matrix-tree-theorem",
+"names": [
+"matrix-tree-theorem",
+"Matrix-Tree Theorem",
+"Kirchhoff's theorem",
+"Tutte's theorem",
+"arborescence counting",
+"spanning tree counting"
+],
+"summary": "Counts the number of arborescences (rooted directed spanning trees) of a directed graph by summing determinants of Laplacian cofactors computed with Gauss-Jordan elimination. It is hard-wired to n <= 105, reads the adjacency matrix as 0/1 strings, and rounds floating-point determinants to integers.",
+"scope": "specialized",
+"specialization": "directed graphs (arborescences), n <= 105, floating-point determinant",
+"also": [],
+"same_as": [
+2209
+]
+},
+{
+"id": 2753,
+"core": "determinant",
+"names": [
+"determinant",
+"matrix determinant",
+"det",
+"determinant modulo",
+"determinant arbitrary mod",
+"Euclidean determinant"
+],
+"summary": "Computes the determinant of a square matrix over an arbitrary modulus in O(n^3) using row swaps and repeated Euclidean-style reduction instead of division. It is templated on a modular integer type exposing get(), so it requires no modular inverses and works for non-prime moduli.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2751,
+2753,
+2759
+]
+},
+{
+"id": 2751,
+"core": "determinant",
+"names": [
+"determinant",
+"matrix determinant",
+"det",
+"Gaussian elimination determinant",
+"pivoted Gaussian elimination",
+"determinant double"
+],
+"summary": "Computes the determinant of a square matrix by Gaussian elimination with partial pivoting in O(n^3), destroying the input matrix. It is hard-wired to double precision and returns zero as soon as the accumulated product becomes zero.",
+"scope": "specialized",
+"specialization": "double-precision floating point only",
+"also": [],
+"same_as": [
+2751,
+2753,
+2759
+]
+},
+{
+"id": 2759,
+"core": "determinant",
+"names": [
+"determinant",
+"matrix determinant",
+"det",
+"Gaussian elimination determinant",
+"pivoted Gaussian elimination",
+"templated determinant"
+],
+"summary": "Computes the determinant of a square matrix by Gaussian elimination with partial pivoting in O(n^3), destroying the input matrix. It is templated over the element type T, requiring division, subtraction and abs, rather than being fixed to double.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2751,
+2753,
+2759
+]
+},
+{
+"id": 3007,
+"core": "matrix-inverse",
+"names": [
+"matrix inverse",
+"matrix inversion",
+"inverse matrix",
+"Gauss-Jordan inverse",
+"matrix_inv",
+"augmented matrix inversion"
+],
+"summary": "Computes the inverse of a square matrix together with its determinant by Gauss-Jordan elimination on an augmented matrix in O(n^3), returning determinant zero and an empty matrix if singular. It is templated on the element type and negates the determinant on each row swap.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3007
+]
+},
+{
+"id": 3272,
+"core": "sparse-matrix-determinant",
+"names": [
+"sparse matrix determinant",
+"sparse determinant",
+"Wiedemann algorithm",
+"randomized matrix determinant",
+"Berlekamp-Massey determinant",
+"sparse matrix det"
+],
+"summary": "Computes the determinant of a large sparse matrix by recovering the minimal linear recurrence of random projections of matrix powers with Berlekamp-Massey, a Wiedemann-style approach. It is fixed to modulus 998244353 and takes the matrix as a list of distinct nonzero (row, column, value) entries.",
+"scope": "specialized",
+"specialization": "modulus 998244353, sparse matrix given as distinct nonzero entries, randomized",
+"also": [],
+"same_as": [
+3272,
+3274
+]
+},
+{
+"id": 2274,
+"core": "chinese-remainder-theorem",
+"names": [
+"Chinese Remainder Theorem",
+"CRT",
+"CRT2",
+"simultaneous congruences",
+"extended Euclidean CRT",
+"non-coprime CRT"
+],
+"summary": "Finds x with x % m1 = a1 and x % m2 = a2, allowing non-coprime moduli and returning the solution modulo lcm(m1,m2) or m = -1 when inconsistent. It uses extended Euclid implemented with __int128 arithmetic and includes a small main driver.",
+"scope": "specialized",
+"specialization": "two congruences only, __int128 arithmetic",
+"also": [],
+"same_as": [
+2268,
+2274,
+2276
+]
+},
+{
+"id": 2999,
+"core": "gaussian-elimination",
+"names": [
+"Gaussian elimination",
+"Gauss-Jordan elimination",
+"linear system solve",
+"matrix library",
+"determinant",
+"matrix inverse"
+],
+"summary": "A double-precision matrix toolkit providing addition, multiplication, powers, transpose, a determinant via partial-pivoting elimination, and solvers for Ax=b and AX=B via elimination and back-substitution. It is a multi-algorithm linear algebra module whose matrix-form solve is explicitly marked TODO and unverified.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"determinant",
+"matrix-inverse",
+"matrix-multiplication"
+],
+"same_as": [
+2996,
+2999
+]
+},
+{
+"id": 3274,
+"core": "sparse-matrix-determinant",
+"names": [
+"sparse matrix determinant",
+"sparse determinant",
+"Wiedemann algorithm",
+"randomized matrix determinant",
+"Berlekamp-Massey determinant",
+"characteristic polynomial determinant"
+],
+"summary": "Computes the determinant of a sparse matrix by generating the sequence l*A^i*r from random vectors, recovering its recurrence with LinRec (Berlekamp-Massey), and retrying with new randomness if the degree is wrong. It is randomized, tied to the library's modulus, and accepts the matrix as a list of nonzero entries.",
+"scope": "specialized",
+"specialization": "sparse matrix given as nonzero entries, randomized, library's fixed modulus",
+"also": [],
+"same_as": [
+3272,
+3274
+]
+},
+{
+"id": 2268,
+"core": "chinese-remainder-theorem",
+"names": [
+"Chinese Remainder Theorem",
+"CRT",
+"crt",
+"simultaneous congruences",
+"modular equation solving",
+"extended Euclidean CRT"
+],
+"summary": "Computes x such that x == a (mod m) and x == b (mod n) using extended Euclid, asserting consistency and returning a value in [0, lcm(m,n)). It assumes m*n < 2^62 and handles only a single pair of congruences.",
+"scope": "specialized",
+"specialization": "two congruences only, assumes mn < 2^62, asserts consistency",
+"also": [],
+"same_as": [
+2268,
+2274,
+2276
+]
+},
+{
+"id": 2276,
+"core": "chinese-remainder-theorem",
+"names": [
+"Chinese Remainder Theorem",
+"CRT",
+"CRT2",
+"simultaneous congruences",
+"modular system solving",
+"vector CRT"
+],
+"summary": "Finds z with z % m1 = r1 and z % m2 = r2, returning (lcm, residue) or (0,-1) on inconsistency, and provides an overload that merges an entire system of congruences. It uses extended Euclid and notes that all numbers must be below 2^31 when stored in unsigned long long.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2268,
+2274,
+2276
+]
+},
+{
+"id": 2996,
+"core": "gaussian-elimination",
+"names": [
+"Gaussian elimination",
+"Gauss-Jordan elimination",
+"linear system solve",
+"matrix library",
+"determinant",
+"matrix inverse"
+],
+"summary": "A templated matrix utility file providing a determinant by upper triangularization, Gauss-Jordan elimination to solve linear systems, matrix inverse, and helpers to shrink or augment matrices. It is a multi-algorithm linear algebra toolkit that uses an eps tolerance of 1e-8 for pivot detection.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"determinant",
+"matrix-inverse"
+],
+"same_as": [
+2996,
+2999
+]
+}
+]

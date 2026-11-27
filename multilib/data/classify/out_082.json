@@ -1,0 +1,240 @@
+[
+{
+"id": 332,
+"core": "union-find",
+"names": [
+"union-find",
+"disjoint-set-union",
+"DSU",
+"UnionFind",
+"union find",
+"merge-find"
+],
+"summary": "Union-find over n fixed integer elements with union by size and an O(1) same-component test via direct root comparison. Distinctive: it maintains a per-component linked list of members in next[] for enumeration and tracks a components count, but omits path compression (find(x,y) only compares roots).",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+332
+]
+},
+{
+"id": 644,
+"core": "persistent-union-find",
+"names": [
+"persistent-union-find",
+"PersistentUnionFind",
+"fully-persistent-union-find",
+"persistent-DSU",
+"persistent-disjoint-set-union",
+"persistent union find"
+],
+"summary": "Union-find whose parent/size array is stored in a PersistentArray, giving O(log n) element access while supporting unite, find, and size with union by size. Distinctive: it uses ei1333's PersistentArray<int,3> and mutable_get for direct node updates and exposes no explicit version argument (unite returns bool).",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+642,
+644,
+647
+]
+},
+{
+"id": 642,
+"core": "persistent-union-find",
+"names": [
+"persistent-union-find",
+"PersistentUnionFind",
+"fully-persistent-union-find",
+"persistent-DSU",
+"persistent-disjoint-set-union",
+"persistent union find"
+],
+"summary": "Fully persistent union-find where unite creates and returns a new version (a persistent-array root) and find, size, and same query any version in O(log n). Distinctive: operations accept an optional Node* root version defaulting to a static current root, with component sizes encoded as negative values in the persistent array.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+642,
+644,
+647
+]
+},
+{
+"id": 736,
+"core": "range-union-find",
+"names": [
+"range-union-find",
+"RangeUnionFind",
+"range-DSU",
+"range-disjoint-set-union",
+"interval-union-find",
+"union-find-with-range-unite"
+],
+"summary": "Union-find augmented with range_unite(l,r) that merges every element of a half-open interval, plus find, same, and size with near-constant amortized point operations. Distinctive: each root tracks the minimum left and maximum right of its component's covered interval and range_unite repeatedly jumps across right boundaries under a contiguity assertion.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+736
+]
+},
+{
+"id": 304,
+"core": "weighted-union-find",
+"names": [
+"weighted-union-find",
+"WeightedUnionFind",
+"union-find-with-potential",
+"UnionFindWithPotential",
+"potential-union-find",
+"weighted-DSU"
+],
+"summary": "Weighted union-find supporting unite(x,y,w) for an arbitrary additive weight type T, with path-compressed weight(x)/diff(x,y) queries in near-constant amortized time. Distinctive: node-to-root potentials are stored beside DSU sizes, letting generic additive constraints between elements be merged and checked via a templated parameter.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+302,
+304
+]
+},
+{
+"id": 643,
+"core": "partially-persistent-union-find",
+"names": [
+"partially-persistent-union-find",
+"PartiallyPersistentUnionFind",
+"partially-persistent-DSU",
+"partial persistent union find",
+"partially persistent disjoint set union",
+"historical union find"
+],
+"summary": "Partially persistent union-find where find(t,x) and size(t,x) query any past version t while unite only extends the latest version, all in O(log n). Distinctive: it stamps each root with its last modification time and keeps per-root (time,size) history lists searched by lower_bound to recover historical component sizes.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+643,
+651
+]
+},
+{
+"id": 1589,
+"core": "bipartite-graph-union-find",
+"names": [
+"bipartite-graph-union-find",
+"bipartite-graph-DSU",
+"BipartiteGraph",
+"two-coloring-union-find",
+"2n-union-find",
+"bipartite-check-DSU"
+],
+"summary": "Checks bipartiteness of a graph with a union-find over 2n nodes (two copies per vertex) and exposes O(1) amortized color queries through operator[]. Distinctive: bipartite_graph_coloring() rejects a graph when a vertex's two copies share a component and colors components by their DSU root; the class inherits directly from UnionFind.",
+"scope": "specialized",
+"specialization": "bipartite graphs only (2n-node two-copy encoding for bipartite coloring)",
+"also": [],
+"same_as": [
+1589
+]
+},
+{
+"id": 302,
+"core": "weighted-union-find",
+"names": [
+"weighted-union-find",
+"WeightedUnionFind",
+"union-find-with-potential",
+"UnionFindWithPotential",
+"potential-union-find",
+"weighted-DSU"
+],
+"summary": "Union-find with potentials supporting merge(x,y,p) that enforces P(x) = P(y) + p, plus potential(x) and diff(x,y) queries in near-constant amortized time. Distinctive: it is templated over an additive type T and reports inconsistency by returning whether the constraint p is satisfiable (p == T()).",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+302,
+304
+]
+},
+{
+"id": 651,
+"core": "partially-persistent-union-find",
+"names": [
+"partially-persistent-union-find",
+"PartiallyPersistentUnionFind",
+"partially-persistent-DSU",
+"partial persistent union find",
+"partially persistent disjoint set union",
+"historical union find"
+],
+"summary": "Partially persistent union-find that applies unite only to the current version and answers find/same/size against any past time t in O(log n). Distinctive: it stores (parent,modification-time) pairs per root, binary-searches those histories for sizes, and includes a main() that binary-searches the earliest time two vertices become connected.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+643,
+651
+]
+},
+{
+"id": 647,
+"core": "persistent-union-find",
+"names": [
+"persistent-union-find",
+"PersistentUnionFind",
+"fully-persistent-union-find",
+"persistent-DSU",
+"persistent-disjoint-set-union",
+"persistent union find"
+],
+"summary": "Fully persistent DSU with integer version ids: merge(r,u,v) returns a new version and same/size/count query any stored version with O(log n) persistent-array access. Distinctive: it keeps separate persistent arrays for parent and size plus a component-count array, randomizes which root is attached, and ships with a complete main() for the yosupo persistent-unionfind problem.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+642,
+644,
+647
+]
+},
+{
+"id": 628,
+"core": "parallel-union-find",
+"names": [
+"parallel-union-find",
+"ParallelUnionFind",
+"parallel-DSU",
+"rolling-hash-union-find",
+"string-union-find",
+"sequence-union-find"
+],
+"summary": "Unites two equal-length integer sequences position by position by finding the first mismatch with a rolling-hash segment tree and merging through an enumerable union-find. Distinctive: it composes UnionFindEnumerate with RollingHashonSegmentTree, binary-searches the longest matching prefix, and accepts an optional callback f(x,y) invoked on each merged pair.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+628
+]
+},
+{
+"id": 301,
+"core": "dynamic-union-find",
+"names": [
+"dynamic-union-find",
+"DynamicUnionFind",
+"sparse-union-find",
+"hash-map-union-find",
+"unbounded-union-find",
+"dynamic-DSU"
+],
+"summary": "Union-find over dynamically created integer keys backed by a hash map, supporting unite, find, same, size, and clear in expected near-constant amortized time. Distinctive: keys are allocated lazily by data(k) with default parent -1, an optional unite callback reports the merged roots, and there is no fixed bound n.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+301
+]
+}
+]

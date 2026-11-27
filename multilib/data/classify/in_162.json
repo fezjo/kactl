@@ -1,0 +1,62 @@
+[
+{
+"id": 997,
+"file": "multilib/geometry/3d-convex-hull/other/dacin21__3DHull_giftwrapping_coplane.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 1255,
+"file": "multilib/geometry/polygon-geometry/other/ngthanhtrung23__polygon.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 1094,
+"file": "multilib/geometry/dynamic-convex-hull/ConvexHullOnline2.h",
+"repo": "kth/kactl"
+},
+{
+"id": 1097,
+"file": "multilib/geometry/dynamic-convex-hull/other/ShahjalalShohag__Convex_Hull_Dynamic.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1188,
+"file": "multilib/geometry/minimum-enclosing-circle/other/bicsi__MEC.h",
+"repo": "bicsi/kactl"
+},
+{
+"id": 1092,
+"file": "multilib/geometry/delaunay-triangulation/other/sharaelong__FastDelaunay.h",
+"repo": "sharaelong/kactl"
+},
+{
+"id": 1204,
+"file": "multilib/geometry/onion-decomposition/other/ShahjalalShohag__Onion_Decomposition.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1210,
+"file": "multilib/geometry/point-in-convex-polygon/PointInsideHull.h",
+"repo": "kth/kactl"
+},
+{
+"id": 1000,
+"file": "multilib/geometry/3d-convex-hull/other/dacin21__convex_hull3d_merge_faster.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 1087,
+"file": "multilib/geometry/delaunay-triangulation/other/bqi343__DelaunayFast.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 1133,
+"file": "multilib/geometry/hull-diameter/other/indy256__diameter.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 1235,
+"file": "multilib/geometry/point3d-primitives/maspypy__base.hpp",
+"repo": "maspypy/library"
+}
+]

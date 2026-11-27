@@ -1,0 +1,237 @@
+[
+{
+"id": 1721,
+"core": "stoer-wagner",
+"names": [
+"stoer-wagner",
+"Stoer-Wagner algorithm",
+"global minimum cut",
+"global min cut",
+"minimum cut",
+"GMC"
+],
+"summary": "Computes a global minimum cut of an undirected graph given as a weight matrix using the Stoer-Wagner phase-wise greedy merging in O(V^3) time. Distinctive for its compact adjacency-matrix interface that returns the cut value together with a boolean vertex mask identifying one side of the cut.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1721,
+1722
+]
+},
+{
+"id": 1722,
+"core": "stoer-wagner",
+"names": [
+"stoer-wagner",
+"Stoer-Wagner algorithm",
+"global minimum cut",
+"global min cut",
+"minimum cut",
+"GMC"
+],
+"summary": "Computes a global minimum cut in an undirected weighted graph represented by an adjacency matrix via Stoer-Wagner in O(N^3). Distinctive for tracking component representatives with a parent array so it returns the actual list of vertices on one side of the minimum cut instead of a mask.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1721,
+1722
+]
+},
+{
+"id": 1967,
+"core": "minimum-diameter-spanning-tree",
+"names": [
+"minimum-diameter-spanning-tree",
+"minimum diameter spanning tree",
+"MDST",
+"minimum-diameter spanning tree",
+"minimum diameter spanning tree problem"
+],
+"summary": "Computes a minimum-diameter spanning tree of a weighted undirected graph by first running Floyd-Warshall all-pairs shortest paths and then finding the best edge to subdivide with an added center node. Distinctive as a complete standalone program with hard-coded size limits (N=505, M=200010) that prints the minimized diameter and the edge list of the resulting tree.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1967
+]
+},
+{
+"id": 3205,
+"core": "simplex",
+"names": [
+"simplex",
+"simplex algorithm",
+"linear programming solver",
+"LP solver",
+"two-phase simplex",
+"Dantzig simplex"
+],
+"summary": "Solves linear programs of the form maximize c^T x subject to Ax <= b and x >= 0 using a two-phase simplex tableau, returning -INF for infeasible and INF for unbounded cases. Distinctive for exposing a free function Simplex(A, b, c, x) with a global T typedef defaulting to double and tuple-based ratio tests, with no numerical-stability guarantees.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3203,
+3205,
+3206
+]
+},
+{
+"id": 2029,
+"core": "push-relabel",
+"names": [
+"push-relabel",
+"push-relabel algorithm",
+"push relabel max flow",
+"Goldberg-Tarjan algorithm",
+"maximum flow",
+"highest-label push-relabel"
+],
+"summary": "Computes a maximum flow with the push-relabel preflow-push algorithm using highest-label active-vertex stacks, relabel heuristics and an initial global relabeling via BFS from the sink. Distinctive for a templated flow_t type, auxiliary Stack and List structures for height-bucket and active-vertex management, and an optional edge idx tag.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2029
+]
+},
+{
+"id": 2437,
+"core": "min-25-sieve",
+"names": [
+"min-25-sieve",
+"Min_25 sieve",
+"Min25 sieve",
+"Min_25",
+"Min25",
+"Min_25 algorithm"
+],
+"summary": "Computes prefix sums at each floor(N/i) of a totally multiplicative function using the Min_25 sieve in roughly O(n^(3/4)/log n); overPrimes handles sums over primes and fullSum extends the result to all integers. Distinctive for its two-step API with user-supplied prefix and prime-power callbacks and its reliance on a precomputed global sorted prime list.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2437
+]
+},
+{
+"id": 2899,
+"core": "hill-climbing",
+"names": [
+"hill-climbing",
+"hill climbing",
+"hill climbing algorithm",
+"local search",
+"pattern search",
+"gradient-free optimization"
+],
+"summary": "Finds an approximate minimum of a two-dimensional real function by hill climbing, repeatedly probing six radial directions and halving the step size when no improvement is found. Distinctive as a Java utility fixed to 2D functions through BiFunction<Double,Double,Double>, printing the minimizer to stdout and using a fixed initial step of 1e6 down to 1e-7.",
+"scope": "specialized",
+"specialization": "two-dimensional real-valued functions only",
+"also": [],
+"same_as": [
+2899
+]
+},
+{
+"id": 3203,
+"core": "simplex",
+"names": [
+"simplex",
+"simplex algorithm",
+"linear programming solver",
+"LP solver",
+"two-phase simplex",
+"Dantzig simplex"
+],
+"summary": "Solves linear programs of the form maximize c^T x subject to Ax <= b and x >= 0 with a two-phase simplex tableau, writing an optimal x to the output vector and returning -inf or inf for infeasible or unbounded cases. Distinctive for the LPSolver class interface using typedef'd vector types and a macro for lexicographic ratio tests.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3203,
+3205,
+3206
+]
+},
+{
+"id": 1897,
+"core": "matrix-tree-theorem",
+"names": [
+"matrix-tree-theorem",
+"matrix-tree theorem",
+"Kirchhoff's theorem",
+"Kirchoffs theorem",
+"spanning tree counting",
+"Laplacian determinant"
+],
+"summary": "Counts the number of maximum spanning trees of a weighted undirected graph by processing edges in decreasing-weight groups and applying the Matrix-Tree theorem as a determinant of a Laplacian cofactor to each contracted component. Distinctive as a complete program hard-wired to modulus 1000210433 with a hand-rolled modular Gaussian-elimination determinant, a DSU and DFS-based vertex renumbering.",
+"scope": "specialized",
+"specialization": "counting maximum spanning trees modulo the fixed modulus 1000210433",
+"also": [],
+"same_as": [
+1897
+]
+},
+{
+"id": 3603,
+"core": "divide-and-conquer-dp",
+"names": [
+"divide-and-conquer-dp",
+"divide and conquer DP",
+"divide-and-conquer DP optimization",
+"divide and conquer dynamic programming",
+"D&C DP",
+"D&C optimization"
+],
+"summary": "Computes DP values a[i] = min over k in the range lo(i) to hi(i) of f(i,k) when the optimal k is monotone in i, using divide-and-conquer DP optimization in O((N + range) log N). Distinctive for a generic DP struct with overridable lo, hi, f and store hooks plus a second worked example implementing a square-of-prefix-sums grouping DP.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3603
+]
+},
+{
+"id": 2085,
+"core": "kosaraju",
+"names": [
+"kosaraju",
+"Kosaraju's algorithm",
+"Kosaraju-Sharir",
+"strongly connected components",
+"SCC via DFS",
+"Kosaraju SCC"
+],
+"summary": "Finds the strongly connected components of a directed graph in O(V+E) using Kosaraju's two-pass DFS, first computing a finish-order on the graph and then traversing the reverse graph. Distinctive as a small fragment relying on global adj and adjr arrays and an init routine that fills id[v] with component numbers while incrementing a global comp counter.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2085
+]
+},
+{
+"id": 3206,
+"core": "simplex",
+"names": [
+"simplex",
+"simplex algorithm",
+"linear programming solver",
+"LP solver",
+"two-phase simplex",
+"Dantzig simplex"
+],
+"summary": "Solves linear programs of the form maximize c^T x subject to Ax <= b and x >= 0 using two-phase simplex, returning -inf or inf for infeasible or unbounded cases and storing an optimal x. Distinctive for the LPSolver class with verbose comments on tableau columns and artificial variables together with Kattis and Codeforces verification notes.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3203,
+3205,
+3206
+]
+}
+]

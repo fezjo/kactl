@@ -1,0 +1,234 @@
+[
+{
+"id": 2659,
+"core": "adjugate-matrix",
+"names": [
+"adjugate-matrix",
+"adjugate matrix",
+"adjugate",
+"adjoint matrix",
+"classical adjoint",
+"adj(A)"
+],
+"summary": "Computes the adjugate (classical adjoint) of a square matrix over a field by reducing it to Frobenius/companion form, taking its characteristic polynomial, negating it for even dimension, dropping the leading coefficient and evaluating the resulting polynomial through the Frobenius representation. Templated on a modular integer type `mint`, it depends on `Frobenius_Form` and `characteristic_poly` and returns the result as a dense matrix.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2659
+]
+},
+{
+"id": 2711,
+"core": "characteristic-polynomial",
+"names": [
+"characteristic-polynomial",
+"characteristic polynomial",
+"charpoly",
+"characteristic_poly",
+"det(xI-A)",
+"secular equation"
+],
+"summary": "Computes the characteristic polynomial det(xI - A) of a square matrix in O(n^3) by first reducing A to upper Hessenberg form with similarity transforms and then doing a DP that expands the Hessenberg determinant along the last column. Generic over a scalar type T with division, it exposes `to_hessenberg_matrix` separately and explicitly tracks the product of subdiagonal entries in the recurrence.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2710,
+2711
+]
+},
+{
+"id": 2710,
+"core": "characteristic-polynomial",
+"names": [
+"characteristic-polynomial",
+"characteristic polynomial",
+"charpoly",
+"CharacteristicPolynomial",
+"det(a-xI)",
+"secular polynomial"
+],
+"summary": "Computes the characteristic polynomial det(a - xI) of a square matrix in O(n^3) by reducing to Hessenberg form and running a DP over the Hessenberg matrix. Templated on a modular type `mint`, it uses the opposite sign convention from det(xI-A), with the alternating signs built directly into the DP.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2710,
+2711
+]
+},
+{
+"id": 3047,
+"core": "vandermonde-matrix",
+"names": [
+"vandermonde-matrix",
+"Vandermonde matrix",
+"Vandermonde multiplication",
+"Vandermonde product",
+"Vandermonde matrix-vector product",
+"Vandermonde solve"
+],
+"summary": "Applies a Vandermonde matrix, its transpose and/or its inverse to a vector in roughly O(N log^2 N), with four flag combinations covering multipoint evaluation, interpolation, sum of rationals and partial-fraction decomposition. A single templated `vandermonde(f, A, transpose, inverse)` function dispatches to subproduct-tree multipoint routines, `sum_of_rationals` and `fps_div` over a modular type `mint`.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3047
+]
+},
+{
+"id": 2890,
+"core": "hafnian",
+"names": [
+"hafnian",
+"Hafnian",
+"hafnian of a matrix",
+"hafnian algorithm",
+"perfect matching sum",
+"haf(A)"
+],
+"summary": "Computes the hafnian of an even-sized matrix, the sum over perfect matchings of products of matched entries, with a recursive meet-in-the-middle DP that carries polynomial coefficient vectors. Templated on a modular type `mint`, it asserts that n is even and stores per-pair coefficients in arrays of length n/2+1.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2890
+]
+},
+{
+"id": 3015,
+"core": "matrix-inverse",
+"names": [
+"matrix-inverse",
+"matrix inverse",
+"matrix inversion",
+"matInv",
+"Gauss-Jordan elimination",
+"inverse matrix"
+],
+"summary": "Inverts a square matrix in O(n^3) by Gauss-Jordan elimination with full pivoting, returning the rank and storing the inverse in A unless the matrix is singular. Hard-wired to `double` matrices with a 1e-12 threshold, it tracks a column permutation and finishes with a backward elimination pass before reordering the inverse.",
+"scope": "specialized",
+"specialization": "double-precision floating-point matrices only",
+"also": [],
+"same_as": [
+3015,
+3016
+]
+},
+{
+"id": 3270,
+"core": "wiedemann-algorithm",
+"names": [
+"wiedemann-algorithm",
+"Wiedemann algorithm",
+"Wiedemann",
+"sparse matrix determinant",
+"black-box linear algebra",
+"Berlekamp-Massey determinant"
+],
+"summary": "Implements Wiedemann-style black-box linear algebra on a sparse matrix given as an adjacency/FPS graph: it obtains the minimal polynomial from a random projection sequence via Berlekamp-Massey, then supports sparse matrix powers and the determinant. Templated on a modular type T, it derives the determinant from the constant term of that minimal polynomial with a sign flip for even N and uses a fixed random seed for the projection vectors.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3270
+]
+},
+{
+"id": 3108,
+"core": "p-recursive",
+"names": [
+"p-recursive",
+"P-recursive",
+"P-recursive sequence",
+"polynomial recurrence",
+"holonomic sequence",
+"D-finite sequence"
+],
+"summary": "Finds a polynomial-coefficient recurrence satisfied by a given sequence and computes its k-th term through polynomial-matrix exponentiation via `polynomial_matrix_prod`. Templated on a modular type `mint`, it also provides an enumerator that extends the sequence directly and an automatic degree search that validates a candidate recurrence against the last known term.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3108
+]
+},
+{
+"id": 3016,
+"core": "matrix-inverse",
+"names": [
+"matrix-inverse",
+"matrix inverse",
+"modular matrix inverse",
+"matrix inversion modulo m",
+"Gauss-Jordan elimination",
+"modinv"
+],
+"summary": "Inverts a square integer matrix modulo m in O(n^3) by Gauss-Jordan elimination, searching for a pivot invertible modulo m with `gmpy2.invert`. A Python implementation built on NumPy arrays, it asserts that the product with the original matrix is the identity modulo m and returns the inverse as a NumPy array.",
+"scope": "specialized",
+"specialization": "integer matrices modulo a modulus m, using gmpy2 and NumPy",
+"also": [],
+"same_as": [
+3015,
+3016
+]
+},
+{
+"id": 3132,
+"core": "polynomial-derivative",
+"names": [
+"polynomial-derivative",
+"polynomial derivative",
+"formal derivative",
+"differentiate",
+"poly derivative",
+"diff"
+],
+"summary": "Computes the formal derivative of a polynomial in O(n), returning the coefficient vector of f'(x) and an empty vector for constant or empty input. It is a minimal utility templated on a modular type `mint` that simply multiplies each coefficient f[i+1] by (i+1), with no additional functionality.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3132
+]
+},
+{
+"id": 2720,
+"core": "composed-sum",
+"names": [
+"composed-sum",
+"composed sum",
+"composed_sum",
+"sumset polynomial",
+"Minkowski sum polynomial",
+"product of pair sums"
+],
+"summary": "Given f(x)=prod(1-a_i x) and g(x)=prod(1-b_j x), computes prod over all i,j of (1-(a_i+b_j)x) using sums of powers of roots, one convolution and `fps_exp`. Templated on a modular type `mint`, it forms the result from the logarithmic derivative of the composed product and relies on factorials and modular inverses being available.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2720
+]
+},
+{
+"id": 3053,
+"core": "multivariate-cyclic-convolution",
+"names": [
+"multivariate-cyclic-convolution",
+"multivariate cyclic convolution",
+"multivariable cyclic convolution",
+"multidimensional cyclic convolution",
+"multivar convolution",
+"cyclic convolution"
+],
+"summary": "Computes the multivariate cyclic convolution of two flattened arrays of shape ns=(n_1,...,n_K) by applying a DFT along each dimension with roots of unity via geometric-sequence multipoint evaluation, multiplying pointwise and transforming back. Templated on a modular type `mint`, it requires every n_k to divide p-1 so roots of unity exist, and adds a 2D wrapper `multivar_convolution_cyclic_2d`.",
+"scope": "specialized",
+"specialization": "cyclic convolution only; each dimension size n_k must satisfy (p-1) % n_k == 0",
+"also": [],
+"same_as": [
+3053
+]
+}
+]

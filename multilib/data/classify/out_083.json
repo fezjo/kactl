@@ -1,0 +1,252 @@
+[
+{
+"id": 297,
+"core": "disjoint-set-union",
+"names": [
+"disjoint-set-union",
+"DSU",
+"union-find",
+"Union-Find Tree",
+"rollback DSU",
+"rollback union-find"
+],
+"summary": "A union-find (disjoint-set) data structure with rollback, supporting find, union-by-size, component size, and undoing the most recent operation via a modification log. It avoids path compression and records (child, parent, sizes) tuples so unions can be reverted in LIFO order.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+297,
+298
+]
+},
+{
+"id": 602,
+"core": "offline-dynamic-connectivity",
+"names": [
+"offline-dynamic-connectivity",
+"offline dynamic connectivity",
+"dynamic connectivity",
+"segment tree offline connectivity",
+"rollback DSU dynamic connectivity",
+"time segment tree connectivity"
+],
+"summary": "Answers offline dynamic connectivity by mapping each edge's active time interval onto a segment tree and traversing it with a rollback DSU. The implementation is templated on a fixed time-array size SZ and leaves the per-leaf query action to the user through a placeholder in process().",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+602,
+605,
+1601
+]
+},
+{
+"id": 1571,
+"core": "chu-liu-edmonds",
+"names": [
+"Chu-Liu-Edmonds",
+"chu-liu-edmonds",
+"Edmonds' algorithm",
+"directed MST",
+"minimum arborescence",
+"minimum directed spanning tree"
+],
+"summary": "Implements the Chu-Liu-Edmonds algorithm for the minimum directed spanning tree rooted at r, returning the total cost and the parent of every vertex. It uses a lazy skew heap for incoming edges and a rollback DSU to contract and later expand cycles so the actual tree edges can be recovered.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1571,
+1572,
+1574
+]
+},
+{
+"id": 563,
+"core": "mo-algorithm",
+"names": [
+"Mo's algorithm",
+"mo-algorithm",
+"Mo algorithm",
+"Mo's algorithm with DSU",
+"offline range queries with Mo",
+"sqrt decomposition range queries"
+],
+"summary": "Answers offline range queries asking how many connected components exist when only edges l..r are present, using Mo's ordering together with a rollback DSU. The file also implements the rollback union-find itself, with a size array and an operation stack, and handles same-block queries by rebuilding from scratch.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"disjoint-set-union"
+],
+"same_as": [
+562,
+563
+]
+},
+{
+"id": 1594,
+"core": "small-to-large",
+"names": [
+"small-to-large",
+"DSU on tree",
+"small to large merging",
+"sack",
+"merge small to large",
+"subtree merging"
+],
+"summary": "Implements small-to-large merging (DSU on tree) for offline subtree queries in O(N log^2 N), combining per-node maps of value counts from smaller children into larger ones. Each node inserts its own value, recurses through its children, and merges each child's map into its own while swapping identities when the child is larger.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1594
+]
+},
+{
+"id": 562,
+"core": "mo-algorithm",
+"names": [
+"Mo's algorithm",
+"mo-algorithm",
+"Mo algorithm",
+"Mo's algorithm with DSU",
+"offline range queries with Mo",
+"sqrt decomposition range queries"
+],
+"summary": "Uses Mo's algorithm with a rollback DSU to answer, for each (l, r) query, the number of connected components formed by edges l..r. The file also defines the rollback union-find (named persistent_dsu, with snapshot and rollback) and applies sqrt-decomposition ordering with incremental edge additions.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"disjoint-set-union"
+],
+"same_as": [
+562,
+563
+]
+},
+{
+"id": 1572,
+"core": "chu-liu-edmonds",
+"names": [
+"Chu-Liu-Edmonds",
+"chu-liu-edmonds",
+"Edmonds' algorithm",
+"directed MST",
+"minimum arborescence",
+"minimum directed spanning tree"
+],
+"summary": "Computes the weight of the minimum directed spanning tree rooted at r using Chu-Liu-Edmonds with a lazy skew heap and cycle contraction via a plain DSU. It is restricted to returning only the total weight, without reconstructing the tree or parent edges.",
+"scope": "specialized",
+"specialization": "computes only the total weight; does not reconstruct the tree or parent edges",
+"also": [],
+"same_as": [
+1571,
+1572,
+1574
+]
+},
+{
+"id": 298,
+"core": "disjoint-set-union",
+"names": [
+"disjoint-set-union",
+"union-find tree",
+"DSU",
+"foldable union-find",
+"undoable union-find",
+"union-find with monoid"
+],
+"summary": "A union-find tree that also folds a commutative monoid over each component, supporting find, union-by-size, per-root value get/set, and undo of operations. It is templated on a CommutativeMonoid, avoids path compression, and logs history entries so both unions and value-setting operations can be undone.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+297,
+298
+]
+},
+{
+"id": 605,
+"core": "offline-dynamic-connectivity",
+"names": [
+"offline-dynamic-connectivity",
+"offline dynamic connectivity",
+"dynamic connectivity",
+"segment tree over time",
+"ADD REM connectivity queries",
+"offline dynamic connectivity with rollback DSU"
+],
+"summary": "Solves offline dynamic connectivity with ADD/REM edge events, answering IS_CONNECTED and N_COMPONENTS queries using a segment tree over time and a rollback DSU. It converts add/remove pairs into active intervals via a map, tracks the component count during DFS, and returns one answer per query.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+602,
+605,
+1601
+]
+},
+{
+"id": 1601,
+"core": "offline-dynamic-connectivity",
+"names": [
+"offline-dynamic-connectivity",
+"offline dynamic connectivity",
+"dynamic connectivity",
+"query tree dynamic connectivity",
+"segment tree connectivity with rollback DSU",
+"offline component count queries"
+],
+"summary": "An offline dynamic connectivity structure that adds edges over time intervals in a segment tree and reports the number of connected components at every time step by traversing the tree with rollback. The file also implements its own rollback union-find, with size tracking and an operation deque, which the query tree uses internally.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"disjoint-set-union"
+],
+"same_as": [
+602,
+605,
+1601
+]
+},
+{
+"id": 1574,
+"core": "chu-liu-edmonds",
+"names": [
+"Chu-Liu-Edmonds",
+"chu-liu-edmonds",
+"Edmonds' algorithm",
+"directed MST",
+"minimum arborescence",
+"minimum directed spanning tree"
+],
+"summary": "Computes the minimum directed spanning tree rooted at a given vertex, returning both its cost and the parent of every vertex. It uses a lazy skew heap for cheapest incoming edges and a timestamped rollback DSU to contract and expand cycles while recording the chosen edges.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1571,
+1572,
+1574
+]
+},
+{
+"id": 1528,
+"core": "dijkstra",
+"names": [
+"Dijkstra",
+"dijkstra",
+"Dijkstra's algorithm",
+"shortest path",
+"single-source shortest path",
+"priority queue shortest path"
+],
+"summary": "A templated Dijkstra single-source shortest-path implementation using a priority queue, supporting directed or undirected graphs via a compile-time flag and any numeric cost type. It stores adjacency as (neighbor, cost) pairs and skips stale queue entries with a distance check.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1528
+]
+}
+]

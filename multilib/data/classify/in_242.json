@@ -1,0 +1,62 @@
+[
+{
+"id": 1703,
+"file": "multilib/graph/gale-shapley/other/ShahjalalShohag__Stable_Marriage_Problem.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1707,
+"file": "multilib/graph/gale-shapley/other/potatoesandfrenchfries__StableMarriage.h",
+"repo": "potatoesandfrenchfries/kactl"
+},
+{
+"id": 1706,
+"file": "multilib/graph/gale-shapley/other/ngthanhtrung23__StableMarriage.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 1705,
+"file": "multilib/graph/gale-shapley/other/indy256__stable_matching.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 2073,
+"file": "multilib/graph/stable-roommates/maspypy__stable_roommates.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2532,
+"file": "multilib/number-theory/multiplicative-order/other/ShahjalalShohag__Multiplicative_Order.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2439,
+"file": "multilib/number-theory/min-25-sieve/other/ShahjalalShohag__Min_25_Sieve.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3424,
+"file": "multilib/strings/palindromic-tree/other/ShahjalalShohag__Palindromic_Tree_Persistent.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2457,
+"file": "multilib/number-theory/mobius-function/other/ShahjalalShohag__Mobius_Function.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3792,
+"file": "multilib/various/two-pointers/other/ShahjalalShohag__Two_Pointers.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2634,
+"file": "multilib/number-theory/sum-of-divisors/other/ShahjalalShohag__Sum_of_Floors.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2602,
+"file": "multilib/number-theory/rational-approximation/other/ShahjalalShohag__Rational_Approximation.cpp",
+"repo": "ShahjalalShohag/code-library"
+}
+]

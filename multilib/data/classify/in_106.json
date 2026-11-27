@@ -1,0 +1,62 @@
+[
+{
+"id": 442,
+"file": "multilib/data-structures/interval-set/maspypy__intervals.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3747,
+"file": "multilib/various/reduce-intervals/maspypy__reduce_intervals.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3587,
+"file": "multilib/various/constant-intervals/ConstantIntervals.h",
+"repo": "kth/kactl"
+},
+{
+"id": 3589,
+"file": "multilib/various/constant-intervals/other/hockyy__ConstantIntervals.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 445,
+"file": "multilib/data-structures/interval-set/other/kmyk__interval_map.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 1664,
+"file": "multilib/graph/eulerian-path/other/ngthanhtrung23__EulerPath.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 809,
+"file": "multilib/data-structures/segment-tree/maspypy__assign.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 908,
+"file": "multilib/data-structures/sqrt-decomposition/maspypy__point_set_range_sum_sqrt.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3611,
+"file": "multilib/various/dyadic-intervals/maspypy__dyadic_intervals.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3588,
+"file": "multilib/various/constant-intervals/other/bicsi__ConstantIntervals.h",
+"repo": "bicsi/kactl"
+},
+{
+"id": 724,
+"file": "multilib/data-structures/range-assignment-segtree/maspypy__range_assignment_segtree.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3180,
+"file": "multilib/numerical/redundant-binary-number/maspypy__redundant_binary_number.hpp",
+"repo": "maspypy/library"
+}
+]

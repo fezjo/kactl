@@ -1,0 +1,62 @@
+[
+{
+"id": 682,
+"file": "multilib/data-structures/piecewise-constant-function/maspypy__piecewise_constant.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 685,
+"file": "multilib/data-structures/piecewise-constant-function/maspypy__piecewise_constant_basic.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 683,
+"file": "multilib/data-structures/piecewise-constant-function/maspypy__piecewise_constant_acted.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 684,
+"file": "multilib/data-structures/piecewise-constant-function/maspypy__piecewise_constant_acted_RMQ.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 860,
+"file": "multilib/data-structures/slope-trick/maspypy__slope_trick_super.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 863,
+"file": "multilib/data-structures/sortable-segment-tree/maspypy__sortable_array.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 856,
+"file": "multilib/data-structures/slope-trick/ei1333__generalized-slope-trick.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 1381,
+"file": "multilib/graph/bipartite-matching/maspypy__rank_maximal_bipartite_matching.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1620,
+"file": "multilib/graph/edge-coloring/maspypy__bipartite_edge_coloring.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1854,
+"file": "multilib/graph/link-cut-tree/other/indy256__link_cut_tree.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 1260,
+"file": "multilib/geometry/polygon-triangulation/maspypy__polygon_triangulation.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2123,
+"file": "multilib/graph/top-tree/beet-aizu__toptree.cpp",
+"repo": "beet-aizu/library"
+}
+]

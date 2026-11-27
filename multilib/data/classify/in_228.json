@@ -1,0 +1,62 @@
+[
+{
+"id": 1544,
+"file": "multilib/graph/dimension-expanded-graph/NyaanNyaan__dimension-expanded-graph.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3040,
+"file": "multilib/numerical/multidimensional-fft/NyaanNyaan__multidimensional-ntt.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3734,
+"file": "multilib/various/proof-number-search/other/spaghetti-source__proof_number_search.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 3585,
+"file": "multilib/various/connected-grid-states/ei1333__connected-grid-states.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 3277,
+"file": "multilib/numerical/xor-basis/maspypy__basis.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2815,
+"file": "multilib/numerical/formal-power-series/NyaanNyaan__rational-fps.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2812,
+"file": "multilib/numerical/formal-power-series/NyaanNyaan__formal-power-series.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3022,
+"file": "multilib/numerical/maximum-weight-xor-basis/maspypy__maximum_weighted_basis.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2705,
+"file": "multilib/numerical/bostan-mori/ei1333__coeff-of-rational-function.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 2805,
+"file": "multilib/numerical/floor-division/maspypy__floor_range.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2318,
+"file": "multilib/number-theory/discrete-root/other/ngthanhtrung23__x_k_a.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 2491,
+"file": "multilib/number-theory/modint/other/ngthanhtrung23__modint.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+}
+]

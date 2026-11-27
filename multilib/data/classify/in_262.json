@@ -1,0 +1,62 @@
+[
+{
+"id": 2190,
+"file": "multilib/graph/tree-isomorphism/other/brunomaletta__treeIsomorf.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 3448,
+"file": "multilib/strings/string-hashing/ei1333__rolling-hash.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 3457,
+"file": "multilib/strings/string-hashing/other/indy256__hashing.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 3742,
+"file": "multilib/various/random-number-generator/ei1333__random-number-generator.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 3338,
+"file": "multilib/strings/hashing-2d/NyaanNyaan__rolling-hash-2d.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3445,
+"file": "multilib/strings/string-hashing/NyaanNyaan__rolling-hash.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3455,
+"file": "multilib/strings/string-hashing/other/hockyy__Hashinghocky.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 3340,
+"file": "multilib/strings/hashing-2d/maspypy__rolling_hash_2d.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3151,
+"file": "multilib/numerical/polynomial-roots/other/indy256__polynom-roots.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 3450,
+"file": "multilib/strings/string-hashing/maspypy__rolling_hash_field.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3675,
+"file": "multilib/various/longest-common-subsequence/other/brunomaletta__lcs.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 3476,
+"file": "multilib/strings/suffix-array/other/brunomaletta__suffixArray.cpp",
+"repo": "brunomaletta/Biblioteca"
+}
+]

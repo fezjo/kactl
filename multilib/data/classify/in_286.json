@@ -1,0 +1,62 @@
+[
+{
+"id": 2438,
+"file": "multilib/number-theory/min-25-sieve/NyaanNyaan__sum-of-multiplicative-function.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2528,
+"file": "multilib/number-theory/multiplicative-function-prefix-sum/other/bqi343__MultiplicativePrefix_Old.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 2447,
+"file": "multilib/number-theory/misc-number-theory/NyaanNyaan__mf-famous-series.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2610,
+"file": "multilib/number-theory/sieve-of-eratosthenes/FastEratosthenes.h",
+"repo": "kth/kactl"
+},
+{
+"id": 2618,
+"file": "multilib/number-theory/sieve-of-eratosthenes/other/ahsoltan__FastEratosthenes.h",
+"repo": "ahsoltan/kactl2"
+},
+{
+"id": 3238,
+"file": "multilib/numerical/sum-of-exponential-times-polynomial/NyaanNyaan__sum-of-exponential-times-poly.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2609,
+"file": "multilib/number-theory/sieve-of-eratosthenes/Eratosthenes.h",
+"repo": "kth/kactl"
+},
+{
+"id": 3465,
+"file": "multilib/strings/suffix-array/NyaanNyaan__string.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3468,
+"file": "multilib/strings/suffix-array/atcoder__string.hpp",
+"repo": "atcoder/ac-library"
+},
+{
+"id": 2605,
+"file": "multilib/number-theory/segmented-sieve/other/ShahjalalShohag__Sieve_upto_1e9.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3526,
+"file": "multilib/strings/z-function/NyaanNyaan__z-algorithm.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2919,
+"file": "multilib/numerical/lagrange-interpolation/NyaanNyaan__polynomial-interpolation.hpp",
+"repo": "NyaanNyaan/library"
+}
+]

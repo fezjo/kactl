@@ -1,0 +1,43 @@
+// Source: https://github.com/ei1333/library/blob/5b877b0d84925a027fafa142d3550f3b74efc0ea/graph/shortest-path/bfs.hpp
+#pragma once
+
+#include <algorithm>
+#include <limits>
+#include <queue>
+#include <vector>
+
+#include "../graph-template.hpp"
+
+/**
+ * @brief BFS(幅優先探索)
+ */
+template <typename T>
+std::vector<T> bfs(const Graph<T>& g, int s) {
+  T max_cost = 0, beet = 0;
+  for (auto& es : g.g) {
+    for (auto& e : es) max_cost = std::max(max_cost, e.cost);
+  }
+  ++max_cost;
+  const auto INF = std::numeric_limits<T>::max();
+  std::vector<T> dist(g.size(), INF);
+  std::vector<std::queue<int> > ques(max_cost + 1);
+  dist[s] = 0;
+  ques[0].emplace(s);
+  for (T cost = 0; cost <= beet; cost++) {
+    auto& que = ques[cost % max_cost];
+    while (!que.empty()) {
+      int idx = que.front();
+      que.pop();
+      if (dist[idx] < cost) continue;
+      for (auto& e : g[idx]) {
+        auto next_cost = cost + e.cost;
+        if (dist[e.to] <= next_cost) continue;
+        ;
+        dist[e.to] = next_cost;
+        beet = std::max(beet, dist[e.to]);
+        ques[dist[e.to] % max_cost].emplace(e.to);
+      }
+    }
+  }
+  return dist;
+}

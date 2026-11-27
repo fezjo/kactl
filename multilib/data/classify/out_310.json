@@ -1,0 +1,242 @@
+[
+{
+"id": 2968,
+"core": "gaussian-elimination",
+"names": [
+"gaussian-elimination",
+"Gaussian elimination",
+"Gauss elimination",
+"Gauss-Jordan elimination",
+"row reduction",
+"Gaussian elimination with pivoting"
+],
+"summary": "Computes the rank and determinant of a matrix (with optional full diagonalization) by Gaussian elimination with row pivoting in O(H*W*min(H,W)) time. The templated function operates in place on any field-like type (including double or rationals), accepts a pivot_end limit and a diagonalize flag, and returns {rank, determinant}.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2968,
+2982
+]
+},
+{
+"id": 2982,
+"core": "gaussian-elimination",
+"names": [
+"gaussian-elimination",
+"Gaussian elimination",
+"Gauss elimination",
+"Gauss-Jordan elimination",
+"linear system elimination",
+"matrix inversion by elimination"
+],
+"summary": "Solves square linear systems A x = b and inverts a matrix using Gaussian/Gauss-Jordan elimination with pivoting in O(n^3). It provides both a double-precision version with scaled partial pivoting and a templated version, returning the solution vector or the inverse matrix.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2968,
+2982
+]
+},
+{
+"id": 3363,
+"core": "kasai-algorithm",
+"names": [
+"kasai-algorithm",
+"Kasai's algorithm",
+"LCP array",
+"LCP array construction",
+"longest common prefix array",
+"LCP from suffix array"
+],
+"summary": "Builds the LCP array (longest common prefix of each pair of adjacent suffixes) from an existing suffix array in O(n) time using Kasai's algorithm. The single templated function only needs the suffix array and its underlying text, and returns a vector with the LCP value at each suffix-array position.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3363
+]
+},
+{
+"id": 3491,
+"core": "suffix-array",
+"names": [
+"suffix-array",
+"Suffix array",
+"SA",
+"suffix array construction",
+"prefix doubling suffix array",
+"suffix array with LCP"
+],
+"summary": "Constructs the suffix array of a string by prefix doubling with counting sort in O(n log n), and computes the LCP array in the same pass. It is a single 0-indexed function that writes the suffix array and LCP array into caller-provided vectors and returns nothing.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"kasai-algorithm"
+],
+"same_as": [
+3471,
+3491
+]
+},
+{
+"id": 3679,
+"core": "longest-increasing-subsequence",
+"names": [
+"longest-increasing-subsequence",
+"longest increasing subsequence",
+"LIS",
+"patience sorting",
+"LIS DP",
+"longest increasing subsequence reconstruction"
+],
+"summary": "Computes the length of the longest increasing subsequence and reconstructs one such subsequence as indices in O(n log n) using a binary-search tail DP. A `strong` template flag switches between strictly increasing (lower_bound) and non-decreasing (upper_bound) comparison, and a companion DP function also returns each element's LIS rank.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3679
+]
+},
+{
+"id": 3200,
+"core": "lu-decomposition",
+"names": [
+"lu-decomposition",
+"LU decomposition",
+"LU factorization",
+"LUP decomposition",
+"LU with partial pivoting",
+"LUP factorization"
+],
+"summary": "Provides an LUP decomposition (LU with partial pivoting) class that solves A x = b in O(n^2) after O(n^3) factorization and supports rank-one and rank-k updates via the Sherman-Morrison and Woodbury formulas. It is a templated long-default numeric implementation with an epsilon tolerance and warnings for singular matrices, aimed at Markov-chain computations.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"sherman-morrison-formula",
+"woodbury-matrix-identity"
+],
+"same_as": [
+3200
+]
+},
+{
+"id": 3058,
+"core": "newton-method",
+"names": [
+"newton-method",
+"Newton's method",
+"Newton method",
+"Newton-Raphson method",
+"Newton iteration",
+"nonlinear system solver"
+],
+"summary": "Solves a system of nonlinear equations iteratively by computing the Jacobian, inverting it and applying x <- x - J^{-1} f(x) for up to 100 iterations. It is a small templated helper that delegates Jacobian construction and matrix inversion to external headers and mutates the initial guess in place.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3058
+]
+},
+{
+"id": 3199,
+"core": "sherman-morrison-formula",
+"names": [
+"sherman-morrison-formula",
+"Sherman-Morrison formula",
+"Sherman-Morrison",
+"rank-one matrix inverse update",
+"rank-1 update formula",
+"matrix inversion lemma"
+],
+"summary": "Updates the inverse of a matrix under a rank-one perturbation, computing (A + u v^T)^{-1} from B = A^{-1} in O(n^2). The function `ad` modifies the inverse matrix in place and assumes the denominator sum is nonzero, noting that the update is singular when it is zero.",
+"scope": "specialized",
+"specialization": "rank-one matrix inverse updates only",
+"also": [],
+"same_as": [
+3199
+]
+},
+{
+"id": 3440,
+"core": "substring-ranking",
+"names": [
+"substring-ranking",
+"sort substrings",
+"rank all substrings",
+"substring sorting",
+"sort_substrings",
+"lexicographic rank of substrings"
+],
+"summary": "Computes the lexicographic rank of every substring S[i:i+j) of a string (up to an optional max_len) using a suffix array and its LCP array, returned as a rank table dp[i][j]. It relies on an external Suffix_Array class and assigns a fresh rank id whenever the preceding LCP is smaller than the substring length.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3440
+]
+},
+{
+"id": 3471,
+"core": "suffix-array",
+"names": [
+"suffix-array",
+"Suffix array",
+"SA",
+"SA-IS",
+"induced sorting suffix array",
+"suffix array with LCP RMQ"
+],
+"summary": "Builds a suffix array with SA-IS (induced sorting), computes the LCP array, and supports LCP queries, LCP ranges and substring comparisons via a configurable RMQ structure (segment tree, sparse table or static range product). The templated SEG_TYPE parameter selects the RMQ backend and the class also exposes inverse suffix array (ISA) ranks.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"kasai-algorithm",
+"range-minimum-query"
+],
+"same_as": [
+3471,
+3491
+]
+},
+{
+"id": 3493,
+"core": "suffix-automaton",
+"names": [
+"suffix-automaton",
+"Suffix automaton",
+"SAM",
+"DAWG",
+"directed acyclic word graph",
+"minimal DFA of suffixes"
+],
+"summary": "Implements an online suffix automaton supporting extension, substring search and access to states/transitions/links, built in O(n) states with amortized O(1) per extension. States use a 64-bit membership bitmask and popcount for O(1) transition lookup, and the automaton is topologically sorted after construction.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3493
+]
+},
+{
+"id": 3210,
+"core": "simplex-algorithm",
+"names": [
+"simplex-algorithm",
+"simplex algorithm",
+"simplex method",
+"two-phase simplex",
+"linear programming simplex",
+"simplex tableau method"
+],
+"summary": "Solves linear programs of the form max c^T x subject to A x <= b, x >= 0 using the simplex method with a two-phase procedure for negative right-hand sides. It operates on a dense double tableau with pivoting and verbose stderr debug output, returning the full vector of primal and slack/basic variable values.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3210
+]
+}
+]

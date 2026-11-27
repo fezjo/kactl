@@ -1,0 +1,245 @@
+[
+{
+"id": 1419,
+"core": "edmonds-blossom",
+"names": [
+"edmonds-blossom",
+"blossom algorithm",
+"Edmonds' blossom algorithm",
+"Edmonds' matching algorithm",
+"blossom",
+"general graph maximum matching"
+],
+"summary": "Computes a maximum-cardinality matching in a general undirected graph in O(N^3), returning the match size and each vertex's partner (-1 if unmatched). This implementation follows the classic blossom presentation with explicit phi/rho forest, augmenting-path recovery and odd-cycle shrinking, templated over a graph type.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1419,
+1426
+]
+},
+{
+"id": 1713,
+"core": "tutte-matrix",
+"names": [
+"Tutte matrix",
+"Tutte matrix rank",
+"randomized maximum matching size",
+"skew-symmetric Tutte matrix",
+"Tutte matrix matching",
+"randomized matching rank"
+],
+"summary": "Returns the size of a maximum matching in an undirected graph as half the rank of a skew-symmetric Tutte matrix whose entries are random modint61 values on edges. This is a randomized method that yields only the matching size, not the matching itself, and it asserts the input graph is undirected.",
+"scope": "specialized",
+"specialization": "computes matching size only (randomized, matrix rank over modint61); undirected graphs only",
+"also": [],
+"same_as": [
+1713
+]
+},
+{
+"id": 1908,
+"core": "maximum-antichain",
+"names": [
+"maximum antichain",
+"max antichain",
+"Dilworth's theorem",
+"antichain via bipartite matching",
+"maximum antichain in poset",
+"Konig antichain"
+],
+"summary": "Finds a maximum antichain by splitting each vertex into left and right copies, adding an edge for each comparability, taking a minimum vertex cover from bipartite matching, and returning the complementary vertex set. The result is asserted to contain no comparable pair, and the input must be a comparability graph rather than merely any DAG.",
+"scope": "specialized",
+"specialization": "comparability graphs / posets only (not just any DAG)",
+"also": [],
+"same_as": [
+1908
+]
+},
+{
+"id": 1426,
+"core": "edmonds-blossom",
+"names": [
+"edmonds-blossom",
+"blossom algorithm",
+"Edmonds' blossom algorithm",
+"Edmonds' matching algorithm",
+"blossom",
+"maximum matching in general graph"
+],
+"summary": "Computes a maximum matching in a general graph in O(n^3), or O(nm) on bipartite inputs, using Edmonds' blossom contraction and returning the matching size. This is a compact global-array implementation with a dedicated contract routine and BFS-based augmenting-path search over 0-based adjacency lists.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1419,
+1426
+]
+},
+{
+"id": 1779,
+"core": "hungarian-algorithm",
+"names": [
+"Hungarian algorithm",
+"Hungarian",
+"Kuhn-Munkres algorithm",
+"Munkres assignment algorithm",
+"Hungarian method",
+"assignment problem solver"
+],
+"summary": "Finds a minimum-cost maximum-cardinality matching in a bipartite assignment graph in optimized O(n^3) using potentials fx/fy and BFS-based augmenting paths. Costs are added with add_edge, the arrays are fixed at 1-indexed size N = 509, and maximum-cost matching is obtained by negating costs.",
+"scope": "specialized",
+"specialization": "bipartite assignment graphs with edge costs only; minimum-cost maximum-cardinality matching; fixed 1-indexed N = 509",
+"also": [],
+"same_as": [
+1779
+]
+},
+{
+"id": 2543,
+"core": "pollard-rho",
+"names": [
+"Pollard's rho",
+"Pollard Rho",
+"Pollard-rho factorization",
+"rho algorithm",
+"Pollard's rho algorithm",
+"randomized integer factorization"
+],
+"summary": "Factorizes a 64-bit integer with Pollard's rho using Floyd cycle detection and batched gcd products, supported by a sieve of smallest prime factors and Miller-Rabin primality testing. Modular multiplication uses __int128, a 1e6+9 sieve handles small primes, and larger factors are found recursively with random polynomials.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"miller-rabin-primality-test",
+"sieve-of-erathosthenes"
+],
+"same_as": [
+2543,
+2576
+]
+},
+{
+"id": 1702,
+"core": "gale-shapley",
+"names": [
+"Gale-Shapley",
+"Gale Shapley",
+"deferred acceptance",
+"stable marriage algorithm",
+"stable matching",
+"GS algorithm"
+],
+"summary": "Computes the stable matching that is optimal for group 1 by deferred acceptance with queue-based proposal propagation, after sorting each vertex's preference list by value, in O((N+M) log M). Preferences are added as partner/value triples with larger values preferred, and calc returns the matched pairs.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1702
+]
+},
+{
+"id": 1923,
+"core": "maximum-independent-set",
+"names": [
+"maximum independent set",
+"MIS",
+"max independent set",
+"maximum independent set branch and bound",
+"bitset branch and bound MIS",
+"maximum stable set"
+],
+"summary": "Finds a maximum independent set by recursive branch and bound over bitset neighborhoods, repeatedly forcing vertices of degree at most one and branching on a highest-degree vertex with pruning. The implementation requires a compile-time MAX_V vertex bound via std::bitset<MAX_V> and has worst-case O(N*1.381^N) time.",
+"scope": "specialized",
+"specialization": "bitset<MAX_V> representation; requires N <= MAX_V (compile-time vertex cap)",
+"also": [],
+"same_as": [
+1923
+]
+},
+{
+"id": 1457,
+"core": "randomized-maximum-weight-matching",
+"names": [
+"randomized maximum weight matching",
+"randomized matching",
+"randomized max weight matching",
+"general graph maximum weight matching",
+"randomized weighted matching"
+],
+"summary": "Implements a randomized maximum-weight matching algorithm for a general graph, not necessarily of maximum cardinality, using SPFA-style alternating-path improvement over a few shuffled rounds. The main program applies it to the Chinese Postman Problem with Floyd-Warshall all-pairs shortest paths and matching on the odd-degree vertices.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"chinese-postman-problem",
+"floyd-warshall"
+],
+"same_as": [
+1457
+]
+},
+{
+"id": 1909,
+"core": "maximum-weight-antichain",
+"names": [
+"maximum weight antichain",
+"max weight antichain",
+"weighted antichain",
+"maximum weighted antichain by min-cut",
+"min-cut antichain"
+],
+"summary": "Computes a maximum-weight antichain in a poset given as a graph by building a flow network with source and sink capacities wt[i] and infinite edges for comparabilities, then reading the antichain from a minimum cut. It returns both the maximum antichain weight and the selected vertices.",
+"scope": "specialized",
+"specialization": "weighted antichain in a comparability graph / poset only, solved via max-flow min-cut",
+"also": [],
+"same_as": [
+1909
+]
+},
+{
+"id": 2576,
+"core": "pollard-rho",
+"names": [
+"Pollard's rho",
+"Pollard Rho",
+"Pollard-rho factorization",
+"rho algorithm",
+"Pollard's rho algorithm",
+"randomized integer factorization"
+],
+"summary": "Computes the sorted prime factorization of a number below 2^62 using Pollard's rho with Montgomery modular arithmetic in 32- or 64-bit form, plus trial division by small primes. The rho routine batches products with a fallback walk on full-number gcds, and factor_by_spf additionally factors using a supplied smallest-prime-factor table.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"trial-division",
+"spf-factorization"
+],
+"same_as": [
+2543,
+2576
+]
+},
+{
+"id": 1774,
+"core": "hopcroft-karp",
+"names": [
+"Hopcroft-Karp",
+"Hopcroft Karp",
+"HK algorithm",
+"maximum bipartite matching",
+"Hopcroft-Karp bipartite matching"
+],
+"summary": "Implements Hopcroft-Karp maximum bipartite matching in O(E sqrt(V)) using BFS layering followed by DFS augmenting paths. The struct is a toolkit that also derives minimum vertex cover, maximum independent set, minimum path cover and maximum antichain from the matching via Konig's theorem.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"minimum-vertex-cover",
+"maximum-independent-set",
+"minimum-path-cover",
+"maximum-antichain"
+],
+"same_as": [
+1774
+]
+}
+]

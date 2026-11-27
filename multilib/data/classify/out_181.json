@@ -1,0 +1,272 @@
+[
+{
+"id": 1130,
+"core": "rotating-calipers",
+"names": [
+"rotating calipers",
+"rotating-calipers",
+"convex diameter",
+"diameter of a point set",
+"furthest pair",
+"widest pair"
+],
+"summary": "Computes the diameter (furthest pair) of a set of 2D points: builds the convex hull and applies rotating calipers to find the pair with maximum squared distance in O(n log n) time. Distinctive: templated on coordinate type T, returns indices into the input array, and assumes at least two input points for the initial update.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1130
+]
+},
+{
+"id": 2177,
+"core": "tree-diameter",
+"names": [
+"tree diameter",
+"tree-diameter",
+"diameter of a tree",
+"longest path in a tree",
+"two-sweep diameter",
+"tree eccentricity"
+],
+"summary": "Finds the diameter of a weighted tree with two DFS passes: first from node 0 to the farthest node, then from that node, returning the total weight and the vertex sequence of the longest path in O(n) time. Distinctive: takes an adjacency list of (neighbour, cost) pairs that must contain both directions per edge and returns the full path as a vector of vertices.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2177,
+2178,
+2173,
+2171,
+2175,
+2174,
+2176
+]
+},
+{
+"id": 2178,
+"core": "tree-diameter",
+"names": [
+"tree diameter",
+"tree-diameter",
+"diameter of a tree",
+"longest path in a tree",
+"two-sweep diameter",
+"tree eccentricity"
+],
+"summary": "Computes the diameter of a tree with non-negative edge weights in O(n) using two iterative DFS sweeps from node 0 and from the farthest node. Distinctive: uses an explicit stack rather than recursion, takes g[v] as (neighbour, weight) pairs, and returns {length, {a, b}} endpoint indices instead of the path.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2177,
+2178,
+2173,
+2171,
+2175,
+2174,
+2176
+]
+},
+{
+"id": 2173,
+"core": "tree-diameter",
+"names": [
+"tree diameter",
+"tree-diameter",
+"diameter of a tree",
+"longest path in a tree",
+"two-sweep diameter",
+"tree eccentricity"
+],
+"summary": "Computes the diameter of a prepared graph/tree by running 0-1 BFS twice (from node 0 and from the farthest node) and restoring the path between endpoints in O(n + m) time. Distinctive: requires a maspypy-style graph interface with is_prepared(), uses a templated distance type T, and relies on bfs_01 and restore_path rather than plain DFS.",
+"scope": "specialized",
+"specialization": "0-1 edge weights (uses 0-1 BFS) and a preprocessed graph interface",
+"also": [],
+"same_as": [
+2177,
+2178,
+2173,
+2171,
+2175,
+2174,
+2176
+]
+},
+{
+"id": 2171,
+"core": "tree-diameter",
+"names": [
+"tree diameter",
+"tree-diameter",
+"diameter of a tree",
+"longest path in a tree",
+"two-sweep diameter",
+"tree eccentricity"
+],
+"summary": "Computes the diameter of an edge-weighted tree with two DFS passes and returns both the diameter length and the actual path as a vector of edges. Distinctive: a TreeDiameter<T> struct inheriting from Graph<T> that stores the reconstructed edge sequence in a public path member and uses pair comparison to choose the farthest child.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2177,
+2178,
+2173,
+2171,
+2175,
+2174,
+2176
+]
+},
+{
+"id": 2175,
+"core": "tree-diameter",
+"names": [
+"tree diameter",
+"tree-diameter",
+"diameter of a tree",
+"longest path in a tree",
+"two-sweep diameter",
+"tree eccentricity"
+],
+"summary": "Computes the unweighted diameter of a tree in O(n) with two DFS sweeps and additionally derives the diameter center vertex or vertices from the parent chain. Distinctive: a fixed-capacity TreeDiameter<SZ> struct with static arrays and an internal init() method that reports diameter length and center as members.",
+"scope": "specialized",
+"specialization": "unweighted trees only; fixed maximum vertex count SZ",
+"also": [],
+"same_as": [
+2177,
+2178,
+2173,
+2171,
+2175,
+2174,
+2176
+]
+},
+{
+"id": 2174,
+"core": "tree-diameter",
+"names": [
+"tree diameter",
+"tree-diameter",
+"diameter of a tree",
+"longest path in a tree",
+"two-sweep diameter",
+"tree eccentricity"
+],
+"summary": "Finds the diameter endpoints of an unweighted tree with two BFS sweeps, then computes each vertex's eccentricity as the maximum distance to either endpoint in O(n) time. Distinctive: a standalone main() for CSES 1132 with fixed-size adjacency arrays and 1-based indexing that prints every node's eccentricity rather than returning a single length.",
+"scope": "specialized",
+"specialization": "unweighted trees only; fixed-size arrays and 1-based indexing",
+"also": [],
+"same_as": [
+2177,
+2178,
+2173,
+2171,
+2175,
+2174,
+2176
+]
+},
+{
+"id": 1203,
+"core": "convex-layers",
+"names": [
+"convex layers",
+"convex-layers",
+"onion decomposition",
+"onion peeling",
+"convex hull peeling",
+"nested convex hulls"
+],
+"summary": "Computes the convex layers (onion decomposition) of a 2D point set by repeatedly extracting upper and lower dynamic hulls, deleting those points, and returning each layer in counterclockwise order in O(n log n) time. Distinctive: built on Dynamic_Upper_Hull<Point<ll>> with integer coordinates, uses negated points for the lower hull, and special-cases layers with fewer than two points.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1203
+]
+},
+{
+"id": 1212,
+"core": "convex-polygon",
+"names": [
+"convex polygon",
+"convex-polygon",
+"point in convex polygon",
+"convex polygon point location",
+"convex polygon support function",
+"convex polygon tangent query"
+],
+"summary": "A Convex_Polygon<T, is_strict> data structure for CCW convex polygons supporting point-side (inside/boundary/outside) queries, min/max dot product support queries, tangent visible-range queries, and line-boundary crossing counts in O(log n) per query. Distinctive: validates convexity and winding in the constructor, uses a unimodal search (periodic_min_comp) for extrema, and gates several methods behind the is_strict template flag.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1212
+]
+},
+{
+"id": 1195,
+"core": "minkowski-sum",
+"names": [
+"Minkowski sum",
+"minkowski-sum",
+"Minkowski addition",
+"Minkowski sum of convex polygons",
+"convex polygon sum",
+"polygon Minkowski sum"
+],
+"summary": "Computes the Minkowski sum of two counterclockwise convex polygons in O(n + m) by merging their edge vectors sorted by angle and deleting collinear points from the result. Distinctive: templated coordinate type, assumes CCW convex inputs, rotates to the lowest vertex, and returns a strictly convex polygon with no 180-degree vertices.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1195
+]
+},
+{
+"id": 2111,
+"core": "subtree-diameter",
+"names": [
+"subtree diameter",
+"subtree-diameter",
+"rerooting diameter",
+"diameter for all roots",
+"all-root subtree diameter",
+"rerooting DP diameter"
+],
+"summary": "Computes for every root v the diameter (length and endpoints) of the full tree and of rooted subtrees via rerooting DP in O(n) time. Distinctive: a Subtree_Diameter<TREE, WT> struct built on Rerooting_DP with custom merge functions, using depth_weighted values for edge lengths and jump() for ancestor queries, exposed through operator[] and get().",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2111
+]
+},
+{
+"id": 2176,
+"core": "tree-diameter",
+"names": [
+"tree diameter",
+"tree-diameter",
+"diameter of a tree",
+"longest path in a tree",
+"two-sweep diameter",
+"tree eccentricity"
+],
+"summary": "Computes the unweighted diameter of a tree in O(n) via two depth-first searches: get_eccentricity returns the farthest vertex and its depth from a given root, and get_diameter reapplies it from that vertex. Distinctive: a header-only free-function API returning (depth, vertex) pairs rather than a struct, implemented with a recursive generic-lambda DFS and unit edge costs.",
+"scope": "specialized",
+"specialization": "unweighted trees only (unit edge costs)",
+"also": [],
+"same_as": [
+2177,
+2178,
+2173,
+2171,
+2175,
+2174,
+2176
+]
+}
+]

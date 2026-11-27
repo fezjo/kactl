@@ -1,0 +1,62 @@
+[
+{
+"id": 634,
+"file": "multilib/data-structures/persistent-array/NyaanNyaan__persistent-array.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 638,
+"file": "multilib/data-structures/persistent-array/other/kmyk__persistent-array.inc.cpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 2110,
+"file": "multilib/graph/subtree-depth-sum/maspypy__subtree_depth_sum.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 648,
+"file": "multilib/data-structures/persistent-dsu/other/ngthanhtrung23__DSU_partially_persistent.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 773,
+"file": "multilib/data-structures/segment-tree-beats/NyaanNyaan__segment-tree-beats.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 650,
+"file": "multilib/data-structures/persistent-dsu/other/ngthanhtrung23__DSU_persistent.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 2120,
+"file": "multilib/graph/top-tree/beet-aizu__distancesum.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 681,
+"file": "multilib/data-structures/persistent-weight-balanced-tree/ei1333__persistent-weight-balanced-tree.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 2122,
+"file": "multilib/graph/top-tree/beet-aizu__steiner.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 3743,
+"file": "multilib/various/random-number-generator/ei1333__xor-shift.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 649,
+"file": "multilib/data-structures/persistent-dsu/other/ngthanhtrung23__DSU_partially_persistent_with_color.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 655,
+"file": "multilib/data-structures/persistent-lazy-weight-balanced-tree/ei1333__persistent-lazy-weight-balanced-tree.hpp",
+"repo": "ei1333/library"
+}
+]

@@ -1,0 +1,238 @@
+[
+{
+"id": 21,
+"core": "binomial-coefficient",
+"names": [
+"binomial-coefficient",
+"binomial coefficient",
+"combination",
+"choose",
+"n choose r",
+"C(n, r)"
+],
+"summary": "Computes the binomial coefficient C(n, r) modulo a prime using precomputed factorials and Fermat's little theorem for the modular inverse, giving O(1) per query after O(n) preprocessing. This Python implementation takes the modulus as a runtime argument, stores factorials in an array of C longs, and relies on arbitrary-precision integers.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+21,
+22,
+9
+]
+},
+{
+"id": 22,
+"core": "binomial-coefficient",
+"names": [
+"binomial-coefficient",
+"binomial coefficient",
+"combination",
+"choose",
+"n choose r",
+"multiplicative formula"
+],
+"summary": "Computes C(n, r) modulo a compile-time prime MOD in O(r) with the multiplicative formula where num is the product of (n-i) and den is the product of (i+1), using mint for division. This C++ template requires no precomputation, accepts 64-bit n and 32-bit r, and asserts 0 <= r <= n.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+21,
+22,
+9
+]
+},
+{
+"id": 9,
+"core": "binomial-coefficient",
+"names": [
+"binomial-coefficient",
+"binomial coefficient",
+"combination",
+"choose",
+"C(n, k)",
+"binomial u64"
+],
+"summary": "Computes C(n, k) modulo 2^64 in O(1) per query from factorials and inverse factorials precomputed up to LIM in O(LIM) time, factoring out powers of two into a separate exponent because even values are not invertible mod 2^64. This C++ implementation is specialized to unsigned 64-bit arithmetic via mod_inv_u64 and requires n <= LIM.",
+"scope": "specialized",
+"specialization": "unsigned 64-bit modulus 2^64; odd-only factorials with separate 2-adic exponent; n <= LIM",
+"also": [],
+"same_as": [
+21,
+22,
+9
+]
+},
+{
+"id": 2144,
+"core": "topological-sort",
+"names": [
+"topological-sort",
+"topological sort",
+"topological ordering",
+"toposort",
+"topological sorting",
+"DFS topological order"
+],
+"summary": "Computes a topological ordering of a directed acyclic graph given as an adjacency list using DFS post-order reversed, in O(V + E) time. This Python implementation uses recursive DFS with a visited array and returns the reversed post-order.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2144
+]
+},
+{
+"id": 407,
+"core": "fenwick-tree",
+"names": [
+"fenwick-tree",
+"Fenwick tree",
+"binary indexed tree",
+"BIT",
+"Fenwick",
+"prefix sum tree"
+],
+"summary": "Implements a Fenwick (binary indexed) tree over a 0-indexed array supporting point add and prefix sum in O(log n) via the i |= i+1 and i = (i & (i+1)) - 1 bit tricks. This Python implementation is a bare function interface on a plain list, hard-wired to additive sums.",
+"scope": "specialized",
+"specialization": "range sum only (point add and prefix sum); 0-indexed; integers",
+"also": [],
+"same_as": [
+407
+]
+},
+{
+"id": 842,
+"core": "segment-tree",
+"names": [
+"segment-tree",
+"segment tree",
+"iterative segment tree",
+"max segment tree",
+"segment tree for maximum",
+"array-based segment tree"
+],
+"summary": "Implements an iterative segment tree of size 2n supporting point add and range maximum query in O(log n), with leaves at offset n and internal nodes storing the max of children. This Python implementation is hard-wired to the max operation with integer increments via get/add/max_value.",
+"scope": "specialized",
+"specialization": "max only; point increments with max combine; integers",
+"also": [],
+"same_as": [
+842
+]
+},
+{
+"id": 1066,
+"core": "convex-hull",
+"names": [
+"convex-hull",
+"convex hull",
+"monotone chain",
+"Andrew's monotone chain",
+"2D convex hull",
+"convex hull of points"
+],
+"summary": "Computes the convex hull of a set of 2D points in O(n log n) using Andrew's monotone chain, building lower and upper hulls with cross >= 0 to drop collinear points. This Python implementation sorts and de-duplicates the input with sorted(set(points)) and handles inputs of size at most one.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1066
+]
+},
+{
+"id": 2581,
+"core": "trial-division-factorization",
+"names": [
+"trial-division-factorization",
+"trial division",
+"prime factorization",
+"integer factorization",
+"prime factors",
+"factorize"
+],
+"summary": "Factorizes a positive integer n into a dictionary of prime-exponent pairs by trial division up to sqrt(n), and additionally enumerates all divisors in sorted order via get_all_divisors in O(sqrt n). This Python implementation is self-contained with an embedded test and uses no advanced factorization method.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"divisor-enumeration"
+],
+"same_as": [
+2581
+]
+},
+{
+"id": 1398,
+"core": "bipartite-matching",
+"names": [
+"bipartite-matching",
+"bipartite matching",
+"maximum bipartite matching",
+"Kuhn's algorithm",
+"augmenting path algorithm",
+"max matching"
+],
+"summary": "Computes the maximum cardinality matching of a bipartite graph given as a boolean adjacency matrix using DFS augmenting paths (Kuhn's algorithm), in O(V*E) time. This Python implementation returns only the number of matched pairs and treats the left-side size as len(graph) with the right-side size passed as n2.",
+"scope": "specialized",
+"specialization": "bipartite graphs only; boolean adjacency matrix; returns only the matching size",
+"also": [],
+"same_as": [
+1398
+]
+},
+{
+"id": 2419,
+"core": "lucas-theorem",
+"names": [
+"lucas-theorem",
+"Lucas theorem",
+"Lucas' theorem",
+"binomial mod prime",
+"choose mod p",
+"C(n,m) mod p"
+],
+"summary": "Computes C(n, m) modulo a prime p in O(log_p n) via Lucas' theorem, multiplying digit-wise binomial coefficients formed from externally supplied factorial and inverse-factorial tables. This C++ function is marked untested and assumes fact and invfact are precomputed for values below p.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2419
+]
+},
+{
+"id": 1536,
+"core": "dijkstra",
+"names": [
+"dijkstra",
+"Dijkstra's algorithm",
+"Dijkstra",
+"single-source shortest path",
+"SSSP",
+"shortest path"
+],
+"summary": "Computes single-source shortest-path distances and predecessors with Dijkstra's algorithm using an O(V^2) linear scan to select the minimum instead of a priority queue. This Python implementation uses a custom Edge class and its own test relaxes a negative edge, so correctness is not guaranteed for general graphs with negative weights.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1536
+]
+},
+{
+"id": 2354,
+"core": "extended-euclidean-algorithm",
+"names": [
+"extended-euclidean-algorithm",
+"extended Euclidean algorithm",
+"extended gcd",
+"extgcd",
+"extended Euclid",
+"Bezout coefficients"
+],
+"summary": "Implements the extended Euclidean algorithm, returning Bezout coefficients (x, y) such that a*x + b*y = gcd(a, b) with the base case (1, 0) at b = 0, and wraps it in modinv for modular inverses. This Python implementation is purely recursive and assumes gcd(a, n) = 1 for the inverse to be valid.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2354
+]
+}
+]

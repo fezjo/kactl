@@ -1,0 +1,232 @@
+[
+{
+"id": 2554,
+"core": "tetration",
+"names": [
+"tetration",
+"power tower",
+"hyper-4",
+"modular tetration",
+"iterated exponentiation",
+"super-exponentiation"
+],
+"summary": "Computes tetration (the power tower a^^b) modulo m by recursively applying Euler's totient to the modulus, tracking a flag that tells whether an exponent is at least its modulus so the correct multiple of phi(m) is added. It uses a compile-time sieve of primes up to a configurable MAX (default 10^9) for totient factorization and 64-bit unsigned arithmetic for the base and exponent.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2554,
+2557
+]
+},
+{
+"id": 2557,
+"core": "tetration",
+"names": [
+"tetration",
+"power tower",
+"hyper-4",
+"modular tetration",
+"iterated exponentiation",
+"super-exponentiation"
+],
+"summary": "Computes a^^b modulo mod where the tower is given as a vector a, by building the chain of iterated Euler totients, truncating the tower to the chain length, and folding powers from the top with Barrett reduction. It relies on barrett.hpp and euler_phi.hpp, requires positive entries, and returns the result modulo the original mod.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2554,
+2557
+]
+},
+{
+"id": 3122,
+"core": "polynomial-composition-brent-kung",
+"names": [
+"polynomial-composition-brent-kung",
+"Brent-Kung composition",
+"brent-kung",
+"FPS composition",
+"polynomial composition",
+"function composition"
+],
+"summary": "Computes the formal power series composition Q(P(x)) modulo x^N in O((N log N)^(3/2)) by Brent-Kung's method: split P into a short prefix Pm and a remainder Pr, evaluate Q(Pm) by divide-and-conquer over powers of Pm, then expand Q(Pm+Pr) as a Taylor series in Pr using derivatives of Q(Pm). It needs a Binomial table for factorial inverses, accepts an optional target degree, and explicitly handles the case where the derivative of Pm vanishes at zero.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3122
+]
+},
+{
+"id": 3718,
+"core": "multi-armed-bandit",
+"names": [
+"multi-armed-bandit",
+"MAB",
+"n-armed bandit",
+"softmax bandit",
+"exponential-weight bandit",
+"bandit"
+],
+"summary": "Implements an N-armed bandit for reward maximization: it plays arms round-robin for the first 5N iterations, then samples an arm with probability proportional to exp(mean reward divided by a temperature). The temperature is re-estimated every 5N steps from the average reward with a decaying exponent, and best() returns the arm with the largest current weight.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3718
+]
+},
+{
+"id": 3072,
+"core": "number-theoretic-transform",
+"names": [
+"number-theoretic-transform",
+"NTT",
+"ntt",
+"modular FFT",
+"radix-4 NTT",
+"discrete Fourier transform over a finite field"
+],
+"summary": "Implements the number theoretic transform over an NTT-friendly modulus supplied as a static mint type, finding a primitive root at compile time and performing in-place radix-4 Cooley-Tukey forward and inverse transforms. It requires mod-1 to have a sufficiently large power-of-two factor, stored as level = ctz(mod-1), and precomputes twiddle tables dw and dy in the constructor.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3072
+]
+},
+{
+"id": 2946,
+"core": "kitamasa",
+"names": [
+"kitamasa",
+"Kitamasa method",
+"Bostan-Mori",
+"Bostan-Mori algorithm",
+"linear recurrence nth term",
+"fast linear recurrence"
+],
+"summary": "Computes the n-th term of a linear recurrence over a finite field by reducing x^n modulo the characteristic polynomial with repeated Q(x)Q(-x) squaring (Kitamasa / Bostan-Mori), in O(d^2 log n) naively or O(M(d) log n) with an NTT path. It provides LinearRecurrence for the general polynomial remainder case and a kitamasa wrapper for initial terms, and the fast path requires an NTT-friendly modulus with formal power series inversion.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2946
+]
+},
+{
+"id": 2583,
+"core": "prime-sum",
+"names": [
+"prime-sum",
+"prime sum",
+"sum of primes",
+"Lucy Hedgehog",
+"Legendre prime sum",
+"prime counting by residue class"
+],
+"summary": "Computes the count and sum of primes up to x in each residue class modulo 6 (1 and 5) by combining two Prime_Sum tables as (a+b)/2 and (a-b)/2. The class delegates the sieve work to Prime_Sum, exposes calc_count and calc_sum to choose the statistic, and returns both values from operator[].",
+"scope": "specialized",
+"specialization": "primes in residue classes 1 and 5 modulo 6 only; supports counts and sums",
+"also": [],
+"same_as": [
+2583
+]
+},
+{
+"id": 3032,
+"core": "product-tree",
+"names": [
+"product-tree",
+"product tree",
+"pairwise multiplication tree",
+"FPS product",
+"multiply many polynomials",
+"Pi"
+],
+"summary": "Computes the product of a vector of formal power series by repeatedly multiplying adjacent pairs until a single series remains, forming a product tree. This is a small utility fragment rather than a standalone algorithm, relying entirely on the fps type's operator* for each multiplication.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3032
+]
+},
+{
+"id": 3239,
+"core": "power-sums-of-roots",
+"names": [
+"power-sums-of-roots",
+"sum of powers of roots",
+"Newton identities",
+"Newton's identities",
+"power sum polynomial",
+"roots power sums"
+],
+"summary": "Given f(x) = prod(1 - a_i x), computes g[k] = sum_i a_i^k for k from 0 to LIM in O(M(LIM) log LIM) using the identity g = n - x f'/f and formal power series division. It assumes f has degree n and constant term 1, and returns the coefficients of g truncated to LIM.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3239
+]
+},
+{
+"id": 3123,
+"core": "polynomial-composition-divide-and-conquer",
+"names": [
+"polynomial-composition-divide-and-conquer",
+"divide-and-conquer FPS composition",
+"O(N log^2 N) composition",
+"polynomial composition",
+"FPS composition",
+"g(f(x))"
+],
+"summary": "Computes g(f(x)) modulo x^N in O(N log^2 N) with a recursive divide-and-conquer that halves the degree while doubling the number of blocks, using NTT convolutions and a formal power series inverse at the base case. It resizes f and g to the requested degree, requires an NTT-compatible mint type, and returns the composition truncated to that degree.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3123
+]
+},
+{
+"id": 3120,
+"core": "linear-recurrence-with-polynomial-coefficients",
+"names": [
+"linear-recurrence-with-polynomial-coefficients",
+"P-recursive",
+"polynomial-coefficient recurrence",
+"holonomic recurrence",
+"recurrence with polynomial coefficients",
+"P-recurrence"
+],
+"summary": "Provides find_recurrence_relation, which recovers a linear recurrence with polynomial coefficients from enough sequence terms via Gaussian elimination over a prime field, and extended, which generates further terms of such a P-recursive sequence in O(n times order times degree) with a modular inverse per term. Both routines work modulo an arbitrary modulus, and the discovery routine can verify the found recurrence against the supplied terms.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3120
+]
+},
+{
+"id": 2918,
+"core": "lagrange-interpolation",
+"names": [
+"lagrange-interpolation",
+"Lagrange interpolation",
+"Lagrange interpolation at a point",
+"polynomial interpolation",
+"Lagrange",
+"interpolating polynomial"
+],
+"summary": "Evaluates the unique degree-N polynomial through the points (i,y[i]) for i from 0 to N at a point x in O(N), using Lagrange weights built from precomputed factorials of Binomial. It supports only equally spaced nodes starting at 0 and returns the stored value directly when x is at most N.",
+"scope": "specialized",
+"specialization": "equally spaced nodes 0 through N only; single-point evaluation",
+"also": [],
+"same_as": [
+2918
+]
+}
+]

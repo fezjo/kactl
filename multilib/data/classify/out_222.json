@@ -1,0 +1,246 @@
+[
+{
+"id": 1504,
+"core": "cycle-enumeration",
+"names": [
+"cycle enumeration",
+"Johnson's cycle enumeration",
+"Hawick-James cycle enumeration",
+"elementary circuit enumeration",
+"all cycles enumeration",
+"directed cycle enumeration"
+],
+"summary": "Enumerates all elementary cycles (circuits) of a directed graph using the Hawick-James variant of Johnson's algorithm, with O(n+m) average time per cycle and O(n+m) space. It is a graph class whose all_cycles() prints cycles to stdout, uses unordered_set-based blocking lists, and skips vertices with index below the current start s.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1504
+]
+},
+{
+"id": 1797,
+"core": "johnsons-algorithm",
+"names": [
+"Johnson's algorithm",
+"Johnson APSP",
+"Johnson all-pairs shortest paths",
+"reweighting plus Dijkstra",
+"potentials and Dijkstra",
+"all-pairs shortest paths with negative edges"
+],
+"summary": "Computes all-pairs shortest paths in a graph with negative edges by Bellman-Ford potentials followed by Dijkstra from each vertex, costing O(NM log N) after the potential pass. It adds a super-source with zero-weight edges to seed potentials, prints the potentials, and emits SPOJ JHNSN-style output with '#' for unreachable pairs.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1797,
+1798
+]
+},
+{
+"id": 1798,
+"core": "johnsons-algorithm",
+"names": [
+"Johnson's algorithm",
+"Johnson APSP",
+"Johnson all-pairs shortest paths",
+"reweighting plus Dijkstra",
+"potentials and Dijkstra",
+"all-pairs shortest paths with negative edges"
+],
+"summary": "Computes all-pairs shortest paths with negative edges using Bellman-Ford potentials plus Dijkstra in O(n m log m), returning a failure flag when a negative cycle exists. It stores the graph and distance matrix in global arrays, reweights edges inside Dijkstra and undoes potentials afterwards, and reports negative cycles by returning 1.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1797,
+1798
+]
+},
+{
+"id": 3279,
+"core": "xor-basis",
+"names": [
+"xor basis",
+"linear basis",
+"cycle basis",
+"xor basis of cycles",
+"linear basis over GF(2)",
+"basis of cycles"
+],
+"summary": "Builds a basis of cycle xor-values for an undirected weighted graph by taking a DSU spanning forest and inserting each non-tree edge's fundamental-cycle xor into a 64-bit linear basis, then the example computes the maximum xor of a subset of cycles. It is a standalone routine reading edges from cin, using recursive DFS for prefix xors and an addToBasis routine limited to 64-bit weights.",
+"scope": "specialized",
+"specialization": "xor basis over cycle values of an undirected weighted graph; 64-bit weights; maximum-xor-of-cycles example",
+"also": [],
+"same_as": [
+3279
+]
+},
+{
+"id": 1669,
+"core": "find-c4",
+"names": [
+"find C4",
+"find 4-cycle",
+"C4 detection",
+"detect cycle of length four",
+"four-cycle finding",
+"quadrilateral detection"
+],
+"summary": "Finds one cycle of length four in a simple undirected graph in near-linear time using degree-sorted neighborhoods and parent marking. The templated find_C4 function requires an undirected graph type, returns the four vertices or (-1,-1,-1,-1), and relies on maspypy helpers such as argsort, vc and eb.",
+"scope": "specialized",
+"specialization": "simple undirected graphs only; finds a single 4-cycle",
+"also": [],
+"same_as": [
+1669
+]
+},
+{
+"id": 2524,
+"core": "multiplicative-function-enumeration",
+"names": [
+"enumerate multiplicative function",
+"multiplicative function enumeration",
+"multiplicative function sieve",
+"prime-power DFS enumeration",
+"sieve of multiplicative functions",
+"compute multiplicative function values up to n"
+],
+"summary": "Enumerates f(1) through f(n) for any multiplicative function supplied as a template functor f(n,p,c), using DFS over prime powers in time proportional to the number of entries computed. It is a header-only template struct that takes primes from a sieve, stores results in a vector, and stops recursion when the accumulated value equals the default T().",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2524
+]
+},
+{
+"id": 2003,
+"core": "outerplanar-graph",
+"names": [
+"outerplanar graph",
+"outerplanarity testing",
+"outerplanar graph recognition",
+"Hamiltonian cycle in outerplanar graph",
+"outerplanar check",
+"outerplanarity"
+],
+"summary": "Provides two routines for simple biconnected outerplanar graphs: check_outerplanar verifies outerplanarity given a Hamiltonian cycle via a stack test on non-boundary edges, and hamiltonian_cycle_outerplanar finds a Hamiltonian cycle by repeatedly removing degree-2 vertices. Both assume N>=3 and simple graphs, and the checker requires the vertex ordering of a known Hamiltonian cycle.",
+"scope": "specialized",
+"specialization": "simple biconnected outerplanar graphs with N>=3; checker requires a known Hamiltonian cycle",
+"also": [],
+"same_as": [
+2003
+]
+},
+{
+"id": 1651,
+"core": "euler-walk",
+"names": [
+"Euler walk",
+"Eulerian path",
+"Eulerian cycle",
+"Euler tour",
+"Hierholzer's algorithm",
+"Euler path and cycle"
+],
+"summary": "Finds an Eulerian path or cycle in an undirected or directed graph using Hierholzer's algorithm in O(V+E), returning the vertex sequence with the source at both ends or an empty list if none exists. This kactl version returns a vector<int> of node ids and expects adjacency entries of (dest, global edge index), with shared indices for undirected edges.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1651,
+1661,
+1657
+]
+},
+{
+"id": 1661,
+"core": "euler-walk",
+"names": [
+"Euler walk",
+"Eulerian path",
+"Eulerian cycle",
+"Euler tour",
+"Hierholzer's algorithm",
+"Euler path and cycle"
+],
+"summary": "Finds an Eulerian path or cycle with Hierholzer's algorithm in O(V+E), returning the vertex sequence with src at both ends or an empty list if impossible. It is a copy of the kactl eulerWalk returning vector<int> of node ids, taking (dest, global edge index) adjacency and an optional start vertex.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1651,
+1661,
+1657
+]
+},
+{
+"id": 1657,
+"core": "euler-walk",
+"names": [
+"Euler walk",
+"Eulerian path",
+"Eulerian cycle",
+"Euler tour",
+"Hierholzer's algorithm",
+"Euler path and cycle"
+],
+"summary": "Finds an Eulerian path or cycle with Hierholzer's algorithm in O(V+E), returning the sequence of (node, incoming edge) pairs with the start at both ends or an empty list if none exists. Unlike the usual kactl variant it returns vector<pair<int,int>> so edge indices come back directly, while still taking (dest, global edge index) adjacency.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1651,
+1661,
+1657
+]
+},
+{
+"id": 2443,
+"core": "prime-factorization",
+"names": [
+"prime factorization",
+"trial division factorization",
+"prime factors",
+"factorization by primes",
+"integer factorization",
+"factorize"
+],
+"summary": "A collection of elementary number-theory routines: Euler-totient sieve, divisor enumeration, trial-division and sieve-based prime factorization, modular exponentiation, primitive-root test and search, extended Euclid, integer square root and digit count. It is a header of plain standalone functions with no wrapping class, using simple O(sqrt n) factorization and an Euler-style totient sieve.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"euler-totient",
+"divisor-enumeration",
+"modular-exponentiation",
+"primitive-root",
+"extended-euclidean-algorithm",
+"integer-square-root",
+"digit-count"
+],
+"same_as": [
+2443
+]
+},
+{
+"id": 3429,
+"core": "palindromic-tree",
+"names": [
+"palindromic tree",
+"eertree",
+"palindromic automaton",
+"palindromic trie",
+"palindromic tree construction",
+"Manacher-like palindromic tree"
+],
+"summary": "Builds a palindromic tree (eertree) for a null-terminated string in O(n) via a Manacher-like construction, with one node per distinct palindromic substring and next/suffix links. It uses a fixed 256-entry transition table per node and provides a display() routine printing all palindromic substrings, reading input with scanf.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3429
+]
+}
+]

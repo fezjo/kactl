@@ -1,0 +1,62 @@
+[
+{
+"id": 414,
+"file": "multilib/data-structures/fully-indexable-dictionary/other/kmyk__fully_indexable_dictionary.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 922,
+"file": "multilib/data-structures/succinct-indexable-dictionary/ei1333__succinct-indexable-dictionary.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 966,
+"file": "multilib/data-structures/wavelet-tree/beet-aizu__waveletmatrix.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 969,
+"file": "multilib/data-structures/wavelet-tree/ei1333__wavelet-matrix.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 968,
+"file": "multilib/data-structures/wavelet-tree/ei1333__wavelet-matrix-rectangle-sum.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 967,
+"file": "multilib/data-structures/wavelet-tree/ei1333__wavelet-matrix-point-add-rectangle-sum.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 970,
+"file": "multilib/data-structures/wavelet-tree/ei1333__wavelet-tree.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 983,
+"file": "multilib/data-structures/wavelet-tree/other/spaghetti-source__wavelet_matrix.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 906,
+"file": "multilib/data-structures/sqrt-decomposition/NyaanNyaan__square-root-decomposition.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3489,
+"file": "multilib/strings/suffix-array/other/kmyk__suffix_array.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 907,
+"file": "multilib/data-structures/sqrt-decomposition/ei1333__sqrt-decomposition.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 3018,
+"file": "multilib/numerical/matrix-rank/maspypy__matrix_rank.hpp",
+"repo": "maspypy/library"
+}
+]

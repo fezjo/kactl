@@ -1,0 +1,228 @@
+[
+{
+"id": 83,
+"core": "matroid-intersection",
+"names": [
+"matroid intersection",
+"matroid intersection algorithm",
+"weighted matroid intersection",
+"unweighted matroid intersection",
+"matroid intersection theorem",
+"matroid intersect"
+],
+"summary": "Implements graphic and partition matroids plus oracle-based algorithms computing a maximum-cardinality common independent set of two matroids (and a minimum-weight version), in O(r^2 n) unweighted and O(r^3 n) with SPFA. The routines drive augmenting-path swaps through build()/oracle() calls, with the weighted variant using potentials and Dijkstra, and the file also contains the two concrete matroid types.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"graphic-matroid",
+"partition-matroid"
+],
+"same_as": [
+83
+]
+},
+{
+"id": 1946,
+"core": "min-cost-max-flow",
+"names": [
+"min cost flow",
+"min-cost max-flow",
+"MCMF",
+"min cost max flow",
+"successive shortest path",
+"min-cost flow with potentials"
+],
+"summary": "Computes a maximum flow of minimum cost from s to t, optionally capped at a given flow amount, using SPFA initialization followed by Dijkstra with node potentials in O(nm + f m log n). Costs are templated and negative costs are supported; the class exposes add(), recover() and handles residual edges explicitly.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1946
+]
+},
+{
+"id": 444,
+"core": "chtholly-tree",
+"names": [
+"chtholly tree",
+"ODT",
+"Old Driver Tree",
+"range assignment",
+"range color",
+"interval coloring tree"
+],
+"summary": "Maintains a sequence partitioned into maximal same-color intervals, supporting range color assignment that returns the overwritten intervals and point color queries in O(log q) amortized time. It is implemented as a std::set of (l, r, color) tuples with explicit splitting at range boundaries and uses -1 for uncolored positions.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+444
+]
+},
+{
+"id": 506,
+"core": "lazy-segment-tree",
+"names": [
+"lazy segment tree",
+"lazy propagation segment tree",
+"segment tree with lazy propagation",
+"range add range sum segment tree",
+"seg tree",
+"lazy segtree"
+],
+"summary": "A recursive, array-backed segment tree with lazy propagation supporting range-sum queries and range-add updates in O(log n) after an O(n) build. It is hard-wired to long long sums over a fixed static array and adds helpers get_left/get_right and lower_bound for locating positions by value and prefix-sum thresholds.",
+"scope": "specialized",
+"specialization": "range sum with range add only, long long values, fixed static array",
+"also": [],
+"same_as": [
+506
+]
+},
+{
+"id": 2079,
+"core": "steiner-tree",
+"names": [
+"Steiner tree",
+"minimum Steiner tree",
+"Steiner tree DP",
+"Dreyfus-Wagner",
+"Steiner tree algorithm",
+"bitmask Steiner tree"
+],
+"summary": "Computes the minimum-weight tree spanning a given terminal set S using subset DP interleaved with Dijkstra relaxation, in O(3^k n + 2^k m log m), and can reconstruct the selected edges. Vertex weights are supported (removable if only edges are weighted), but edge weights must be nonnegative and the code documents that k=0 crashes while k=1 yields an empty edge set.",
+"scope": "specialized",
+"specialization": "nonnegative edge and vertex weights; terminal count k limited by bitmask (K)",
+"also": [],
+"same_as": [
+2079
+]
+},
+{
+"id": 234,
+"core": "colored-segment-tree",
+"names": [
+"colored segment tree",
+"color segment tree",
+"segment tree with colors",
+"segment tree merging",
+"multi-color segment tree",
+"segment tree per color"
+],
+"summary": "Stores one dynamic segment tree per color over the same index range, supporting range sum and range add restricted to a color plus paint(c1,c2,l,r) that moves all c1 positions in a range to c2 via node merging. Build costs O(n log n) time and space; queries and updates take O(log n), paint is amortized O(log n), and colors must lie in [0,c-1].",
+"scope": "specialized",
+"specialization": "colors are fixed integers in [0, c-1]; only range sum/add per color and color repainting",
+"also": [],
+"same_as": [
+234
+]
+},
+{
+"id": 1414,
+"core": "block-cut-tree",
+"names": [
+"block-cut tree",
+"block cut tree",
+"biconnected component tree",
+"articulation point tree",
+"block-cut tree decomposition"
+],
+"summary": "Finds biconnected components (blocks) and articulation points of an undirected graph with Tarjan-style DFS and builds the bipartite block-cut tree in O(n+m), including for disconnected graphs. It also exposes the edges of each block and art[i], the number of new connected components created by removing vertex i.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1414
+]
+},
+{
+"id": 1125,
+"core": "half-plane-intersection",
+"names": [
+"half plane intersection",
+"half-plane intersection",
+"HPI",
+"intersection of halfplanes",
+"convex region from halfplanes"
+],
+"summary": "Computes the convex polygonal region that is the intersection of n half-planes, each given by a directed line with the counterclockwise side kept, in O(n log n). It sorts half-planes by direction angle and uses a deque to clip the boundary, relying on externally defined geometry primitives (pt, line, ccw, inter, angle) and an INF bounding box.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1125
+]
+},
+{
+"id": 1340,
+"core": "bellman-ford",
+"names": [
+"Bellman-Ford",
+"Bellman Ford",
+"Bellman-Ford algorithm",
+"BF",
+"negative cycle detection shortest path"
+],
+"summary": "Computes single-source shortest paths in O(nm) and returns whether a negative cycle exists by running n+1 relaxation passes over an edge array. The graph need not be stored as adjacency lists because only the edge list and weights are kept; weights are int.",
+"scope": "specialized",
+"specialization": "integer weights only, graph stored as plain edge/weight arrays",
+"also": [],
+"same_as": [
+1340
+]
+},
+{
+"id": 861,
+"core": "slope-trick",
+"names": [
+"slope trick",
+"slope trick algorithm",
+"slope trick DP",
+"convex piecewise linear DP",
+"slope trick data structure"
+],
+"summary": "Maintains a convex piecewise-linear function with two heaps, tracking its minimum value and argmin interval while supporting additions of hinge/abs terms, shifts, clearing and merging. Hinge additions and queries are logarithmic, merge costs O(min(size, st.size)), point evaluation get() is O(size), and the template type T sets the numeric domain.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+861
+]
+},
+{
+"id": 2070,
+"core": "shortest-path-faster-algorithm",
+"names": [
+"SPFA",
+"shortest path faster algorithm",
+"queue-based Bellman-Ford",
+"SLF",
+"small label first",
+"SPFA with SLF"
+],
+"summary": "Computes single-source shortest paths with SPFA using a deque and Small Label First ordering, and detects negative cycles by assigning -infinity after n-1 iterations, in O(km) for k relaxations. The interface mirrors Bellman-Ford (root plus adjacency list of int64_t weight pairs) and limits work to 2n-2 rounds.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2070
+]
+},
+{
+"id": 547,
+"core": "merge-sort-tree",
+"names": [
+"merge sort tree",
+"merge-sort tree",
+"segment tree of sorted arrays",
+"range kth query tree",
+"static range counting tree"
+],
+"summary": "Builds a segment tree whose nodes hold sorted point/value lists, supporting rectangle or range counting, reporting matching indices, and kth-smallest queries in O(log n) with O(log n + k) for reporting and O(n log n) memory. It can be built from 2D points (x,y) or from an array with value/index inversion, and is static with no update operation.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+547
+]
+}
+]

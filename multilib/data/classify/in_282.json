@@ -1,0 +1,62 @@
+[
+{
+"id": 2391,
+"file": "multilib/number-theory/hurwitz-quaternion/maspypy__hurwitz.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3386,
+"file": "multilib/strings/manacher/other/ShahjalalShohag__Manachers.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3392,
+"file": "multilib/strings/manacher/other/indy256__Manacher.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 3394,
+"file": "multilib/strings/manacher/other/kmyk__palindrome.inc.cpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 3393,
+"file": "multilib/strings/manacher/other/indy256__manacher.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 3395,
+"file": "multilib/strings/manacher/other/ngthanhtrung23__manacher.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 2863,
+"file": "multilib/numerical/fraction/other/ngthanhtrung23__Rational.java",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 2422,
+"file": "multilib/number-theory/mertens-function/maspypy__mertens.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2638,
+"file": "multilib/number-theory/sum-of-two-squares/maspypy__two_square.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2685,
+"file": "multilib/numerical/big-integer/other/ShahjalalShohag__BigInt.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3208,
+"file": "multilib/numerical/simplex/other/dacin21__simplex_lp.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 3148,
+"file": "multilib/numerical/polynomial-roots/other/bicsi__PolyRoots.h",
+"repo": "bicsi/kactl"
+}
+]

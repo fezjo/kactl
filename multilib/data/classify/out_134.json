@@ -1,0 +1,233 @@
+[
+{
+"id": 654,
+"core": "persistent-lazy-red-black-tree",
+"names": [
+"PersistentLazyRedBlackTree",
+"persistent lazy red-black tree",
+"persistent lazy RB tree",
+"functional lazy red-black tree",
+"persistent-lazy-red-black-tree"
+],
+"summary": "A persistent, functional variant of the lazy red-black tree that supports index-based split and merge, range monoid queries and lazy range updates in O(log n), copying nodes on every modification. It overrides clone to allocate from a shared VectorPool, adds rebuild to dump and rebalance the tree when the pool fills, and exposes almost_full with a FULL=1000 threshold.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+654
+]
+},
+{
+"id": 662,
+"core": "persistent-red-black-tree",
+"names": [
+"PersistentRedBlackTree",
+"persistent red-black tree",
+"persistent RB tree",
+"functional red-black tree",
+"persistent-red-black-tree"
+],
+"summary": "A persistent variant of the monoid-aggregating red-black tree supporting split, merge and range queries in O(log n), where structural changes copy nodes rather than mutating them. It is a thin subclass of RedBlackTree that overrides clone to allocate from a VectorPool, adds rebuild to compact a full pool, and exposes almost_full with a FULL=1000 threshold.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+662
+]
+},
+{
+"id": 742,
+"core": "red-black-tree",
+"names": [
+"RedBlackTree",
+"red-black tree",
+"red black tree",
+"RB tree",
+"RBT",
+"red-black-tree"
+],
+"summary": "An implicit, monoid-aggregating red-black tree supporting split by index, merge, build, dump and range monoid queries in O(log n), using a VectorPool and level-and-colour based rebalancing. It is parameterised by the monoid type, the binary operation f and the identity M1, and has neither lazy propagation nor persistence.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+742,
+743
+]
+},
+{
+"id": 743,
+"core": "red-black-tree",
+"names": [
+"red_black_tree",
+"red-black tree",
+"RB tree",
+"RedBlackTree",
+"RBT",
+"red-black-tree"
+],
+"summary": "A red-black tree over a sequence of T values supporting merge, split, get, set, insert and erase in O(log N), using cached rank and size fields and a union-based leaf representation. Its merge and split destructively consume trees and delete nodes via new and a node_deleter, with rank-based balancing rather than a monoid aggregate.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+742,
+743
+]
+},
+{
+"id": 930,
+"core": "lazy-implicit-treap",
+"names": [
+"lazy implicit treap",
+"RandomizedBinarySearchTree",
+"RBST",
+"lazy RBST",
+"lazy randomized binary search tree",
+"lazy implicit treap"
+],
+"summary": "A lazy implicit treap, called RandomizedBinarySearchTree, over a monoid sequence supporting split by index, merge, build, dump, range aggregation and lazy range updates in expected O(log n). Priorities come from xor128, lazy operators are pushed by propagate through the functions g, h and p, and clone is virtual so persistent subclasses can override it.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+930
+]
+},
+{
+"id": 988,
+"core": "weight-balanced-tree",
+"names": [
+"WeightBalancedTree",
+"weight-balanced tree",
+"weight balanced tree",
+"WBT",
+"weighted balanced tree",
+"weight-balanced-tree"
+],
+"summary": "An implicit weight-balanced tree with monoid aggregation supporting split by index, merge, build, dump and range queries in O(log n), rebalancing with the four-to-one size-ratio rule in submerge. It uses a VectorPool and a virtual clone hook for persistence, but implements no lazy propagation.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+986,
+988
+]
+},
+{
+"id": 891,
+"core": "lazy-reversible-splay-tree",
+"names": [
+"LazyReversibleSplayTree",
+"lazy reversible splay tree",
+"lazy implicit splay tree",
+"splay tree with lazy propagation and reversal",
+"lazy reversible splay tree"
+],
+"summary": "A reversible splay tree with lazy propagation supporting split, merge, push_front, push_back, erase and monoid range queries and updates in amortized O(log n). It extends the reversal flag with an operator monoid and functions g, h plus a unary map s, applying lazy state through splay rotations and parent pointers.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+891
+]
+},
+{
+"id": 1100,
+"core": "empty-triangle-counting",
+"names": [
+"Count Empty Triangle",
+"empty triangle counting",
+"count empty triangles",
+"counting empty triangles",
+"empty-triangle-counting"
+],
+"summary": "Counts triples of red points whose triangle contains no blue point in O(N cubed) by sorting both colour sets, computing for each red pair how many blue points lie between them with ccw, and combining subpair counts through a DP equality test. It is a specialised solution to Codeforces 13D restricted to two-colour planar point sets, relying on coordinate ordering rather than implementing a general geometry algorithm.",
+"scope": "specialized",
+"specialization": "counts empty triangles for two-colour planar point sets only, in O(N^3)",
+"also": [],
+"same_as": [
+1100
+]
+},
+{
+"id": 892,
+"core": "reversible-splay-tree",
+"names": [
+"ReversibleSplayTree",
+"reversible splay tree",
+"implicit splay tree",
+"splay tree rope",
+"reversible splay tree"
+],
+"summary": "A reversible splay tree supporting split, merge, push_front, push_back, erase and implicit sequence operations with lazy reversal in amortized O(log n), maintaining a monoid sum at each node. It has no operator monoid: the only lazy state is the rev flag and s is a unary monoid map defaulting to the identity.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+892
+]
+},
+{
+"id": 2701,
+"core": "black-box-linear-algebra",
+"names": [
+"black-box linear algebra",
+"BBLA",
+"Wiedemann algorithm",
+"black box linear algebra",
+"minimal polynomial black box",
+"black-box-linear-algebra"
+],
+"summary": "A black-box linear algebra toolkit over a modular field that computes the minimal polynomial of a vector or matrix via a random projection and Berlekamp-Massey, then uses it for fast A^k times b, fast determinant and solving A x equals b using only matrix-vector products. It is randomised, templated on the modulus type mint and a matrix type supporting matvec and row scaling, and ships with dense ModMatrix and sparse SparseMatrix wrappers.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"minimal-polynomial",
+"fast-determinant",
+"fast-matrix-power",
+"black-box-linear-system-solve"
+],
+"same_as": [
+2701
+]
+},
+{
+"id": 715,
+"core": "implicit-treap",
+"names": [
+"implicit treap",
+"reversible implicit treap",
+"treap node with lazy reversal",
+"Ushi",
+"implicit-treap"
+],
+"summary": "A node-level fragment providing the Ushi helper for a reversible implicit balanced-tree sequence, where each node stores a value, a monoid aggregate dat, a rev lazy flag, a parent pointer and a size, with toggle, eval, pushup and a dump that rebuilds the in-order sequence. It implements no split, merge or splay itself, and its distinctive feature is the flip function mapping a value to its reversed counterpart so a non-commutative monoid survives range reversal.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+715
+]
+},
+{
+"id": 986,
+"core": "weight-balanced-tree",
+"names": [
+"WBT_Basic",
+"weight-balanced tree",
+"weight balanced tree",
+"WeightBalancedTree",
+"WBT",
+"weight-balanced-tree"
+],
+"summary": "A weight-balanced tree sequence with a PERSISTENT template flag supporting split and merge, range reverse, set, get and traversal in O(log n), built on WBT_Sequence_Base with a node pool. Its distinctive features are a rev lazy flag pushed with clone-on-write, a predicate-based split_max_right_rec, and element-and-size-only storage with no monoid aggregation.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+986,
+988
+]
+}
+]

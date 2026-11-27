@@ -1,0 +1,235 @@
+[
+{
+"id": 104,
+"core": "next-combination",
+"names": [
+"next combination",
+"next-combination",
+"next_combination",
+"prev_combination",
+"next k-combination",
+"combination successor"
+],
+"summary": "Advances a sorted subsequence in-place to the next lexicographic combination of a fixed size and returns false when none remains; `prev_combination` walks backwards by swapping the two ranges. It is generic over bidirectional iterators and copied from the reference implementation of C++ paper N2639.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+104
+]
+},
+{
+"id": 1362,
+"core": "bidirectional-bfs",
+"names": [
+"bidirectional BFS",
+"bidirectional-bfs",
+"bi-BFS",
+"bidirectional breadth-first search",
+"bidirectional search",
+"two-ended BFS"
+],
+"summary": "Returns the number of edges on a shortest path between s and t in an undirected unweighted graph, or -1 if none exists, by repeatedly expanding the smaller frontier by a whole layer. It stops at the first layer where the searches touch, visiting about 2b^(D/2) states instead of b^D on implicit graphs with branching factor b and distance D.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1362
+]
+},
+{
+"id": 551,
+"core": "mex",
+"names": [
+"mex",
+"MEX",
+"minimum excluded",
+"minimum excluded value",
+"smallest missing nonnegative",
+"least missing value"
+],
+"summary": "Computes the minimum excluded nonnegative integer of a sorted range in O(n) time and O(1) extra space, stopping at the first gap. The input range must be weakly increasing, which is checked only by an assert in debug builds.",
+"scope": "specialized",
+"specialization": "input range must be weakly increasing (sorted) int values",
+"also": [],
+"same_as": [
+551
+]
+},
+{
+"id": 270,
+"core": "coordinate-compression",
+"names": [
+"coordinate compression",
+"coordinate-compression",
+"compress coordinates",
+"value compression",
+"rank compression",
+"discretization"
+],
+"summary": "Maps values of type T to dense integer ranks by sorting and uniquifying accumulated elements, answering each lookup with a binary search in O(log n). Elements are appended with `unsafe_insert` and must be finalized with `unsafe_rebuild` before queries.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+270
+]
+},
+{
+"id": 582,
+"core": "mo-algorithm",
+"names": [
+"Mo's algorithm",
+"Mo algorithm",
+"mo-algorithm",
+"Mos algorithm",
+"square-root range query reordering",
+"offline range query ordering"
+],
+"summary": "Reorders offline range queries by (left block, right endpoint) and slides a maintained interval with add/remove steps to answer them in O((n+m)sqrt n) moves. It is generic over a user-supplied `Mo` struct exposing add_right, add_left, remove_right, remove_left and query.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+582
+]
+},
+{
+"id": 3733,
+"core": "next-previous-occurrence",
+"names": [
+"next occurrence",
+"previous occurrence",
+"next-occurrence array",
+"prev occurrence",
+"occurrence links",
+"next/prev occurrence table"
+],
+"summary": "Builds arrays giving, for every index, the position of the next or previous occurrence of the same value, or -1 if absent. It scans with a std::map<int,int> of last-seen positions, taking O(n log n) time for integer-valued elements.",
+"scope": "specialized",
+"specialization": "values must be int (stored in std::map<int,int>); O(n log n) via map lookups",
+"also": [],
+"same_as": [
+3733
+]
+},
+{
+"id": 446,
+"core": "interval-set",
+"names": [
+"interval set",
+"interval-set",
+"disjoint interval set",
+"set of intervals",
+"half-open interval set",
+"union of intervals"
+],
+"summary": "Maintains disjoint half-open [l, r) intervals in a std::map keyed by right endpoint, supporting insertion, removal of the interval containing a point, point lookup, and listing intervals intersecting a range. Updates are O(log q) amortized and listing costs O(k log q) for k reported intervals.",
+"scope": "specialized",
+"specialization": "int64_t endpoints, half-open intervals [l, r) only",
+"also": [],
+"same_as": [
+440,
+446
+]
+},
+{
+"id": 440,
+"core": "interval-set",
+"names": [
+"segment set",
+"segment-set",
+"interval set",
+"disjoint interval set",
+"set of intervals",
+"half-open intervals"
+],
+"summary": "Maintains disjoint half-open intervals [l, r) in a std::map keyed by left endpoint, with insert, erase, find, lower_bound and a `next(x)` successor query. Updates cost O(log n) plus the number of erased intervals, and `next` returns numeric_limits<T>::max() when no interval covers x.",
+"scope": "specialized",
+"specialization": "templated key type T but hard-wired to half-open intervals [l, r)",
+"also": [],
+"same_as": [
+440,
+446
+]
+},
+{
+"id": 517,
+"core": "left-to-right-maxima",
+"names": [
+"left-to-right maxima",
+"left to right maxima",
+"LTR maxima",
+"record highs",
+"number of records",
+"prefix maxima count"
+],
+"summary": "Answers how many left-to-right maxima occur in a half-open range [l, r) in O(1) after O(n log n) preprocessing. It builds a parent forest using a monotonic stack, computes node depths, and answers range-minimum queries on those depths with a sparse table.",
+"scope": "specialized",
+"specialization": "range count of left-to-right maxima over ordered values (template comparator), O(n log n) preprocessing and O(1) per query",
+"also": [],
+"same_as": [
+517
+]
+},
+{
+"id": 1543,
+"core": "dijkstra",
+"names": [
+"Dijkstra",
+"Dijkstra's algorithm",
+"dijkstra",
+"single-source shortest path",
+"SSSP",
+"shortest path"
+],
+"summary": "Computes single-source shortest paths on a nonnegative weighted graph with a binary heap, plus a bidirectional variant that stops once the forward and reverse searches meet. It also implements a radix heap with 33 buckets for uint32 keys and uses it in the corresponding Dijkstra variants, contrasting O(m log n) with O(m).",
+"scope": "multi",
+"specialization": "",
+"also": [
+"bidirectional-dijkstra",
+"radix-heap"
+],
+"same_as": [
+1543
+]
+},
+{
+"id": 3564,
+"core": "binary-search-on-answer",
+"names": [
+"binary search on answer",
+"binary search",
+"binary-search",
+"binsearch",
+"parametric search",
+"monotone predicate search"
+],
+"summary": "Returns the largest integer x in (l, r] satisfying a predicate p, or l if no such x exists. It searches a half-open (l, r+1) interval with midpoint rounding toward l and asserts that l <= r.",
+"scope": "specialized",
+"specialization": "int64_t integer endpoints, monotone predicate, returns maximum satisfying x",
+"also": [],
+"same_as": [
+3564
+]
+},
+{
+"id": 261,
+"core": "convex-hull-trick",
+"names": [
+"convex hull trick",
+"convex-hull-trick",
+"CHT",
+"minimum line query",
+"line container",
+"slope hull"
+],
+"summary": "Supports online insertion of lines y = ax + b and minimum-value queries at an arbitrary x in O(log n), allowing non-monotone insertion and query order via sets of lines and crossing points. An `inverted_convex_hull_trick` wrapper negates slopes and intercepts to expose maximum queries instead.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+261
+]
+}
+]

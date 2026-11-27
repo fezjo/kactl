@@ -1,0 +1,248 @@
+[
+{
+"id": 352,
+"core": "sparse-segment-tree",
+"names": [
+"sparse segment tree",
+"sparse-segment-tree",
+"dynamic segment tree",
+"dynamic-segment-tree",
+"SparseSegmentTree",
+"pointer-based segment tree"
+],
+"summary": "Supports point additions and range-sum queries over a fixed integer interval in O(log N), allocating child nodes only along updated paths. The implementation is hard-wired to int sums, uses null children for absent subtrees, and contains only a small usage example in main.",
+"scope": "specialized",
+"specialization": "range sum only; int values; dynamically allocated sparse nodes over a fixed interval",
+"also": [],
+"same_as": [
+352
+]
+},
+{
+"id": 675,
+"core": "persistent-segment-tree",
+"names": [
+"persistent segment tree",
+"persistent-segment-tree",
+"fully persistent segment tree",
+"versioned segment tree",
+"PersistentTree",
+"PST"
+],
+"summary": "Supports building a full tree, range-sum queries, and point assignment on any previous version, with each update returning a new root in O(log n). The Kotlin implementation uses immutable data-class nodes, is hard-wired to Int sums, and leaves version roots to the caller.",
+"scope": "specialized",
+"specialization": "range sum only; Int values; fully persistent with out-of-place set",
+"also": [],
+"same_as": [
+672,
+675,
+676
+]
+},
+{
+"id": 832,
+"core": "segment-tree",
+"names": [
+"segment tree",
+"segment-tree",
+"SegmentTree",
+"seg tree",
+"segtree",
+"ST"
+],
+"summary": "Builds a maximum segment tree from a global array and supports point assignment and range-maximum queries in O(log n). It uses a recursive 4*N int array with a fixed capacity around 3e5 and is hard-wired to maximum over int.",
+"scope": "specialized",
+"specialization": "max only; int values; fixed global array and 4*N capacity",
+"also": [],
+"same_as": [
+800,
+832,
+834,
+840
+]
+},
+{
+"id": 532,
+"core": "li-chao-tree",
+"names": [
+"Li Chao tree",
+"li-chao-tree",
+"Li Chao segment tree",
+"LiChaoTree",
+"LCT",
+"dynamic convex hull trick"
+],
+"summary": "Inserts lines y=m*x+c or x-interval-restricted line segments and answers minimum-value queries at a point in O(log C) over a discrete coordinate range. Nodes are allocated lazily, coefficients are long long, and the tree is hard-wired to minimum queries on an integer x-domain.",
+"scope": "specialized",
+"specialization": "min only; long long line coefficients; integer x-domain; supports segment-restricted lines",
+"also": [],
+"same_as": [
+532
+]
+},
+{
+"id": 800,
+"core": "segment-tree",
+"names": [
+"segment tree",
+"segment-tree",
+"SegmentTree",
+"seg tree",
+"segtree",
+"ST"
+],
+"summary": "Iterative bottom-up zero-indexed segment tree supporting point updates and half-open range queries in O(log n) over any associative combine operation. It stores 2n values in a flat vector, defaults to int maximum with unit INT_MIN, and can be adapted by changing T, f, and unit.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+800,
+832,
+834,
+840
+]
+},
+{
+"id": 840,
+"core": "segment-tree",
+"names": [
+"segment tree",
+"segment-tree",
+"SegmentTree",
+"seg tree",
+"segtree",
+"ST"
+],
+"summary": "Iterative bottom-up zero-indexed segment tree supporting point updates and half-open range queries in O(log n) over any associative combine operation. It stores 2n values in a flat vector, defaults to int maximum with unit INT_MIN, and can be adapted by changing T, f, and unit.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+800,
+832,
+834,
+840
+]
+},
+{
+"id": 834,
+"core": "segment-tree",
+"names": [
+"segment tree",
+"segment-tree",
+"SegmentTree",
+"seg tree",
+"segtree",
+"ST"
+],
+"summary": "Iterative bottom-up zero-indexed segment tree supporting point updates and half-open range queries in O(log n) over any associative combine operation. It stores 2n values in a flat vector, defaults to int maximum with unit INT_MIN, and can be adapted by changing T, f, and unit.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+800,
+832,
+834,
+840
+]
+},
+{
+"id": 3584,
+"core": "connected-component-dp",
+"names": [
+"Connected Component DP",
+"connected-component-dp",
+"component DP",
+"CC DP",
+"skyscraper DP",
+"connectivity DP"
+],
+"summary": "Counts, modulo 1e9+7, the number of ways to form connected components with a prescribed accumulated value over sorted input points via memoized recursion on index, components, sum, and borders. The state and transition coefficients are specific to the JOI 2016 Skyscraper problem and hard-coded to N=105, k at most 1000, and three border states.",
+"scope": "specialized",
+"specialization": "mod 1e9+7; fixed N=105 and k<=1000; JOI16 Skyscraper-specific transitions",
+"also": [],
+"same_as": [
+3584
+]
+},
+{
+"id": 672,
+"core": "persistent-segment-tree",
+"names": [
+"persistent segment tree",
+"persistent-segment-tree",
+"fully persistent segment tree",
+"versioned segment tree",
+"PersistentSegTree",
+"PST"
+],
+"summary": "Builds one root per prefix of a coordinate-compressed array and answers the k-th smallest in a range in O(log n) by walking two versions. It is hard-wired to frequency counts over int values with a fixed node pool of 20*N and 1-indexed input.",
+"scope": "specialized",
+"specialization": "range k-th order statistics; int frequencies over compressed values; fixed 20*N node pool",
+"also": [],
+"same_as": [
+672,
+675,
+676
+]
+},
+{
+"id": 676,
+"core": "persistent-segment-tree",
+"names": [
+"persistent segment tree",
+"persistent-segment-tree",
+"fully persistent segment tree",
+"versioned segment tree",
+"PersistentSegTree",
+"PST"
+],
+"summary": "A generic fully persistent segment tree templated on an aggregate S with combine op and identity e, providing create, range product, and point set with O(log n) new nodes per update. The class stores no roots itself and additionally supports cloning a version by copying its root node.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+672,
+675,
+676
+]
+},
+{
+"id": 503,
+"core": "lazy-segment-tree",
+"names": [
+"lazy segment tree",
+"lazy-segment-tree",
+"lazy propagation segment tree",
+"LazySegmentTree",
+"segment tree with lazy propagation",
+"LST"
+],
+"summary": "Supports range-add updates and range-sum queries in O(log n) using recursive 4*N arrays with lazy tags pushed during traversal. Node values and tags are long long, the operation is hard-wired to sums, and the provided main is empty.",
+"scope": "specialized",
+"specialization": "range add and range sum only; long long values; fixed 4*N arrays",
+"also": [],
+"same_as": [
+503
+]
+},
+{
+"id": 1608,
+"core": "dynamic-tree-diameter",
+"names": [
+"dynamic tree diameter",
+"dynamic-tree-diameter",
+"dynamic diameter",
+"online dynamic diameter",
+"dynamic diameter online",
+"tree diameter with edge updates"
+],
+"summary": "Maintains the diameter of a weighted tree under edge-weight updates and answers each query online in O(log n) using an Euler tour and a lazy segment tree whose nodes combine five quantities. Edge weights must be non-negative, updates are applied to the subtree range of the edge's child endpoint, and queries are obfuscated by adding the previous answer.",
+"scope": "specialized",
+"specialization": "weighted undirected tree; non-negative edge weights; online queries obfuscated by previous answer; subtree range updates via Euler tour",
+"also": [],
+"same_as": [
+1608
+]
+}
+]

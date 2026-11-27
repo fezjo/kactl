@@ -1,0 +1,238 @@
+[
+{
+"id": 223,
+"core": "bk-tree",
+"names": [
+"bk-tree",
+"BK tree",
+"Burkhard-Keller tree",
+"BK-tree",
+"Burkhard Keller tree",
+"metric tree"
+],
+"summary": "A Burkhard-Keller tree stores points in a metric space and supports insertion in expected O(log n) time plus traversal of all points within a query radius d. This template is hard-wired to 2D integer points with Chebyshev (L\u221e) distance, exposes only insert and traverse, and reports matches through a global process() callback rather than returning them.",
+"scope": "specialized",
+"specialization": "points fixed to 2D integer pairs with Chebyshev (L\u221e) distance; radius-enumeration (traverse) only, no deletion or rebalancing",
+"also": [],
+"same_as": [
+223
+]
+},
+{
+"id": 1971,
+"core": "minimum-mean-cycle",
+"names": [
+"minimum-mean-cycle",
+"minimum mean cycle",
+"Karp's algorithm",
+"minimum cycle mean",
+"min mean cycle",
+"MMC"
+],
+"summary": "Karp's algorithm computes the minimum mean edge weight over all directed cycles, returning the exact optimum as a reduced fraction in O(nm) time and O(n\u00b2) space via dynamic programming on walks with exactly k edges. The graph uses integer weights and adjacency lists, and although the code reconstructs an example cycle internally, the public method returns only the fraction.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1971
+]
+},
+{
+"id": 753,
+"core": "persistent-rope",
+"names": [
+"persistent-rope",
+"persistent rope",
+"rope",
+"implicit treap",
+"treap rope",
+"persistent sequence treap"
+],
+"summary": "A persistent rope supports split/join, insertion, substring, erasure, random access, and string conversion over a sequence in expected O(log n) time. Every operation path-copies nodes and returns a new rope so older versions remain valid; this implementation stores only char elements and constructs ropes from C strings.",
+"scope": "specialized",
+"specialization": "stores char elements only; built from C strings; persistence returns new ropes",
+"also": [],
+"same_as": [
+753
+]
+},
+{
+"id": 659,
+"core": "persistent-heap",
+"names": [
+"persistent-heap",
+"persistent heap",
+"persistent meldable heap",
+"randomized meldable heap",
+"mergeable heap",
+"persistent priority queue"
+],
+"summary": "A persistent randomized meldable heap supports O(log n) push, pop, and meld while allowing O(1) copies because merges allocate new nodes instead of mutating existing ones. It is templated on element type, enforces min-heap order, and merges by random coin flips, exposing merge, push, pop, and top.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+659
+]
+},
+{
+"id": 957,
+"core": "vantage-point-tree",
+"names": [
+"vantage-point-tree",
+"vantage point tree",
+"VP tree",
+"VP-tree",
+"metric tree",
+"vantage point tree (Uhlmann)"
+],
+"summary": "A vantage-point (metric) tree partitions points by their distance from a randomly chosen vantage point and answers k-nearest-neighbor queries with radius-based pruning in expected O(log n) time after O(n log n) construction. This implementation fixes points to complex<double> with Euclidean distance, builds with nth_element on distances, and returns the k nearest points from a max-priority queue.",
+"scope": "specialized",
+"specialization": "2D points (complex<double>) with Euclidean distance; k-nearest-neighbor search only",
+"also": [],
+"same_as": [
+957,
+956
+]
+},
+{
+"id": 652,
+"core": "persistent-union-find",
+"names": [
+"persistent-union-find",
+"persistent union find",
+"persistent DSU",
+"persistent disjoint set union",
+"persistent union-find",
+"persistent disjoint-set data structure"
+],
+"summary": "A persistent union-find keeps its parent array in a persistent array so that unite, same-set find, and size can be applied to any previously saved version. The backing array replays a log of updates and rebuilds when op.size()\u00b2 exceeds n, yielding O(\u03b1(n)\u00b7T(n)) amortized operations, and the code demonstrates versioning by copying the structure by value.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+652
+]
+},
+{
+"id": 331,
+"core": "union-find",
+"names": [
+"union-find",
+"union find",
+"disjoint set union",
+"DSU",
+"disjoint-set data structure",
+"merge-find set"
+],
+"summary": "This file provides a standard union-find with union by size and path compression, giving amortized O(\u03b1(n)) unite, find, and size. It additionally defines a weighted union-find that maintains per-element values, set deltas, and totals to support add, addSet, get, and getSet, plus an AOJ1330-style driver.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"weighted-union-find"
+],
+"same_as": [
+331
+]
+},
+{
+"id": 232,
+"core": "cartesian-tree",
+"names": [
+"cartesian-tree",
+"Cartesian tree",
+"min Cartesian tree",
+"minimum Cartesian tree",
+"heap-ordered tree",
+"Cartesian tree of a sequence"
+],
+"summary": "An O(n) left-to-right construction builds the min Cartesian tree of a sequence, whose inorder traversal recovers the input. The same class also implements Levcopoulos-Petersson sorting in O(n log k) and offline range-minimum queries via Tarjan's offline LCA with a nested union-find.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"union-find",
+"tarjan-offline-lca",
+"cartesian-tree-sort"
+],
+"same_as": [
+232
+]
+},
+{
+"id": 1154,
+"core": "randomized-kd-tree",
+"names": [
+"randomized-kd-tree",
+"randomized KD tree",
+"KD tree",
+"k-d tree",
+"k-dimensional tree",
+"randomized kd-tree"
+],
+"summary": "A randomized KD tree picks the split dimension randomly at each node and uses randomized split/join to stay balanced, supporting expected O(log n) insertion, deletion, and closest-point search. It is restricted to 2D complex<double> points with Euclidean distance and prunes nearest-neighbor search using the coordinate difference and current best squared distance.",
+"scope": "specialized",
+"specialization": "2D points (complex<double>) with Euclidean distance; insertion, deletion, and closest-point query only",
+"also": [],
+"same_as": [
+1154
+]
+},
+{
+"id": 956,
+"core": "vantage-point-tree",
+"names": [
+"vantage-point-tree",
+"metric tree",
+"vantage point tree",
+"VP tree",
+"VP-tree",
+"vantage-point-tree"
+],
+"summary": "An array-based vantage-point (metric) tree splits points by distance from a random vantage point using randomized nth_element and finds the nearest neighbor with radius-based pruning. It is restricted to 2D integer coordinates with squared Euclidean distance, returns the index of the best point, and includes a randomized self-test in main.",
+"scope": "specialized",
+"specialization": "2D integer coordinates with squared Euclidean distance; nearest-neighbor search only",
+"also": [],
+"same_as": [
+957,
+956
+]
+},
+{
+"id": 3644,
+"core": "interval-union",
+"names": [
+"interval-union",
+"union of intervals",
+"interval union",
+"measure of union of intervals",
+"covered range",
+"interval union length"
+],
+"summary": "A plane sweep over sorted interval endpoints computes the total length of the union of half-open intervals [l, r) in O(n log n) using a coverage counter. The function is templated on coordinate type and accepts a vector of interval pairs, but it returns only the measure rather than the union intervals.",
+"scope": "specialized",
+"specialization": "returns only the total measure/length of the interval union; half-open intervals",
+"also": [],
+"same_as": [
+3644
+]
+},
+{
+"id": 1181,
+"core": "rectilinear-mst",
+"names": [
+"rectilinear-mst",
+"rectilinear MST",
+"Manhattan MST",
+"Manhattan minimum spanning tree",
+"rectilinear minimum spanning tree",
+"L1 minimum spanning tree"
+],
+"summary": "Four plane sweeps generate candidate nearest-neighbor edges in the eight octants for 2D points under Manhattan distance, and Kruskal with union-find yields the MST cost in O(n log n). The implementation is specialized to complex<double> points, returns only the total cost, and also contains a naive O(n\u00b2) all-pairs variant.",
+"scope": "specialized",
+"specialization": "2D points (complex<double>) with Manhattan (L1) distance; returns MST cost only",
+"also": [],
+"same_as": [
+1181
+]
+}
+]

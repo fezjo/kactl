@@ -1,0 +1,232 @@
+[
+{
+"id": 190,
+"core": "median-maintenance",
+"names": [
+"median maintenance",
+"running median",
+"online median",
+"two-heap median",
+"absolute sum",
+"two-multiset median"
+],
+"summary": "Maintains a dynamic multiset of values and supports insert and erase while returning, via interval() and value(), the median interval and the minimum total absolute deviation from any point in it, in O(log n) per update. Implemented with two multisets for the lower and upper halves that are rebalanced by swapping boundary elements; templated over the value type and used for ABC127 F.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+190
+]
+},
+{
+"id": 314,
+"core": "disjoint-set-union",
+"names": [
+"DSU",
+"union-find",
+"disjoint set union",
+"disjoint-set data structure",
+"union find",
+"DSU with union by size"
+],
+"summary": "Supports find with path compression, union by size, same-component queries, component size and component count, all in amortized near-constant time. This is the plain array-based disjoint-set union parameterized only by the element count, with no weights or member lists.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+314
+]
+},
+{
+"id": 392,
+"core": "fenwick-tree",
+"names": [
+"Fenwick tree",
+"BIT",
+"binary indexed tree",
+"Fenwick",
+"1D Fenwick tree",
+"prefix sum tree"
+],
+"summary": "Provides point add, prefix and range sum query, and prefix-sum lower_bound and upper_bound in O(log n) over a template value type. Uses 1-based indexing with an n+2 sized bit array and implements the bounds by binary lifting over the tree.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+392
+]
+},
+{
+"id": 3646,
+"core": "inversion-count",
+"names": [
+"inversion count",
+"count inversions",
+"inversion counting",
+"number of inversions",
+"counting inversions",
+"inversions"
+],
+"summary": "Counts the inversions of a vector in O(n log n) by sweeping left to right and querying a Fenwick tree for how many earlier values exceed the current one. Restricted to a single input vector whose values must satisfy v <= n so they fit the 1-based Fenwick index range.",
+"scope": "specialized",
+"specialization": "single input vector; values must satisfy v <= n for 1-based Fenwick indexing",
+"also": [],
+"same_as": [
+3646
+]
+},
+{
+"id": 362,
+"core": "2d-fenwick-tree",
+"names": [
+"2D Fenwick tree",
+"2D BIT",
+"two-dimensional Fenwick tree",
+"2D binary indexed tree",
+"two-dimensional binary indexed tree",
+"2D prefix sum tree"
+],
+"summary": "Supports point add and prefix or orthogonal rectangle sum queries on a 2D grid in O(log n log m) using a vector of Fenwick trees. Uses 1-indexed coordinates, ignores adds at index 0, and exposes no inverse or lower_bound operation.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+362
+]
+},
+{
+"id": 218,
+"core": "bit-vector",
+"names": [
+"bit vector",
+"bitset",
+"bit array",
+"word-packed bitset",
+"bitvector",
+"compact bit vector"
+],
+"summary": "Stores a fixed-length bit sequence packed into words of template type T and supports get/set plus O(B + (r-l)/B) extraction and replacement of a half-open range [l, r). Aligned ranges are copied word by word while unaligned ones shift across word boundaries; the length is fixed at construction and there are no rank or select operations.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+218
+]
+},
+{
+"id": 313,
+"core": "quick-find",
+"names": [
+"quick-find",
+"quickfind",
+"quick find union-find",
+"eager union-find",
+"union-find quick find",
+"disjoint set quick find"
+],
+"summary": "Implements the eager quick-find variant of union-find, where find is O(1) and unite takes time proportional to the merged component size, with union by size and an elements() accessor listing each root's members. Unlike path-compressed DSU it rewrites every member's parent immediately on merge and keeps explicit member vectors that are cleared on the absorbed root.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+313
+]
+},
+{
+"id": 871,
+"core": "sparse-table",
+"names": [
+"sparse table",
+"ST table",
+"sparse table RMQ",
+"RMQ sparse table",
+"sparse table for idempotent operations",
+"range query sparse table"
+],
+"summary": "Builds an O(n log n) sparse table of overlapping power-of-two aggregates and answers any range query by combining two blocks with one call to the supplied function f in O(1). The combining function is passed at construction as std::function, so the structure is generic but requires f to be associative and idempotent for the overlapping-interval query to be correct.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+871
+]
+},
+{
+"id": 1136,
+"core": "k-d-tree",
+"names": [
+"k-d tree",
+"kd tree",
+"kdtree",
+"k-dimensional tree",
+"2D k-d tree",
+"k-d tree range search"
+],
+"summary": "Builds a balanced 2D k-d tree by recursively sorting points on alternating x and y coordinates and supports orthogonal rectangle range reporting in expected O(sqrt n + k) per query. Hard-wired to two-dimensional points carrying an external id, with coordinates passed as ints and stored in template type T; there are no insert or delete operations after build.",
+"scope": "specialized",
+"specialization": "2-dimensional points (x,y) only; orthogonal rectangle range reporting",
+"also": [],
+"same_as": [
+1136
+]
+},
+{
+"id": 847,
+"core": "skew-heap",
+"names": [
+"skew heap",
+"skewheap",
+"mergeable heap",
+"self-adjusting heap",
+"lazy skew heap",
+"skew heap meld"
+],
+"summary": "Implements a lazy skew heap where meld, push, top, second-smallest and pop run in amortized O(log n), with node values combined by g, lazy additions composed by h and ordering decided by comparator c. Operates directly on raw Node pointers, pushes lazy tags down only in eval, and is used together with union-find to solve a tree reconnection problem.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+847
+]
+},
+{
+"id": 303,
+"core": "weighted-union-find",
+"names": [
+"weighted union-find",
+"weighted DSU",
+"potentialized union-find",
+"union-find with potentials",
+"weighted disjoint set union",
+"potential DSU"
+],
+"summary": "Extends union-find with a per-node potential so diff(x,y) returns weight(y)-weight(x) and unite(x,y,w) enforces a weighted constraint in amortized near-constant time. Templated over an additive weight type, it accumulates potentials onto the root during path compression and requires addition and unary minus on that type.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+303
+]
+},
+{
+"id": 1895,
+"core": "matrix-tree-theorem",
+"names": [
+"matrix tree theorem",
+"Kirchhoff's theorem",
+"Matrix-Tree theorem",
+"spanning tree counting",
+"MST counting",
+"determinant method for spanning trees"
+],
+"summary": "Computes the number of spanning trees using the Matrix-Tree Theorem by multiplying determinants of reduced Laplacian minors, and in this cost-sorted version also returns the component count and the Kruskal-style minimum spanning tree cost. Edges are grouped by equal cost, each connected subgraph at a given cost is contracted afterwards via union-find, and the field type K and cost type T are template parameters.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"kruskal"
+],
+"same_as": [
+1895
+]
+}
+]

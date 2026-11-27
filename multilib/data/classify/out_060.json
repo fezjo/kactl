@@ -1,0 +1,240 @@
+[
+{
+"id": 215,
+"core": "bitset",
+"names": [
+"bitset",
+"bit vector",
+"bit array",
+"bit set",
+"find-prev bitset",
+"predecessor bitset"
+],
+"summary": "Extends std::bitset<N> with _Find_prev(i) and _Find_last(), which scan 64-bit words with __builtin_clzll to return the nearest set bit at or before a position, or -1 if none exists. It is a thin compile-time-sized wrapper that reinterprets the inherited storage as a union of uint64_t words, offering no dynamic resizing or successor queries.",
+"scope": "specialized",
+"specialization": "fixed compile-time size (std::bitset wrapper); only predecessor (find_prev/find_last) queries added",
+"also": [],
+"same_as": [
+215,
+216,
+221,
+439
+]
+},
+{
+"id": 216,
+"core": "bitset",
+"names": [
+"bitset",
+"dynamic bitset",
+"bit vector",
+"bit array",
+"bit set",
+"find-next bitset"
+],
+"summary": "Implements a runtime-sized bitset backed by a vector of uint64_t words, supporting set/reset/flip/test, operator[], XOR assignment, and _Find_next/_Find_prev successor and predecessor scans in O(N/64) with a proxy reference type. Hot loops carry O3 and unroll-loops pragmas, and the find methods return N or -1 as sentinels instead of throwing.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+215,
+216,
+221,
+439
+]
+},
+{
+"id": 1354,
+"core": "breadth-first-search",
+"names": [
+"breadth-first search",
+"BFS",
+"BFS bitset",
+"dense graph BFS",
+"level-order traversal"
+],
+"summary": "Computes single-source BFS distances in an unweighted dense graph in O(N^2/w) by taking a vector of bitset adjacency rows and repeatedly OR-ing the current frontier rows into the next layer while masking out visited vertices. The graph is passed in as bitset rows and an if constexpr branch handles both std::bitset-like and dynamic Bit_Array row types.",
+"scope": "specialized",
+"specialization": "unweighted dense graphs given as a bitset adjacency matrix; single-source distances only",
+"also": [],
+"same_as": [
+1354
+]
+},
+{
+"id": 2091,
+"core": "strongly-connected-components",
+"names": [
+"strongly connected components",
+"SCC",
+"strongly-connected components",
+"SCC bitset",
+"dense graph SCC"
+],
+"summary": "Computes the strongly connected components of a dense directed graph in O(N^2/w), using bitset adjacency rows and bitset-restricted reverse-neighbor search fed into a black-box SCC driver. It explicitly builds the transposed Bit_Array matrix and communicates with the driver only through set_used and find_unused callbacks.",
+"scope": "specialized",
+"specialization": "dense directed graphs represented with bitset adjacency rows",
+"also": [],
+"same_as": [
+2091
+]
+},
+{
+"id": 3642,
+"core": "interval-union",
+"names": [
+"interval union",
+"merge intervals",
+"union of intervals",
+"interval merging",
+"merge overlapping intervals"
+],
+"summary": "Returns the sorted union of half-open intervals [a,b) by sorting a copy and merging overlapping or touching pairs in O(n log n) time. It is a small generic free function templated on the coordinate type that takes and returns vectors of T pairs, with no persistent interval structure.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3642
+]
+},
+{
+"id": 221,
+"core": "bitset",
+"names": [
+"bitset",
+"custom bitset",
+"bit vector",
+"bit array",
+"bit set",
+"static bitset"
+],
+"summary": "Implements a fixed-capacity bitset over uint64_t words with single-bit and range set/reset/flip using precomputed masks, popcount, bitwise and/or/xor/not, comparisons, left/right shifts, and _Find_first/_Find_next successor queries. It is a self-contained template with AVX/popcnt pragmas and global mask tables sized to a hardcoded maximum N, and the file ends with a truncated example main using it.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+215,
+216,
+221,
+439
+]
+},
+{
+"id": 2754,
+"core": "determinant",
+"names": [
+"determinant",
+"det",
+"determinant over GF(2)",
+"Gaussian elimination determinant",
+"mod 2 determinant"
+],
+"summary": "Computes whether a square matrix over GF(2) has nonzero determinant by forward Gaussian elimination with row swaps and row XORs in O(N^3/w) time, returning a bool. The matrix is passed by value as a vector of bitset-like rows and the routine exits early with false when a pivot column is all zero.",
+"scope": "specialized",
+"specialization": "square matrices over GF(2); returns only a boolean nonzero-determinant indicator",
+"also": [],
+"same_as": [
+2754
+]
+},
+{
+"id": 2960,
+"core": "gaussian-elimination",
+"names": [
+"Gaussian elimination",
+"Gauss elimination",
+"row reduction",
+"GF(2) elimination",
+"Gaussian elimination over F2",
+"linear system solving"
+],
+"summary": "Bundles GF(2) linear-algebra routines on bitset matrices: XOR-based polynomial gcd, Gaussian elimination for rank with optional extended-system consistency checking, and an orthogonal-complement construction. All routines work on a compile-time-sized BitMat wrapper of std::bitset rows and expose pivoting direction flags, with dimensions bounded by compile-time maxima.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"polynomial-gcd",
+"orthogonal-complement"
+],
+"same_as": [
+2960
+]
+},
+{
+"id": 3001,
+"core": "matrix-exponentiation",
+"names": [
+"matrix exponentiation",
+"matrix power",
+"exponentiation by squaring",
+"binary exponentiation",
+"fast matrix power"
+],
+"summary": "Computes the nth power of a square GF(2) matrix by binary exponentiation, multiplying bitset rows with matrix_mul_mod_2 at each set bit and squaring step in O(N^3/w log n). The result starts as the identity matrix and the function delegates all matrix products to the external mod-2 multiplication routine.",
+"scope": "specialized",
+"specialization": "square matrices over GF(2)",
+"also": [],
+"same_as": [
+3001
+]
+},
+{
+"id": 439,
+"core": "bitset",
+"names": [
+"bitset",
+"IntSet",
+"hierarchical bitset",
+"bit vector",
+"successor-predecessor bitset",
+"two-level bitset"
+],
+"summary": "IntSet<N> stores a fixed universe as two levels of 64-bit words, where the upper level marks nonempty lower words so add/del/has and next/prev successor/predecessor queries run in O(1) with ctz/clz. It relies on x86 shift-overflow behavior, has a template specialization for the empty upper level, and exposes only set-membership and neighbor queries rather than bitwise operations.",
+"scope": "specialized",
+"specialization": "fixed universe, two-level hierarchy, successor/predecessor queries only; assumes x86 shift-overflow behavior",
+"also": [],
+"same_as": [
+215,
+216,
+221,
+439
+]
+},
+{
+"id": 2695,
+"core": "matrix-multiplication",
+"names": [
+"boolean matrix multiplication",
+"matrix multiplication",
+"bitset matrix multiplication",
+"and-or matrix multiplication",
+"Four Russians matrix multiplication"
+],
+"summary": "Multiplies two matrices over the boolean AND/OR semiring, setting C[i][k] when A[i][j] and B[j][k] are both true, using bitset rows and precomputed OR tables over K-column blocks in roughly O(N1*N2*N3/(w*K)). It falls back to a plain row-OR loop for N1 below 50 and picks K as 4 or 8 depending on matrix size.",
+"scope": "specialized",
+"specialization": "boolean (AND/OR) semiring, bitset-based Method of Four Russians",
+"also": [],
+"same_as": [
+2695,
+2696
+]
+},
+{
+"id": 2696,
+"core": "matrix-multiplication",
+"names": [
+"GF(2) matrix multiplication",
+"matrix multiplication mod 2",
+"matrix multiplication",
+"Four Russians matrix multiplication",
+"xor matrix multiplication"
+],
+"summary": "Multiplies two matrices over GF(2) using bitset rows and the Method of Four Russians, XOR-accumulating precomputed combinations of K consecutive rows of B in about O(NMK/w log N) time. It uses the same table structure and small-size fallback as the AND/OR variant but combines rows with XOR instead of OR.",
+"scope": "specialized",
+"specialization": "GF(2) (XOR/AND) semiring, bitset-based Method of Four Russians",
+"also": [],
+"same_as": [
+2695,
+2696
+]
+}
+]

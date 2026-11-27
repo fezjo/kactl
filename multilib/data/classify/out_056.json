@@ -1,0 +1,236 @@
+[
+{
+"id": 202,
+"core": "avl-tree",
+"names": [
+"AVL tree",
+"AVL-tree",
+"Adelson-Velsky Landis tree",
+"self-balancing binary search tree",
+"balanced BST",
+"AVL BST"
+],
+"summary": "Implements a self-balancing AVL binary search tree keyed by int, supporting insertion, deletion by value or by position, merge, split by key or by rank, push_front/push_back and subtree sizes in O(log n) per operation. Distinctive: the node's h() and s() helpers are safe to call on a null this pointer, and it mixes a keyed interface (splitval/eraseval) with a sequence interface (split/erase by index).",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+202,
+203
+]
+},
+{
+"id": 203,
+"core": "avl-tree",
+"names": [
+"AVL tree",
+"AVL-tree",
+"Adelson-Velsky Landis tree",
+"self-balancing binary search tree",
+"balanced BST",
+"AVL BST"
+],
+"summary": "Implements the same self-balancing AVL tree keyed by int with insertion, deletion by value or position, merge, split by key or rank, and push front/back in O(log n). Distinctive: it avoids member calls on null nodes by using explicit 'l ? l->height : 0' style guards (the 'no UB' variant), with size/height stored as subsize/height fields.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+202,
+203
+]
+},
+{
+"id": 795,
+"core": "mergeable-set",
+"names": [
+"mergeable set",
+"mergable set",
+"sparse segment tree",
+"binary trie",
+"dynamic segment tree",
+"mergeable sparse set"
+],
+"summary": "Implements a set over a finite integer universe [L, R] supporting O(log U) merge, split by key or by rank, and order statistics (lower_count, at), built as a dynamically allocated sparse segment tree / binary trie. Distinctive: traits define the element type and universe bounds, and nodes are recycled from a fixed pool of 2*max_total_elements so the structure uses O(n) rather than O(n log U) memory.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+795
+]
+},
+{
+"id": 937,
+"core": "implicit-treap",
+"names": [
+"implicit treap",
+"treap",
+"randomized treap",
+"implicit randomized treap",
+"rope",
+"positional treap"
+],
+"summary": "Implements an implicit (positional) treap used as a sequence container, with O(log n) split by index, merge by random priority, insertion at a position and a sample move-range operation, tracking subtree sizes for order statistics. Distinctive: priorities come from rand(), split compares subtree counts (with a comment on adapting it to a value lower_bound), and it offers an each() traversal and a move-range example.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+937,
+929
+]
+},
+{
+"id": 929,
+"core": "implicit-treap",
+"names": [
+"implicit treap",
+"treap",
+"randomized treap",
+"implicit randomized treap",
+"rope",
+"positional treap"
+],
+"summary": "Implements the same implicit (positional) treap sequence container with O(log n) split by index, merge by random priority, insertion at a position and a move-range example, storing subtree counts. Distinctive: it is the kactl version using C++17 structured bindings in split()/ins() and a comma-operator recalc in merge(), otherwise identical to the hockyy copy.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+937,
+929
+]
+},
+{
+"id": 1646,
+"core": "euler-tour-tree",
+"names": [
+"Euler tour tree",
+"ETT",
+"Euler-tour tree",
+"EulerTourTree",
+"dynamic tree",
+"splay-based Euler tour tree"
+],
+"summary": "Implements an Euler tour tree for fully dynamic forests, representing each tree as a splay-based sequence of edge nodes to support evert, split/join, link, cut, connectivity and path-distance queries in O(log n) amortized time. Distinctive: it keeps myAgg/subAgg aggregates on edge nodes for path/subtree sums and uses a per-vertex adjacency map to edge nodes, claiming O(N + Q log N) time and O(N) space.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1646
+]
+},
+{
+"id": 507,
+"core": "lazy-segment-tree",
+"names": [
+"lazy segment tree",
+"lazy segtree",
+"segment tree with lazy propagation",
+"iterative lazy segment tree",
+"lazy-propagation segment tree",
+"range-update range-query segment tree"
+],
+"summary": "Implements an iterative lazy segment tree parameterized by a Segtree_Data traits struct that defines node/update types, merge_nodes, update_node and merge_lazy, supporting O(log n) range updates and range queries with lazy propagation. Distinctive: it uses a 2*N array layout with explicit push()/re_path() helpers instead of recursion, and supplies a concrete max-with-range-chmin Segtreedata example.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+507
+]
+},
+{
+"id": 1848,
+"core": "link-cut-tree",
+"names": [
+"link-cut tree",
+"link cut tree",
+"LCT",
+"link/cut tree",
+"dynamic tree",
+"access-tree"
+],
+"summary": "Implements an unaggregated link-cut tree over a preallocated set of N nodes supporting O(log n) amortized link, cut, make_root/evert, connectivity and LCA via splay-based access(). Distinctive: it uses an explicit path-parent pointer pp plus an eager-reversal flag for evert, and path-aggregate support is present only as commented-out code.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1848,
+1849
+]
+},
+{
+"id": 839,
+"core": "segment-tree",
+"names": [
+"segment tree",
+"segtree",
+"iterative segment tree",
+"bottom-up segment tree",
+"monoid segment tree",
+"range query tree"
+],
+"summary": "Implements a fast iterative bottom-up segment tree over a 2*N array, parameterized by a Segtree_Data traits struct, supporting O(log n) point updates and O(log n) range queries under merge_nodes. Distinctive: it provides short u()/q() aliases, uses node_init()/node_ne() sentinel values, and includes a concrete max with range-chmin Segtreedata example.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+839
+]
+},
+{
+"id": 1849,
+"core": "link-cut-tree",
+"names": [
+"link-cut tree",
+"link cut tree",
+"LCT",
+"link/cut tree",
+"dynamic tree",
+"aggregate link-cut tree"
+],
+"summary": "Implements a link-cut tree augmented with path aggregates (pair<int,int> maxima), supporting O(log n) amortized link/cut, make_root, connectivity, LCA and pathagg(u,v) queries via make_root plus access, plus set_agg() to change a node value. Distinctive: each node keeps its own agg and a sub_agg maximum over its splay subtree, but the aggregate operation and type are hard-wired rather than templated.",
+"scope": "specialized",
+"specialization": "path maximum over hard-wired pair<int,int> node weights (no general monoid template)",
+"also": [],
+"same_as": [
+1848,
+1849
+]
+},
+{
+"id": 1603,
+"core": "dynamic-connectivity",
+"names": [
+"fully dynamic connectivity",
+"dynamic connectivity",
+"dynamic graph connectivity",
+"fully dynamic graph connectivity",
+"Euler tour tree dynamic connectivity",
+"ETT-based dynamic connectivity"
+],
+"summary": "Implements fully dynamic connectivity for an undirected graph by maintaining a hierarchy of Euler-tour-tree treaps with edge levels, giving O(log^2 n) edge insertion/deletion and O(log n) connectivity queries. Distinctive: each level is a randomized treap with parent pointers, an iterative path-mask join and mark/sub_mark bits to locate edges on the current level; the supplied excerpt is truncated after the Treap helper code.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1603
+]
+},
+{
+"id": 1759,
+"core": "heavy-light-decomposition",
+"names": [
+"heavy-light decomposition",
+"HLD",
+"heavy light decomposition",
+"heavy-light",
+"heavy-light decomposition with segment tree",
+"path decomposition"
+],
+"summary": "Implements heavy-light decomposition of a rooted tree (root at 0), mapping each tree path into O(log n) contiguous ranges over a positional array, with an embedded iterative lazy segment tree supporting path updates, path queries and LCA in O(log^2 n). Distinctive: the inner segment tree is the templated Segtree_Data lazy segment tree with range update/query and merge_lazy, and the class can be initialized with per-node base values.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1759
+]
+}
+]

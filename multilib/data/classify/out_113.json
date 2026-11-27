@@ -1,0 +1,252 @@
+[
+{
+"id": 473,
+"core": "affine-transformation",
+"names": [
+"affine-transformation",
+"affine transformation",
+"affine transform",
+"affine map",
+"ActedSet_Affine",
+"affine action"
+],
+"summary": "Defines the action of an affine map f(x)=a*x+b on a one-dimensional vector space value, as an acted-set trait for lazy segment trees. It is a stateless templated utility exposing only a static act(x, g) that computes g.fi * x + g.se; it holds no state and implements no tree itself.",
+"scope": "specialized",
+"specialization": "1-dimensional scalar values only; action is a single affine map fi*x+se",
+"also": [],
+"same_as": [
+473,
+475,
+496,
+807,
+2661
+]
+},
+{
+"id": 496,
+"core": "affine-transformation",
+"names": [
+"affine-transformation",
+"affine action on sum",
+"range affine sum",
+"affine map",
+"ActedMonoid_Sum_Affine",
+"affine update"
+],
+"summary": "Defines how an affine map acts on an additive sum monoid value, computing x * a.fi + size * a.se so a lazy affine update can be applied to a sum aggregate. The trait is templated on the element type and takes the segment size as a parameter; it is only an action descriptor and not a standalone data structure.",
+"scope": "specialized",
+"specialization": "additive sum monoid only; constant term scaled by segment size",
+"also": [],
+"same_as": [
+473,
+475,
+496,
+807,
+2661
+]
+},
+{
+"id": 475,
+"core": "affine-transformation",
+"names": [
+"affine-transformation",
+"affine action on count-sum",
+"count-sum affine",
+"range affine sum",
+"ActedMonoid_CntSum_Affine",
+"affine map"
+],
+"summary": "Defines the action of an affine map on a (count, sum) pair monoid, leaving the count unchanged and updating the sum to sum * a.fi + count * a.se. It is a stateless templated action trait with a fixed pair layout, intended for lazy propagation rather than being a queryable structure.",
+"scope": "specialized",
+"specialization": "(count, sum) pair monoid only",
+"also": [],
+"same_as": [
+473,
+475,
+496,
+807,
+2661
+]
+},
+{
+"id": 807,
+"core": "affine-transformation",
+"names": [
+"affine-transformation",
+"affine monoid",
+"affine transform",
+"affine map",
+"Monoid_Affine",
+"composition monoid"
+],
+"summary": "Implements the monoid of affine functions f(x)=a*x+b with composition op(x,y)=y composed with x, inverse, eval, and identity {1,0}. Composition is non-commutative and the inverse requires division by the linear coefficient; the struct is a plain monoid definition with no segment tree or other container attached.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+473,
+475,
+496,
+807,
+2661
+]
+},
+{
+"id": 481,
+"core": "chmin",
+"names": [
+"chmin",
+"chmin action",
+"range chmin",
+"min update",
+"ActedMonoid_Max_Min",
+"min assignment"
+],
+"summary": "Defines a monoid action that applies a min (chmin) update to values aggregated with max, mapping x to min(x, a). It is a stateless templated action descriptor used for lazy propagation and is hard-wired to the max/min monoid pair rather than being a general-purpose structure.",
+"scope": "specialized",
+"specialization": "max-aggregated values updated by min (chmin)",
+"also": [],
+"same_as": [
+481
+]
+},
+{
+"id": 485,
+"core": "chmax",
+"names": [
+"chmax",
+"chmax action",
+"range chmax",
+"max update",
+"ActedMonoid_Min_Max",
+"max assignment"
+],
+"summary": "Defines a monoid action that applies a max (chmax) update to values aggregated with min, mapping x to max(x, a). It is the dual of the max/min action and exists only as a templated action descriptor for lazy propagation, with no container implementation.",
+"scope": "specialized",
+"specialization": "min-aggregated values updated by max (chmax)",
+"also": [],
+"same_as": [
+485
+]
+},
+{
+"id": 476,
+"core": "monoid-action",
+"names": [
+"monoid action",
+"monoid-action",
+"acted set",
+"acted monoid",
+"ActedSet_from_Monoid",
+"left action"
+],
+"summary": "Defines a generic acted-set wrapper that makes any monoid act on its own value type via Monoid::op(x, g). It is a thin adapter utility with no state and no algorithm beyond forwarding to the given monoid's operation, included as a building block for lazy structures.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+476
+]
+},
+{
+"id": 479,
+"core": "assignment",
+"names": [
+"assignment",
+"assign",
+"range assignment",
+"set action",
+"ActedMonoid_Max_Assign",
+"lazy assignment"
+],
+"summary": "Defines an assignment (set to a) monoid action for max-aggregated values, returning the assigned value unless the action is the identity. The element type is restricted by a static_assert to int or ll, and the file is only a lazy-action trait rather than a segment tree.",
+"scope": "specialized",
+"specialization": "max-aggregated values; element type restricted to int or ll",
+"also": [],
+"same_as": [
+479,
+484
+]
+},
+{
+"id": 484,
+"core": "assignment",
+"names": [
+"assignment",
+"assign",
+"range assignment",
+"set action",
+"ActedMonoid_Min_Assign",
+"lazy assignment"
+],
+"summary": "Defines an assignment (set to a) monoid action for min-aggregated values, returning the assigned value unless the action is the identity. Like its max counterpart it restricts the element type to int or ll via static_assert and provides just the action descriptor.",
+"scope": "specialized",
+"specialization": "min-aggregated values; element type restricted to int or ll",
+"also": [],
+"same_as": [
+479,
+484
+]
+},
+{
+"id": 498,
+"core": "multiplication",
+"names": [
+"multiplication",
+"multiply action",
+"range multiply",
+"scalar multiplication",
+"ActedMonoid_Sum_Mul",
+"mul action"
+],
+"summary": "Defines the action of the multiplicative monoid on an additive sum monoid, mapping a sum x to x * a. It is a stateless templated trait with an optional size parameter defaulting to 1; the file contains only the lazy-action definition, not a standalone data structure.",
+"scope": "specialized",
+"specialization": "additive sum monoid with multiplicative action",
+"also": [],
+"same_as": [
+498
+]
+},
+{
+"id": 488,
+"core": "addition",
+"names": [
+"addition",
+"add action",
+"range add",
+"lazy addition",
+"ActedMonoid_MinMax_Add",
+"additive update"
+],
+"summary": "Defines an additive lazy action on a (min, max) pair monoid, adding a to both extrema while preserving the infinity sentinels. It is a templated action trait for lazy propagation and carries no state or query interface of its own.",
+"scope": "specialized",
+"specialization": "(min, max) pair monoid with additive updates",
+"also": [],
+"same_as": [
+488
+]
+},
+{
+"id": 2661,
+"core": "affine-transformation",
+"names": [
+"affine-transformation",
+"affine transform",
+"affine map",
+"Affine",
+"affine monoid",
+"linear map with offset"
+],
+"summary": "Implements an affine transformation a*x+b over a modint-like type, supporting composition via operator*, evaluation on a value or on another Affine, equality comparison and stream output. It is a self-contained value type parameterized by the coefficient type and is not itself a data structure or a lazy-propagation framework.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+473,
+475,
+496,
+807,
+2661
+]
+}
+]

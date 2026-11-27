@@ -1,0 +1,62 @@
+[
+{
+"id": 283,
+"file": "multilib/data-structures/disjoint-sparse-table/maspypy__static_range_product.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 286,
+"file": "multilib/data-structures/disjoint-sparse-table/other/ShahjalalShohag__Disjoint_Sparse_Table.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 289,
+"file": "multilib/data-structures/disjoint-sparse-table/other/spaghetti-source__disjoint_sparse_table.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 2364,
+"file": "multilib/number-theory/floor-monoid-product/maspypy__floor_monoid_product.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 884,
+"file": "multilib/data-structures/sparse-table/other/indy256__sparse-table.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 288,
+"file": "multilib/data-structures/disjoint-sparse-table/other/brunomaletta__sparseTableDisjunta.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 825,
+"file": "multilib/data-structures/segment-tree/maspypy__range_max.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 880,
+"file": "multilib/data-structures/sparse-table/other/dacin21__sparse_table.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 885,
+"file": "multilib/data-structures/sparse-table/other/kmyk__sparse_table.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 2198,
+"file": "multilib/graph/tree-path-queries/NyaanNyaan__tree-query.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3364,
+"file": "multilib/strings/lcp-array/other/kmyk__longest_common_prefix.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 867,
+"file": "multilib/data-structures/sparse-table-2d/other/ShahjalalShohag__Sparse_Table_2D.cpp",
+"repo": "ShahjalalShohag/code-library"
+}
+]

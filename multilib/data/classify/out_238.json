@@ -1,0 +1,236 @@
+[
+{
+"id": 1635,
+"core": "erdos-gallai",
+"names": [
+"Erdos-Gallai",
+"Erdos-Gallai theorem",
+"Erdos Gallai",
+"graphical sequence recognition",
+"degree sequence recognition",
+"is graphic"
+],
+"summary": "Tests whether a given degree sequence can be realized by a simple graph by sorting degrees descending, checking that the degree sum is even, and verifying the Erdos-Gallai inequality for every prefix k. This implementation is a raw fragment that processes multiple test cases and prints Possible/Not possible, with the inequality right-hand side computed by a direct O(n) inner loop for each k.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1635,
+1636
+]
+},
+{
+"id": 1636,
+"core": "erdos-gallai",
+"names": [
+"Erdos-Gallai",
+"Erdos-Gallai theorem",
+"is_graphic",
+"graphic sequence recognition",
+"degree sequence recognition",
+"graphicality test"
+],
+"summary": "Tests whether a degree sequence is graphical by the Erdos-Gallai theorem, using prefix sums and a binary search with lower_bound to evaluate each inequality in O(n log n) time. The reusable is_graphic() function takes a vector<int> and sorts it descending, and the file supplies a main() printing Possible/Not possible for UVA-style input.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1635,
+1636
+]
+},
+{
+"id": 2864,
+"core": "rational-number",
+"names": [
+"Fraction",
+"rational number",
+"rational",
+"exact rational arithmetic",
+"reduced fraction",
+"fraction class"
+],
+"summary": "Defines an exact rational-number type holding a gcd-reduced numerator/denominator pair and supporting comparison, addition, subtraction, negation, multiplication, and stream output. Components are fixed to __int128 with cross-product comparisons and cast to long long for printing, and there is no overflow handling.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2864
+]
+},
+{
+"id": 3252,
+"core": "sos-dp",
+"names": [
+"SOS DP",
+"sum over subsets DP",
+"subset DP",
+"fast zeta transform",
+"zeta transform",
+"subset sums over masks"
+],
+"summary": "Runs a sum-over-subsets DP over 24-bit masks so dp[mask] accumulates values from all of its submasks, then replaces each entry with n minus that count and XORs the squares into an answer. It is a fragment with a hard-coded mask width, a global dp array and n, and a hard-wired addition-then-XOR final pass, with a comment noting that FWHT could be considered.",
+"scope": "specialized",
+"specialization": "fixed 24-bit masks; addition over submasks and XOR-of-squares aggregation hard-wired",
+"also": [],
+"same_as": [
+3252
+]
+},
+{
+"id": 3639,
+"core": "interval-cover",
+"names": [
+"interval cover",
+"minimum interval cover",
+"interval covering",
+"greedy interval covering",
+"cover a range with intervals",
+"smallest set of intervals covering a range"
+],
+"summary": "Returns indices of a minimum-cardinality set of half-open intervals covering a target interval [G.first, G.second) in O(N log N) time. The templated cover() sorts interval indices by start point and greedily keeps the eligible interval with the furthest end, returning an empty vector on failure or when the target is empty.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3637,
+3639
+]
+},
+{
+"id": 3684,
+"core": "longest-increasing-subsequence",
+"names": [
+"LIS",
+"longest increasing subsequence",
+"longest-increasing-subsequence",
+"patience sorting",
+"increasing subsequence",
+"LIS indices"
+],
+"summary": "Computes indices of one longest strictly increasing subsequence in O(N log N) time using lower_bound over minimal tail values plus predecessor links for reconstruction. It is templated over the element type and notes that changing one comparison constant yields the longest non-decreasing subsequence.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3676,
+3684
+]
+},
+{
+"id": 3607,
+"core": "divide-and-conquer-dp",
+"names": [
+"Divide and Conquer DP",
+"D&C DP optimization",
+"divide and conquer optimization",
+"divide-and-conquer dynamic programming",
+"DP optimization with monotone optimum",
+"Monge DP divide and conquer"
+],
+"summary": "Computes a[i] = min over lo(i) <= k < hi(i) of f(i,k) when the minimizing k is monotone in i, using recursive divide and conquer with an O((N + hi-lo) log N) bound. The DP struct exposes overridable lo(), hi(), f(), and store() hooks, and solve() starts the recursion over the requested index range with unbounded initial k bounds.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3607
+]
+},
+{
+"id": 2905,
+"core": "josephus-problem",
+"names": [
+"Josephus problem",
+"Josephus",
+"Josephus circle",
+"kill every k-th person",
+"Josephus recurrence",
+"Josephus permutation"
+],
+"summary": "Computes the 0-indexed surviving position for n people in a circle eliminating every k-th person, using a recursive recurrence with a bulk jump for k <= n and a modulo step when k exceeds n. It also contains an earlier iterative snippet attempting the special k=2 case with x = (x + i) % i, and handles n=1 and k=1 explicitly.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2905
+]
+},
+{
+"id": 3653,
+"core": "subset-sum",
+"names": [
+"subset sum",
+"0/1 knapsack",
+"knapsack",
+"Pisinger subset sum",
+"bounded-weight subset sum",
+"fast knapsack"
+],
+"summary": "Finds the largest sum not exceeding a target t that is attainable as a subset of the given non-negative integer weights, in O(N max(w_i)) time via Pisinger's bounded-weight algorithm. The knapsack() function greedily packs a prefix of weights, then iterates over the rest maintaining bounded shifted-sum candidate lists instead of a table sized by t.",
+"scope": "specialized",
+"specialization": "non-negative integer weights; maximum attainable subset sum only; bounded-weight variant with O(N max(w_i)) time",
+"also": [],
+"same_as": [
+3653
+]
+},
+{
+"id": 3781,
+"core": "ternary-search",
+"names": [
+"ternary search",
+"ternary search on integers",
+"discrete ternary search",
+"trinary search",
+"unimodal function maximization",
+"ternary search algorithm"
+],
+"summary": "Finds the smallest integer index in [a,b] maximizing a unimodal function f in O(log(b-a)) time. The templated ternSearch() shrinks the range to at most five candidates using ternary-style comparisons and then scans that window linearly, with comments showing how to change comparisons for minimization or non-strict sides.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3781
+]
+},
+{
+"id": 3637,
+"core": "interval-cover",
+"names": [
+"interval cover",
+"minimum interval cover",
+"interval covering",
+"greedy interval covering",
+"cover a range with intervals",
+"smallest set of intervals covering a range"
+],
+"summary": "Returns indices of a minimum-cardinality set of half-open intervals covering a target interval [G.first, G.second) in O(N log N) time. The templated cover() sorts interval indices by start point and greedily keeps the eligible interval with the furthest end, returning an empty vector on failure or when the target is empty.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3637,
+3639
+]
+},
+{
+"id": 3676,
+"core": "longest-increasing-subsequence",
+"names": [
+"LIS",
+"longest increasing subsequence",
+"longest-increasing-subsequence",
+"patience sorting",
+"increasing subsequence",
+"LIS indices"
+],
+"summary": "Computes indices of one longest strictly increasing subsequence in O(N log N) time using lower_bound over minimal tail values plus predecessor links for reconstruction. It is templated over the element type and notes that changing one comparison constant yields the longest non-decreasing subsequence.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3676,
+3684
+]
+}
+]

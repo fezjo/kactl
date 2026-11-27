@@ -1,0 +1,236 @@
+[
+{
+"id": 961,
+"core": "dynamic-wavelet-matrix",
+"names": [
+"dynamic-wavelet-matrix",
+"dynamic wavelet matrix",
+"DynamicWaveletMatrix",
+"wavelet matrix with updates",
+"updateable wavelet matrix",
+"DWM"
+],
+"summary": "Intended to support range kth and monoid range-sum queries on an insert-able integer sequence using a treap-based ordered multiset and a treap over each bit level. This file is an unfinished fragment: a comment says the implementation is broken and the code ends partway through kth_element.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+961,
+977
+]
+},
+{
+"id": 982,
+"core": "wavelet-matrix",
+"names": [
+"wavelet-matrix",
+"wavelet matrix",
+"WaveletMatrix",
+"Wavelet_Matrix",
+"WM",
+"bitvector wavelet matrix"
+],
+"summary": "Static wavelet matrix over an integer array supporting range counting of values below a threshold, range frequency in [A,B) and range k-th smallest in O(log sigma) per query. It is templated on an integral element type and a bit-vector rank structure (default Bit_Presum with popcount prefix sums) and was copied from dacin21's codebook.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+976,
+982
+]
+},
+{
+"id": 976,
+"core": "wavelet-matrix",
+"names": [
+"wavelet-matrix",
+"wavelet matrix",
+"WaveletMatrix",
+"Wavelet_Matrix",
+"WM",
+"bitvector wavelet matrix"
+],
+"summary": "Static wavelet matrix over an integer array supporting range count, range count-up and range k-th smallest queries in O(log sigma), built with per-level bit vectors and popcount ranks. It is templated on an integral type and a bit-DS (default Bit_Presum) and is described in a comment as a low-memory wavelet tree inspired by anta's WaveletMatrix.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+976,
+982
+]
+},
+{
+"id": 977,
+"core": "dynamic-wavelet-matrix",
+"names": [
+"dynamic-wavelet-matrix",
+"dynamic wavelet matrix",
+"wavelet matrix with updates",
+"wavelet_matrix_updates",
+"updateable wavelet matrix",
+"DWM"
+],
+"summary": "Wavelet matrix with point activate/deactivate updates supporting range counting and k-th smallest queries in O((log n)^2), using Fenwick-backed bit vectors at each level. The update interface only toggles bit positions on or off rather than shifting inserts, which the comments say is intended for offline scenarios replayed as a sequence of activations and deactivations.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+961,
+977
+]
+},
+{
+"id": 3433,
+"core": "run-enumeration",
+"names": [
+"run-enumeration",
+"run enumeration",
+"runs in strings",
+"RunEnumerate",
+"periodic substring enumeration",
+"runs"
+],
+"summary": "Intended to enumerate runs, i.e. maximal periodic substrings, of a string via a suffix automaton together with Z-algorithm values, exposing enum_first_occurence, factorize and run steps. This is an unfinished fragment: factorize() and run() have empty bodies and the file ends without a working algorithm.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3433
+]
+},
+{
+"id": 980,
+"core": "wavelet-tree",
+"names": [
+"wavelet-tree",
+"wavelet tree",
+"WaveletTree",
+"wavelet_tree",
+"WT",
+"wavelet tree with rank"
+],
+"summary": "Pointer-based wavelet tree over an int array supporting range k-th smallest, less-than-or-equal-to count and frequency count in O(log sigma). Value bounds are derived from the data by create(), the array is permuted in place by stable_partition, and a main() usage example is included.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+980,
+973
+]
+},
+{
+"id": 1750,
+"core": "heavy-light-decomposition",
+"names": [
+"heavy-light-decomposition",
+"heavy light decomposition",
+"HLD",
+"heavy path decomposition",
+"HLDBase",
+"decomposition by heavy paths"
+],
+"summary": "Base helper for heavy-light decomposition that computes subtree sizes, the heavy child, Euler tour order and in/out times for a rooted tree given as an adjacency list. It only derives these arrays in two DFS passes and provides no path-query or update methods, so it is meant to be reused by a derived HLD structure.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1750
+]
+},
+{
+"id": 2985,
+"core": "matrix",
+"names": [
+"matrix",
+"Matrix",
+"matrix library",
+"matrix class",
+"matrix operations",
+"matrix exponentiation"
+],
+"summary": "Dense matrix class over a generic type supporting addition, subtraction, multiplication, exponentiation by squaring, equality and determinant by Gaussian elimination. Inverse is delegated to an external inverse_matrix() helper and the determinant requires division so a field is needed there, while multiplication and exponentiation work for any ring-like type.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2985
+]
+},
+{
+"id": 1894,
+"core": "matrix-tree-theorem",
+"names": [
+"matrix-tree-theorem",
+"matrix tree theorem",
+"Matrix-Tree theorem",
+"Kirchhoff's theorem",
+"spanning tree counting",
+"Laplacian determinant"
+],
+"summary": "Builds the graph Laplacian from weighted edges via add() and computes the number of spanning trees as a cofactor determinant using the matrix-tree theorem. It dispatches to PolynomialMatrixDeterminant when the coefficient type exposes a value_type and to the plain Matrix::determinant otherwise.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1894
+]
+},
+{
+"id": 1441,
+"core": "cactus-decomposition",
+"names": [
+"cactus-decomposition",
+"cactus decomposition",
+"block-cut tree",
+"cactus block decomposition",
+"CactusBuilder",
+"bridge-cycle decomposition"
+],
+"summary": "Decomposes a cactus graph into blocks that are bridges or simple cycles via DFS and builds the corresponding block-cut tree for block-based tree DP. The builder detects back edges to extract cycles, marks their edges, and exposes Cactus::blocks plus a tree whose nodes are original vertices and block IDs.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1441
+]
+},
+{
+"id": 3191,
+"core": "schoenhage-strassen",
+"names": [
+"schoenhage-strassen",
+"Sch\u00f6nhage-Strassen",
+"Sch\u00f6nhage\u2013Strassen algorithm",
+"radix-3 FFT",
+"SSA",
+"Sch\u00f6nhage-Strassen multiplication"
+],
+"summary": "Skeleton of the radix-3 Sch\u00f6nhage-Strassen FFT over the extension ring R[x]/(1+x^(3^m)+x^(2*3^m)), with a precomputed power-of-three table and rotation and add/subtract helpers. The fft() method has an empty body, so this is an unfinished fragment rather than a working multiplication routine.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3191
+]
+},
+{
+"id": 973,
+"core": "wavelet-tree",
+"names": [
+"wavelet-tree",
+"wavelet tree",
+"WaveletTree",
+"wavelet tree with sum",
+"WT",
+"range wavelet tree"
+],
+"summary": "Wavelet tree supporting range k-th smallest, LTE count, frequency count and range sum of values at most k in O(log MAXV) on a 1-indexed integer array. It is hard-wired to int with fixed MAXN=3e5 and MAXV=1e9, uses malloc'd prefix-count and prefix-sum arrays, and permutes the input array during init().",
+"scope": "specialized",
+"specialization": "int arrays only, fixed MAXN=3e5 and value range -1e9 to 1e9, 1-indexed",
+"also": [],
+"same_as": [
+973,
+980
+]
+}
+]

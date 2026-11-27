@@ -1,0 +1,1 @@
+{"gid": "p624", "outliers": [{"id": 2527, "what_it_is": "multiplicative-prefix-sum (bqi343 MultiplicativePrefixSums: O(\u221aN) recursive prefix sum for f(p^e)=val[e] by stripping prime powers)"}, {"id": 2528, "what_it_is": "multiplicative-function-prefix-sum (bqi343 MultiplicativePrefix_Old: square-free-correction sieve for rad(n) and gcd(n, arithmetic derivative))"}]}

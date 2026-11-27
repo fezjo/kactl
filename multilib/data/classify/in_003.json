@@ -1,0 +1,62 @@
+[
+{
+"id": 10,
+"file": "multilib/combinatorial/binomial-coefficients/NyaanNyaan__binomial-table.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 15,
+"file": "multilib/combinatorial/binomial-coefficients/ei1333__binomial-table.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 20,
+"file": "multilib/combinatorial/binomial-coefficients/other/indy256__binomial.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 11,
+"file": "multilib/combinatorial/binomial-coefficients/NyaanNyaan__binomial.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 16,
+"file": "multilib/combinatorial/binomial-coefficients/ei1333__binomial.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 23,
+"file": "multilib/combinatorial/binomial-coefficients/other/potatoesandfrenchfries__BinomialCoefficients.cpp",
+"repo": "potatoesandfrenchfries/kactl"
+},
+{
+"id": 18,
+"file": "multilib/combinatorial/binomial-coefficients/other/ShahjalalShohag__Binomial_Coefficients.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 97,
+"file": "multilib/combinatorial/multipoint-binomial-sum/NyaanNyaan__multipoint-binomial-sum.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 19,
+"file": "multilib/combinatorial/binomial-coefficients/other/indy256__BinomialCoefficients.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 13,
+"file": "multilib/combinatorial/binomial-coefficients/NyaanNyaan__rational-binomial.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 12,
+"file": "multilib/combinatorial/binomial-coefficients/NyaanNyaan__float-binomial.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 17,
+"file": "multilib/combinatorial/binomial-coefficients/other/SathvikKuthuru__BinomialCoefficient.h",
+"repo": "SathvikKuthuru/CatalanHackpack"
+}
+]

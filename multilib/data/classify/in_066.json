@@ -1,0 +1,62 @@
+[
+{
+"id": 233,
+"file": "multilib/data-structures/coefficient-query-2d/maspypy__coefficient_query_2d.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 740,
+"file": "multilib/data-structures/rectangle-add-rectangle-sum/maspypy__rectangle_add_rectangle_sum.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3278,
+"file": "multilib/numerical/xor-basis/maspypy__range_xor_basis_query.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 566,
+"file": "multilib/data-structures/mo-algorithm-with-updates/maspypy__mo_3d.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 561,
+"file": "multilib/data-structures/mo-algorithm-rollback/maspypy__rollback_mo.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 598,
+"file": "multilib/data-structures/offline-add-remove-query/maspypy__add_remove_query.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2041,
+"file": "multilib/graph/range-edge-connectivity-query/maspypy__range_edge_connected_component_query.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 494,
+"file": "multilib/data-structures/lazy-segment-tree/maspypy__range_add_range_sum.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 960,
+"file": "multilib/data-structures/wavelet-matrix-2d/maspypy__wavelet_matrix_2d_range.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 607,
+"file": "multilib/data-structures/offline-range-product/maspypy__static_monoid_products.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 576,
+"file": "multilib/data-structures/mo-algorithm/maspypy__mo.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 366,
+"file": "multilib/data-structures/fenwick-tree-2d/maspypy__fenwicktree_2d_dense.hpp",
+"repo": "maspypy/library"
+}
+]

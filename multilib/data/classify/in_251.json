@@ -1,0 +1,62 @@
+[
+{
+"id": 1844,
+"file": "multilib/graph/link-cut-tree/other/brunomaletta__conectividadeDinamica2.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 3796,
+"file": "multilib/various/weighted-interval-scheduling/other/brunomaletta__intervalGraphIndSet.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 3416,
+"file": "multilib/strings/palindromic-factorization/other/brunomaletta__palindromicFactorization.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 3427,
+"file": "multilib/strings/palindromic-tree/other/brunomaletta__eertree.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 3619,
+"file": "multilib/various/expression-parser/other/brunomaletta__parsing.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 3502,
+"file": "multilib/strings/suffix-automaton/other/brunomaletta__suffixAutomaton.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 3497,
+"file": "multilib/strings/suffix-automaton/other/ShahjalalShohag__Suffix_Automaton.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3423,
+"file": "multilib/strings/palindromic-tree/other/ShahjalalShohag__Palindromic_Tree.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3507,
+"file": "multilib/strings/suffix-automaton/other/ngthanhtrung23__suffix_automaton.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 3426,
+"file": "multilib/strings/palindromic-tree/other/bqi343__paltree_old.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 3508,
+"file": "multilib/strings/suffix-automaton/other/potatoesandfrenchfries__SuffixAutomaton.h",
+"repo": "potatoesandfrenchfries/kactl"
+},
+{
+"id": 3509,
+"file": "multilib/strings/suffix-automaton/other/sharaelong__SuffixAutomaton.h",
+"repo": "sharaelong/kactl"
+}
+]

@@ -1,0 +1,62 @@
+[
+{
+"id": 610,
+"file": "multilib/data-structures/offline-rmq/other/brunomaletta__rmqOffline.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 915,
+"file": "multilib/data-structures/sqrt-tree/other/brunomaletta__sqrtTree.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 3777,
+"file": "multilib/various/subset-sum/other/brunomaletta__subsetSum.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 2935,
+"file": "multilib/numerical/lagrange-interpolation/other/brunomaletta__evalInterpol.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 1049,
+"file": "multilib/geometry/closest-pair/other/brunomaletta__closestPairOfPoints.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 3606,
+"file": "multilib/various/divide-and-conquer-dp/other/brunomaletta__dcDp.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 1200,
+"file": "multilib/geometry/minkowski-sum/other/brunomaletta__minkowski.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 1132,
+"file": "multilib/geometry/hull-diameter/other/brunomaletta__maxDist.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 3683,
+"file": "multilib/various/longest-increasing-subsequence/other/brunomaletta__lis2.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 1877,
+"file": "multilib/graph/lowest-common-ancestor/other/brunomaletta__lca.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 1795,
+"file": "multilib/graph/interval-graph-coloring/other/brunomaletta__intervalGraphColoring.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 2207,
+"file": "multilib/graph/triangle-counting/other/brunomaletta__graphTriangles.cpp",
+"repo": "brunomaletta/Biblioteca"
+}
+]

@@ -1,0 +1,17 @@
+# matroid-intersection
+
+combinatorial · 2 at the top level (kactl / tier 1) · 5 in `other/` (tier 2)
+
+Finds a maximum-size (or minimum-weight) set that is independent in both of two matroids given by membership/add oracles, using augmenting paths in the exchange graph. Typical runtime is O(r^2 n) oracle calls unweighted and about O(r^3 n) for the weighted version.
+
+Also called: matroid intersection, common independent set, weighted matroid intersection, rainbow forest, colorful matroid intersection, matroid intersection theorem
+
+| file | source | scope | notes | original |
+|---|---|---|---|---|
+| [MatroidIntersection.h](MatroidIntersection.h) | kth/kactl | general | tested: ok; speed: 1.00x kactl time (matroid-intersection_0) | [content/combinatorial/MatroidIntersection.h](../../../content/combinatorial/MatroidIntersection.h) |
+| [graph__MatroidIntersection.h](graph__MatroidIntersection.h) | kth/kactl | general | tested: ok; speed: 1.00x kactl time (hung_matroid) | [content/graph/MatroidIntersection.h](../../../content/graph/MatroidIntersection.h) |
+| [other/ShahjalalShohag__Matroid_Intersection_Color_Graphic_Matroid.cpp](other/ShahjalalShohag__Matroid_Intersection_Color_Graphic_Matroid.cpp) | ShahjalalShohag/code-library | specialized: graphic and colorful matroids only | tested: ok; speed: 1.95x kactl time (matroid-intersection_0); simplicity vs kactl (two model judgements): more complicated/more complicated | [Miscellaneous/Matroid Intersection Color Graphic Matroid.cpp](https://github.com/ShahjalalShohag/code-library/blob/0884be6ab81fce26b8bba76d6013b3fcaadd92fd/Miscellaneous/Matroid%20Intersection%20Color%20Graphic%20Matroid.cpp) |
+| [other/ShahjalalShohag__Matroid_Intersection_Color_Linear_Matroid.cpp](other/ShahjalalShohag__Matroid_Intersection_Color_Linear_Matroid.cpp) | ShahjalalShohag/code-library | specialized: XOR linear matroid and colorful matroid only | tested: ok; speed: 1.95x kactl time (matroid-intersection_0); simplicity vs kactl (two model judgements): more complicated/more complicated | [Miscellaneous/Matroid Intersection Color Linear Matroid.cpp](https://github.com/ShahjalalShohag/code-library/blob/0884be6ab81fce26b8bba76d6013b3fcaadd92fd/Miscellaneous/Matroid%20Intersection%20Color%20Linear%20Matroid.cpp) |
+| [other/bqi343__MatroidIsect.h](other/bqi343__MatroidIsect.h) | bqi343/cp-notebook | general | tested: ok; speed: 1.05x kactl time (matroid-intersection_0); simplicity vs kactl (two model judgements): more complicated/more complicated | [Implementations/content/combinatorial (11.2)/MatroidIsect.h](https://github.com/bqi343/cp-notebook/blob/292c614b7b83c355b188234966b3b336bc009f16/Implementations/content/combinatorial%20(11.2)/MatroidIsect.h) |
+| [other/bqi343__matroidIsect_Old.h](other/bqi343__matroidIsect_Old.h) | bqi343/cp-notebook | specialized: graphic and colorful matroids only | tested: ok; speed: 1.94x kactl time (matroid-intersection_0); simplicity vs kactl (two model judgements): more complicated/same | [Implementations/content/combinatorial (11.2)/matroidIsect_Old.h](https://github.com/bqi343/cp-notebook/blob/292c614b7b83c355b188234966b3b336bc009f16/Implementations/content/combinatorial%20(11.2)/matroidIsect_Old.h) |
+| [other/brunomaletta__matroid.cpp](other/brunomaletta__matroid.cpp) | brunomaletta/Biblioteca | multi | tested: ok; speed: 0.20x kactl time (hung_matroid); also: graphic-matroid, partition-matroid | [Codigo/Primitivas/matroid.cpp](https://github.com/brunomaletta/Biblioteca/blob/967190dc9973782e9feb3328691ead3168b47f87/Codigo/Primitivas/matroid.cpp) |

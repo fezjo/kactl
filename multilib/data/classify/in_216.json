@@ -1,0 +1,62 @@
+[
+{
+"id": 1464,
+"file": "multilib/graph/chromatic-number/beet-aizu__chromatic.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 1465,
+"file": "multilib/graph/chromatic-number/ei1333__chromatic-number.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 3452,
+"file": "multilib/strings/string-hashing/other/ShahjalalShohag__String_Hashing.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1471,
+"file": "multilib/graph/chromatic-polynomial/other/ShahjalalShohag__Chromatic_Polynoimial.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2184,
+"file": "multilib/graph/tree-hashing/maspypy__rolling_hash_on_tree.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3771,
+"file": "multilib/various/subsequence-product-count/other/ShahjalalShohag__Number_of_Subsequences_Having_Product_at_least_K.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2744,
+"file": "multilib/numerical/convolution/maspypy__convolution.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2645,
+"file": "multilib/number-theory/tonelli-shanks/beet-aizu__sqrt.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 3773,
+"file": "multilib/various/subset-sum/maspypy__subset_sum.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3456,
+"file": "multilib/strings/string-hashing/other/indy256__Hashing.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 3154,
+"file": "multilib/numerical/polynomial/beet-aizu__polynomial.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 3447,
+"file": "multilib/strings/string-hashing/beet-aizu__rollinghash.cpp",
+"repo": "beet-aizu/library"
+}
+]

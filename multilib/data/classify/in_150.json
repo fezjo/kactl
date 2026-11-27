@@ -1,0 +1,62 @@
+[
+{
+"id": 792,
+"file": "multilib/data-structures/segment-tree-fractional-cascading/ei1333__segment-tree-fractional-cascading.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 1230,
+"file": "multilib/geometry/point-segment-distance/other/bqi343__SegDist.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 1229,
+"file": "multilib/geometry/point-segment-distance/other/bicsi__SegDist.h",
+"repo": "bicsi/kactl"
+},
+{
+"id": 1294,
+"file": "multilib/geometry/segment-intersection/other/bicsi__SegInter.h",
+"repo": "bicsi/kactl"
+},
+{
+"id": 1295,
+"file": "multilib/geometry/segment-intersection/other/bqi343__SegIsect.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 3664,
+"file": "multilib/various/knapsack/other/spaghetti-source__knapsack_expcore.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 1290,
+"file": "multilib/geometry/segment-intersection-detection/SegmentInterDetection.h",
+"repo": "kth/kactl"
+},
+{
+"id": 1604,
+"file": "multilib/graph/dynamic-global-min-cut/ei1333__global-minimum-cut-of-dynamic-star-augmented-graph.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 1223,
+"file": "multilib/geometry/point-location/PointLocation.h",
+"repo": "kth/kactl"
+},
+{
+"id": 1012,
+"file": "multilib/geometry/bentley-ottmann/other/ShahjalalShohag__All_Pair_Segment_Intersection.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1011,
+"file": "multilib/geometry/bentley-ottmann/other/SathvikKuthuru__SweepLine.h",
+"repo": "SathvikKuthuru/CatalanHackpack"
+},
+{
+"id": 1765,
+"file": "multilib/graph/heavy-light-decomposition/other/ngthanhtrung23__HeavyLight_adamant.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+}
+]

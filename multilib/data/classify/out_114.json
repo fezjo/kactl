@@ -1,0 +1,292 @@
+[
+{
+"id": 474,
+"core": "acted-monoid",
+"names": [
+"acted monoid",
+"monoid action",
+"acting monoid",
+"action monoid",
+"lazy monoid",
+"ActedMonoid"
+],
+"summary": "Defines a monoid action in which an additive value a applied to a (count, sum) element updates only the sum to sum + count * a over a segment of the given size. It is a templated lazy-segment-tree policy struct with no tree, query methods, or API of its own.",
+"scope": "specialized",
+"specialization": "range-add action on the count-sum (add_pair) monoid only",
+"also": [],
+"same_as": [
+474,
+482,
+487,
+499,
+500,
+501,
+502
+]
+},
+{
+"id": 499,
+"core": "acted-monoid",
+"names": [
+"acted monoid",
+"monoid action",
+"acting monoid",
+"action monoid",
+"lazy monoid",
+"ActedMonoid"
+],
+"summary": "Defines a monoid action that applies an additive update to a (sum, max) element, adding size * a to the sum and a to the maximum unless the maximum is the negative-infinity sentinel. It is a small templated policy struct parameterized by numeric type E, intended for lazy propagation and containing no segment-tree implementation.",
+"scope": "specialized",
+"specialization": "range-add action on the sum-max monoid only",
+"also": [],
+"same_as": [
+474,
+482,
+487,
+499,
+500,
+501,
+502
+]
+},
+{
+"id": 501,
+"core": "acted-monoid",
+"names": [
+"acted monoid",
+"monoid action",
+"acting monoid",
+"action monoid",
+"lazy monoid",
+"ActedMonoid"
+],
+"summary": "Defines a monoid action that applies an additive update to a (sum, min) element, adding size * a to the sum and a to the minimum unless the minimum is the positive-infinity sentinel. It is a small templated policy struct parameterized by numeric type E, intended for lazy propagation and containing no segment-tree implementation.",
+"scope": "specialized",
+"specialization": "range-add action on the sum-min monoid only",
+"also": [],
+"same_as": [
+474,
+482,
+487,
+499,
+500,
+501,
+502
+]
+},
+{
+"id": 808,
+"core": "monoid",
+"names": [
+"monoid",
+"Monoid",
+"monoid struct",
+"algebraic monoid",
+"associative operation with identity",
+"monoid policy"
+],
+"summary": "Defines a monoid over template type X whose operation is bitwise AND, with identity X(-1) (all bits set) and commutativity marked true. It is a minimal utility struct meant as a policy for generic monoid-based data structures and implements no algorithm itself.",
+"scope": "specialized",
+"specialization": "bitwise AND only",
+"also": [],
+"same_as": [
+805,
+806,
+808,
+822,
+824
+]
+},
+{
+"id": 824,
+"core": "monoid",
+"names": [
+"monoid",
+"Monoid",
+"monoid struct",
+"algebraic monoid",
+"associative operation with identity",
+"monoid policy"
+],
+"summary": "Defines a monoid over template type X whose operation is bitwise OR, with identity X(0) and commutativity marked true. It is a minimal utility struct meant as a policy for generic monoid-based data structures and implements no algorithm itself.",
+"scope": "specialized",
+"specialization": "bitwise OR only",
+"also": [],
+"same_as": [
+805,
+806,
+808,
+822,
+824
+]
+},
+{
+"id": 806,
+"core": "monoid",
+"names": [
+"monoid",
+"Monoid",
+"monoid struct",
+"algebraic monoid",
+"associative operation with identity",
+"monoid policy"
+],
+"summary": "Defines a commutative additive monoid over pairs of template type E, with componentwise addition, identity (0, 0), and an inverse negating both components. It is a small policy utility for generic monoid-based structures and provides no data structure or query logic of its own.",
+"scope": "specialized",
+"specialization": "componentwise addition on pairs only",
+"also": [],
+"same_as": [
+805,
+806,
+808,
+822,
+824
+]
+},
+{
+"id": 487,
+"core": "acted-monoid",
+"names": [
+"acted monoid",
+"monoid action",
+"acting monoid",
+"action monoid",
+"lazy monoid",
+"ActedMonoid"
+],
+"summary": "Defines a monoid action applying an additive update to a (minimum value, index) pair, adding a to the value while leaving the index and the infinity sentinel unchanged. It is a templated lazy-segment-tree policy parameterized by E and a tie_is_left flag, with no tree or query implementation.",
+"scope": "specialized",
+"specialization": "range-add action on the minimum-with-index monoid only",
+"also": [],
+"same_as": [
+474,
+482,
+487,
+499,
+500,
+501,
+502
+]
+},
+{
+"id": 500,
+"core": "acted-monoid",
+"names": [
+"acted monoid",
+"monoid action",
+"acting monoid",
+"action monoid",
+"lazy monoid",
+"ActedMonoid"
+],
+"summary": "Defines a monoid action that applies an assignment a to a (sum, max) element, setting the sum to size * a and the maximum to a unless the action is the identity. It is a templated lazy-segment-tree policy struct with a static_assert restricting E to int or long long, and it contains no segment-tree code.",
+"scope": "specialized",
+"specialization": "range-assign action on the sum-max monoid, E restricted to int or long long",
+"also": [],
+"same_as": [
+474,
+482,
+487,
+499,
+500,
+501,
+502
+]
+},
+{
+"id": 502,
+"core": "acted-monoid",
+"names": [
+"acted monoid",
+"monoid action",
+"acting monoid",
+"action monoid",
+"lazy monoid",
+"ActedMonoid"
+],
+"summary": "Defines a monoid action that applies an assignment a to a (sum, min) element, setting the sum to size * a and the minimum to a unless the action is the identity. It is a templated lazy-segment-tree policy struct with a static_assert restricting E to int or long long, and it notably uses Monoid_Assign<ll> as its action monoid.",
+"scope": "specialized",
+"specialization": "range-assign action on the sum-min monoid, E restricted to int or long long",
+"also": [],
+"same_as": [
+474,
+482,
+487,
+499,
+500,
+501,
+502
+]
+},
+{
+"id": 482,
+"core": "acted-monoid",
+"names": [
+"acted monoid",
+"monoid action",
+"acting monoid",
+"action monoid",
+"lazy monoid",
+"ActedMonoid"
+],
+"summary": "Defines a monoid action applying an additive update to a (maximum value, index) pair, adding a to the value while leaving the index and the negative-infinity sentinel unchanged. It is a templated lazy-segment-tree policy parameterized by E and a tie_is_left flag, with no tree or query implementation.",
+"scope": "specialized",
+"specialization": "range-add action on the maximum-with-index monoid only",
+"also": [],
+"same_as": [
+474,
+482,
+487,
+499,
+500,
+501,
+502
+]
+},
+{
+"id": 822,
+"core": "monoid",
+"names": [
+"monoid",
+"Monoid",
+"monoid struct",
+"algebraic monoid",
+"opposite monoid",
+"monoid policy"
+],
+"summary": "Defines a monoid wrapper over an arbitrary base monoid that reverses its operation, computing op(y, x) instead of op(x, y) while reusing the base identity and commutativity flag. It is a generic adapter utility for obtaining the opposite monoid and implements no data structure or algorithm on its own.",
+"scope": "specialized",
+"specialization": "reversed (opposite) operation of a given base monoid only",
+"also": [],
+"same_as": [
+805,
+806,
+808,
+822,
+824
+]
+},
+{
+"id": 805,
+"core": "monoid",
+"names": [
+"monoid",
+"Monoid",
+"monoid struct",
+"algebraic monoid",
+"associative operation with identity",
+"monoid policy"
+],
+"summary": "Defines a commutative additive monoid over arrays of K elements of type E, with componentwise addition, a zero-array identity, a negating inverse, and a power operation scaling every component by n. It is a templated policy struct parameterized by element type and fixed dimension K, containing no algorithm beyond the monoid interface.",
+"scope": "specialized",
+"specialization": "componentwise addition on fixed-length arrays only",
+"also": [],
+"same_as": [
+805,
+806,
+808,
+822,
+824
+]
+}
+]

@@ -1,0 +1,253 @@
+[
+{
+"id": 1498,
+"core": "floyd-cycle-detection",
+"names": [
+"Floyd's cycle detection",
+"Floyd's cycle-finding algorithm",
+"tortoise and hare",
+"tortoise-hare algorithm",
+"Floyd's algorithm",
+"cycle detection"
+],
+"summary": "Finds the start index and length of a cycle in the iteration of an externally supplied function f from f0, using Floyd's tortoise-and-hare in O(1) memory and time proportional to the tail plus cycle length. It is a bare function whose f and f0 must be defined by the caller, and it returns a pair (mu, lambda).",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1498,
+1499,
+1500
+]
+},
+{
+"id": 1500,
+"core": "floyd-cycle-detection",
+"names": [
+"Floyd's cycle detection",
+"Floyd's cycle-finding algorithm",
+"tortoise and hare",
+"Brent's algorithm",
+"cycle detection",
+"function cycle detection"
+],
+"summary": "Provides both Floyd's and Brent's cycle-detection routines that take an IntFunction and starting point and return [startPos, length] of the cycle, with O(1) memory and linear time. The file is generic through the IntFunction interface and includes a randomized test comparing the two methods plus a sample usage.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"brent-cycle-detection"
+],
+"same_as": [
+1498,
+1499,
+1500
+]
+},
+{
+"id": 1499,
+"core": "floyd-cycle-detection",
+"names": [
+"Floyd's cycle detection",
+"tortoise and hare",
+"Floyd's cycle-finding algorithm",
+"cycle finding",
+"Floyd's algorithm",
+"TortoiseHare"
+],
+"summary": "Implements Floyd's three-phase cycle finding for a hard-wired linear congruential function and reports the cycle length lambda for multiple input cases. It is a Java Main class reading Z, I, M, L from stdin, with mu and lambda held in static fields, and it stops on the all-zero sentinel.",
+"scope": "specialized",
+"specialization": "fixed linear congruential function f(x)=(Z*x+I)%M; only the cycle length lambda is reported",
+"also": [],
+"same_as": [
+1498,
+1499,
+1500
+]
+},
+{
+"id": 2336,
+"core": "eulers-totient-function",
+"names": [
+"Euler's totient",
+"Euler totient function",
+"phi function",
+"Euler's phi",
+"totient",
+"euler-phi"
+],
+"summary": "Computes Euler's totient phi(n) by trial-dividing n up to sqrt(n) and applying the product formula, in O(sqrt n) time. It is a single int function with no precomputation or factorization table, valid for 32-bit inputs.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2336
+]
+},
+{
+"id": 3218,
+"core": "simpsons-3-8-rule",
+"names": [
+"Simpson's 3/8 rule",
+"Simpson three-eighths rule",
+"Simpson's rule",
+"composite Simpson 3/8",
+"Newton-Cotes 3/8 rule",
+"numerical integration Simpson"
+],
+"summary": "Approximates the integral of a function on [a,b] with the composite Simpson 3/8 rule using a fixed number of 300 subintervals, in O(N) function evaluations. The step count is hard-coded as a multiple of three and the function is passed as std::function<ld(ld)>, so there is no accuracy parameter.",
+"scope": "specialized",
+"specialization": "fixed N=300 subintervals (multiple of 3), long double arithmetic, function passed as std::function",
+"also": [],
+"same_as": [
+3218
+]
+},
+{
+"id": 2431,
+"core": "miller-rabin",
+"names": [
+"Miller-Rabin",
+"Miller-Rabin primality test",
+"Miller Rabin",
+"Rabin-Miller",
+"MR test",
+"probabilistic primality test"
+],
+"summary": "Tests primality of a 64-bit integer with the Miller-Rabin strong probable-prime test using a fixed witness base set that is deterministic for n < 2^64, in O(log n) modular operations. It includes a long-double-based modular multiply and a recursive modular exponentiation, with no random bases or template parameters.",
+"scope": "specialized",
+"specialization": "64-bit integers (ll) with fixed witness base set {2,325,9375,28178,450775,9780504,1795265022} valid up to 2^64; long-double modular multiplication",
+"also": [],
+"same_as": [
+2431
+]
+},
+{
+"id": 2222,
+"core": "2-sat",
+"names": [
+"2-SAT",
+"2sat",
+"two-satisfiability",
+"2-satisfiability",
+"boolean 2-satisfiability",
+"2SAT"
+],
+"summary": "Decides satisfiability of a 2-CNF formula by building an implication graph and finding strongly connected components with a Tarjan-style recursive DFS, returning a satisfying assignment or false in O(V+E) time. The class exposes helpers for clauses, XOR, equality, true literals and at-most-one constraints (the latter adding auxiliary variables), and variables are numbered from 0 with negative literals denoting negation.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2222
+]
+},
+{
+"id": 2549,
+"core": "pollard-rho",
+"names": [
+"Pollard's rho",
+"Pollard's rho algorithm",
+"rho factorization",
+"Pollard rho factorization",
+"rho method",
+"Pollard's rho factoring"
+],
+"summary": "Factors a 64-bit integer using Pollard's rho with Floyd-style cycle detection and accumulated-GCD batching, recursively splitting factors, with expected O(n^(1/4) log n) time. The same file also contains a deterministic Miller-Rabin primality test, long-double modular multiplication and modular exponentiation, and the returned factor list is not sorted.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"miller-rabin-primality-test"
+],
+"same_as": [
+2549
+]
+},
+{
+"id": 2310,
+"core": "baby-step-giant-step",
+"names": [
+"baby-step giant-step",
+"BSGS",
+"Baby-step Giant-step algorithm",
+"discrete logarithm",
+"Shanks' algorithm",
+"big-step baby-step"
+],
+"summary": "Finds the smallest nonnegative x with a^x = b (mod m), including the non-coprime case via gcd reduction, using a sorted baby-step table and giant-step search in O(sqrt(m) log sqrt(m)). It is a single int function that returns -1 when no solution exists and uses lower_bound on pairs rather than a hash table.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2310
+]
+},
+{
+"id": 3049,
+"core": "multipoint-evaluation",
+"names": [
+"multipoint evaluation",
+"multi-point evaluation",
+"fast multipoint evaluation",
+"polynomial evaluation at many points",
+"FME",
+"remainder tree evaluation"
+],
+"summary": "Evaluates a polynomial at n points in O(n log^2 n) by building a product tree of linear factors and pushing remainders down it with NTT-based polynomial division, and also interpolates a polynomial from n point-value pairs. The implementation requires external convolution/NTT, divmod and derivative routines from powerSeries.cpp, and assumes distinct evaluation points and a modular integer type.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"polynomial-interpolation",
+"product-tree"
+],
+"same_as": [
+3049
+]
+},
+{
+"id": 2839,
+"core": "formal-power-series",
+"names": [
+"formal power series",
+"power series operations",
+"FPS",
+"polynomial operations",
+"NTT polynomial arithmetic",
+"power series arithmetic"
+],
+"summary": "Implements polynomial and formal power series arithmetic over a modular integer type: derivative and integral in O(n), plus inverse, divmod, logarithm and exponential in O(n log n) via NTT Newton iteration. It relies on an external NTT/convolution routine, switches small divisions to a schoolbook path at size 512, and notes that exp is not well tested.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"polynomial-inverse",
+"polynomial-division",
+"polynomial-logarithm",
+"polynomial-exponential",
+"polynomial-derivative",
+"polynomial-integration"
+],
+"same_as": [
+2839
+]
+},
+{
+"id": 2746,
+"core": "fft",
+"names": [
+"FFT",
+"Fast Fourier Transform",
+"NTT",
+"number theoretic transform",
+"polynomial convolution",
+"FFT convolution"
+],
+"summary": "Computes polynomial convolution by zero-padding, bit-reversal and an iterative radix-2 transform with precomputed roots, supporting complex doubles (FFT) and mod_int primes (NTT) in O(n log n). It additionally performs exact integer convolution by combining three NTT primes with CRT, with the number of primes chosen to match the input magnitude.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"ntt",
+"chinese-remainder-theorem"
+],
+"same_as": [
+2746
+]
+}
+]

@@ -1,0 +1,62 @@
+[
+{
+"id": 1994,
+"file": "multilib/graph/nontransitive-triple/maspypy__find_nontransitive_triple.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2593,
+"file": "multilib/number-theory/pythagorean-triples/maspypy__pythagorean_triple.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2595,
+"file": "multilib/number-theory/pythagorean-triples/other/ngthanhtrung23__PythagoreTriple.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 2594,
+"file": "multilib/number-theory/pythagorean-triples/other/ShahjalalShohag__Pythagorean__Triplets.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3437,
+"file": "multilib/strings/runs/maspypy__find_runs.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3263,
+"file": "multilib/numerical/todd-coxeter/maspypy__todd_coxeter.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2616,
+"file": "multilib/number-theory/sieve-of-eratosthenes/maspypy__prime_table.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3553,
+"file": "multilib/various/beam-search/maspypy__optimize_1d_beam.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2061,
+"file": "multilib/graph/series-parallel-graph/maspypy__series_parallel.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3062,
+"file": "multilib/numerical/ntt-doubling/maspypy__ntt_doubling.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3327,
+"file": "multilib/strings/dfa-minimization/maspypy__DFA.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3319,
+"file": "multilib/strings/bracket-graph/maspypy__bracket_graph.hpp",
+"repo": "maspypy/library"
+}
+]

@@ -1,0 +1,249 @@
+[
+{
+"id": 457,
+"core": "lazy-segment-tree",
+"names": [
+"lazy segment tree",
+"lazy segtree",
+"segment tree with lazy propagation",
+"lazy seg tree",
+"range update range query segment tree"
+],
+"summary": "Supports range add, range set, and range maximum query in O(log N) on an integer array using separate lazy tags for pending sets and adds. The tree is built from pointer-allocated nodes that are grown on demand in push, with the combine, apply, and lazy-composition rules collected in a Node struct that the comment says can be changed to other operations.",
+"scope": "specialized",
+"specialization": "range add and range set updates, range max query only, int values",
+"also": [],
+"same_as": [
+457,
+458,
+505,
+515
+]
+},
+{
+"id": 458,
+"core": "lazy-segment-tree",
+"names": [
+"lazy segment tree",
+"lazy segtree",
+"segment tree with lazy propagation",
+"lazy seg tree",
+"range update range query segment tree"
+],
+"summary": "Supports range add, range set, and range maximum query in O(log N) on an integer array using a lazy segment tree with set/add tags. It uses a flat array representation sized with __bit_ceil and eagerly applies lazy values on push; despite the file name, it contains no modular arithmetic.",
+"scope": "specialized",
+"specialization": "range add and range set updates, range max query only, int values, flat power-of-two array",
+"also": [],
+"same_as": [
+457,
+458,
+505,
+515
+]
+},
+{
+"id": 515,
+"core": "lazy-segment-tree",
+"names": [
+"lazy segment tree",
+"lazy segtree",
+"segment tree with lazy propagation",
+"lazy seg tree",
+"range update range query segment tree"
+],
+"summary": "Supports range max-assignment (chmax) updates and range maximum queries in O(log N) on an integer array with a bottom-up iterative lazy segment tree. It pushes and pulls only along the two interval boundaries during a traversal, uses 0 as the identity, and rounds the size down to a power of two via a custom Log2.",
+"scope": "specialized",
+"specialization": "range max-assignment (chmax) updates and max query only, int values",
+"also": [],
+"same_as": [
+457,
+458,
+505,
+515
+]
+},
+{
+"id": 761,
+"core": "2d-segment-tree",
+"names": [
+"2D segment tree",
+"two-dimensional segment tree",
+"segment tree of segment trees",
+"segseg",
+"2D range tree",
+"2D segment tree with lazy propagation"
+],
+"summary": "Supports point add updates and axis-aligned rectangle sum queries in O(log^2 N) by nesting a sparse segment tree inside each node of a dynamic segment tree over the first coordinate. Nodes are allocated with new only when visited and the coordinate range is fixed to [0, SZ) with a compile-time global SZ.",
+"scope": "specialized",
+"specialization": "2D, point add updates and rectangle sum query only, coordinates in [0, SZ)",
+"also": [],
+"same_as": [
+761
+]
+},
+{
+"id": 669,
+"core": "persistent-segment-tree",
+"names": [
+"persistent segment tree",
+"persistent segtree",
+"versioned segment tree",
+"fully persistent segment tree",
+"functional segment tree",
+"path-copying segment tree"
+],
+"summary": "A persistent segment tree supporting range add plus range sum and range minimum queries in O(log N), returning a fresh root for every version while keeping old versions intact. It stores nodes in a vector and copies children on push, including during queries, applying the pending add to the copied children before recursing.",
+"scope": "specialized",
+"specialization": "persistent, range add with sum and min queries only, ll values",
+"also": [],
+"same_as": [
+665,
+666,
+669
+]
+},
+{
+"id": 990,
+"core": "xor-segment-tree",
+"names": [
+"XOR segment tree",
+"xor segtree",
+"XOR sum segment tree",
+"xor-indexed segment tree",
+"segment tree for XOR-indexed range sums"
+],
+"summary": "Supports point add updates and queries for the sum of a[p ^ x] over an index range [l, r] in O(log N) after an O(N log N) build. Each segment tree node stores a vector of sums indexed by XOR offset, requires the array length to be a power of two, and uses a lazy array plus a recursive layer-dependent query.",
+"scope": "specialized",
+"specialization": "XOR-indexed range sum queries and point add only, power-of-two length, long long values",
+"also": [],
+"same_as": [
+990
+]
+},
+{
+"id": 665,
+"core": "persistent-segment-tree",
+"names": [
+"persistent segment tree",
+"persistent segtree",
+"versioned segment tree",
+"fully persistent segment tree",
+"functional segment tree",
+"path-copying segment tree"
+],
+"summary": "A persistent min segment tree with lazy range-add updates and range-min queries in O(log N), storing one root index per version in a list. It uses a fixed static node array with LIMIT = 10000000 and relies on the convention that a node's lazy value is already included in its val before propagation.",
+"scope": "specialized",
+"specialization": "persistent, range add and min query only, fixed static node array",
+"also": [],
+"same_as": [
+665,
+666,
+669
+]
+},
+{
+"id": 666,
+"core": "persistent-segment-tree",
+"names": [
+"persistent segment tree",
+"persistent segtree",
+"versioned segment tree",
+"fully persistent segment tree",
+"functional segment tree",
+"path-copying segment tree"
+],
+"summary": "A persistent min segment tree with lazy incremental range-add updates and range-min queries in O(log N), tracking version roots in a vector. Nodes are held as a struct in one large static array (LIM = 2e7) instead of separate arrays, and the same invariant holds that lazy is already folded into val before being pushed.",
+"scope": "specialized",
+"specialization": "persistent, range add and min query only, fixed static node array of structs",
+"also": [],
+"same_as": [
+665,
+666,
+669
+]
+},
+{
+"id": 1753,
+"core": "heavy-light-decomposition",
+"names": [
+"heavy-light decomposition",
+"HLD",
+"heavy light decomposition",
+"heavy-path decomposition",
+"tree chain decomposition"
+],
+"summary": "Combines heavy-light decomposition with binary-lifting LCA and kth-ancestor support, and a lazy segment tree over the decomposition order to handle subtree add and path maximum queries in O(log^2 N) per operation. It is a complete program for a specific tree problem, hard-wired to maximum aggregation, a fixed N = 1e5 + 9, and 1-indexed edge input.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"binary-lifting",
+"lazy-segment-tree"
+],
+"same_as": [
+1753
+]
+},
+{
+"id": 3580,
+"core": "object-pool",
+"names": [
+"object pool",
+"memory pool",
+"vector pool",
+"pool allocator",
+"free-list allocator",
+"fixed-capacity object pool"
+],
+"summary": "Provides a fixed-capacity pool of T objects with O(1) alloc and free backed by a stack of free pointers into a preallocated vector. This is a small allocator utility rather than an algorithm, with clear() rebuilding the free list from the pool.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3580
+]
+},
+{
+"id": 505,
+"core": "lazy-segment-tree",
+"names": [
+"lazy segment tree",
+"lazy segtree",
+"segment tree with lazy propagation",
+"lazy seg tree",
+"range update range query segment tree"
+],
+"summary": "A lazy segment tree for range increment updates and range sum queries in O(log N) on a statically sized array where SZ is a compile-time power of two. Its push eagerly applies the pending increment to the node itself before propagating to children, and the update assigns lazy = inc rather than accumulating it.",
+"scope": "specialized",
+"specialization": "range increment and sum query only, template T, SZ a compile-time power of two",
+"also": [],
+"same_as": [
+457,
+458,
+505,
+515
+]
+},
+{
+"id": 1810,
+"core": "kruskal-reconstruction-tree",
+"names": [
+"Kruskal reconstruction tree",
+"Kruskal tree",
+"reachability tree",
+"MST reconstruction tree",
+"bottleneck reconstruction tree",
+"maximum spanning reconstruction tree"
+],
+"summary": "Builds a Kruskal reconstruction (reachability) tree from a weighted tree's edges sorted by weight, using DSU merges and binary lifting to lift a node to the highest ancestor whose value is at most a threshold, together with a lazy segment tree over DFS order for range add and min-with-count queries. It is a full solution to one CodeChef problem, creating one new internal node per merge for 2N-1 nodes and using a queue to schedule time-based updates.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"disjoint-set-union",
+"binary-lifting",
+"lazy-segment-tree"
+],
+"same_as": [
+1810
+]
+}
+]

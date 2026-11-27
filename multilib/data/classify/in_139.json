@@ -1,0 +1,62 @@
+[
+{
+"id": 699,
+"file": "multilib/data-structures/priority-sum/beet-aizu__prioritysum.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 1921,
+"file": "multilib/graph/maximum-independent-set/beet-aizu__independentset.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 1445,
+"file": "multilib/graph/centroid-decomposition/beet-aizu__centroid.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2169,
+"file": "multilib/graph/tree-diameter/beet-aizu__diameterforedge.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 1376,
+"file": "multilib/graph/bipartite-matching/beet-aizu__bipartite.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2170,
+"file": "multilib/graph/tree-diameter/beet-aizu__diameterforvertex.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 3236,
+"file": "multilib/numerical/subset-sum-counting/maspypy__subset_sum_count.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3657,
+"file": "multilib/various/knapsack/maspypy__knapsack01.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3029,
+"file": "multilib/numerical/min-plus-convolution/maspypy__minplus_convolution_of_triples.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1320,
+"file": "multilib/graph/articulation-points-and-bridges/beet-aizu__lowlink.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2853,
+"file": "multilib/numerical/fraction/beet-aizu__fraction.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 1566,
+"file": "multilib/graph/directed-mst/beet-aizu__arborescence_tarjan.cpp",
+"repo": "beet-aizu/library"
+}
+]

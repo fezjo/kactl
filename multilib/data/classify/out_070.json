@@ -1,0 +1,342 @@
+[
+{
+"id": 238,
+"core": "convex-hull-trick",
+"names": [
+"convex hull trick",
+"CHT",
+"dynamic convex hull trick",
+"line container",
+"convex hull optimization",
+"upper envelope of lines"
+],
+"summary": "Maintains lines y = kx + m and supports inserting a line and querying the maximum value at any x in O(log N) amortized time using a multiset sorted by slope with stored intersection breakpoints. Distinctive: the canonical KACTL LineContainer with mutable breakpoints, floored integer division, long long coefficients, and max-only queries via lower_bound.",
+"scope": "specialized",
+"specialization": "maximum only, long long",
+"also": [],
+"same_as": [
+238,
+240,
+242,
+244,
+245,
+250,
+251,
+258,
+263,
+264,
+1099
+]
+},
+{
+"id": 258,
+"core": "convex-hull-trick",
+"names": [
+"convex hull trick",
+"CHT",
+"dynamic convex hull trick",
+"line container",
+"convex hull optimization",
+"upper envelope of lines"
+],
+"summary": "Maintains lines y = kx + m with line insertion and maximum-at-x queries in O(log N) amortized time via a multiset ordered by slope with mutable intersection breakpoints. Distinctive: a verbatim copy of the KACTL LineContainer, hard-wired to long long and maximum queries with floored division and lower_bound lookup.",
+"scope": "specialized",
+"specialization": "maximum only, long long",
+"also": [],
+"same_as": [
+238,
+240,
+242,
+244,
+245,
+250,
+251,
+258,
+263,
+264,
+1099
+]
+},
+{
+"id": 251,
+"core": "convex-hull-trick",
+"names": [
+"convex hull trick",
+"CHT",
+"dynamic convex hull trick",
+"line container",
+"convex hull optimization",
+"upper envelope of lines"
+],
+"summary": "Supports amortized O(log N) insertion of lines y = ax + b and maximum queries at arbitrary x using a multiset with precomputed intersection breakpoints and a global QUERY flag that switches the comparator from slope to breakpoint. Distinctive: a rewritten KACTL LineContainer using INF/EvalMax/InsertLine naming and floored division, hard-wired to long long and maximum queries.",
+"scope": "specialized",
+"specialization": "maximum only, long long",
+"also": [],
+"same_as": [
+238,
+240,
+242,
+244,
+245,
+250,
+251,
+258,
+263,
+264,
+1099
+]
+},
+{
+"id": 1099,
+"core": "convex-hull-trick",
+"names": [
+"convex hull trick",
+"CHT",
+"dynamic convex hull trick",
+"line container",
+"convex hull optimization",
+"upper envelope of lines"
+],
+"summary": "Implements a dynamic upper envelope of lines y = ax + b, supporting add_line insertion and get_max queries at arbitrary x in O(log N) via a multiset of lines with mutable intersection breakpoints. Distinctive: a standalone long long implementation with floored division and maximum-only queries, including a small main() usage example.",
+"scope": "specialized",
+"specialization": "maximum only, long long",
+"also": [],
+"same_as": [
+238,
+240,
+242,
+244,
+245,
+250,
+251,
+258,
+263,
+264,
+1099
+]
+},
+{
+"id": 240,
+"core": "convex-hull-trick",
+"names": [
+"convex hull trick",
+"CHT",
+"dynamic convex hull trick",
+"line container",
+"convex hull optimization",
+"upper envelope of lines"
+],
+"summary": "Generic dynamic convex hull trick over type T with a MAXIMIZE/MINIMIZE objective parameter, supporting O(log N) amortized line insertion and point queries of k*x + m. Distinctive: parameterized value type and objective with MinLineContainer/MaxLineContainer aliases and special infinity and division handling for long double.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+238,
+240,
+242,
+244,
+245,
+250,
+251,
+258,
+263,
+264,
+1099
+]
+},
+{
+"id": 250,
+"core": "convex-hull-trick",
+"names": [
+"convex hull trick",
+"CHT",
+"dynamic convex hull trick",
+"line container",
+"convex hull optimization",
+"upper envelope of lines"
+],
+"summary": "Dynamic convex hull trick storing lines in a multiset, supporting arbitrary line insertion and maximum-at-x queries in O(log N) while deleting lines found redundant by a bad() cross-product test and locating the answer with lower_bound against a sentinel line. Distinctive: niklasb-style lazy intersection computation through a mutable succ lambda, hard-wired to long long and maximum queries with negation for minimum.",
+"scope": "specialized",
+"specialization": "maximum only, long long",
+"also": [],
+"same_as": [
+238,
+240,
+242,
+244,
+245,
+250,
+251,
+258,
+263,
+264,
+1099
+]
+},
+{
+"id": 264,
+"core": "convex-hull-trick",
+"names": [
+"convex hull trick",
+"CHT",
+"dynamic convex hull trick",
+"line container",
+"convex hull optimization",
+"upper envelope of lines"
+],
+"summary": "Maintains an upper hull of lines y = m*x + b in a multiset, supporting insert_line and eval (maximum at x) in O(log N) with redundant lines removed by a bad() cross-product test. Distinctive: a direct adaptation of niklasb's dynamic.cpp using a mutable succ lambda for lazy intersections, hard-wired to long long and maximum queries.",
+"scope": "specialized",
+"specialization": "maximum only, long long",
+"also": [],
+"same_as": [
+238,
+240,
+242,
+244,
+245,
+250,
+251,
+258,
+263,
+264,
+1099
+]
+},
+{
+"id": 242,
+"core": "convex-hull-trick",
+"names": [
+"convex hull trick",
+"CHT",
+"dynamic convex hull trick",
+"line container",
+"convex hull optimization",
+"upper envelope of lines"
+],
+"summary": "Generic templated dynamic convex hull trick with a MAXIMIZE/MINIMIZE objective parameter, supporting O(log N) amortized insertion and query of lines k*x + m via a slope-ordered multiset with intersection breakpoints. Distinctive: beet-aizu's adaptation of the KACTL line container with double specialization for infinities and division and MinLineContainer/MaxLineContainer aliases.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+238,
+240,
+242,
+244,
+245,
+250,
+251,
+258,
+263,
+264,
+1099
+]
+},
+{
+"id": 239,
+"core": "2d-convex-hull-trick",
+"names": [
+"2D convex hull trick",
+"2D CHT",
+"two-dimensional convex hull trick",
+"line container 2D",
+"CHT for ax+by",
+"convex hull trick 2D"
+],
+"summary": "Two-dimensional convex hull trick that inserts points (x, y) and answers max/min of a*x + b*y in O(log N) using two one-dimensional long double line containers over slope b. Distinctive: wraps the 1D LineContainer to handle 2D linear queries, with direct handling of zero coefficients and rounding of results to long long.",
+"scope": "specialized",
+"specialization": "2D ax+by queries using long double, built from two 1D line containers",
+"also": [],
+"same_as": [
+239
+]
+},
+{
+"id": 244,
+"core": "convex-hull-trick",
+"names": [
+"convex hull trick",
+"CHT",
+"dynamic convex hull trick",
+"line container",
+"convex hull optimization",
+"upper envelope of lines"
+],
+"summary": "Deque-based convex hull trick supporting amortized O(1) insertion when slopes are added monotonically, O(log N) query by binary search, and O(1) query_monotone_inc or query_monotone_dec for monotone query points. Distinctive: templated over T with an isMin compile-time flag and exact floor-division handling, but requires monotone slope insertion order.",
+"scope": "specialized",
+"specialization": "monotone slope insertion order (deque-based)",
+"also": [],
+"same_as": [
+238,
+240,
+242,
+244,
+245,
+250,
+251,
+258,
+263,
+264,
+1099
+]
+},
+{
+"id": 263,
+"core": "convex-hull-trick",
+"names": [
+"convex hull trick",
+"CHT",
+"dynamic convex hull trick",
+"line container",
+"convex hull optimization",
+"upper envelope of lines"
+],
+"summary": "Monotone convex hull trick that inserts lines a*x + b in increasing slope and decreasing intercept order, removing obsolete lines by intersection points and answering maximum queries in O(log N) with upper_bound. Distinctive: a simple vector-based upper hull for long long values that asserts the required insertion order.",
+"scope": "specialized",
+"specialization": "monotone increasing slopes and decreasing intercepts, maximum only, long long",
+"also": [],
+"same_as": [
+238,
+240,
+242,
+244,
+245,
+250,
+251,
+258,
+263,
+264,
+1099
+]
+},
+{
+"id": 245,
+"core": "convex-hull-trick",
+"names": [
+"convex hull trick",
+"CHT",
+"dynamic convex hull trick",
+"line container",
+"convex hull optimization",
+"upper envelope of lines"
+],
+"summary": "Implements a templated dynamic convex hull trick with a MINIMIZE flag (O(log N) per add and query) together with CHT_XY, which answers two-dimensional max(a*x + b*y) queries and returns the index of the best line. Distinctive: bundles the 1D line container and a 2D wrapper built from two such containers with map-based index tracking into a single file.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"2d-convex-hull-trick"
+],
+"same_as": [
+238,
+240,
+242,
+244,
+245,
+250,
+251,
+258,
+263,
+264,
+1099
+]
+}
+]

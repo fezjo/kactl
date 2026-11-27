@@ -1,0 +1,241 @@
+[
+{
+"id": 1075,
+"core": "cuboid-union-volume",
+"names": [
+"cuboid union volume",
+"union volume of cuboids",
+"box union volume",
+"volume of union of cuboids",
+"3D Klee measure",
+"measure of union of boxes"
+],
+"summary": "Computes the volume of the union of axis-aligned cuboids by sweeping over z while maintaining an incremental rectangle-union area structure. It offers two compile-time modes (SMALL_X): bucketing by z with a bounded-x structure, or sorting by descending z, and assumes every cuboid is of the form [0,a]x[0,b]x[0,c].",
+"scope": "specialized",
+"specialization": "axis-aligned cuboids all sharing the origin corner [0,a]x[0,b]x[0,c]",
+"also": [],
+"same_as": [
+1075
+]
+},
+{
+"id": 1268,
+"core": "polyhedron-volume",
+"names": [
+"polyhedron volume",
+"signed polyhedron volume",
+"magic formula volume",
+"divergence theorem volume",
+"signedPolyVolume",
+"volume of polyhedron"
+],
+"summary": "Computes both the surface area and the volume of a polyhedron from its triangular faces using the divergence-theorem magic formula: s/2 for area and v/6 for volume, with v = sum of cross(a,b)\u00b7c. It is a KACTL-derived routine templated on point and face-index types, requiring faces with outward-pointing normals, and returns the pair as its result.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1267,
+1268,
+1269
+]
+},
+{
+"id": 1267,
+"core": "polyhedron-volume",
+"names": [
+"polyhedron volume",
+"signed polyhedron volume",
+"magic formula volume",
+"divergence theorem volume",
+"signedPolyVolume",
+"volume of polyhedron"
+],
+"summary": "Computes the signed volume of a polyhedron by summing cross(p[i.a],p[i.b])\u00b7p[i.c] over its triangular faces and dividing by 6, using the divergence-theorem magic formula. It is templated over the vector and triangle-list types, requires outward-oriented faces, and returns a double.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1267,
+1268,
+1269
+]
+},
+{
+"id": 1269,
+"core": "polyhedron-volume",
+"names": [
+"polyhedron volume",
+"signed polyhedron volume",
+"magic formula volume",
+"divergence theorem volume",
+"signedPolyVolume",
+"volume of polyhedron"
+],
+"summary": "Computes the signed volume of a polyhedron by summing cross(p[i.a],p[i.b])\u00b7p[i.c] over its triangular faces and dividing by 6, using the divergence-theorem magic formula. It is a verbatim KACTL-style copy templated over the vector and triangle-list types, requires outward-oriented faces, and returns a double.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1267,
+1268,
+1269
+]
+},
+{
+"id": 1282,
+"core": "rectangle-union-area",
+"names": [
+"rectangle union area",
+"union area of rectangles",
+"Klee's measure problem",
+"Bentley's plane sweep",
+"measure tree",
+"area of union of rectangles"
+],
+"summary": "Computes the area of the union of axis-aligned rectangles (2D Klee measure problem) by coordinate compression and Bentley's plane sweep with a segment-tree measure tree that maintains covered y-length, in O(n log n) time and O(n) space. It is a self-contained integer-coordinate program with a stdin/stdin driver that prints one area per test case.",
+"scope": "specialized",
+"specialization": "axis-aligned rectangles with integer coordinates; area only",
+"also": [],
+"same_as": [
+1279,
+1282
+]
+},
+{
+"id": 1793,
+"core": "incremental-scc",
+"names": [
+"incremental SCC",
+"incremental strongly connected components",
+"offline incremental SCC",
+"parallel binary search SCC",
+"dynamic SCC",
+"edge-addition SCC"
+],
+"summary": "For a directed graph whose edges are added in index order, computes for each edge the earliest time it is contained in a directed cycle, with results usable via an MST for pairwise same-SCC times. It uses an offline divide-and-conquer / parallel-binary-search scheme that repeatedly contracts SCCs at a midpoint via strongly_connected_component, and asserts GT::is_directed.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1793
+]
+},
+{
+"id": 1279,
+"core": "rectangle-union-area",
+"names": [
+"rectangle union area",
+"union area of rectangles",
+"Klee's measure problem",
+"measure tree",
+"lazy segment tree union area",
+"area of union of rectangles"
+],
+"summary": "Computes the area of the union of axis-aligned rectangles by sweeping vertical boundary events and using a lazy segment tree whose nodes store (number of covers, unique covered value) to recover the covered height. It is hard-wired to a fixed integer grid height MAX with shifted 1-based y intervals and integer arithmetic, tailored to the areaUniaoRetangulo problem.",
+"scope": "specialized",
+"specialization": "axis-aligned rectangles on a fixed integer grid height MAX; integer coordinates; area only",
+"also": [],
+"same_as": [
+1279,
+1282
+]
+},
+{
+"id": 1311,
+"core": "triangle-union-area",
+"names": [
+"triangle union area",
+"union area of triangles",
+"area of union of triangles",
+"triangle arrangement area",
+"union of triangles area"
+],
+"summary": "Computes the union area of a set of triangles in O(n^2 log n) by treating each edge as an oriented segment and sweeping events where the upper envelope of the active edges changes. It uses double-precision arithmetic with epsilon comparisons and is restricted to triangles supplied as triples of points, including segment-intersection helpers for the event construction.",
+"scope": "specialized",
+"specialization": "triangles only, double precision with epsilon tolerances",
+"also": [],
+"same_as": [
+1311
+]
+},
+{
+"id": 1234,
+"core": "convex-hull-3d",
+"names": [
+"3D convex hull",
+"convex hull in 3D",
+"incremental 3D convex hull",
+"convex hull 3D",
+"ConvexHull3D",
+"three-dimensional convex hull"
+],
+"summary": "A 3D geometry library whose main algorithm is an incremental ConvexHull3D that builds the hull of n points by removing visible faces and recursively adding new faces via DFS. It also provides 3D vector/point and segment/sphere primitives with projection, reflection, and distance queries, all in double precision with EPS tolerances and a face-table-plus-adjacency storage scheme.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"3d-geometry-primitives",
+"point-line-distance-3d",
+"sphere-segment-intersection",
+"orthogonal-projection-and-reflection"
+],
+"same_as": [
+1234
+]
+},
+{
+"id": 1184,
+"core": "max-norm-sum",
+"names": [
+"max norm sum",
+"maximum norm of subsequence sum",
+"max norm subset sum",
+"maximum vector sum norm",
+"rotating calipers max norm",
+"max-norm subsequence"
+],
+"summary": "Given a list of 2D vectors, finds a subsequence maximizing the squared Euclidean norm of its sum by angularly sorting the vectors and running a rotating two-pointer walk over a circularly contiguous arc, returning the norm and the chosen original indices. It is templated on accumulator and coordinate types (SM, T) to avoid overflow and discards zero vectors before the sweep.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1184
+]
+},
+{
+"id": 1140,
+"core": "kdtree",
+"names": [
+"KD tree",
+"k-d tree",
+"kdtree",
+"kd-tree",
+"k-dimensional tree",
+"k-dimensional tree search"
+],
+"summary": "A 2D KD-tree supporting axis-aligned rectangle range collection (returning point indices) and nearest-neighbor search, built by alternating nth_element splits on x and y while storing each node's closed bounding box. The nearest-neighbor query has no worst-case guarantee (about O(log N) for random points) and requires a coordinate type whose squared differences fit in the accumulator type T.",
+"scope": "specialized",
+"specialization": "2-dimensional points only; range rectangle query and nearest-neighbor query",
+"also": [],
+"same_as": [
+1140
+]
+},
+{
+"id": 1264,
+"core": "polygon-union-area",
+"names": [
+"polygon union area",
+"union of two polygons",
+"polygon boolean union",
+"area of union of polygons",
+"java.awt Area union"
+],
+"summary": "Computes the union of exactly two polygons and the area of the resulting figure using Java's java.awt.geom Area built from Path2D and combined with Area.add, then a PathIterator-based shoelace summation. It is restricted to two polygons read from stdin, is intended for convex polygons with up to 1e5 vertices, and prints the area with nine decimal places.",
+"scope": "specialized",
+"specialization": "exactly two polygons, Java java.awt.geom, convex polygons intended",
+"also": [],
+"same_as": [
+1264
+]
+}
+]

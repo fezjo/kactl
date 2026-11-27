@@ -1,0 +1,242 @@
+[
+{
+"id": 686,
+"core": "plus-minus-one-rmq",
+"names": [
+"plus-minus-one-rmq",
+"\u00b11 RMQ",
+"PMORMQ",
+"Fischer-Heun RMQ",
+"Cartesian tree RMQ",
+"plus-minus-one range minimum query"
+],
+"summary": "Answers static range-minimum queries on a \u00b11 array in O(1), returning both the minimum value and its index. Distinctively it buckets the array, stores bucket minima in a sparse table, and precomputes a lookup table indexed by each bucket's adjacent-difference bit pattern.",
+"scope": "specialized",
+"specialization": "arrays whose adjacent elements differ by exactly \u00b11",
+"also": [],
+"same_as": [
+686
+]
+},
+{
+"id": 1867,
+"core": "lowest-common-ancestor",
+"names": [
+"lowest-common-ancestor",
+"LCA",
+"least common ancestor",
+"Euler tour RMQ LCA",
+"tree LCA",
+"lowest common ancestor query"
+],
+"summary": "Answers lowest-common-ancestor queries in O(1) by taking the minimum-depth vertex of the Euler tour between the two nodes' first occurrences. Distinctively it backs the RMQ with PlusMinusOneRMQ (tour depths change by \u00b11) rather than a plain sparse table.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1867,
+1868
+]
+},
+{
+"id": 1868,
+"core": "lowest-common-ancestor",
+"names": [
+"lowest-common-ancestor",
+"LCA",
+"least common ancestor",
+"RMQ-based LCA",
+"Euler tour RMQ LCA",
+"lowest common ancestor query"
+],
+"summary": "Answers lowest-common-ancestor queries in O(1) using a sparse-table RMQ over Euler tour depths to find the shallowest vertex between the two first occurrences. Distinctively it uses a generic SparseTable with a depth comparator and handles the x == y case directly.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1867,
+1868
+]
+},
+{
+"id": 3170,
+"core": "formal-power-series-exponential",
+"names": [
+"formal-power-series-exponential",
+"fps exp",
+"formal power series exp",
+"poly exp",
+"exponential of a power series",
+"FPS exponential"
+],
+"summary": "Computes the product \u220f(1 - x^a) over the given exponents up to degree LIM by forming its logarithm via divisor sums and applying formal power series exponentiation. Distinctively exponents above LIM are ignored, an exponent of 0 makes the result identically zero, and coefficients use the templated modular type mint.",
+"scope": "specialized",
+"specialization": "computes the specific product \u220f(1 - x^a) truncated at x^LIM with coefficients in a modular integer type",
+"also": [],
+"same_as": [
+3170,
+3171
+]
+},
+{
+"id": 3171,
+"core": "formal-power-series-exponential",
+"names": [
+"formal-power-series-exponential",
+"fps exp",
+"formal power series exp",
+"poly exp",
+"exponential of a power series",
+"FPS exponential"
+],
+"summary": "Computes the product \u220f(1 + x^a) over the given exponents up to degree LIM by building its logarithm with alternating divisor sums and then applying formal power series exponentiation. Distinctively exponent 0 contributes a factor 2^(CNT[0]) to the result, exponents above LIM are ignored, and coefficients use the templated modular type mint.",
+"scope": "specialized",
+"specialization": "computes the specific product \u220f(1 + x^a) truncated at x^LIM with coefficients in a modular integer type",
+"also": [],
+"same_as": [
+3170,
+3171
+]
+},
+{
+"id": 3030,
+"core": "min-plus-convolution",
+"names": [
+"min-plus-convolution",
+"min-plus convolution",
+"convex min-plus convolution",
+"min-plus convolution of convex sequences",
+"Minkowski sum of convex sequences",
+"slope-merge convolution"
+],
+"summary": "Computes c[k] = min_i (a[i] + b[k-i]) for two convex integer sequences in O(n+m) by merging their difference (slope) sequences with two pointers under a running sum. Distinctively it is hard-wired to the convex-convex case and uses a simple linear merge rather than a totally monotone matrix algorithm.",
+"scope": "specialized",
+"specialization": "both operands must be convex integer sequences (convex-convex case)",
+"also": [],
+"same_as": [
+3027,
+3030,
+3583
+]
+},
+{
+"id": 2427,
+"core": "miller-rabin-primality-test",
+"names": [
+"miller-rabin-primality-test",
+"Miller-Rabin",
+"MR primality test",
+"strong probable prime test",
+"probabilistic primality test",
+"Miller-Rabin witness test"
+],
+"summary": "Determines whether a 64-bit integer below 2^62 is prime using Miller-Rabin with deterministic witness sets (2,7,61 below 2^32 and seven witnesses above). Distinctively it performs the modular exponentiation with a Montgomery modular integer type whose modulus is reset to x for each tested number.",
+"scope": "specialized",
+"specialization": "64-bit inputs x < 2^62 with hard-coded witness sets and Montgomery_modint_64 arithmetic",
+"also": [],
+"same_as": [
+2427
+]
+},
+{
+"id": 3583,
+"core": "min-plus-convolution",
+"names": [
+"min-plus-convolution",
+"min-plus convolution",
+"concave min-plus convolution",
+"monotone minima convolution",
+"convex-arbitrary min-plus convolution",
+"distance transform"
+],
+"summary": "Computes min-plus convolution where the first sequence is convex and the second arbitrary, using divide-and-conquer monotone minima on the totally monotone matrix a[i-j] + b[j]. Distinctively the same file also exposes a max-plus convolution variant for a concave first sequence, both templated on the value type.",
+"scope": "specialized",
+"specialization": "first sequence convex (or concave for the max variant), second sequence arbitrary; row minima via monotone minima",
+"also": [],
+"same_as": [
+3027,
+3030,
+3583
+]
+},
+{
+"id": 878,
+"core": "sparse-table",
+"names": [
+"sparse-table",
+"sparse table",
+"sparse table RMQ",
+"static RMQ",
+"ST table",
+"range minimum query"
+],
+"summary": "Builds a static 1D range-minimum-query structure in O(n log n) time and memory and answers queries in O(1) by combining two overlapping power-of-two blocks. This KACTL-derived version stores values in vectors, returns the index of the minimum (breaking ties toward the smaller index), and notes that arrays are faster when time limits are tight.",
+"scope": "specialized",
+"specialization": "range minimum queries only, with a fixed min comparator",
+"also": [],
+"same_as": [
+878,
+881
+]
+},
+{
+"id": 2362,
+"core": "coprime-pair-finder",
+"names": [
+"coprime-pair-finder",
+"find coprime pair",
+"coprime pair finder",
+"coprime detection structure",
+"non-coprime deletion structure",
+"coprime query"
+],
+"summary": "Maintains a dynamic set of array elements and enumerates all remaining indices j coprime to a queried A[i], also supporting removal of indices. Distinctively it precomputes bitsets for the eight smallest primes and for frequent larger primes, then intersects them with the factorization of A[i] to answer queries quickly.",
+"scope": "specialized",
+"specialization": "integer arrays with bounded maximum value; enumerates coprimes of one element with deletions",
+"also": [],
+"same_as": [
+2362
+]
+},
+{
+"id": 881,
+"core": "sparse-table",
+"names": [
+"sparse-table",
+"sparse table",
+"sparse table RMQ",
+"static RMQ",
+"ST",
+"range minimum query with comparator"
+],
+"summary": "Builds a sparse table over an array so that best-value queries on a half-open interval [l, r) are answered in O(1) by combining two overlapping blocks of length 2^k. Distinctively it is templated on value type and comparator, stores best indices in a flat vector, and returns both the index and a mutable reference to the value.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+878,
+881
+]
+},
+{
+"id": 3027,
+"core": "min-plus-convolution",
+"names": [
+"min-plus-convolution",
+"min-plus convolution",
+"convex-arbitrary min-plus convolution",
+"SMAWK min-plus convolution",
+"totally monotone matrix convolution",
+"distance transform"
+],
+"summary": "Computes c[k] = min_j (b[j] + a[k-j]) where a is convex and b is arbitrary, via SMAWK on the totally monotone matrix M[i][j] = b[j] + a[i-j] in O(n+m). Distinctively it delegates row minima to an external smawk routine with explicit feasibility predicates and is templated on the value type.",
+"scope": "specialized",
+"specialization": "first sequence convex, second sequence arbitrary; solved with SMAWK on a totally monotone matrix",
+"also": [],
+"same_as": [
+3027,
+3030,
+3583
+]
+}
+]

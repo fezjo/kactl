@@ -1,0 +1,62 @@
+[
+{
+"id": 2329,
+"file": "multilib/number-theory/euclidean-like/other/kmyk__gcd.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 2895,
+"file": "multilib/numerical/half-gcd/other/bqi343__PolyEuclid.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 2346,
+"file": "multilib/number-theory/extended-euclid/maspypy__ext_gcd.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2786,
+"file": "multilib/numerical/fft/other/bicsi__FFT.h",
+"repo": "bicsi/kactl"
+},
+{
+"id": 3138,
+"file": "multilib/numerical/polynomial-gcd/maspypy__poly_gcd.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2384,
+"file": "multilib/number-theory/frobenius-number/other/potatoesandfrenchfries__Frobenius.h",
+"repo": "potatoesandfrenchfries/kactl"
+},
+{
+"id": 2451,
+"file": "multilib/number-theory/misc-number-theory/other/indy256__Euclid.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 2854,
+"file": "multilib/numerical/fraction/ei1333__rational.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 3145,
+"file": "multilib/numerical/polynomial-roots/NyaanNyaan__root-finding.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2352,
+"file": "multilib/number-theory/extended-euclid/other/indy256__euclid.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 2545,
+"file": "multilib/number-theory/pollard-rho/other/bicsi__Factor.h",
+"repo": "bicsi/kactl"
+},
+{
+"id": 3745,
+"file": "multilib/various/random-number-generator/other/kmyk__xorshift.inc.cpp",
+"repo": "kmyk/competitive-programming-library"
+}
+]

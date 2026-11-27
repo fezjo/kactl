@@ -1,0 +1,62 @@
+[
+{
+"id": 338,
+"file": "multilib/data-structures/dual-segment-tree/other/kmyk__dual_segment_tree.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 844,
+"file": "multilib/data-structures/segment-tree/other/kmyk__segment_tree.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 513,
+"file": "multilib/data-structures/lazy-segment-tree/other/kmyk__lazy_propagation_segment_tree.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 409,
+"file": "multilib/data-structures/fenwick-tree/other/kmyk__binary_indexed_tree.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 333,
+"file": "multilib/data-structures/dual-segment-tree-2d/maspypy__dual_segtree_2d_dense.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 353,
+"file": "multilib/data-structures/dynamic-segment-tree/other/kmyk__dynamic-segment-tree.inc.cpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 766,
+"file": "multilib/data-structures/segment-tree-2d/other/kmyk__segment-tree-2d.inc.cpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 1649,
+"file": "multilib/graph/euler-tour/other/kmyk__euler_tour_subtree_query.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 734,
+"file": "multilib/data-structures/range-tree/NyaanNyaan__segment-tree-on-range-tree.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 512,
+"file": "multilib/data-structures/lazy-segment-tree/other/kmyk__lazy_propagation_red_black_tree.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 1855,
+"file": "multilib/graph/link-cut-tree/other/kmyk__link_cut_tree.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 789,
+"file": "multilib/data-structures/segment-tree-beats/other/kmyk__segment_tree_beats.hpp",
+"repo": "kmyk/competitive-programming-library"
+}
+]

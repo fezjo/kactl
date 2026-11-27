@@ -1,0 +1,232 @@
+[
+{
+"id": 7,
+"core": "best-theorem",
+"names": [
+"BEST theorem",
+"BEST",
+"de Bruijn-van Aardenne-Ehrenfest-Smith-Tutte theorem",
+"Eulerian circuit counting",
+"Euler circuit count",
+"count Euler circuits"
+],
+"summary": "Computes the number of Eulerian circuits (closed walks using every edge exactly once) in a directed Eulerian multigraph using the BEST theorem, as a determinant of a reduced matrix times factorials of out-degree minus one. Templated on the modulus type and a sparse flag choosing between a dense determinant and a black-box determinant, it accepts edge multiplicities and returns 0 when indegree differs from outdegree.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+7
+]
+},
+{
+"id": 1896,
+"core": "matrix-tree-theorem",
+"names": [
+"Matrix-Tree theorem",
+"Kirchhoff's theorem",
+"Kirchhoff matrix tree theorem",
+"spanning tree counting",
+"count spanning trees",
+"matrix tree theorem"
+],
+"summary": "Counts spanning trees of an undirected graph, or out-rooted spanning trees of a directed graph rooted at a given vertex, via the Matrix-Tree theorem (determinant of a reduced Laplacian). Templated over the modulus and a sparse flag, it dispatches to either a dense Gaussian determinant or a black-box determinant.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1896,
+1899
+]
+},
+{
+"id": 3271,
+"core": "blackbox-determinant",
+"names": [
+"black-box determinant",
+"blackbox determinant",
+"Wiedemann determinant",
+"randomized determinant",
+"determinant via minimal polynomial",
+"blackbox_det"
+],
+"summary": "Computes the determinant of an N by N matrix over a finite field using only a matvec oracle, via random diagonal scaling and the black-box minimal polynomial (Wiedemann-style). Templated on the modulus and oracle callable, it extracts the determinant from the constant term of the minimal polynomial, cancels the random scaling, and fixes the sign for odd N.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3271
+]
+},
+{
+"id": 2702,
+"core": "blackbox-linear-solver",
+"names": [
+"black-box linear solver",
+"blackbox linear solve",
+"sparse linear solve",
+"Wiedemann linear solver",
+"randomized linear system solve",
+"blackbox_solve_linear"
+],
+"summary": "Solves a sparse linear system Ax=b over a finite field by randomized black-box methods (a Lanczos-style symmetric solve on a randomly preconditioned normal system), given matvec oracles for A and its transpose. It also provides a sparse_solve_linear wrapper that builds the oracles from explicit (row, column, value) triples and verifies the returned solution.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2702
+]
+},
+{
+"id": 2703,
+"core": "blackbox-minimal-polynomial",
+"names": [
+"minimal polynomial",
+"minimum polynomial",
+"min poly",
+"black-box minimal polynomial",
+"minpoly",
+"annihilating polynomial"
+],
+"summary": "Computes the minimal polynomial of an N by N linear transformation given only a matvec oracle, by iterating a random vector with a random projection and recovering the linear recurrence of the resulting scalar sequence. It uses find_linear_rec (Berlekamp-Massey) on the sequence and reverses the result to return monic coefficients, templated on modulus and transformation callable.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2703
+]
+},
+{
+"id": 1966,
+"core": "minimum-cost-cycle",
+"names": [
+"minimum cost cycle",
+"minimum weight cycle",
+"min cost cycle",
+"shortest cycle",
+"minimum cycle",
+"minimum_cost_cycle"
+],
+"summary": "Finds a minimum-total-weight cycle in a graph with nonnegative edge weights by running a shortest-path search from each root while restricting attention to vertices with index at least the root. It provides directed and undirected variants that return the cycle weight along with its vertex and edge sequences, using Dijkstra (or deque-based 0-1 BFS when all weights are at most 1) for the directed case.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1966
+]
+},
+{
+"id": 2135,
+"core": "topological-sort",
+"names": [
+"topological sort",
+"toposort",
+"topological ordering",
+"topological order",
+"Kahn's algorithm",
+"lexicographically minimum topological sort"
+],
+"summary": "Computes a topological ordering of a directed acyclic graph with Kahn's algorithm, using a FastSet as the ready queue so the lexicographically smallest available vertex is always chosen. It can also return the ordering whose inverse permutation is lexicographically minimal, and returns an empty vector when a cycle is detected.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2135
+]
+},
+{
+"id": 3006,
+"core": "matrix-inverse",
+"names": [
+"matrix inverse",
+"matrix inversion",
+"GF(2) matrix inverse",
+"bitset matrix inverse",
+"Gaussian elimination inverse",
+"mat_inv"
+],
+"summary": "Computes the inverse of a matrix over GF(2) by Gauss-Jordan elimination using XOR operations on bitset rows. It returns an empty vector for singular matrices and uses the xor_suffix optimization when rows are Bit_Array, falling back to plain XOR otherwise.",
+"scope": "specialized",
+"specialization": "binary matrices over GF(2) using XOR/bitset rows",
+"also": [],
+"same_as": [
+3006
+]
+},
+{
+"id": 1708,
+"core": "graph-game",
+"names": [
+"graph game",
+"directed graph game",
+"game on directed graph",
+"retrograde analysis",
+"winning losing states",
+"Graph_Game"
+],
+"summary": "Classifies every vertex of a normal-play impartial game on a directed graph as winning or losing by retrograde BFS from terminal (outdegree-zero) vertices. It also records a best_strategy move and the game length under optimal play, with winners choosing the shortest and losers the longest continuation.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1708
+]
+},
+{
+"id": 2755,
+"core": "determinant",
+"names": [
+"determinant",
+"matrix determinant",
+"Gaussian elimination determinant",
+"row reduction determinant",
+"det_mod",
+"determinant modulo"
+],
+"summary": "Computes the determinant of a dense matrix modulo an integer modulus via Gaussian elimination with row swaps and Barrett modular reduction. det_mod takes an explicit modulus while det<mint> adapts modular-type matrix entries, and both accumulate the sign from row swaps and multiply the diagonal at the end.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2755
+]
+},
+{
+"id": 1899,
+"core": "matrix-tree-theorem",
+"names": [
+"Matrix-Tree theorem",
+"Kirchhoff's theorem",
+"Kirchhoff matrix tree theorem",
+"spanning tree counting",
+"count spanning trees",
+"matrix tree theorem"
+],
+"summary": "Counts spanning trees of an undirected loopless graph (multiple edges allowed) by taking the determinant of a minor of the Laplacian built from the adjacency matrix. It provides helper routines for Gaussian-elimination determinant, minor extraction, and Laplacian construction, and is templated on the scalar type.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1896,
+1899
+]
+},
+{
+"id": 1655,
+"core": "eulerian-path",
+"names": [
+"Euler path",
+"Eulerian path",
+"Euler circuit",
+"Eulerian trail",
+"Hierholzer's algorithm",
+"Euler tour"
+],
+"summary": "Finds an Eulerian path (or circuit when one exists) in a directed graph with Hierholzer's algorithm implemented by recursive DFS, first validating the degree conditions and connectivity. The accompanying main is specialized to Codeforces 508D, mapping two-character strings to vertices and printing the reconstructed string.",
+"scope": "specialized",
+"specialization": "directed graphs only; includes CF 508D-specific two-character-string input parsing and main()",
+"also": [],
+"same_as": [
+1655
+]
+}
+]

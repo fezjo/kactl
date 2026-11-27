@@ -1,0 +1,28 @@
+# sparse-table
+
+data-structures · 7 at the top level (kactl / tier 1) · 11 in `other/` (tier 2)
+
+A static data structure that preprocesses an array into overlapping power-of-two block aggregates so range queries under an idempotent operation (typically min/max) are answered in O(1) after O(n log n) build time and space. Use it when the array never changes and you need many fast range queries; it does not support updates.
+
+Also called: RMQ, range minimum query, range max query, static range query, O(1) RMQ, sparse table RMQ, range-aggregate, disjoint-sparse-table
+
+| file | source | scope | notes | original |
+|---|---|---|---|---|
+| [NyaanNyaan__sparse-table.hpp](NyaanNyaan__sparse-table.hpp) | NyaanNyaan/library | specialized: range minimum only; identity is numeric_limits<T>::max()/2 |  | [data-structure/sparse-table.hpp](https://github.com/NyaanNyaan/library/blob/b3981adc80a800b2584980b01821324ea6c77183/data-structure/sparse-table.hpp) |
+| [RMQ.h](RMQ.h) | kth/kactl | specialized: minimum only |  | [content/data-structures/RMQ.h](../../../content/data-structures/RMQ.h) |
+| [beet-aizu__sparsetable.cpp](beet-aizu__sparsetable.cpp) | beet-aizu/library | general |  | [datastructure/sparsetable.cpp](https://github.com/beet-aizu/library/blob/4f26a088ff995dd9fc2612dbbafef9b56bdb0c61/datastructure/sparsetable.cpp) |
+| [ei1333__sparse-table.hpp](ei1333__sparse-table.hpp) | ei1333/library | general |  | [structure/others/sparse-table.hpp](https://github.com/ei1333/library/blob/5b877b0d84925a027fafa142d3550f3b74efc0ea/structure/others/sparse-table.hpp) |
+| [maspypy__sparse_table.hpp](maspypy__sparse_table.hpp) | maspypy/library | general |  | [ds/sparse_table/sparse_table.hpp](https://github.com/maspypy/library/blob/107abac23c1bf6037ce592f882b79fbb564a1c2a/ds/sparse_table/sparse_table.hpp) |
+| [maspypy__static_range_product.hpp](maspypy__static_range_product.hpp) | maspypy/library | general |  | [ds/static_range_product.hpp](https://github.com/maspypy/library/blob/107abac23c1bf6037ce592f882b79fbb564a1c2a/ds/static_range_product.hpp) |
+| [maspypy__static_rmq.hpp](maspypy__static_rmq.hpp) | maspypy/library | general |  | [ds/rmq/static_rmq.hpp](https://github.com/maspypy/library/blob/107abac23c1bf6037ce592f882b79fbb564a1c2a/ds/rmq/static_rmq.hpp) |
+| [other/ShahjalalShohag__Sparse_Table.cpp](other/ShahjalalShohag__Sparse_Table.cpp) | ShahjalalShohag/code-library | specialized: range minimum only, int values, fixed size N=1e5+9 with 18 levels |  | [Data Structures/Sparse Table.cpp](https://github.com/ShahjalalShohag/code-library/blob/0884be6ab81fce26b8bba76d6013b3fcaadd92fd/Data%20Structures/Sparse%20Table.cpp) |
+| [other/bqi343__FasterRMQ.h](other/bqi343__FasterRMQ.h) | bqi343/cp-notebook | specialized: min only, compile-time fixed capacity |  | [Implementations/content/data-structures/Static Range Queries (9.1)/FasterRMQ.h](https://github.com/bqi343/cp-notebook/blob/292c614b7b83c355b188234966b3b336bc009f16/Implementations/content/data-structures/Static%20Range%20Queries%20(9.1)/FasterRMQ.h) |
+| [other/bqi343__RMQ__9.1_.h](other/bqi343__RMQ__9.1_.h) | bqi343/cp-notebook | specialized: range minimum queries only, with a fixed min comparator |  | [Implementations/content/data-structures/Static Range Queries (9.1)/RMQ (9.1).h](https://github.com/bqi343/cp-notebook/blob/292c614b7b83c355b188234966b3b336bc009f16/Implementations/content/data-structures/Static%20Range%20Queries%20(9.1)/RMQ%20(9.1).h) |
+| [other/brunomaletta__sparseTable.cpp](other/brunomaletta__sparseTable.cpp) | brunomaletta/Biblioteca | specialized: static range minimum queries over fixed-size int arrays only |  | [Codigo/Estruturas/sparseTable.cpp](https://github.com/brunomaletta/Biblioteca/blob/967190dc9973782e9feb3328691ead3168b47f87/Codigo/Estruturas/sparseTable.cpp) |
+| [other/dacin21__sparsetable.cpp](other/dacin21__sparsetable.cpp) | dacin21/dacin21_codebook | general |  | [rmq/sparsetable.cpp](https://github.com/dacin21/dacin21_codebook/blob/87ebbeddab3f09fbfe8e52366458ffbc1b342da4/rmq/sparsetable.cpp) |
+| [other/hockyy__RMQ.h](other/hockyy__RMQ.h) | hockyy/kactl (rewrite of the kactl file) | specialized: minimum only |  | [content/data-structures/RMQ.h](https://github.com/hockyy/kactl/blob/79cb98d6b986692300778dbb82d0e4239ccbfbc5/content/data-structures/RMQ.h) |
+| [other/indy256__RmqSparseTable.java](other/indy256__RmqSparseTable.java) | indy256/codelibrary | specialized: int arrays, min only |  | [java/structures/RmqSparseTable.java](https://github.com/indy256/codelibrary/blob/3f9b810e4043260aab8127465fc392c0a81c21b4/java/structures/RmqSparseTable.java) |
+| [other/indy256__sparse-table.cpp](other/indy256__sparse-table.cpp) | indy256/codelibrary | general |  | [cpp/structures/sparse-table.cpp](https://github.com/indy256/codelibrary/blob/3f9b810e4043260aab8127465fc392c0a81c21b4/cpp/structures/sparse-table.cpp) |
+| [other/kmyk__sparse_table.hpp](other/kmyk__sparse_table.hpp) | kmyk/competitive-programming-library | general |  | [data_structure/sparse_table.hpp](https://github.com/kmyk/competitive-programming-library/blob/77efa23a69f06202bb43f4dc6b0550e4cdb48e0b/data_structure/sparse_table.hpp) |
+| [other/ngthanhtrung23__RMQ.h](other/ngthanhtrung23__RMQ.h) | ngthanhtrung23/ACM_Notebook_new | general |  | [DataStructure/RMQ.h](https://github.com/ngthanhtrung23/ACM_Notebook_new/blob/4bd4c2e20d4504a5465c400c90861aed369f2c1c/DataStructure/RMQ.h) |
+| [other/spaghetti-source__sparse_table.cc](other/spaghetti-source__sparse_table.cc) | spaghetti-source/algorithm | specialized: minimum only; stores argmin indices |  | [data_structure/sparse_table.cc](https://github.com/spaghetti-source/algorithm/blob/4fdac8202e26def25c1baf9127aaaed6a2c9f7c7/data_structure/sparse_table.cc) |

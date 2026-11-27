@@ -1,0 +1,230 @@
+[
+{
+"id": 489,
+"core": "acted-monoid",
+"names": [
+"acted-monoid",
+"monoid-action",
+"acted-monoid-minmincnt-add",
+"lazy-monoid-action",
+"ActedMonoid",
+"acting-monoid"
+],
+"summary": "Defines an acted monoid (lazy monoid action) that applies an additive update `a` to the minimum value of a (min, count) pair while leaving the count unchanged. It is a small utility struct pairing `Monoid_MinMincnt` as X with `Monoid_Add` as A for use in lazy segment trees.",
+"scope": "specialized",
+"specialization": "action is addition on the minimum of a (min, count) pair",
+"also": [],
+"same_as": [
+489
+]
+},
+{
+"id": 821,
+"core": "min-count-monoid",
+"names": [
+"min-count-monoid",
+"minmincnt-monoid",
+"min-and-count-monoid",
+"minimum-with-count-monoid",
+"Monoid_MinMincnt",
+"min-count-semigroup"
+],
+"summary": "Defines a commutative monoid over pairs (minimum value, number of occurrences of that minimum), combining by taking the smaller minimum and summing counts on ties. It is a monoid utility struct used to answer range-minimum-plus-frequency queries.",
+"scope": "specialized",
+"specialization": "minimum and its occurrence count only",
+"also": [],
+"same_as": [
+821
+]
+},
+{
+"id": 814,
+"core": "max-monoid",
+"names": [
+"max-monoid",
+"maximum-monoid",
+"Monoid_Max",
+"max-semilattice",
+"maximum-value-monoid",
+"max-operation-monoid"
+],
+"summary": "Defines a commutative monoid whose operation is `max`, with identity `-infty<E>`; all values must be > -infty<E>. It is a utility monoid struct for constructing range-maximum data structures.",
+"scope": "specialized",
+"specialization": "maximum only (identity is -infty<E>)",
+"also": [],
+"same_as": [
+814
+]
+},
+{
+"id": 817,
+"core": "min-monoid",
+"names": [
+"min-monoid",
+"minimum-monoid",
+"Monoid_Min",
+"min-semilattice",
+"minimum-value-monoid",
+"min-operation-monoid"
+],
+"summary": "Defines a commutative monoid whose operation is `min`, with identity `infty<E>`; all values must be < infty<E>. It is a small utility struct used to build segment trees for range-minimum queries.",
+"scope": "specialized",
+"specialization": "minimum only (identity is infty<E>)",
+"also": [],
+"same_as": [
+817
+]
+},
+{
+"id": 812,
+"core": "gcd-monoid",
+"names": [
+"gcd-monoid",
+"greatest-common-divisor-monoid",
+"Monoid_Gcd",
+"gcd-semilattice",
+"gcd-operation-monoid",
+"GCD-monoid"
+],
+"summary": "Defines a commutative monoid whose operation is `gcd` with identity 0, yielding the gcd of a sequence when folded. It is a monoid utility templated on the integer type X, with no range-query logic itself.",
+"scope": "specialized",
+"specialization": "gcd only (identity 0)",
+"also": [],
+"same_as": [
+812
+]
+},
+{
+"id": 804,
+"core": "additive-monoid",
+"names": [
+"additive-monoid",
+"add-monoid",
+"addition-monoid",
+"sum-monoid",
+"Monoid_Add",
+"integer-addition-monoid"
+],
+"summary": "Defines a commutative monoid for addition with identity 0, providing `op` (x+y), `inverse` (-x), and `power` (n*x). It is a monoid utility struct (not a standalone algorithm) templated on the element type E and used as a building block for segment trees.",
+"scope": "specialized",
+"specialization": "addition only (commutative group with inverse)",
+"also": [],
+"same_as": [
+804
+]
+},
+{
+"id": 823,
+"core": "multiplicative-monoid",
+"names": [
+"multiplicative-monoid",
+"mul-monoid",
+"multiplication-monoid",
+"product-monoid",
+"Monoid_Mul",
+"integer-multiplication-monoid"
+],
+"summary": "Defines a commutative monoid for multiplication with identity 1 and an `inverse` (1/x), intended for fields or invertible elements. It is a utility monoid struct templated on T with no range-query logic of its own.",
+"scope": "specialized",
+"specialization": "multiplication only (requires inverses for `inverse`)",
+"also": [],
+"same_as": [
+823
+]
+},
+{
+"id": 813,
+"core": "lcm-monoid",
+"names": [
+"lcm-monoid",
+"least-common-multiple-monoid",
+"Monoid_Lcm",
+"LCM-monoid",
+"lcm-operation-monoid",
+"lcm-semilattice"
+],
+"summary": "Defines a commutative monoid whose operation is lcm with identity 1, saturating to `infty<T>` on overflow and mapping 0 to 0. It is a utility monoid struct templated on T that relies on `infty<T>` for saturation.",
+"scope": "specialized",
+"specialization": "lcm only (identity 1, saturates at infty<T>)",
+"also": [],
+"same_as": [
+813
+]
+},
+{
+"id": 776,
+"core": "add-chmin-monoid",
+"names": [
+"add-chmin-monoid",
+"range-add-range-chmin-monoid",
+"chmin-add-monoid",
+"affine-chmin-monoid",
+"Monoid_Add_Chmin",
+"add-and-chmin-function-monoid"
+],
+"summary": "Defines a monoid of functions x -> min(x + a, b) closed under composition, enabling lazy range-add and range-chmin updates. It provides `eval` to apply the function and factories `add`/`chmin`, and is a non-commutative utility struct templated on E.",
+"scope": "specialized",
+"specialization": "functions of the form min(x + a, b) only",
+"also": [],
+"same_as": [
+776
+]
+},
+{
+"id": 775,
+"core": "add-chmax-monoid",
+"names": [
+"add-chmax-monoid",
+"range-add-range-chmax-monoid",
+"chmax-add-monoid",
+"affine-chmax-monoid",
+"Monoid_Add_Chmax",
+"add-and-chmax-function-monoid"
+],
+"summary": "Defines a monoid of functions x -> max(x + a, c) closed under composition, enabling lazy range-add and range-chmax updates. It provides `eval` plus `add`/`chmax` factories and is a non-commutative utility struct templated on E.",
+"scope": "specialized",
+"specialization": "functions of the form max(x + a, c) only",
+"also": [],
+"same_as": [
+775
+]
+},
+{
+"id": 820,
+"core": "min-max-monoid",
+"names": [
+"min-max-monoid",
+"minmax-monoid",
+"Monoid_MinMax",
+"range-min-max-monoid",
+"min-and-max-monoid",
+"minmax-pair-monoid"
+],
+"summary": "Defines a commutative monoid over pairs storing the minimum and maximum of a segment, folding with component-wise min and max. It is a utility struct with a `from_element` helper and identity (infty, -infty), used for range min/max queries.",
+"scope": "specialized",
+"specialization": "simultaneous minimum and maximum only",
+"also": [],
+"same_as": [
+820
+]
+},
+{
+"id": 811,
+"core": "default-product",
+"names": [
+"default-product",
+"default-unit-product",
+"identity-product",
+"unit-product-functor",
+"DefaultUnitProd",
+"identity-returning-product"
+],
+"summary": "A functor that, given any index range, returns the identity element `Monoid::id()` of a monoid. It is a utility helper used to provide a default unit-value function for segment-tree constructions, not a standalone algorithm.",
+"scope": "specialized",
+"specialization": "always returns the monoid identity, ignoring indices",
+"also": [],
+"same_as": [
+811
+]
+}
+]

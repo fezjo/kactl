@@ -1,0 +1,255 @@
+[
+{
+"id": 2779,
+"core": "fast-fourier-transform",
+"names": [
+"fast-fourier-transform",
+"FFT",
+"fast Fourier transform",
+"Cooley-Tukey",
+"radix-4 FFT",
+"DFT"
+],
+"summary": "Implements a radix-4 Cooley-Tukey complex FFT and its inverse with precomputed long-double roots, used as the engine for arbitrary-modulus polynomial convolution. Distinctive features are the constexpr Cp<T> complex type with AVX2/FMA pragmas and a static CooleyTukey struct operating on vector<Cp<double>> inside an ArbitraryModConvolution namespace.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2779,
+2780,
+2790,
+2791,
+2793
+]
+},
+{
+"id": 2780,
+"core": "fast-fourier-transform",
+"names": [
+"fast-fourier-transform",
+"FFT",
+"fast Fourier transform",
+"Cooley-Tukey",
+"radix-4 FFT",
+"DFT"
+],
+"summary": "Provides an AVX2/FMA-vectorized radix-4 Cooley-Tukey FFT and inverse over precomputed root tables for arbitrary-modulus convolution of integer polynomials. It works on aligned raw double arrays with separate real/imaginary buffers, a fixed max_fft_size of 1<<20, and includes a commented-out block FFT variant.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2779,
+2780,
+2790,
+2791,
+2793
+]
+},
+{
+"id": 2793,
+"core": "fast-fourier-transform",
+"names": [
+"fast-fourier-transform",
+"FFT",
+"fast Fourier transform",
+"Cooley-Tukey",
+"radix-2 FFT",
+"DFT"
+],
+"summary": "A standard complex-double iterative Cooley-Tukey FFT with bit-reversal and lazily grown cached roots, powering multiply_bigint and multiply_mod arbitrary-modulus polynomial convolution via a two-polynomials-in-one-complex packing trick. The C++ interface takes vector<complex<double>> plus an inverse flag, and the transform length must be a power of two.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2779,
+2780,
+2790,
+2791,
+2793
+]
+},
+{
+"id": 2791,
+"core": "fast-fourier-transform",
+"names": [
+"fast-fourier-transform",
+"FFT",
+"fast Fourier transform",
+"Cooley-Tukey",
+"radix-2 FFT",
+"DFT"
+],
+"summary": "A Java implementation of the iterative complex FFT on separate real and imaginary double arrays, used by multiplyBigint (base 10) and multiplyMod for polynomial convolution. Both operand arrays must have equal power-of-two length, twiddle factors are recomputed per stage with cos/sin, and a randomized main method tests the routines.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2779,
+2780,
+2790,
+2791,
+2793
+]
+},
+{
+"id": 2790,
+"core": "fast-fourier-transform",
+"names": [
+"fast-fourier-transform",
+"FFT",
+"fast Fourier transform",
+"Cooley-Tukey",
+"polynomial FFT",
+"DFT"
+],
+"summary": "A double-precision FFT-based polynomial toolkit whose Fft<T> class does in-place forward/inverse FFT with cached roots and helpers that pack one or two integer polynomials into complex vectors, exposing poly_mul for plain or modular convolution. It additionally bundles prime-field operations and polynomial/power-series routines, with optional AVX/FMA vectorized complex multiplication enabled by USE_PRAGMA.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"number-theoretic-transform",
+"polynomial-arithmetic"
+],
+"same_as": [
+2779,
+2780,
+2790,
+2791,
+2793
+]
+},
+{
+"id": 3672,
+"core": "bit-parallel-lcs",
+"names": [
+"bit-parallel-lcs",
+"bit-parallel LCS",
+"bitset LCS",
+"bit-string LCS",
+"Hyyr\u00f6's algorithm",
+"LCS via bit operations"
+],
+"summary": "Computes the LCS length of two strings in O(nm/64) using bit-parallel bitset rows with shift, subtract-with-borrow and XOR-mask updates over 62-bit words. It is hard-wired to a 26-letter lowercase alphabet with fixed global arrays (N=5e4+9, W=62), reads both strings in main and prints only the length.",
+"scope": "specialized",
+"specialization": "26-letter lowercase alphabet only; fixed maximum size 5e4+9 and 62-bit words; computes only LCS length",
+"also": [],
+"same_as": [
+3672
+]
+},
+{
+"id": 3175,
+"core": "rader-ntt",
+"names": [
+"rader-ntt",
+"Rader NTT",
+"Rader's algorithm",
+"Rader's FFT",
+"prime-length NTT",
+"prime-size DFT via convolution"
+],
+"summary": "Implements Rader's algorithm for prime-length NTT: input coefficients are permuted by powers of a primitive root and the transform is reduced to a cyclic convolution computed with ArbitraryNTT::multiply. The templated RaderNTT<mint> is constructed from modulus p, length and a twiddle vector, and requires a constexpr primitive root of p plus suitable factorization for the inner convolution.",
+"scope": "specialized",
+"specialization": "prime modulus and prime transform length p with a constexpr primitive root; relies on an arbitrary-length NTT for the resulting convolution",
+"also": [],
+"same_as": [
+3175
+]
+},
+{
+"id": 2877,
+"core": "fast-walsh-hadamard-transform",
+"names": [
+"fast-walsh-hadamard-transform",
+"FWHT",
+"Walsh-Hadamard transform",
+"xor FFT",
+"AND FFT / OR FFT",
+"fast Hadamard transform"
+],
+"summary": "Implements the fast Walsh-Hadamard transform under a caller-supplied modulus with three butterfly matrices: XOR [1 1;1 -1], AND [0 1;1 1] and OR [1 1;1 0], each with an inverse via modular exponentiation. Array lengths must be powers of two, the modulus is passed per call (tests use 1e9+7), and a Test namespace checks all three convolutions against brute force.",
+"scope": "specialized",
+"specialization": "power-of-two array lengths; XOR, AND and OR convolution under a caller-supplied modulus",
+"also": [],
+"same_as": [
+2877
+]
+},
+{
+"id": 3190,
+"core": "schoenhage-strassen",
+"names": [
+"schoenhage-strassen",
+"Sch\u00f6nhage-Strassen",
+"Sch\u00f6nhage-Strassen algorithm",
+"SSA",
+"radix-2 Sch\u00f6nhage-Strassen",
+"FFT-based fast multiplication"
+],
+"summary": "Implements radix-2 Sch\u00f6nhage-Strassen multiplication with recursive FFT/IFFT over the Fermat ring R[x]/(x^(2^m)+1), using rot rotations and a naive_mul base case for n <= 5. The templated Schoenhage_Strassen_radix2<T> works over a generic ring T with a caller-supplied scratch buffer and is restricted to power-of-two lengths with the x^(2^n)+1 modulus.",
+"scope": "specialized",
+"specialization": "multiplication modulo x^(2^n)+1 in Fermat rings, with radix-2 power-of-two sizes",
+"also": [],
+"same_as": [
+3190
+]
+},
+{
+"id": 3076,
+"core": "number-theoretic-transform",
+"names": [
+"number-theoretic-transform",
+"NTT",
+"number theoretic transform",
+"modular FFT",
+"NT-friendly modint",
+"radix-2 NTT"
+],
+"summary": "Provides radix-2/radix-4 number-theoretic transform butterflies for a modular integer type, with roots, inverse roots and rate2/rate3 twiddle tables precomputed once by init(). The in-place ntt and intt methods require a power-of-two vector length bounded by the largest power of two dividing mod-1, and intt takes a normalization flag.",
+"scope": "specialized",
+"specialization": "modular integer type whose modulus has 2^k dividing mod-1 for the transform size; power-of-two lengths only",
+"also": [],
+"same_as": [
+3076
+]
+},
+{
+"id": 2911,
+"core": "karatsuba",
+"names": [
+"karatsuba",
+"Karatsuba",
+"Karatsuba multiplication",
+"Karatsuba convolution",
+"karatsuba algorithm",
+"divide-and-conquer multiplication"
+],
+"summary": "Computes convolution of two polynomials over any commutative ring by Karatsuba divide-and-conquer in O(n^log2 3), with an O(nm) naive base case for n*m <= 100. The generic karatsuba_convolution handles unequal lengths by splitting at half=(max(n,m)+1)/2 and recombining z0, z2 and a middle difference term.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2906,
+2911
+]
+},
+{
+"id": 2906,
+"core": "karatsuba",
+"names": [
+"karatsuba",
+"Karatsuba",
+"Karatsuba multiplication",
+"Karatsuba convolution",
+"karatsuba algorithm",
+"divide-and-conquer multiplication"
+],
+"summary": "Generic Karatsuba convolution over type T with a naive base case below size 32 and an unbalanced path that multiplies the shorter operand directly when it is much smaller. It exposes KaratsubaImpl::karatsuba with add/sub helpers, handles empty inputs and uses the usual cll, cuu, clu recombination.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2906,
+2911
+]
+}
+]

@@ -1,0 +1,232 @@
+[
+{
+"id": 1401,
+"core": "bipolar-orientation",
+"names": [
+"bipolar-orientation",
+"bipolar orientation",
+"st-orientation",
+"st-numbering",
+"s-t orientation",
+"st orientation"
+],
+"summary": "Computes a bipolar (st-) orientation of an undirected graph: an ordering of 0..n-1 starting at s and ending at t such that every other vertex has a neighbor earlier and later in the order, or returns an empty vector if impossible. It adds the edge (s,t), requires the resulting graph to be biconnected, and computes the order from DFS ears in O(N+M).",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1401
+]
+},
+{
+"id": 1424,
+"core": "blossom-algorithm",
+"names": [
+"blossom-algorithm",
+"blossom algorithm",
+"Edmonds' blossom",
+"Edmonds-blossom",
+"general matching",
+"maximum matching in general graphs"
+],
+"summary": "Finds a maximum-cardinality matching in an unweighted general (non-bipartite) graph using Gabow's variant of Edmonds' blossom algorithm, running in O(N^3) time and faster in practice. It uses 1-based vertex indexing and after solve() a vertex with repr[v] == 0 belongs to every maximum matching.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1424
+]
+},
+{
+"id": 2196,
+"core": "subset-sum",
+"names": [
+"subset-sum",
+"subset sum",
+"subset-sum DP",
+"0-1 knapsack",
+"knapsack",
+"sum-of-subsets"
+],
+"summary": "Implements a subset-sum (0/1 knapsack) routine that reports which sums up to the total are achievable from a multiset of positive integers, grouping equal weights to run in O(x sqrt(x)) for total sum x. It is used in a tree-orientation program that finds a centroid and maximizes a quadratic function of an achievable subset sum of the centroid's component sizes.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2196
+]
+},
+{
+"id": 1413,
+"core": "biconnected-components",
+"names": [
+"biconnected-components",
+"biconnected component",
+"BCC",
+"block",
+"vertex-biconnected component",
+"biconnected component decomposition"
+],
+"summary": "Finds the vertex-biconnected components of an undirected graph as edge sets and vertex sets in O(N+M) using a DFS low-link stack. Bridges appear as singleton components, self-loops are excluded, and the vertex sets can be used directly to build the block-cut tree.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1413
+]
+},
+{
+"id": 2147,
+"core": "topological-sort",
+"names": [
+"topological-sort",
+"topological sort",
+"toposort",
+"Kahn's algorithm",
+"topological ordering",
+"Kahn topological sort"
+],
+"summary": "Returns a topological ordering of a directed acyclic graph, or an empty list if the graph contains a cycle, in O(n+m) using Kahn's algorithm with a stack of zero-indegree vertices. It takes a simple adjacency-list Graph and only returns a full order when all n vertices have been emitted.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2147
+]
+},
+{
+"id": 2106,
+"core": "kosaraju-algorithm",
+"names": [
+"kosaraju-algorithm",
+"Kosaraju's algorithm",
+"Kosaraju SCC",
+"Kosaraju's strongly connected components",
+"SCC Kosaraju",
+"two-DFS SCC"
+],
+"summary": "Computes the strongly connected components of a directed graph in O(n+m) using Kosaraju's two-pass DFS: one on the graph to get finishing order and one on the reverse graph to extract components. The accompanying main program then finds the unique component with zero out-degree and prints its vertices, or prints 0 if there is no unique sink.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2106
+]
+},
+{
+"id": 1659,
+"core": "eulerian-path",
+"names": [
+"eulerian-path",
+"Eulerian path",
+"Euler path",
+"Eulerian trail",
+"Hierholzer's algorithm",
+"Euler tour"
+],
+"summary": "Finds an Eulerian path from a given source in a directed or undirected graph, returning each visited vertex with the label of the edge used to reach it (first label is -1), or an empty vector if none exists. It uses a stack-based Hierholzer traversal with per-edge used flags and iterator cursors in O(N+M), failing if not all edges are consumed.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1659
+]
+},
+{
+"id": 1732,
+"core": "gomory-hu-tree",
+"names": [
+"gomory-hu-tree",
+"Gomory-Hu tree",
+"Gomory Hu tree",
+"GH tree",
+"cut tree",
+"Gomory-Hu cut tree"
+],
+"summary": "Computes a Gomory-Hu tree of an undirected weighted graph, giving N-1 edges whose path minimum equals the min cut between any pair, using N-1 Dinic max-flow calls. Edge capacities are templated and reset symmetrically each iteration; the algorithm relies on the ultrametric property of pairwise min cuts.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1732
+]
+},
+{
+"id": 2082,
+"core": "tarjan-scc",
+"names": [
+"tarjan-scc",
+"Tarjan's SCC algorithm",
+"Tarjan's algorithm",
+"Tarjan strongly connected components",
+"SCC Tarjan",
+"strongly-connected-components (Tarjan)"
+],
+"summary": "Computes the strongly connected components of a directed graph in O(n+m) using Tarjan's DFS with low-link values and a stack, exposing scc_ids() and scc(). It first converts the added edges into a CSR adjacency structure and reverses the final component numbering.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2082,
+2087
+]
+},
+{
+"id": 2713,
+"core": "characteristic-polynomial",
+"names": [
+"characteristic-polynomial",
+"charpoly",
+"characteristic polynomial",
+"char-poly",
+"charPoly",
+"determinant of xI minus A"
+],
+"summary": "Computes the characteristic polynomial of a square matrix, providing an O(N^4) Newton-sums (Faddeev-LeVerrier) implementation and an O(N^3) implementation that first reduces the matrix to upper Hessenberg form. The fast version computes the polynomial of each leading Hessenberg submatrix by column casework; both depend on external Matrix.h and Poly.h and a modular arithmetic type.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2713
+]
+},
+{
+"id": 2087,
+"core": "tarjan-scc",
+"names": [
+"tarjan-scc",
+"Tarjan's SCC algorithm",
+"Tarjan's algorithm",
+"Tarjan strongly connected components",
+"SCC Tarjan",
+"strongly-connected-components (Tarjan)"
+],
+"summary": "Computes the strongly connected components of a directed graph in O(n+m) using Tarjan's DFS with low-link values and a stack, exposing scc_ids() and scc(). It first converts the added edges into a CSR adjacency structure and reverses the final component numbering.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2082,
+2087
+]
+},
+{
+"id": 1497,
+"core": "cycle-detection",
+"names": [
+"cycle-detection",
+"cycle detection",
+"detect cycle in directed graph",
+"directed cycle",
+"DFS cycle detection",
+"find cycle"
+],
+"summary": "Detects a cycle in a directed graph with DFS using an in-stack marker and returns the vertices of the first cycle found as a contiguous segment of the DFS stack, or an empty vector. Adjacency is stored in fixed-size arrays determined by the template parameter SZ, and the search stops as soon as one back edge is found.",
+"scope": "specialized",
+"specialization": "directed graphs only; returns only the first cycle; compile-time fixed vertex capacity via template SZ",
+"also": [],
+"same_as": [
+1497
+]
+}
+]

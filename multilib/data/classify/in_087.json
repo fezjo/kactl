@@ -1,0 +1,62 @@
+[
+{
+"id": 339,
+"file": "multilib/data-structures/dual-segment-tree/other/kmyk__reporting_segment_tree.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 604,
+"file": "multilib/data-structures/offline-dynamic-connectivity/other/kmyk__dynamic_connectivity_offline.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 1597,
+"file": "multilib/graph/dsu-on-tree/other/kmyk__dsu_on_tree.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 1289,
+"file": "multilib/geometry/segment-geometry/ei1333__segment.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 981,
+"file": "multilib/data-structures/wavelet-tree/other/kmyk__wavelet_matrix.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 1014,
+"file": "multilib/geometry/bentley-ottmann/other/indy256__find_segments_intersection.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 671,
+"file": "multilib/data-structures/persistent-segment-tree/ei1333__persistent-segment-tree.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 1093,
+"file": "multilib/geometry/dual-graph/other/sharaelong__DualGraph.h",
+"repo": "sharaelong/kactl"
+},
+{
+"id": 1598,
+"file": "multilib/graph/dual-min-cost-flow/maspypy__dual_mcf.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3791,
+"file": "multilib/various/tree-dp/other/kmyk__tree-dp.inc.cpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 2767,
+"file": "multilib/numerical/dual-numbers/other/spaghetti-source__dual_number.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 364,
+"file": "multilib/data-structures/fenwick-tree-2d/maspypy__dual_fenwicktree_2d.hpp",
+"repo": "maspypy/library"
+}
+]

@@ -1,0 +1,233 @@
+[
+{
+"id": 699,
+"core": "priority-sum",
+"names": [
+"priority sum",
+"top-k sum",
+"sum of largest k elements",
+"two heaps",
+"MaximumSum",
+"MinimumSum"
+],
+"summary": "Maintains the sum of the largest (or smallest) K elements of a dynamically changing multiset using two priority queues, supporting push, query, expand and shrink in O(log n) per operation. Distinctive: templated over value type, identity, container and both comparators, with MaximumSum/MinimumSum aliases choosing between largest-K and smallest-K behavior.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+699
+]
+},
+{
+"id": 1921,
+"core": "maximum-independent-set",
+"names": [
+"maximum independent set",
+"max independent set",
+"MIS",
+"independent set",
+"maximum stable set",
+"largest independent set"
+],
+"summary": "Computes a maximum independent set of an undirected graph, returning both its size and one optimal vertex set via branch-and-bound DFS with degree-based vertex choice. Distinctive: recursive include/exclude branches prune when the current count plus remaining alive vertices cannot beat the best, tracking used and dead vertices with incremental degree updates.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1921
+]
+},
+{
+"id": 1445,
+"core": "tree-centroid",
+"names": [
+"tree centroid",
+"centroid",
+"centroid finder",
+"find centroid",
+"centroid of tree",
+"centroid decomposition helper"
+],
+"summary": "Finds all centroid vertices of a tree by computing subtree sizes from a root and checking that every remaining component has at most half the total size. Distinctive: vertices can be disabled and re-enabled to work on a shrinking forest, and the adjacency lists are exposed directly through operator[].",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1445
+]
+},
+{
+"id": 2169,
+"core": "tree-diameter",
+"names": [
+"tree diameter",
+"diameter of tree",
+"longest path in tree",
+"double sweep diameter",
+"tree diameter endpoints",
+"weighted tree diameter"
+],
+"summary": "Computes the diameter of an edge-weighted tree with two DFS sweeps and additionally exposes endpoints, path restoration, distances from any vertex and farthest-distance arrays. Distinctive: templated over the edge weight type and uses parent pointers accumulated during the sweep to reconstruct the diameter path.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2169,
+2170
+]
+},
+{
+"id": 1376,
+"core": "bipartite-matching",
+"names": [
+"bipartite matching",
+"maximum bipartite matching",
+"Kuhn's algorithm",
+"augmenting path algorithm",
+"bipartite graph matching",
+"matching"
+],
+"summary": "Finds a maximum matching in a bipartite graph with Kuhn-style augmenting-path DFS in O(NM), keeping both sides in one vertex array. Distinctive: adds incremental disable/enable of vertices and cut_edge operations that repair the matching after each change.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1376
+]
+},
+{
+"id": 2170,
+"core": "tree-diameter",
+"names": [
+"tree diameter",
+"vertex-weighted tree diameter",
+"diameter of tree",
+"longest path in tree",
+"double sweep diameter",
+"tree diameter vertex weights"
+],
+"summary": "Computes the diameter value of a tree whose weights are on vertices by two DFS sweeps that accumulate the vertex weights along the path from an endpoint. Distinctive: stores the weights in a replaceable vector via build(vector<T>) and exposes only the scalar diameter, with no path or distance output.",
+"scope": "specialized",
+"specialization": "vertex weights only; returns just the diameter value",
+"also": [],
+"same_as": [
+2169,
+2170
+]
+},
+{
+"id": 3236,
+"core": "subset-sum-count",
+"names": [
+"subset sum counting",
+"count subset sums",
+"meet-in-the-middle subset sum",
+"MITM subset sum",
+"subset sum range count",
+"number of subset sums in range"
+],
+"summary": "Counts in O(2^{N/2}) how many subsets of an array have a sum in the half-open range [lo, hi), by merging sorted half-enumeration sums and two-pointer counting. Distinctive: a companion function subset_sum_count_by_size returns the same counts split by how many elements were chosen.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3236
+]
+},
+{
+"id": 3657,
+"core": "0-1-knapsack",
+"names": [
+"0/1 knapsack",
+"0-1 knapsack",
+"knapsack problem",
+"binary knapsack",
+"knapsack",
+"subset sum max value"
+],
+"summary": "Solves 0/1 knapsack by picking the cheapest of meet-in-the-middle O(2^{N/2}), weight-indexed DP O(N*LIM) or value-indexed DP O(N*sum value). Distinctive: knapsack01_gen_all enumerates and sorts all (weight,value) pairs and can strip dominated entries by keeping only increasing values at each weight.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3657
+]
+},
+{
+"id": 3029,
+"core": "min-plus-convolution",
+"names": [
+"min-plus convolution",
+"minplus convolution",
+"(min,+) convolution",
+"min-plus convolution of triples",
+"convolution of triples",
+"triple min-plus convolution"
+],
+"summary": "Computes the min-plus convolution of length-3 triples in O(N log N), giving the minimum total cost when each item contributes its first, second or third value. Distinctive: partitions triples by curvature into two groups, builds two derived arrays for an external minplus_convolution call and reconstructs the chosen counts with restore.",
+"scope": "specialized",
+"specialization": "length-3 triples only (each item chosen 0, 1 or 2 times)",
+"also": [],
+"same_as": [
+3029
+]
+},
+{
+"id": 1320,
+"core": "lowlink",
+"names": [
+"low link",
+"lowlink",
+"Tarjan's algorithm",
+"biconnected components",
+"bridges and articulation points",
+"bridge tree"
+],
+"summary": "Uses a DFS low-value computation to find bridges, articulation points, biconnected components and the bridge tree of an undirected graph in O(V+E). Distinctive: tracks candidate edges on an explicit stack during the DFS and exposes separate result lists ap, bs, C and T plus a component query.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1320
+]
+},
+{
+"id": 2853,
+"core": "rational-number",
+"names": [
+"fraction",
+"rational number",
+"rational",
+"reduced fraction",
+"fraction class",
+"rational arithmetic"
+],
+"summary": "Implements a rational number storing numerator and denominator, normalizing the sign and reducing by gcd at construction, with the four arithmetic operations, scalar multiply/divide and all comparison operators. Distinctive: templated over the integer type and asserts a nonzero denominator.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2853
+]
+},
+{
+"id": 1566,
+"core": "minimum-spanning-arborescence",
+"names": [
+"minimum spanning arborescence",
+"minimum arborescence",
+"Chu-Liu/Edmonds",
+"Edmonds' algorithm",
+"directed MST",
+"Tarjan's arborescence algorithm",
+"optimum branching"
+],
+"summary": "Computes a minimum spanning arborescence rooted at a given vertex of a directed weighted graph using Tarjan's heap-based version of Chu-Liu/Edmonds in O(E log V). Distinctive: contains its own lazy-add skew heap and union-find for contracting cycles, and returns -1 if no arborescence exists.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1566
+]
+}
+]

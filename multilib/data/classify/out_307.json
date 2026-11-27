@@ -1,0 +1,236 @@
+[
+{
+"id": 2904,
+"core": "josephus-problem",
+"names": [
+"josephus-problem",
+"Josephus Problem",
+"Josephus",
+"josephus",
+"Josephus elimination",
+"Josephus circle"
+],
+"summary": "Computes the m-th eliminated person in the Josephus problem for n people and step k in O(k log n) time by inverting m and jumping ahead in groups. It is a single self-contained function with a special case for k <= 1, and returns a 1-indexed result.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2904
+]
+},
+{
+"id": 3770,
+"core": "logarithmic-subarray-aggregator",
+"names": [
+"logarithmic-subarray-aggregator",
+"logarithmic subarray aggregator",
+"subarray gcd aggregation",
+"distinct subarray GCDs",
+"subarray gcd counts",
+"gcd aggregation over subarrays"
+],
+"summary": "Counts how many subarrays of an integer array have each possible gcd value by maintaining the O(log V) distinct gcds of subarrays ending at every index, answering queries in O(1) from a map. It is hard-wired to gcd aggregation over a 1-indexed array and reads n, the array, q and all queries directly in main.",
+"scope": "specialized",
+"specialization": "gcd only; counts of subarrays per gcd value",
+"also": [],
+"same_as": [
+3770
+]
+},
+{
+"id": 3617,
+"core": "shunting-yard-algorithm",
+"names": [
+"shunting-yard-algorithm",
+"shunting yard",
+"Shunting-yard algorithm",
+"Dijkstra's shunting yard",
+"operator precedence parser",
+"expression parser"
+],
+"summary": "Evaluates an integer arithmetic expression with +, -, *, /, parentheses and unary signs using Dijkstra's two-stack shunting-yard algorithm in O(length) time. It is hard-wired to those four operators with integer division, encodes unary operators as negative character codes, and evaluates a single literal test expression in main.",
+"scope": "specialized",
+"specialization": "integer arithmetic with + - * / only",
+"also": [],
+"same_as": [
+3617
+]
+},
+{
+"id": 3663,
+"core": "0-1-knapsack",
+"names": [
+"0-1-knapsack",
+"0/1 knapsack",
+"01 knapsack",
+"knapsack problem",
+"binary knapsack",
+"knapsack"
+],
+"summary": "Solves 0/1 knapsack both by weight DP in O(n c) and by profit DP in O(n sum p), using reverse 1-D array updates. It exposes two standalone functions, knapsackW returning maximum profit within capacity c and knapsackP returning the best profit achievable within that capacity.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3663
+]
+},
+{
+"id": 3341,
+"core": "2d-rolling-hash",
+"names": [
+"2d-rolling-hash",
+"2D rolling hash",
+"2D polynomial hashing",
+"2D string hashing",
+"submatrix hash",
+"2D prefix hash"
+],
+"summary": "Builds a two-dimensional polynomial rolling hash of a character grid so the hash of any 1-indexed rectangular submatrix is obtained in O(1). It fixes modulus 998244353 and bases 3731 and 2999, treats characters as lowercase letters, and main uses it to count pattern-grid occurrences.",
+"scope": "specialized",
+"specialization": "fixed modulus 998244353, bases 3731 and 2999, lowercase letters only",
+"also": [],
+"same_as": [
+3341
+]
+},
+{
+"id": 3359,
+"core": "kmp",
+"names": [
+"kmp",
+"KMP",
+"Knuth-Morris-Pratt",
+"prefix function",
+"failure function",
+"lps array"
+],
+"summary": "Computes the KMP prefix function in O(n) for any container, finds all 0-based occurrences of a pattern in a text, and counts occurrences of every prefix length. The search concatenates pattern, a null separator and text, while prefix_occurrences builds counts by propagating along failure links.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3359,
+3351,
+3350
+]
+},
+{
+"id": 3780,
+"core": "sum-over-subsets-dp",
+"names": [
+"sum-over-subsets-dp",
+"SOS DP",
+"sum over subsets DP",
+"fast zeta transform",
+"subset zeta transform",
+"subset union DP"
+],
+"summary": "Uses a sum-over-subsets DP, also known as a fast zeta transform, over 2^m masks to determine for each subset of circles how many points their union covers, then finds the minimum cost to cover at least i points. It is hard-wired to additive counting with m at most 20 and derives coverage masks from Euclidean distance to radius r.",
+"scope": "specialized",
+"specialization": "additive counting with m at most 20",
+"also": [],
+"same_as": [
+3780
+]
+},
+{
+"id": 3297,
+"core": "aho-corasick",
+"names": [
+"aho-corasick",
+"Aho-Corasick",
+"Aho Corasick",
+"AC automaton",
+"multi-pattern matching",
+"trie with failure links"
+],
+"summary": "Implements an Aho-Corasick automaton with trie transitions, failure links, dictionary output links, BFS construction and an advance transition for scanning text. It fixes the alphabet to 26 lowercase letters, and main uses out_link to enumerate patterns ending at each position in a minimum-partition DP.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3297
+]
+},
+{
+"id": 3351,
+"core": "kmp",
+"names": [
+"kmp",
+"KMP",
+"Knuth-Morris-Pratt",
+"prefix function",
+"failure function",
+"lps array"
+],
+"summary": "Builds the LPS array of a pattern and reports all 0-based positions where it occurs in a text in O(n + m) using the standard KMP two-pointer scan. It stores matches in a global vector cleared by main between test cases and uses an explicit j = -1 fallback instead of a sentinel character.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3359,
+3351,
+3350
+]
+},
+{
+"id": 3350,
+"core": "kmp",
+"names": [
+"kmp",
+"KMP",
+"Knuth-Morris-Pratt",
+"prefix function",
+"failure function",
+"border array"
+],
+"summary": "Computes the KMP prefix function, the longest border length of every prefix of a string, in O(n) and returns an array of size n + 1. It is templated over any string-like container and relies on len, vc and FOR macros, but performs no pattern searching.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3359,
+3351,
+3350
+]
+},
+{
+"id": 3315,
+"core": "longest-common-subsequence",
+"names": [
+"longest-common-subsequence",
+"LCS",
+"longest common subsequence",
+"all substring LCS",
+"substring LCS",
+"LCS for all substrings"
+],
+"summary": "Computes the LCS length of a fixed string s against every substring t[i..j] of another string using two O(n m) DP tables f and g. It is hard-wired to 1-indexed strings of length at most 2001 and prints the answers as an upper-triangular matrix over all O(m^2) substrings.",
+"scope": "specialized",
+"specialization": "LCS of a fixed string against all substrings of another; length at most 2001",
+"also": [],
+"same_as": [
+3315
+]
+},
+{
+"id": 3604,
+"core": "divide-and-conquer-dp-optimization",
+"names": [
+"divide-and-conquer-dp-optimization",
+"divide and conquer optimization",
+"D&C optimization",
+"divide and conquer DP",
+"monotone DP optimization",
+"DP optimization"
+],
+"summary": "Applies divide-and-conquer DP optimization to compute dp[i][j], the minimum cost of splitting [1..j] into i consecutive parts, using monotone optimal split points in O(k n log n). It is hard-wired to a specific pairwise cost built from a 2-D prefix-sum matrix, minimizes only, and prints dp[k][n] divided by 2.",
+"scope": "specialized",
+"specialization": "partition into k consecutive parts with a fixed 2-D prefix-sum cost; minimization only",
+"also": [],
+"same_as": [
+3604
+]
+}
+]

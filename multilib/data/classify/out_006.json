@@ -1,0 +1,240 @@
+[
+{
+"id": 25,
+"core": "binomial-prefix-sum",
+"names": [
+"binomial-prefix-sum",
+"binomial prefix sum query",
+"prefix sum of binomial coefficients",
+"sum of nCi",
+"nCr prefix sum",
+"binomial cumulative sum"
+],
+"summary": "Supports online incremental queries of S(n,k)=sum_{i=0}^{k} C(n,i) via move(n,k), updating a running sum with the doubling identity in O(|delta n|+|delta k|) time after O(max_n) preprocessing. Distinctively exposes a mutable cursor through move(), value() and reset() instead of one-shot queries, is templated over any Mint, and is bounded by a constructor max_n.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+25,
+27,
+28
+]
+},
+{
+"id": 27,
+"core": "binomial-prefix-sum",
+"names": [
+"binomial-prefix-sum",
+"prefix sum of binomial coefficients",
+"prefix_sum_of_binom",
+"sum of nCi",
+"binomial partial sum",
+"C(n,k) prefix sum"
+],
+"summary": "Answers S(n,m)=sum_{k<m} C(n,k) online in O(sqrt(MAX_N)) using precomputed closed-form block sums over k, and provides an offline batch struct that processes buffered queries in Mo order with the same incremental updates. Distinctively fixes MAX_N at construction with sqrt block size B, precomputes powers and factorial tables, and the offline variant exposes only add(n,m) followed by calc().",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+25,
+27,
+28
+]
+},
+{
+"id": 26,
+"core": "binomial-prefix-sum-fps",
+"names": [
+"binomial-prefix-sum-fps",
+"binomial prefix sum via FPS",
+"fast binomial prefix sums",
+"multipoint binomial prefix sum",
+"subproduct-tree binomial prefix sum",
+"binomial partial sum transform"
+],
+"summary": "Computes S(x_i,m_i)=sum_{j=0}^{m_i} C(x_i,j) for many pairs by representing the binomial-prefix transition as FPS polynomials over a segment tree and reducing them modulo product trees before multipoint evaluation. Distinctively requires a template FPS type with rev/inv/subproduct_tree support, builds per-leaf query product trees, and shares reversed-modulus inverses across DFS branches.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+26
+]
+},
+{
+"id": 3144,
+"core": "faulhaber-formula",
+"names": [
+"faulhaber-formula",
+"sum of powers",
+"polynomial prefix sum",
+"prefix sum of polynomial",
+"Bernoulli polynomial",
+"discrete antiderivative"
+],
+"summary": "Given coefficients of a polynomial f, returns coefficients of g with g(n)=sum_{k<n} f(k) (or the inclusive sum when include_right_end is set) using Bernoulli numbers and convolution in O(d log d). Distinctively caches Bernoulli numbers in a static vector, forces B[1]=1/2 under the chosen convention, and requires a Mint with factorial and inverse support.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3144
+]
+},
+{
+"id": 122,
+"core": "pascal-matrix",
+"names": [
+"pascal-matrix",
+"Pascal matrix transform",
+"binomial transform",
+"Pascal matrix-vector product",
+"binomial type transform",
+"Pascal matrix multiplication"
+],
+"summary": "Applies the Pascal matrix with P_{i,j}=C(i,j), its transpose, and their signed/reversed variants to a vector held as a FormalPowerSeries in O(N log N) using convolution instead of materializing the matrix. Distinctively provides pascal_matrix and pascal_matrix_trans free functions with a rev flag and builds a local Binomial table of size N+10.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+122
+]
+},
+{
+"id": 89,
+"core": "binomial-coefficients",
+"names": [
+"binomial-coefficients",
+"combinations",
+"nCr",
+"factorial precomputation",
+"permutation and combination",
+"combinatorics enumeration"
+],
+"summary": "Precomputes and caches factorials, inverse factorials and modular inverses up to a requested size and exposes static P(n,r), C(n,q) and H(n,r) in O(1) after O(sz) preprocessing. Distinctively is a utility struct (not an algorithm) using static per-type vectors with lazy expansion, requiring T to support division, and is reused by other combinatorics code.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+89
+]
+},
+{
+"id": 28,
+"core": "binomial-prefix-sum",
+"names": [
+"binomial-prefix-sum",
+"prefix sum queries of nCi",
+"sum of nCi",
+"binomial cumulative sum",
+"nCr prefix sum",
+"Mo's binomial prefix sum"
+],
+"summary": "Answers offline queries f(n,k)=sum_{i=0}^{k} C(n,i) by sorting them in Mo order and moving two pointers with the identity f(n+1,k)=2f(n,k)-C(n,k), giving O((N+Q)sqrt(N)) time. Distinctively is a complete standalone program hard-wired to modulus 1000000007 and capacity 100000 with block size 330, including its own modint and factorial-table implementation.",
+"scope": "specialized",
+"specialization": "fixed modulus 1000000007 and fixed maximum n (100000)",
+"also": [],
+"same_as": [
+25,
+27,
+28
+]
+},
+{
+"id": 2700,
+"core": "negative-binomial-sum",
+"names": [
+"negative-binomial-sum",
+"sum of negative binomial coefficients",
+"convolution with (1-x)^-K",
+"negative binomial transform",
+"coefficient of f(x)(1-x)^-K",
+"weighted binomial sum"
+],
+"summary": "Computes the coefficient [x^N] of f(x)(1-x)^{-K}, equivalently sum_i f(i)*C(N-i+K-1,K-1), in O(deg(f)+K) by maintaining a sliding-window product of factorial terms under multiplication. Distinctively uses Sliding_Window_Aggregation with Monoid_Mul, requires factorial inverses, and special-cases N<0 and K=0.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2700
+]
+},
+{
+"id": 156,
+"core": "stirling-matrix",
+"names": [
+"stirling-matrix",
+"Stirling transform",
+"Stirling number matrix-vector product",
+"Stirling matrix multiplication",
+"Stirling numbers transform",
+"S-matrix transform"
+],
+"summary": "Applies the Stirling matrix S_{i,j}=stirling(i,j), or its transpose, to a vector held as a FormalPowerSeries in O(N log N) via factorials, Pascal-matrix transforms, composite exponentiation and multipoint evaluation/interpolation. Distinctively supports a rev flag for the signed/inverse direction and composes existing pascal_matrix, composite_exp and interpolation routines rather than constructing the matrix.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+156
+]
+},
+{
+"id": 2472,
+"core": "modint",
+"names": [
+"modint",
+"modular arithmetic",
+"Mersenne prime modint",
+"2^61-1 modint",
+"modulo arithmetic struct",
+"custom modular type"
+],
+"summary": "Defines ModInt_2_61m1, a modular integer type for the Mersenne prime modulus 2^61-1 supporting add/sub/mul/div, pow and Fermat inverse in constant time via 128-bit products and Mersenne folding. Distinctively is a self-contained utility struct rather than an algorithm, is hard-wired to that single modulus, and relies on __uint128_t and the prime's Fermat exponent.",
+"scope": "specialized",
+"specialization": "fixed modulus 2^61-1",
+"also": [],
+"same_as": [
+2472
+]
+},
+{
+"id": 2881,
+"core": "geometric-series",
+"names": [
+"geometric-series",
+"geometric sum",
+"sum of geometric progression",
+"finite geometric sum",
+"geometric progression sum",
+"a(r^n-1)/(r-1)"
+],
+"summary": "Returns the finite geometric sum a + ar + ... + ar^{n-1} as a*(r^n-1)/(r-1), with the special case r==1 giving a*n. Distinctively is a single templated free function that requires Mint::pow and division, asserts r != 0, and accepts n as a signed 64-bit integer.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2881
+]
+},
+{
+"id": 86,
+"core": "stirling-numbers",
+"names": [
+"stirling-numbers",
+"Stirling numbers",
+"Stirling number generating functions",
+"Stirling polynomials",
+"Stirling1st/Stirling2nd",
+"famous series FPS"
+],
+"summary": "Provides fast FPS generators for famous sequences, chiefly Stirling numbers of the first and second kind as polynomials or as rows up to a bound using exponentiation, Taylor shifts and convolution. Distinctively bundles Bernoulli EGFs, partition numbers from the pentagonal-number theorem, and Montmort rencontres numbers in one header templated on mint and Binomial.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"bernoulli-numbers",
+"partition-numbers",
+"montmort-numbers"
+],
+"same_as": [
+86
+]
+}
+]

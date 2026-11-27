@@ -1,0 +1,62 @@
+[
+{
+"id": 74,
+"file": "multilib/combinatorial/linear-equation-bounded-solutions/other/brunomaletta__diofantina.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 2978,
+"file": "multilib/numerical/linear-system-solver/other/brunomaletta__gauss.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 2409,
+"file": "multilib/number-theory/linear-diophantine/other/ShahjalalShohag__Linear_Diophantine_Equation_with_Nonnegative_Solutions.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2408,
+"file": "multilib/number-theory/linear-diophantine/other/ShahjalalShohag__Linear_Diophantine_Equation_with_N_Variables.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3082,
+"file": "multilib/numerical/ntt/other/brunomaletta__ntt.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 2410,
+"file": "multilib/number-theory/linear-diophantine/other/ShahjalalShohag__Linear_Diophantine_Equation_with_Two_Variables.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2389,
+"file": "multilib/number-theory/gcd-convolution/other/brunomaletta__gcdLcmConvolution.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 2278,
+"file": "multilib/number-theory/chinese-remainder-theorem/other/brunomaletta__chinese.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 2675,
+"file": "multilib/numerical/berlekamp-massey/other/brunomaletta__berlekampMassey.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 2970,
+"file": "multilib/numerical/linear-system-solver/NyaanNyaan__linear-equation.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2407,
+"file": "multilib/number-theory/linear-diophantine/other/ShahjalalShohag__Linear_Diophantine_Equation_Three_Variables_with_Nonnegative_Solutions.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3207,
+"file": "multilib/numerical/simplex/other/brunomaletta__simplex.cpp",
+"repo": "brunomaletta/Biblioteca"
+}
+]

@@ -1,0 +1,245 @@
+[
+{
+"id": 2674,
+"core": "berlekamp-massey",
+"names": [
+"Berlekamp-Massey",
+"BM algorithm",
+"minimal linear recurrence",
+"linear recurrence synthesis",
+"berlekamp massey",
+"BM"
+],
+"summary": "Computes the minimal linear recurrence of a sequence from 2N terms with Berlekamp-Massey and evaluates arbitrary terms by binary exponentiation of x modulo the characteristic polynomial. Distinctive: self-contained LinRec struct that stores the recurrence in reversed form for Kitamasa-style evaluation and requires a field with inverses.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"kitamasa"
+],
+"same_as": [
+2674
+]
+},
+{
+"id": 2947,
+"core": "linear-recurrence-nth-term",
+"names": [
+"nth term of linear recurrence",
+"linear recurrence nth term",
+"kth term of linearly recurrent sequence",
+"Bostan-Mori",
+"Kitamasa",
+"nth_term"
+],
+"summary": "Computes the n-th term of a linear recurrence sequence by first recovering the recurrence with Berlekamp-Massey and then applying fast nth-term evaluation. Distinctive: a thin wrapper over external BerlekampMassey and kitamasa routines that takes only the index and the initial terms as input.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"berlekamp-massey",
+"kitamasa"
+],
+"same_as": [
+2947,
+2951
+]
+},
+{
+"id": 2837,
+"core": "polynomial-inverse",
+"names": [
+"polynomial inverse",
+"Newton iteration",
+"poly inverse",
+"inverse modulo x^n",
+"series inverse",
+"Newton's method"
+],
+"summary": "Computes the inverse of a polynomial modulo x^n by doubling the number of correct coefficients with Newton iteration, and additionally provides logarithm, square root and exponential of formal power series. Distinctive: uses heavily optimized FFT-based doubling routines and assumes the constant term is invertible, with log and sqrt requiring it to equal 1.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"polynomial-logarithm",
+"polynomial-square-root",
+"polynomial-exponential"
+],
+"same_as": [
+2837
+]
+},
+{
+"id": 2934,
+"core": "polynomial-interpolation",
+"names": [
+"polynomial interpolation",
+"Lagrange interpolation",
+"Newton interpolation",
+"divided differences",
+"interpolate",
+"Lagrange polynomial"
+],
+"summary": "Recovers the unique polynomial of degree less than n that passes through n given point-value pairs in O(n^2). Distinctive: incremental divided-difference style construction with no FFT and an assumption that the x-coordinates are pairwise distinct.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2934
+]
+},
+{
+"id": 2951,
+"core": "linear-recurrence-nth-term",
+"names": [
+"kth term of linearly recurrent sequence",
+"Bostan-Mori",
+"coefficient of rational function",
+"linear recurrence nth term",
+"nth term",
+"rational generating function coefficient"
+],
+"summary": "Computes the k-th term of a linearly recurrent sequence by turning the recurrence into a rational generating function and extracting the coefficient with Bostan-Mori. Distinctive: takes numerator and denominator formal power series of equal size and a 64-bit index, constructing the denominator as 1 minus the shifted recurrence.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2947,
+2951
+]
+},
+{
+"id": 2716,
+"core": "chirp-z-transform",
+"names": [
+"Chirp-Z transform",
+"chirpz",
+"Chirp-Z",
+"Bluestein transform",
+"geometric multipoint evaluation",
+"modified chirp-z"
+],
+"summary": "Evaluates a polynomial at the geometric points x^0 through x^{n-1} in FFT time using a modified Chirp-Z transform. Distinctive: requires a nonzero base x and uses the identity ij = -C(i,2) + C(i+j,2) - C(j,2) to express all evaluations as a single convolution.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2716
+]
+},
+{
+"id": 2842,
+"core": "polynomial-power",
+"names": [
+"polynomial power",
+"poly pow",
+"power of formal power series",
+"pow",
+"series exponentiation",
+"polynomial exponentiation"
+],
+"summary": "Raises a polynomial to a non-negative integer power m in O(n log n) using exp(m times log(a)) with FFT arithmetic. Distinctive: strips leading zeros first, requires the first nonzero coefficient to be invertible, and relies on external log and exp implementations.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2842
+]
+},
+{
+"id": 3273,
+"core": "wiedemann-algorithm",
+"names": [
+"Wiedemann algorithm",
+"randomized determinant",
+"black box determinant",
+"Berlekamp-Massey determinant",
+"Wiedemann",
+"Krylov determinant"
+],
+"summary": "Computes the determinant of a matrix given only as a black-box operator f(v) = Mv by running Berlekamp-Massey on a random Krylov sequence. Distinctive: Monte-Carlo algorithm using about 4n applications of f, retrying once on failure, with failure probability around n^2 modulo mod for random vectors.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3273
+]
+},
+{
+"id": 2738,
+"core": "polynomial-multiplication",
+"names": [
+"polynomial multiplication",
+"FFT convolution",
+"mulMod",
+"fast polynomial multiplication",
+"convolution",
+"FFT polynomial multiply"
+],
+"summary": "Multiplies two polynomials modulo an arbitrary MOD by splitting coefficients into base-sqrt(MOD) halves and packing them into complex FFTs. Distinctive: supports non-NTT-friendly moduli at the price of floating-point rounding, using two FFTs with conjugate symmetry to recover both halves.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2738,
+3158
+]
+},
+{
+"id": 3158,
+"core": "polynomial-multiplication",
+"names": [
+"polynomial multiplication",
+"NTT convolution",
+"Mul",
+"fast polynomial multiplication",
+"convolution",
+"NTT polynomial multiply"
+],
+"summary": "Computes the convolution of two polynomials with NTT over ModInt in O((N+M) log(N+M)). Distinctive: pads to the next power of two, performs forward and inverse NTT, and trims the result to the exact product length.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2738,
+3158
+]
+},
+{
+"id": 2841,
+"core": "polynomial-exponential",
+"names": [
+"polynomial exponential",
+"formal power series exponential",
+"poly exp",
+"Newton iteration exponential",
+"series exponential",
+"exp"
+],
+"summary": "Computes the exponential of a formal power series by doubling precision with Newton iteration b <- b*(1 + a - log(b)) using FFT multiplication. Distinctive: also supplies the logarithm as integral of a'/a, requires a[0] = 0 for exp, and depends on external inverse and derivative routines.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"polynomial-logarithm"
+],
+"same_as": [
+2841
+]
+},
+{
+"id": 3050,
+"core": "multipoint-evaluation",
+"names": [
+"multipoint evaluation",
+"multi-point evaluation",
+"fast multipoint evaluation",
+"remainder tree",
+"product tree evaluation",
+"eval"
+],
+"summary": "Evaluates a polynomial at n points in O(n log^2 n) by building a product tree of linear factors and propagating remainders down the tree. Distinctive: relies on external polynomial modulo operations and reads the answer from the constant term of each leaf remainder.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3050
+]
+}
+]

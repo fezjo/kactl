@@ -1,0 +1,236 @@
+[
+{
+"id": 1076,
+"core": "planar-graph-faces",
+"names": [
+"DCEL",
+"doubly connected edge list",
+"planar face traversal",
+"face enumeration",
+"planar graph faces",
+"half-edge next permutation"
+],
+"summary": "Given a straight-line planar embedding as edges plus their reverses, it computes the face cycles as a next-edge permutation in O(M log M). It only returns the nxt permutation, since origin, previous and twin are derivable, and it requires the reverse of edge i to be stored at index i^1.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1076,
+2010,
+2009
+]
+},
+{
+"id": 2010,
+"core": "planar-graph-faces",
+"names": [
+"planar graph faces",
+"planar embedding faces",
+"DCEL",
+"doubly connected edge list",
+"face traversal",
+"combinatorial embedding"
+],
+"summary": "The Planar_Graph struct stores a planar straight-line graph and, on build(), angularly sorts incident edges at each vertex to compute the next-edge-around-face, left-face ids and face vertex/edge lists in O(M log M). It assigns face 0 to the outer face, verifies Euler's formula, and does not handle N=1 or disconnected embeddings.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1076,
+2010,
+2009
+]
+},
+{
+"id": 1252,
+"core": "polygon-offset",
+"names": [
+"polygon offset",
+"offset polygon",
+"polygon expansion",
+"polygon inflation",
+"expand polygon",
+"parallel edge offset"
+],
+"summary": "It computes an offset polygon at distance d, where negative d shrinks the polygon, by shifting each edge along its perpendicular and intersecting adjacent shifted lines in O(N). The resulting polygon may self-intersect for large d and the code uses double coordinates from the Point library.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1252
+]
+},
+{
+"id": 1198,
+"core": "minkowski-sum",
+"names": [
+"Minkowski sum",
+"Minkowski addition",
+"convex polygon Minkowski sum",
+"polygon Minkowski sum",
+"Minkowski sum of polygons",
+"convex sum"
+],
+"summary": "It computes the Minkowski sum P+Q of two convex polygons by merging their edge vectors in angular order in O(N+M). Both inputs must be convex polygons given as ordered vertex lists.",
+"scope": "specialized",
+"specialization": "convex polygons only",
+"also": [],
+"same_as": [
+1198
+]
+},
+{
+"id": 2009,
+"core": "planar-graph-faces",
+"names": [
+"planar graph faces",
+"planar face decomposition",
+"DCEL",
+"face enumeration",
+"combinatorial embedding",
+"outer face detection"
+],
+"summary": "Given vertex coordinates and undirected edges, it splits a straight-line planar graph into its faces in O(M log M) by angularly sorting half-edges around each vertex and unioning consecutive edge sides with DSU. It returns Face objects whose edges are ordered clockwise for inner faces and counter-clockwise for outer faces, noting that multiple outer faces may need merging.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1076,
+2010,
+2009
+]
+},
+{
+"id": 1224,
+"core": "point-location",
+"names": [
+"point location",
+"planar point location",
+"offline point location",
+"sweep line point location",
+"point location in planar subdivision",
+"slab decomposition point location"
+],
+"summary": "It answers many point-location queries against a planar subdivision offline using a sweep line over compressed x-coordinates, returning the edge immediately below each query point in O(log n) per query. It is restricted to integer coordinates and subdivisions with no degree-0 or degree-1 vertices, and it handles vertical edges separately.",
+"scope": "specialized",
+"specialization": "offline queries; integer coordinates; planar subdivision without degree-0 or degree-1 vertices",
+"also": [],
+"same_as": [
+1224
+]
+},
+{
+"id": 2013,
+"core": "fkt-algorithm",
+"names": [
+"FKT algorithm",
+"Kasteleyn's algorithm",
+"Fisher-Kasteleyn-Temperley",
+"Pfaffian orientation",
+"perfect matching counting in planar graphs",
+"domino tiling counting"
+],
+"summary": "It counts perfect matchings of a plane graph by constructing a Pfaffian orientation from a spanning tree and a non-crossing dual tree, then taking the square root of the skew-symmetric matrix determinant in O(n^3). It uses exact __int128 arithmetic and includes a dominoCount helper that builds the plane graph from a grid.",
+"scope": "specialized",
+"specialization": "planar graphs only",
+"also": [],
+"same_as": [
+2013
+]
+},
+{
+"id": 2220,
+"core": "2-sat",
+"names": [
+"2-SAT",
+"two-sat",
+"2 satisfiability",
+"TwoSat",
+"implication graph",
+"2-SAT solver"
+],
+"summary": "It solves a 2-SAT instance by building the implication graph and finding strongly connected components with two DFS passes, assigning values by component order in O(N+E). Negation is represented by bit inversion, it provides Either, SetValue and AtMostOne helpers, and it returns an empty vector if the instance is unsatisfiable.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2220
+]
+},
+{
+"id": 1551,
+"core": "dinic",
+"names": [
+"Dinic",
+"Dinic's algorithm",
+"Dinic max flow",
+"blocking flow",
+"level graph",
+"Dinits algorithm"
+],
+"summary": "It computes maximum flow with Dinic's level-graph and blocking-flow method using BFS plus recursive DFS in O(V^2 E) time, or O(E sqrt E) on unit networks. It stores edges in flat arrays with int capacities, exposes AddEdge, Compute and SideOfCut, and can add either directed or undirected edges.",
+"scope": "specialized",
+"specialization": "int (integer) capacities only",
+"also": [],
+"same_as": [
+1551
+]
+},
+{
+"id": 1314,
+"core": "voronoi-cell",
+"names": [
+"Voronoi cell",
+"Voronoi region",
+"Dirichlet cell",
+"Voronoi diagram cell",
+"half-plane clipping",
+"bisector clipping"
+],
+"summary": "It computes the Voronoi cell of one point relative to a set of points by repeatedly clipping a large bounding square with perpendicular bisectors using PolygonCut, in O(N^2) worst case but typically O(NM). Unboundedness can be detected by querying very high coordinates, and the implementation uses double coordinates.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1314
+]
+},
+{
+"id": 2062,
+"core": "short-cycle-counting",
+"names": [
+"short cycle counting",
+"triangle counting",
+"4-cycle counting",
+"counting cycles of length 3 and 4",
+"triangle and quadrilateral counting",
+"degeneracy ordering cycles"
+],
+"summary": "It counts the triangles and 4-cycles of an undirected graph using a degree-based degeneracy orientation of the edges, in O(E^{3/2}) time and O(V log V) on planar graphs. It returns the pair (c3, c4) and is hard-wired to these two cycle lengths only.",
+"scope": "specialized",
+"specialization": "only cycles of length 3 and 4; undirected graphs",
+"also": [],
+"same_as": [
+2062
+]
+},
+{
+"id": 1801,
+"core": "eppstein-algorithm",
+"names": [
+"Eppstein's algorithm",
+"k-th shortest path",
+"k shortest paths",
+"Eppstein k-shortest-paths",
+"k-th shortest walk",
+"persistent heap k-th path"
+],
+"summary": "It enumerates successive k-th shortest walks in a directed graph with non-negative weights using a reversed shortest-path tree and persistent binary heaps, answering each nextPath in O(log|E|). It uses K log M memory, returns -1 when no further walk exists, and the walks need not be simple.",
+"scope": "specialized",
+"specialization": "directed graphs with non-negative weights; k-th shortest walk, not necessarily simple; persistent heaps",
+"also": [],
+"same_as": [
+1801
+]
+}
+]

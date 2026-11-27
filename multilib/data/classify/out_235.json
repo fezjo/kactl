@@ -1,0 +1,236 @@
+[
+{
+"id": 1625,
+"core": "bipartite-edge-coloring",
+"names": [
+"bipartite edge coloring",
+"edge coloring",
+"edge-colouring",
+"bipartite edge colouring",
+"K\u0151nig's line coloring",
+"edge coloring of bipartite graph"
+],
+"summary": "Partitions the edges of a bipartite graph into maxDeg matchings so that no two edges in the same part share a vertex, using Euler-tour splitting and a perfect-matching subroutine in O(M log M). It pads the graph with dummy edges to make it regular, uses a fixed-size Euler structure (SZ 200000), and recursively handles even and odd degree cases.",
+"scope": "specialized",
+"specialization": "bipartite graphs only; edges split into max-degree matchings",
+"also": [],
+"same_as": [
+1625
+]
+},
+{
+"id": 1658,
+"core": "eulerian-path",
+"names": [
+"Euler path",
+"Eulerian path",
+"Euler tour",
+"Euler circuit",
+"Hierholzer's algorithm",
+"Euler walk"
+],
+"summary": "Finds all Eulerian paths or circuits in a directed or undirected graph via Hierholzer-style DFS in O(V+E), reporting each path through a callback. It adds dummy edges to vertex n to fix degree imbalance and runs DFS from n downwards, so the caller detects cycles by checking path endpoints, and the directed/undirected mode is set by a global DIR flag.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1658
+]
+},
+{
+"id": 2894,
+"core": "hafnian",
+"names": [
+"hafnian",
+"Hafnian algorithm",
+"counting perfect matchings",
+"perfect matching count",
+"number of perfect matchings",
+"hafnian via inclusion-exclusion"
+],
+"summary": "Computes the hafnian, i.e. the number of perfect matchings, of an even-sized symmetric zero-diagonal adjacency matrix in O(N\u00b72^{N/2}) using inclusion-exclusion and polynomial arithmetic. It recursively removes the last two vertices, tracks only the lower triangle as truncated coefficient vectors, and extracts the degree-N/2 term.",
+"scope": "specialized",
+"specialization": "perfect matchings only; fixed modulus 998244353 via ModInt; symmetric zero-diagonal matrix with even N",
+"also": [],
+"same_as": [
+2894
+]
+},
+{
+"id": 2074,
+"core": "stable-roommates",
+"names": [
+"stable roommates",
+"stable roommates problem",
+"Irving's algorithm",
+"SR",
+"roommates problem",
+"stable matching roommates"
+],
+"summary": "Solves the stable roommates problem using Irving's proposal and rotation-elimination algorithm in O(N^2), outputting a stable pairing or exiting with -1 when no solution exists. It is hard-wired to static 1000x1000 arrays, requires an even N, prints results via the ps() helper, and terminates the process on completion or failure.",
+"scope": "specialized",
+"specialization": "even number of participants only; fixed capacity N <= 1000 with hardcoded arrays",
+"also": [],
+"same_as": [
+2074
+]
+},
+{
+"id": 1974,
+"core": "konigs-theorem",
+"names": [
+"Konig's theorem",
+"K\u0151nig's theorem",
+"Konigs theorem",
+"K\u00f6nig's algorithm",
+"bipartite min vertex cover",
+"bipartite maximum independent set"
+],
+"summary": "Given a bipartite graph, it derives a minimum edge cover, a two-coloring, a maximum independent set and a minimum vertex cover from a maximum matching in O(n + matching(n,m)), relying on K\u00f6nig's theorem. It wraps an external Matching(graph) routine and obtains all answers by DFS and alternating arguments over the matching, returning vertex pairs or vertex lists.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"maximum-bipartite-matching",
+"minimum-edge-cover",
+"maximum-independent-set",
+"minimum-vertex-cover",
+"bipartite-coloring"
+],
+"same_as": [
+1974
+]
+},
+{
+"id": 2787,
+"core": "fft",
+"names": [
+"FFT",
+"Fast Fourier Transform",
+"NTT",
+"Number Theoretic Transform",
+"polynomial multiplication",
+"convolution"
+],
+"summary": "Multiplies polynomials or vectors in O(N log N) with an iterative radix-2 FFT operating on either complex<long double> coefficients or modular coefficients under the fixed modulus 998244353 with precomputed primitive roots. The generic fft() takes an external root vector, the comment notes that XOR convolution results from not multiplying by roots[ind], and mul() pads to a power of two before transforming and trims afterwards.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2787
+]
+},
+{
+"id": 1726,
+"core": "stoer-wagner",
+"names": [
+"Stoer-Wagner",
+"Stoer Wagner algorithm",
+"global min cut",
+"minimum cut",
+"min cut",
+"undirected minimum cut"
+],
+"summary": "Computes the value of a global minimum cut in an undirected graph given as an N-by-N adjacency matrix in O(V^3) using the Stoer-Wagner contraction scheme. It works in-place on the matrix, merges vertex k into prev at each phase, and returns only the cut value with 0-based indexing and INF set to 1e9.",
+"scope": "specialized",
+"specialization": "undirected graphs only; adjacency matrix input; returns cut value, not the partition",
+"also": [],
+"same_as": [
+1726
+]
+},
+{
+"id": 3680,
+"core": "dynamic-lis",
+"names": [
+"dynamic LIS",
+"dynamic longest increasing subsequence",
+"online LIS",
+"insert-delete LIS",
+"dynamic LIS with treaps",
+"fully dynamic LIS"
+],
+"summary": "Maintains a longest increasing subsequence under insertion and deletion at arbitrary positions and value changes, capped at length k, in O(k(n+q) log n), with sz(v)-1 equal to min(k, LIS length). It implements the dynamic-LIS algorithm with keyed treaps, using split by value and by layer c-value plus recursive propagation of nodes across layers.",
+"scope": "specialized",
+"specialization": "LIS length capped at k; supports only point insert/delete and value updates",
+"also": [],
+"same_as": [
+3680
+]
+},
+{
+"id": 2096,
+"core": "tarjan-scc",
+"names": [
+"Tarjan's SCC",
+"Tarjan's algorithm",
+"SCC",
+"strongly connected components",
+"strong components",
+"Tarjan strongly connected components"
+],
+"summary": "Finds the strongly connected components of a directed graph in O(N+M) with a single DFS using Tarjan's low-link algorithm, returning component representatives in topological order. It avoids storing reverse edges, unlike Kosaraju, and exposes init(), ae() and gen() over adjacency lists with an explicit stack.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2096
+]
+},
+{
+"id": 3183,
+"core": "reeds-sloane",
+"names": [
+"Reeds-Sloane",
+"Reeds-Sloane algorithm",
+"generalized Berlekamp-Massey",
+"Berlekamp-Massey for non-prime modulus",
+"minimal linear recurrence composite modulus",
+"linear recurrence via CRT"
+],
+"summary": "Computes a minimal linear recurrence of a sequence over an arbitrary, possibly composite, modulus by solving each prime-power component with a generalized Berlekamp-Massey and combining coefficients via CRT. It factorizes the modulus by naive trial division, stores the result in C for use like Berlekamp-Massey, and includes a worked example with modulus 20.",
+"scope": "specialized",
+"specialization": "minimal linear recurrence only; arbitrary modulus handled via prime powers and CRT",
+"also": [],
+"same_as": [
+3183
+]
+},
+{
+"id": 3618,
+"core": "expression-parser",
+"names": [
+"expression parser",
+"shunting yard",
+"operator precedence parser",
+"expression evaluator",
+"recursive descent parser",
+"modular expression evaluator"
+],
+"summary": "Parses and evaluates modular arithmetic expressions built from +, -, *, parentheses and decimal literals under a fixed MOD, returning -1 for invalid syntax. It uses a recursive-descent structure with an operator-precedence stack in shunting-yard style, driven by a global expression string and index with explicit state checks for matching parentheses.",
+"scope": "specialized",
+"specialization": "modular expressions only; operators + - * and parentheses; fixed modulus; returns -1 on invalid input",
+"also": [],
+"same_as": [
+3618
+]
+},
+{
+"id": 3605,
+"core": "divide-and-conquer-dp-optimization",
+"names": [
+"divide and conquer DP optimization",
+"D&C DP optimization",
+"divide and conquer optimization",
+"DP divide and conquer",
+"monotone DP optimization",
+"D&C DP"
+],
+"summary": "Implements divide-and-conquer DP optimization: recursive divide() computes the best split for the middle index over a candidate range and narrows that range in child calls, assuming the optimal index is monotone. It depends on a user-supplied calc(l,r) and a global ans, and is illustrated on CEOI 2004 Two Sawmills.",
+"scope": "specialized",
+"specialization": "requires monotone optimal split points; needs an external calc() and global ans",
+"also": [],
+"same_as": [
+3605
+]
+}
+]

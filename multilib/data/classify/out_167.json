@@ -1,0 +1,242 @@
+[
+{
+"id": 1010,
+"core": "random-ball-cover",
+"names": [
+"random-ball-cover",
+"Random Ball Cover",
+"RBC",
+"Cayton's random ball cover",
+"representative-based nearest neighbor",
+"metric k-NN structure"
+],
+"summary": "Chooses O(sqrt n) random representatives, assigns each input point to its nearest representative, and answers nearest-neighbor queries by triangle-inequality pruning in O(sqrt(n)) expected time after O(n log n) construction. It is a metric-space data structure in principle but this implementation hard-codes 2D Euclidean points and uses random_shuffle for sampling.",
+"scope": "specialized",
+"specialization": "2D points with Euclidean distance only, nearest-neighbor queries only",
+"also": [],
+"same_as": [
+1010
+]
+},
+{
+"id": 1153,
+"core": "kd-tree",
+"names": [
+"kd-tree",
+"k-d tree",
+"k-dimensional tree",
+"kdtree",
+"Bentley's multidimensional binary search tree",
+"MBST"
+],
+"summary": "Builds a balanced tree by nth_element on cyclically alternating x and y coordinates and answers nearest-neighbor queries with recursive branch-and-bound pruning. The implementation fixes k=2 via a template dimension toggle, stores points in an external vector indexed by tree nodes, and notes O(log n) expected versus O(n^{1-1/d}) worst-case query time.",
+"scope": "specialized",
+"specialization": "2D points only (k=2), nearest-neighbor search only",
+"also": [],
+"same_as": [
+1153
+]
+},
+{
+"id": 1101,
+"core": "point-2d",
+"names": [
+"point-2d",
+"2D point",
+"Point class",
+"vector2",
+"geometry primitives",
+"computational geometry base"
+],
+"summary": "Provides a templated 2D point or vector type with arithmetic, rotation, dot, cross, norm, arg, stream I/O, and a ccw orientation predicate as a geometry utility rather than a standalone algorithm. It defaults to long double coordinates with EPS-based equality and sign helpers and serves as a reusable base header for other geometry code.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1101,
+1106
+]
+},
+{
+"id": 1287,
+"core": "bentley-ottmann",
+"names": [
+"bentley-ottmann",
+"Bentley-Ottmann algorithm",
+"plane sweep",
+"sweep line",
+"segment arrangement",
+"line segment intersection reporting"
+],
+"summary": "Sweeps line segments with a balanced binary search tree to report every intersection and construct a doubly connected edge list of the segment arrangement in O(k log n) time. The implementation uses double coordinates, an RBST-style sweep status, and a DCEL exposing vertices, twin edges, next and prev pointers, and faces.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1287
+]
+},
+{
+"id": 1161,
+"core": "line-2d",
+"names": [
+"line-2d",
+"2D line",
+"Line class",
+"line segment",
+"straight line geometry",
+"line representation"
+],
+"summary": "Defines a Line from two points or the equation Ax+By=C and provides parallel and orthogonal tests, line-line intersection, intersection testing, point projection, and convex-polygon cutting. This header is a line-geometry utility whose distinctive routine, convex_polygon_cut, returns the part of a convex polygon lying to the left of a directed line.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1161,
+1162,
+1164
+]
+},
+{
+"id": 1023,
+"core": "max-circle-cover",
+"names": [
+"max-circle-cover",
+"circle cover",
+"maximum circle cover",
+"max points in a circle",
+"fixed-radius circle cover",
+"largest circle-contained subset"
+],
+"summary": "Finds the maximum number of points coverable by a circle of a fixed radius r by recursively subdividing a bounding square into four quadrants and pruning branches whose optimistic bound cannot beat the best count. It is restricted to 2D points, returns only the count even though it tracks a best center internally, and is stated to run in O(n log^2 n).",
+"scope": "specialized",
+"specialization": "2D points with a fixed radius r, returns the covered count only",
+"also": [],
+"same_as": [
+1023
+]
+},
+{
+"id": 2693,
+"core": "big-integer",
+"names": [
+"big-integer",
+"bigint",
+"bignum",
+"arbitrary precision integer",
+"multiple precision arithmetic",
+"Karatsuba multiplication"
+],
+"summary": "Implements signed arbitrary-precision integers as base 10^6 digit vectors with comparison, addition, subtraction, multiplication by int, and Karatsuba multiplication, with Knuth-D division claimed in the header comment. It hard-wires the base to 1000000, provides stream input and output, and uses an int fast path for small multipliers.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2693
+]
+},
+{
+"id": 1106,
+"core": "point-2d",
+"names": [
+"point-2d",
+"2D point",
+"Point class",
+"vector2",
+"geometry primitives",
+"complex-based point"
+],
+"summary": "Defines 2D points as std::complex<Real> and supplies cross, dot, rotation, and x/y comparator helpers as a lightweight geometry utility rather than an algorithm. It fixes the coordinate type to Real and exposes compare_x and compare_y to support sorting in geometric sweeps.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1101,
+1106
+]
+},
+{
+"id": 1110,
+"core": "computational-geometry",
+"names": [
+"computational-geometry",
+"2D geometry",
+"geometry 2D",
+"geometry library",
+"CG toolkit",
+"plane geometry"
+],
+"summary": "Collects 2D computational-geometry primitives including a point type with vector arithmetic, distance, rotation, polar sorting, and a line type with side tests, projection, translation, and perpendicular and shifted-line constructors. The shown code is a multi-purpose toolkit header using double coordinates with EPS-based predicates and a direction-vector-plus-offset line representation, not a single algorithm.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"point-2d",
+"line-2d",
+"polar-sort"
+],
+"same_as": [
+1110
+]
+},
+{
+"id": 1162,
+"core": "line-2d",
+"names": [
+"line-2d",
+"2D line",
+"Line class",
+"line segment",
+"straight line geometry",
+"line representation"
+],
+"summary": "Defines a minimal Line structure represented by two Point endpoints with constructors from two points or Ax+By=C plus stream input and output. It contains no intersection or distance routines, serving only as the line data-structure header in ei1333's geometry namespace.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1161,
+1162,
+1164
+]
+},
+{
+"id": 1164,
+"core": "line-2d",
+"names": [
+"line-2d",
+"LineGeometry",
+"2D line",
+"line intersection",
+"straight line geometry",
+"line representation"
+],
+"summary": "Provides a LineGeometry utility with a Point class and a Line in coefficients a x plus b y plus c equals zero, including line-line intersection, orientation tests, segment intersection predicates, point-to-line distance, and angle helpers. It is written in Java with double arithmetic and EPS-based sign comparisons, and the line representation is coefficient-based rather than two endpoints.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1161,
+1162,
+1164
+]
+},
+{
+"id": 1031,
+"core": "circle-geometry",
+"names": [
+"circle-geometry",
+"circle predicates",
+"circle-circle intersection",
+"line-circle intersection",
+"tangent point from external point",
+"circle intersection"
+],
+"summary": "Implements basic circle predicates: intersection of two circles, intersection of a line and a circle, and the tangent points from an external point to a circle. It is a small utility built on std::complex<double> points with EPS-based signs rather than a single algorithm, and the tangent routine is noted as verified on SPOJ18531.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1031
+]
+}
+]

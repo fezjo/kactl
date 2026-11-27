@@ -1,0 +1,236 @@
+[
+{
+"id": 3052,
+"core": "multivariate-convolution",
+"names": [
+"multivariate convolution",
+"subset convolution",
+"fast subset convolution",
+"carryless convolution",
+"mixed radix convolution",
+"multivar convolution"
+],
+"summary": "Computes the convolution of two vectors under carryless mixed-radix addition (the case ns = (2,...,2) is subset convolution) in near-linear time by coloring indices by digit-sum modulo K and multiplying in the NTT domain. The distinctive features are the `ns` radix-vector interface and a `multivar_convolution_2d` wrapper that flattens and restores matrices.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3052
+]
+},
+{
+"id": 3524,
+"core": "wildcard-pattern-matching",
+"names": [
+"wildcard pattern matching",
+"wildcard matching",
+"pattern matching with wildcards",
+"string matching with wildcards",
+"wildcard string matching",
+"wildcard search"
+],
+"summary": "Reports every alignment where text S matches pattern T with '?' acting as a wildcard by testing a convolution identity that is zero exactly on matches. The implementation is specialized to the '?' wildcard and modulus 998244353, uses `middle_product` with a random shift (Monte Carlo), and returns a vector of booleans.",
+"scope": "specialized",
+"specialization": "wildcard fixed to '?', modulus fixed to 998244353, randomized single-modulus computation via middle_product",
+"also": [],
+"same_as": [
+3522,
+3523,
+3524
+]
+},
+{
+"id": 3523,
+"core": "wildcard-pattern-matching",
+"names": [
+"wildcard pattern matching",
+"wildcard matching",
+"pattern matching with wildcards",
+"wildcard string matching",
+"wildcard matching via convolution",
+"wildcard pattern search"
+],
+"summary": "Finds all occurrences of pattern b in text a with an arbitrary wildcard symbol by combining three NTT convolutions that encode the identity (x-y)^2 = 0. It is generic over the character container and the NTT-friendly modular-integer type, returning a vector of 0/1 of length n-m+1.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3522,
+3523,
+3524
+]
+},
+{
+"id": 3522,
+"core": "wildcard-pattern-matching",
+"names": [
+"wildcard pattern matching",
+"wildcard matching",
+"pattern matching with wildcards",
+"wildcard string matching",
+"wildcard matching via convolution",
+"wildcard pattern search"
+],
+"summary": "Finds all wildcard matches of pattern b in text a using the (a-b)^2 convolution identity evaluated with three different NTT moduli. It is generic over container and wildcard value (default 0), intersects the three result arrays to suppress false positives, and returns 1/0 per alignment.",
+"scope": "specialized",
+"specialization": "three fixed NTT moduli (998244353, 924844033, 1012924417); wildcard value defaults to 0",
+"also": [],
+"same_as": [
+3522,
+3523,
+3524
+]
+},
+{
+"id": 3750,
+"core": "permutation-order",
+"names": [
+"permutation order",
+"order of a permutation",
+"cycle decomposition",
+"lcm of cycle lengths",
+"rubik cube move order",
+"permutation order via cycles"
+],
+"summary": "Applies a sequence of Rubik's cube face moves to a 54-sticker permutation and returns one less than the number of repetitions needed to restore the identity, computed as the LCM of the permutation's cycle lengths. The implementation is hard-wired to the six faces U,D,L,R,F,B, expands lowercase (clockwise) letters into three counter-clockwise turns, and exposes only `rubik(string)`.",
+"scope": "specialized",
+"specialization": "Rubik's cube sticker permutations with fixed face-turn tables; returns order minus one",
+"also": [],
+"same_as": [
+3750
+]
+},
+{
+"id": 3326,
+"core": "unbordered-string-counting",
+"names": [
+"unbordered string counting",
+"count unbordered strings",
+"unbordered words",
+"number of unbordered words",
+"unbordered string DP",
+"borderless string counting"
+],
+"summary": "Computes the number of unbordered strings of every length up to N over an alphabet of size sigma using the O(N) recurrence dp[n] = sigma*dp[n-1] minus dp[n/2] for even n. The implementation returns the full dp array and replaces the naive O(N^2) subtraction over all possible borders with this closed recurrence.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3326
+]
+},
+{
+"id": 3765,
+"core": "smawk-algorithm",
+"names": [
+"SMAWK",
+"SMAWK algorithm",
+"matrix searching",
+"totally monotone matrix row minima",
+"row minima algorithm",
+"SMAWK matrix searching"
+],
+"summary": "Computes the optimal column for each row of a totally monotone H by W matrix in O(H+W) evaluations of the `better(i,j,k)` predicate using SMAWK odd-even reduction. The implementation is recursive, takes only the two dimensions and a comparison callback, and assumes total monotonicity while asserting W > 0.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3765
+]
+},
+{
+"id": 3385,
+"core": "manacher",
+"names": [
+"Manacher",
+"Manacher's algorithm",
+"manacher algorithm",
+"longest palindromic substring",
+"palindromic radius",
+"maximal palindrome enumeration"
+],
+"summary": "Enumerates all maximal palindromic substrings of a string in O(n) using Manacher's algorithm over the 2n-1 center positions, returning half-open [L,R) intervals. It additionally exposes a predicate-based overload `manacher(n, match)` for arbitrary match relations, which asserts even parity of the compared indices.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3385
+]
+},
+{
+"id": 3671,
+"core": "longest-common-subsequence",
+"names": [
+"LCS",
+"longest common subsequence",
+"LCS DP",
+"longest common subsequence DP",
+"LCS backtracking",
+"subsequence LCS"
+],
+"summary": "Computes the length of the longest common subsequence of two sequences in O(|A||B|) time and O(|B|) memory with a 1-D DP, and offers a second function that reconstructs the matched index pairs using a full DP table. Both functions are templated over sequence types.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3671
+]
+},
+{
+"id": 3667,
+"core": "knuth-optimization",
+"names": [
+"Knuth optimization",
+"Knuth-Yao optimization",
+"Knuth's optimization",
+"quadrangle inequality optimization",
+"DP optimization Knuth",
+"Knuth DP optimization"
+],
+"summary": "Implements Knuth (Knuth-Yao) DP optimization for dp[i][j] = min_k dp[i][k-1] + dp[k][j] + C[i][j] by restricting k to the monotone window A[i][j-1]..A[i+1][j], reducing the cubic DP to O(n^2). The code is a concrete OPTCUT solution with interval-sum cost C[i][j] = prefix[j] - prefix[i-1], and its comments document the quadrangle-inequality conditions and an alternative layered variant.",
+"scope": "specialized",
+"specialization": "OPTCUT with interval-sum cost C[i][j] = prefix[j] - prefix[i-1] and monotone optimal-split bounds",
+"also": [],
+"same_as": [
+3667
+]
+},
+{
+"id": 3422,
+"core": "palindromic-tree",
+"names": [
+"palindromic tree",
+"eertree",
+"palindrome tree",
+"Eertree",
+"palindromic trie",
+"palindromic tree automaton"
+],
+"summary": "Builds an eertree (palindromic tree) of a string, supporting longest-palindromic-suffix queries within a substring and per-node occurrence counts via suffix and series links. The structure is templated on a fixed alphabet size sigma with an explicit character offset, stores one occurrence position per node, and exposes `max_suffix_length(l,r)` and `count()`.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3422
+]
+},
+{
+"id": 3406,
+"core": "minimal-cyclic-shift",
+"names": [
+"minimal cyclic shift",
+"minimum cyclic shift",
+"min rotation",
+"lexicographically minimal string rotation",
+"Booth's algorithm",
+"minimal string rotation"
+],
+"summary": "Returns the lexicographically smallest rotation of a string in O(n) time using Booth's two-pointer algorithm on the doubled string. It is a standalone `min_cyclic_shift` function with a `main` usage example and relies on byte-wise `<=` comparison.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3406
+]
+}
+]

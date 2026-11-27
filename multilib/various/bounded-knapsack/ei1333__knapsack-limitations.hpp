@@ -1,0 +1,43 @@
+// Source: https://github.com/ei1333/library/blob/5b877b0d84925a027fafa142d3550f3b74efc0ea/dp/knapsack-limitations.hpp
+#pragma once
+
+#include <functional>
+#include <vector>
+
+template <typename T, typename Compare = std::greater<T> >
+std::vector<T> knapsack_limitations(const std::vector<int>& w,
+                                    const std::vector<int>& m,
+                                    const std::vector<T>& v, const int& W,
+                                    const T& NG,
+                                    const Compare& comp = Compare()) {
+  const int N = (int)w.size();
+  std::vector<T> dp(W + 1, NG), deqv(W + 1);
+  dp[0] = T();
+  std::vector<int> deq(W + 1);
+  for (int i = 0; i < N; i++) {
+    if (w[i] == 0) {
+      for (int j = 0; j <= W; j++) {
+        if (dp[j] != NG && comp(dp[j] + v[i] * m[i], dp[j])) {
+          dp[j] = dp[j] + v[i] * m[i];
+        }
+      }
+    } else {
+      for (int a = 0; a < w[i]; a++) {
+        int s = 0, t = 0;
+        for (int j = 0; w[i] * j + a <= W; j++) {
+          if (dp[w[i] * j + a] != NG) {
+            auto val = dp[w[i] * j + a] - j * v[i];
+            while (s < t && comp(val, deqv[t - 1])) --t;
+            deq[t] = j;
+            deqv[t++] = val;
+          }
+          if (s < t) {
+            dp[j * w[i] + a] = deqv[s] + j * v[i];
+            if (deq[s] == j - m[i]) ++s;
+          }
+        }
+      }
+    }
+  }
+  return dp;
+}

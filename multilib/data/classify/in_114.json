@@ -1,0 +1,62 @@
+[
+{
+"id": 474,
+"file": "multilib/data-structures/lazy-segment-tree/maspypy__cntsum_add.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 499,
+"file": "multilib/data-structures/lazy-segment-tree/maspypy__summax_add.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 501,
+"file": "multilib/data-structures/lazy-segment-tree/maspypy__summin_add.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 808,
+"file": "multilib/data-structures/segment-tree/maspypy__and.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 824,
+"file": "multilib/data-structures/segment-tree/maspypy__or.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 806,
+"file": "multilib/data-structures/segment-tree/maspypy__add_pair.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 487,
+"file": "multilib/data-structures/lazy-segment-tree/maspypy__minidx_add.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 500,
+"file": "multilib/data-structures/lazy-segment-tree/maspypy__summax_assign.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 502,
+"file": "multilib/data-structures/lazy-segment-tree/maspypy__summin_assign.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 482,
+"file": "multilib/data-structures/lazy-segment-tree/maspypy__maxidx_add.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 822,
+"file": "multilib/data-structures/segment-tree/maspypy__monoid_reverse.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 805,
+"file": "multilib/data-structures/segment-tree/maspypy__add_array.hpp",
+"repo": "maspypy/library"
+}
+]

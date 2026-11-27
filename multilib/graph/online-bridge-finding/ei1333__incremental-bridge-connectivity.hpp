@@ -1,0 +1,76 @@
+// Source: https://github.com/ei1333/library/blob/5b877b0d84925a027fafa142d3550f3b74efc0ea/graph/connected-components/incremental-bridge-connectivity.hpp
+#pragma once
+
+#include <cstddef>
+#include <unordered_set>
+#include <utility>
+#include <vector>
+
+#include "../../structure/union-find/union-find.hpp"
+
+struct IncrementalBridgeConnectivity {
+ private:
+  UnionFind cc, bcc;
+  std::vector<int> bbf;
+  std::size_t bridge;
+
+  int size() { return bbf.size(); }
+
+  int par(int x) { return bbf[x] == size() ? size() : bcc.find(bbf[x]); }
+
+  int lca(int x, int y) {
+    std::unordered_set<int> used;
+    for (;;) {
+      if (x != size()) {
+        if (!used.insert(x).second) return x;
+        x = par(x);
+      }
+      std::swap(x, y);
+    }
+  }
+
+  void compress(int x, int y) {
+    while (bcc.find(x) != bcc.find(y)) {
+      int nxt = par(x);
+      bbf[x] = bbf[y];
+      bcc.unite(x, y);
+      x = nxt;
+      --bridge;
+    }
+  }
+
+  void link(int x, int y) {
+    int v = x, pre = y;
+    while (v != size()) {
+      int nxt = par(v);
+      bbf[v] = pre;
+      pre = v;
+      v = nxt;
+    }
+  }
+
+ public:
+  IncrementalBridgeConnectivity() = default;
+
+  explicit IncrementalBridgeConnectivity(int sz)
+      : cc(sz), bcc(sz), bbf(sz, sz), bridge(0) {}
+
+  int find(int k) { return bcc.find(k); }
+
+  std::size_t bridge_size() const { return bridge; }
+
+  void add_edge(int x, int y) {
+    x = bcc.find(x);
+    y = bcc.find(y);
+    if (cc.find(x) == cc.find(y)) {
+      int w = lca(x, y);
+      compress(x, w);
+      compress(y, w);
+    } else {
+      if (cc.size(x) > cc.size(y)) std::swap(x, y);
+      link(x, y);
+      cc.unite(x, y);
+      ++bridge;
+    }
+  }
+};

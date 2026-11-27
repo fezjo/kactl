@@ -1,0 +1,62 @@
+[
+{
+"id": 355,
+"file": "multilib/data-structures/erasable-heap/NyaanNyaan__erasable-priority-queue.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 356,
+"file": "multilib/data-structures/erasable-heap/ei1333__erasable-heap.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 700,
+"file": "multilib/data-structures/priority-sum/ei1333__priority-sum-structure.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 553,
+"file": "multilib/data-structures/minmax-heap/other/spaghetti-source__minmax_heap.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 857,
+"file": "multilib/data-structures/slope-trick/ei1333__slope-trick.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 851,
+"file": "multilib/data-structures/skew-heap/other/spaghetti-source__skew_heap.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 660,
+"file": "multilib/data-structures/persistent-queue/NyaanNyaan__persistent-queue.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 1488,
+"file": "multilib/graph/cost-scaling-matching/other/dacin21__Cost_scaling_matching.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 853,
+"file": "multilib/data-structures/slope-trick/NyaanNyaan__slope-trick.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 854,
+"file": "multilib/data-structures/slope-trick/SlopeTrick.h",
+"repo": "kth/kactl"
+},
+{
+"id": 518,
+"file": "multilib/data-structures/leftist-heap/ei1333__leftist-heap.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 848,
+"file": "multilib/data-structures/skew-heap/ei1333__skew-heap.hpp",
+"repo": "ei1333/library"
+}
+]

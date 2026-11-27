@@ -1,0 +1,62 @@
+[
+{
+"id": 468,
+"file": "multilib/data-structures/lazy-segment-tree/NyaanNyaan__range-weighted-add-range-sum-lazyseg.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 670,
+"file": "multilib/data-structures/persistent-segment-tree/beet-aizu__ushi.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 530,
+"file": "multilib/data-structures/li-chao-tree/maspypy__extended_lichao_2.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 529,
+"file": "multilib/data-structures/li-chao-tree/maspypy__extended_lichao_1.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1836,
+"file": "multilib/graph/link-cut-tree/beet-aizu__path.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 504,
+"file": "multilib/data-structures/lazy-segment-tree/other/bqi343__LazySegAlt.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 524,
+"file": "multilib/data-structures/li-chao-tree/NyaanNyaan__li-chao-tree-abstruct.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 471,
+"file": "multilib/data-structures/lazy-segment-tree/ei1333__lazy-red-black-tree.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 2058,
+"file": "multilib/graph/segment-tree-graph/NyaanNyaan__add-range-edge.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 497,
+"file": "multilib/data-structures/lazy-segment-tree/maspypy__sum_assign.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 541,
+"file": "multilib/data-structures/linear-weighted-sum/other/kmyk__linear-weighted-sum.inc.cpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 495,
+"file": "multilib/data-structures/lazy-segment-tree/maspypy__sum_add.hpp",
+"repo": "maspypy/library"
+}
+]

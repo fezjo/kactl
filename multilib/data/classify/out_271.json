@@ -1,0 +1,278 @@
+[
+{
+"id": 2283,
+"core": "cipollas-algorithm",
+"names": [
+"Cipolla's algorithm",
+"Cipolla algorithm",
+"Cipolla",
+"modular square root",
+"sqrt mod",
+"quadratic residue root"
+],
+"summary": "Computes a square root of X modulo a prime q, returning the smaller of the two roots or -1 when no root exists, in O(log q) modular operations. It checks solvability by Euler's criterion, uses the direct (q+1)/4 exponentiation for q \u2261 3 mod 4, and otherwise runs Cipolla's algorithm in the ring F_q[i] with i^2 = X using a random t, extended Euclid for inversion and custom modular multiplication and power.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2283
+]
+},
+{
+"id": 2348,
+"core": "extended-euclidean-algorithm",
+"names": [
+"Extended Euclidean algorithm",
+"extended Euclid",
+"extgcd",
+"Extended GCD",
+"Bezout coefficients",
+"Bezout's identity"
+],
+"summary": "Finds integers x, y with a*x + b*y = gcd(a,b) in O(log min(a,b)) time and provides an inverse(a,m) wrapper returning -1 when no inverse exists. This is a straightforward recursive long-long implementation with a small main() demo that computes the inverse of 100 modulo 37.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2348,
+2350,
+2355,
+2349,
+2344,
+2345,
+2351
+]
+},
+{
+"id": 2350,
+"core": "extended-euclidean-algorithm",
+"names": [
+"Extended Euclidean algorithm",
+"generalized Euclidean algorithm",
+"extgcd",
+"Bezout coefficients",
+"Extended GCD",
+"euclid"
+],
+"summary": "Finds Bezout coefficients (x,y) with A*x+B*y=gcd(A,B) and |A*x|,|B*y| <= A*B/gcd(A,B), plus invGeneral(A,B) returning x in [0,B) with A*x=1 mod B, in O(log AB). It packages the coefficients as a pair instead of reference parameters and documents the bound that makes it safe for A,B < 2^62.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2348,
+2350,
+2355,
+2349,
+2344,
+2345,
+2351
+]
+},
+{
+"id": 2355,
+"core": "extended-euclidean-algorithm",
+"names": [
+"Extended Euclidean algorithm",
+"extended Euclid",
+"extgcd",
+"Extended GCD",
+"Bezout coefficients",
+"Bezout's identity"
+],
+"summary": "Finds gcd(a,b) and Bezout coefficients x,y with a*x+b*y=gcd(a,b) in O(log min(a,b)) via the standard recursion. It is a templated version that works with any integer-like type T, with Vietnamese comments documenting the general solution (x0 + k*b/d, y0 - k*a/d) of a*x+b*y=d.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2348,
+2350,
+2355,
+2349,
+2344,
+2345,
+2351
+]
+},
+{
+"id": 2349,
+"core": "extended-euclidean-algorithm",
+"names": [
+"Extended Euclidean algorithm",
+"extended Euclid",
+"extgcd",
+"Extended GCD",
+"Bezout coefficients",
+"ModInv"
+],
+"summary": "Finds x,y with a*x+b*y=gcd(a,b) in O(log min(a,b)) and includes ModInv(a,p), which asserts gcd(a,p)=1 and returns a modular inverse. It is the classic KACTL-style Euclidean header with a #pragma once guard and a compact comma-operator recursive body.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2348,
+2350,
+2355,
+2349,
+2344,
+2345,
+2351
+]
+},
+{
+"id": 2344,
+"core": "extended-euclidean-algorithm",
+"names": [
+"Extended Euclidean algorithm",
+"extended Euclid",
+"extgcd",
+"Extended GCD",
+"Bezout coefficients",
+"Bezout's identity"
+],
+"summary": "Returns gcd(a,b) and sets reference parameters x,y so that a*x+b*y=gcd(a,b), in O(log min(a,b)). It is a minimal templated extgcd header with no extra wrappers, so it accepts any type supporting %, / and multiplication.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2348,
+2350,
+2355,
+2349,
+2344,
+2345,
+2351
+]
+},
+{
+"id": 2345,
+"core": "extended-euclidean-algorithm",
+"names": [
+"Extended Euclidean algorithm",
+"extended Euclid",
+"extgcd",
+"Extended GCD",
+"Bezout coefficients",
+"euclid"
+],
+"summary": "Computes gcd(a,b) and Bezout coefficients x,y satisfying a*x+b*y=gcd(a,b) in O(log min(a,b)), with x serving as the inverse of a modulo b when coprime. It is the unmodified KACTL euclid.h header using long long, a #pragma once guard and the terse comma-operator recursion.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2348,
+2350,
+2355,
+2349,
+2344,
+2345,
+2351
+]
+},
+{
+"id": 2351,
+"core": "extended-euclidean-algorithm",
+"names": [
+"Extended Euclidean algorithm",
+"extended Euclid",
+"extgcd",
+"Extended GCD",
+"Bezout coefficients",
+"euclid"
+],
+"summary": "Computes gcd(a,b) and Bezout coefficients x,y satisfying a*x+b*y=gcd(a,b) in O(log min(a,b)), with x serving as the inverse of a modulo b when coprime. It is a copy of the KACTL euclid.h header with a source comment, long long arithmetic and the same comma-operator recursion.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2348,
+2350,
+2355,
+2349,
+2344,
+2345,
+2351
+]
+},
+{
+"id": 2646,
+"core": "tonelli-shanks",
+"names": [
+"Tonelli-Shanks",
+"Tonelli-Shanks algorithm",
+"Shanks-Tonelli",
+"modular square root",
+"sqrt mod",
+"mod sqrt"
+],
+"summary": "Finds x with x^2 = a mod p for an odd prime p using Tonelli-Shanks, returning -1 when a is a non-residue and taking O(log^2 p) worst case. It is templated, writes p-1 as m*2^e, finds a non-residue by incrementing from 1, and relies on an external mod_pow helper.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2646,
+2651,
+2643
+]
+},
+{
+"id": 2651,
+"core": "tonelli-shanks",
+"names": [
+"Tonelli-Shanks",
+"Tonelli-Shanks algorithm",
+"Shanks-Tonelli",
+"modular square root",
+"sqrt mod",
+"mod sqrt"
+],
+"summary": "Finds a square root of a modulo an odd prime p with Tonelli-Shanks, returning 0 for a=0 and using the (p+1)/4 shortcut for p \u2261 3 mod 4, in O(log^2 p) worst case. This KACTL version asserts that a is a quadratic residue rather than returning -1, uses long long arithmetic and calls an external modpow helper.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2646,
+2651,
+2643
+]
+},
+{
+"id": 2643,
+"core": "tonelli-shanks",
+"names": [
+"Tonelli-Shanks",
+"Tonelli-Shanks algorithm",
+"Shanks-Tonelli",
+"modular square root",
+"sqrt mod",
+"mod sqrt"
+],
+"summary": "Finds a square root of a modulo an odd prime p with Tonelli-Shanks, returning 0 for a=0 and using the (p+1)/4 shortcut for p \u2261 3 mod 4, in O(log^2 p) worst case. It is the KACTL ModSqrt.h implementation: it asserts solvability via Euler's criterion instead of returning -1 and uses long long with an external modpow helper.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2646,
+2651,
+2643
+]
+},
+{
+"id": 2321,
+"core": "divisor-counting",
+"names": [
+"divisor count",
+"number of divisors",
+"divisor function",
+"tau function",
+"count divisors",
+"NUMDIV"
+],
+"summary": "Counts the positive divisors of a 64-bit integer by grouping equal prime factors from an external Pollard-rho factorization, and also provides cnt_divisors_segmented_sieve(l,r) returning divisor counts for every integer in [l,r]. The segmented-sieve variant is self-contained, strips prime powers from each number, and runs in O((r-l+1) log r) time after sieving primes up to sqrt(r).",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2321
+]
+}
+]

@@ -1,0 +1,232 @@
+[
+{
+"id": 1345,
+"core": "brandes-algorithm",
+"names": [
+"Brandes' algorithm",
+"Brandes algorithm",
+"Brandes",
+"betweenness centrality",
+"Brandes betweenness centrality",
+"betweenness centrality via BFS"
+],
+"summary": "Computes vertex betweenness centrality on an undirected unweighted graph by BFS from every source plus reverse-order dependency accumulation, in O(nm) time and O(m) space. The graph is built from an edge list by make_graph (which also infers n), and betweeness_centrality() returns a vector<double>, although main() does not print the values.",
+"scope": "specialized",
+"specialization": "undirected unweighted graphs only",
+"also": [],
+"same_as": [
+1345
+]
+},
+{
+"id": 1630,
+"core": "edmonds-karp",
+"names": [
+"Edmonds-Karp",
+"Edmonds-Karp algorithm",
+"shortest augmenting path",
+"BFS augmenting path max flow",
+"EK",
+"maximum flow"
+],
+"summary": "Finds a maximum s-t flow in a directed network by repeatedly augmenting along a shortest (BFS) path, taking O(n m^2) time. It stores capacity and residue separately with explicit reverse indices, resets residues inside max_flow, and reads multiple stdin cases using source 0 and sink n-1.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1630
+]
+},
+{
+"id": 1821,
+"core": "kruskal",
+"names": [
+"Kruskal",
+"Kruskal's algorithm",
+"minimum spanning tree",
+"MST",
+"Kruskal MST",
+"minimum spanning forest"
+],
+"summary": "Computes the total weight of a minimum spanning tree by sorting edges and merging components with a union-find, in O(m log m) time. It returns only the weight rather than the tree, infers n from the largest endpoint, and demonstrates the method on a randomly generated graph in main().",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1821
+]
+},
+{
+"id": 1736,
+"core": "gomory-hu-tree",
+"names": [
+"Gomory-Hu tree",
+"Gomory-Hu",
+"cut tree",
+"Gomory-Hu algorithm",
+"Gusfield's algorithm",
+"all-pairs min-cut tree"
+],
+"summary": "Builds a Gomory-Hu (cut-equivalent) tree of an undirected graph using Gusfield's simplification, making n-1 maximum-flow calls. The file embeds a Dinic max-flow routine and a union-find, and main() reads edge capacities and constructs the tree before processing its edges by decreasing capacity.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1736
+]
+},
+{
+"id": 1558,
+"core": "dinic",
+"names": [
+"Dinic",
+"Dinic's algorithm",
+"blocking flow",
+"Dinic maximum flow",
+"level graph blocking flow",
+"max flow"
+],
+"summary": "Implements Dinic's maximum flow with BFS levels and recursive DFS using current-arc iteration on a generic templated edge graph. It is a destructive variant that mutates capacities directly, exposes add_edge and run_destructive(src,dst) in namespace max_flow, and contains unresolved identifiers (g, v) in the shown fragment.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1558,
+1562
+]
+},
+{
+"id": 1634,
+"core": "k-shortest-paths",
+"names": [
+"k shortest paths",
+"K-shortest paths",
+"Eppstein's algorithm",
+"simplified Eppstein",
+"k shortest walks",
+"Eppstein k-shortest paths"
+],
+"summary": "Enumerates the k shortest s-t walks in increasing length order via a simplified Eppstein method: reverse Dijkstra tree plus persistent leftist heaps of deviations searched best-first in O(k log k) after O(m log m) construction. enumerate(s,kth) prints each length immediately and emits -1 when fewer than k walks exist, and the simpler persistent heaps raise space to O(m log n).",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1634
+]
+},
+{
+"id": 1962,
+"core": "min-cost-max-flow",
+"names": [
+"minimum cost maximum flow",
+"min-cost max-flow",
+"minimum-cost flow",
+"Goldberg-Tarjan min-cost circulation",
+"minimum mean cycle canceling",
+"min-cost circulation"
+],
+"summary": "Finds a minimum-cost maximum s-t flow by first computing a maximum flow and then canceling minimum-mean negative cycles (Goldberg-Tarjan/Tomizawa), with strongly polynomial O(n^2 m^2 log(nC)) time. It uses int capacities and costs, embeds a Dinic routine for the initial flow phase, and the provided source is a fragment whose cycle-canceling loop is cut off.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1962
+]
+},
+{
+"id": 2039,
+"core": "push-relabel",
+"names": [
+"push-relabel",
+"Goldberg-Tarjan",
+"preflow-push",
+"push relabel maximum flow",
+"highest-label push-relabel",
+"maximum flow"
+],
+"summary": "Computes a maximum s-t flow with Goldberg-Tarjan push-relabel using highest-distance labels and the gap heuristic, in O(n^3) time. It keeps long long capacity and flow separately, uses a FIFO queue of active vertices, and reads multiple stdin graphs with source 0 and sink n-1.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2039
+]
+},
+{
+"id": 1562,
+"core": "dinic",
+"names": [
+"Dinic",
+"Dinic's algorithm",
+"blocking flow",
+"Dinic maximum flow",
+"level graph blocking flow",
+"max flow"
+],
+"summary": "Finds a maximum s-t flow using repeated BFS level graphs and DFS blocking flows with current-arc pruning, in O(n^2 m) time and faster on unit networks. It stores long long capacity and flow with reverse indices, reinitializes flows on every max_flow call, and reads multiple stdin cases with source 0 and sink n-1.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1562,
+1558
+]
+},
+{
+"id": 1373,
+"core": "bipartite-check",
+"names": [
+"bipartite graph recognition",
+"bipartite check",
+"2-coloring",
+"bipartite",
+"two-coloring",
+"graph bipartiteness"
+],
+"summary": "Decides whether an undirected graph is bipartite by 2-coloring every connected component with DFS, in O(n+m) time. is_bipartite() returns a bool for an adjacency-list graph, and main() formats output for the 'Suspicious bugs found' problem.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1373
+]
+},
+{
+"id": 1576,
+"core": "minimum-arborescence",
+"names": [
+"minimum arborescence",
+"Chu-Liu/Edmonds",
+"minimum spanning arborescence",
+"Edmonds' arborescence",
+"optimum branching",
+"Chu-Liu-Edmonds"
+],
+"summary": "Finds the minimum-weight rooted arborescence of a directed graph with Gabow et al.'s Chu-Liu/Edmonds implementation using union-find and a lazy skew heap, in O(m log n) time. Weights are double and solve(r) returns only the minimum total weight, with the file noting that recovering the actual edges needs extra work.",
+"scope": "specialized",
+"specialization": "double weights; returns only the minimum total weight, not the arborescence edge set",
+"also": [],
+"same_as": [
+1576
+]
+},
+{
+"id": 1696,
+"core": "ford-fulkerson",
+"names": [
+"Ford-Fulkerson",
+"Ford-Fulkerson algorithm",
+"augmenting path max flow",
+"max flow",
+"Ford Fulkerson",
+"labeling algorithm"
+],
+"summary": "Computes a maximum s-t flow by repeatedly searching for any augmenting path with DFS, in O(mF) time for flow value F. It stores capacity and flow in a reverse-indexed adjacency structure, resets flows per max_flow call, and main() prints a long long result with %d.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1696
+]
+}
+]

@@ -1,0 +1,230 @@
+[
+{
+"id": 338,
+"core": "dual-segment-tree",
+"names": [
+"Dual Segment Tree",
+"dual segment tree",
+"dual segtree",
+"range-update point-query segment tree",
+"lazy segment tree without queries",
+"\u53cc\u5bfe\u30bb\u30b0\u30e1\u30f3\u30c8\u6728"
+],
+"summary": "Supports point_get(i) and range_apply(l, r, g) over a monoid in O(log n), storing pending operators on the nodes of a complete binary tree. It is parameterized by a Monoid (commutativity is not required) and provides only point queries plus range updates, with no range-aggregate query.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+338
+]
+},
+{
+"id": 844,
+"core": "segment-tree",
+"names": [
+"Segment Tree",
+"segment tree",
+"segtree",
+"range query segment tree",
+"complete binary segment tree",
+"monoid segment tree"
+],
+"summary": "Supports point_set, point_get and range_get over a monoid in O(log n), and range_set in O(min(n, (r - l) log n)). It is parameterized by a Monoid (commutativity is not required) on a complete binary tree, with an iterative range_get, an iterator constructor and unsafe_point_set/unsafe_rebuild for batch leaf updates.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+844
+]
+},
+{
+"id": 513,
+"core": "lazy-segment-tree",
+"names": [
+"Lazy Propagation Segment Tree",
+"lazy segment tree",
+"lazy segtree",
+"segment tree with lazy propagation",
+"range-update range-query segment tree",
+"\u9045\u5ef6\u4f1d\u64ad\u30bb\u30b0\u30e1\u30f3\u30c8\u6728"
+],
+"summary": "Supports point_set, range_set, point_apply/range_apply and point_get/range_get over a value monoid and an operator monoid linked by an action, all in O(log n). It is a monoid-parameterized lazy-propagation segment tree on a complete binary tree, composing pending tags with the operator monoid which need not be commutative.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+513
+]
+},
+{
+"id": 409,
+"core": "fenwick-tree",
+"names": [
+"Binary Indexed Tree",
+"Fenwick tree",
+"BIT",
+"Fenwick Tree",
+"prefix sum tree",
+"binary indexed tree"
+],
+"summary": "Supports point_mult(i, z) (add to one point) and initial_range_get(r) (prefix aggregate) over a commutative monoid in O(log n). It is a Binary Indexed Tree parameterized by a CommutativeMonoid with 0-based indexing and an iterator constructor that builds the table in O(n).",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+409
+]
+},
+{
+"id": 333,
+"core": "2d-dual-segment-tree",
+"names": [
+"2D Dual Segment Tree",
+"dual segtree 2D",
+"2D dual segment tree",
+"2D range-update point-query segment tree",
+"2D lazy segment tree",
+"Dual_SegTree_2D_Dense"
+],
+"summary": "Supports apply(xl, xr, yl, yr, x) rectangle updates and get(x, y) point queries in O(log H log W), plus get_all() to materialize the whole grid. It is a dense 2D dual segment tree over complete binary trees in both axes and requires a commutative monoid (MX::commute).",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+333
+]
+},
+{
+"id": 353,
+"core": "dynamic-segment-tree",
+"names": [
+"Dynamic Segment Tree",
+"dynamic segtree",
+"sparse segment tree",
+"pointer-based segment tree",
+"node-pool segment tree",
+"dynamic segment tree with deletion"
+],
+"summary": "Supports point_set, point_delete, range_concat and traverse_leaves over a monoid, with cost proportional to the tree height on a power-of-two width. It is a sparse dynamic segment tree that allocates nodes from a deque pool, recycles deleted nodes through a stack, and expands the root as indices grow.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+353
+]
+},
+{
+"id": 766,
+"core": "2d-segment-tree",
+"names": [
+"2D Segment Tree",
+"2D segment tree",
+"two-dimensional segment tree",
+"seg tree 2d",
+"2D range query segment tree",
+"segment tree of segment trees"
+],
+"summary": "Supports point_set and area_concat rectangle aggregation in O(log h log w), plus area_concat_torus for wrapped rectangles. It is a dense 2D segment tree over a commutative monoid built as the product of two complete binary trees, and the file also ships max_monoid, plus_monoid and unit tests.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+766
+]
+},
+{
+"id": 1649,
+"core": "euler-tour-subtree-query",
+"names": [
+"Euler Tour",
+"Euler tour subtree query",
+"Euler Tour Technology",
+"subtree query via DFS order",
+"tree flattening with segment tree",
+"preorder subtree aggregation"
+],
+"summary": "Supports vertex_set, vertex_get and subtree_get in O(log n) by flattening a rooted tree with a preorder Euler tour and storing the vertex values in a segment tree. It is parameterized by a CommutativeMonoid, relies on subtrees forming contiguous preorder intervals, and provides an iterator constructor using unsafe batch leaf updates.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1649
+]
+},
+{
+"id": 734,
+"core": "range-tree",
+"names": [
+"Range Tree",
+"range tree",
+"2D range tree",
+"segment tree on range tree",
+"range tree with segment trees",
+"\u9818\u57df\u6728"
+],
+"summary": "Supports add(x, y, a) point updates and sum(xl, yl, xr, yr) rectangle queries in O(log^2 n) for a generic monoid-like operator and identity. It is a coordinate-compressed range tree: points are collected offline via add_point, then a segment tree over x is built whose nodes carry segment trees over their merged y coordinates.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+734
+]
+},
+{
+"id": 512,
+"core": "implicit-red-black-tree",
+"names": [
+"Implicit Red-Black Tree",
+"lazy red-black tree",
+"red-black tree with implicit keys",
+"implicit balanced BST",
+"lazy propagation red-black tree",
+"rope (red-black based)"
+],
+"summary": "Supports merging implicit sequences and propagating lazy monoid operators and reversals, with tree height kept logarithmic by red-black ranks and recoloring. It is a monoid-parameterized lazy propagation balanced BST whose leaves are ordered by position rather than key, using rank/size metadata and rebalancing helpers instead of treap priorities.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+512
+]
+},
+{
+"id": 1855,
+"core": "link-cut-tree",
+"names": [
+"Link-Cut Tree",
+"link cut tree",
+"LCT",
+"link-cut tree",
+"dynamic tree",
+"Sleator-Tarjan dynamic tree"
+],
+"summary": "Supports link/cut edges, rerooting and path aggregate queries on a dynamic forest in amortized O(log n), parameterized by a monoid via a reversible wrapper. It is a Sleator-Tarjan link-cut tree using splay auxiliary trees, expose-based heavy path switching and lazy reversal flags.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1855
+]
+},
+{
+"id": 789,
+"core": "segment-tree-beats",
+"names": [
+"Segment Tree Beats",
+"segment tree beats",
+"chmin chmax segment tree",
+"beats",
+"range chmin/chmax segment tree",
+"segment tree with second extrema"
+],
+"summary": "Supports range_chmin, range_chmax, range_add, range_update and range_min/range_max/range_sum queries on 64-bit integers, using second-min/second-max pruning to skip nodes. It is hard-wired to int64 values and these specific operations, carrying lazy add and assignment tags on a complete binary tree.",
+"scope": "specialized",
+"specialization": "int64 values; range chmin/chmax/add/assignment with only min, max, sum queries",
+"also": [],
+"same_as": [
+789
+]
+}
+]

@@ -1,0 +1,254 @@
+[
+{
+"id": 2654,
+"core": "adaptive-simpson",
+"names": [
+"adaptive-simpson",
+"adaptive Simpson's rule",
+"adaptive Simpson integration",
+"adaptive Simpson's method",
+"adaptive quadrature",
+"Quad"
+],
+"summary": "Computes the definite integral of a templated function over [a,b] by recursively subdividing with Simpson's rule and a Richardson error correction. Exposes Quad(f, a, b, eps=1e-8) with a separate recurse helper, uses a 15*eps tolerance and a 1e-10 minimum interval, and is demonstrated with a triple integral for sphere volume.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2654,
+2655,
+2656,
+2657,
+3215
+]
+},
+{
+"id": 2656,
+"core": "adaptive-simpson",
+"names": [
+"adaptive-simpson",
+"adaptive Simpson's rule",
+"adaptive Simpson integration",
+"adaptive Simpson's method",
+"adaptive quadrature",
+"quad"
+],
+"summary": "Computes the definite integral of a function over [a,b] using recursively subdivided Simpson's rule with Richardson error correction. Uses an interface quad(a, b, f, eps=1e-8), a macro-defined Simpson estimator and a typedef d for double, and is marked mostly untested.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2654,
+2655,
+2656,
+2657,
+3215
+]
+},
+{
+"id": 2655,
+"core": "adaptive-simpson",
+"names": [
+"adaptive-simpson",
+"adaptive Simpson's rule",
+"adaptive Simpson integration",
+"adaptive Simpson's method",
+"adaptive quadrature",
+"quad"
+],
+"summary": "Computes the definite integral of a function over [a,b] via adaptive Simpson's rule, exact for polynomials of degree at most 5. Exposes quad(f, a, b, eps=1e-8) with a separate simpson helper and the db typedef, is credited to KACTL, and is noted as unused and unverified.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2654,
+2655,
+2656,
+2657,
+3215
+]
+},
+{
+"id": 2657,
+"core": "adaptive-simpson",
+"names": [
+"adaptive-simpson",
+"adaptive Simpson's rule",
+"adaptive Simpson integration",
+"adaptive Simpson's method",
+"adaptive quadrature",
+"SimpsonIntegration"
+],
+"summary": "Computes the definite integral of a DoubleFunction<Double> over [a,b] by recursively halving the interval when the Simpson estimates of the halves and the whole disagree beyond a fixed eps=1e-10. This Java static-method version returns the whole-interval estimate once the values agree and omits Richardson extrapolation.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2654,
+2655,
+2656,
+2657,
+3215
+]
+},
+{
+"id": 3219,
+"core": "simpson-rule",
+"names": [
+"simpson-rule",
+"Simpson's rule",
+"Simpson integration",
+"composite Simpson's rule",
+"Simpson's method",
+"quad"
+],
+"summary": "Computes the definite integral of a function over [a,b] with composite Simpson's rule using a fixed number n=1000 of subintervals. A single quad(a, b, f, n) template weights even and odd sample points by 2 and 4 via a rep loop, with error proportional to h^4, and is marked mostly untested.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3214,
+3219
+]
+},
+{
+"id": 3214,
+"core": "simpson-rule",
+"names": [
+"simpson-rule",
+"Simpson's rule",
+"Simpson integration",
+"composite Simpson's rule",
+"Simpson's method",
+"quad"
+],
+"summary": "Computes the definite integral of a function over [a,b] with composite Simpson's rule using a fixed number n=1000 of subintervals. A single quad(a, b, f, n) template weights even and odd sample points by 2 and 4 via a rep loop, with error proportional to h^4, and is marked mostly untested.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3214,
+3219
+]
+},
+{
+"id": 2878,
+"core": "gauss-lobatto-quadrature",
+"names": [
+"gauss-lobatto-quadrature",
+"Gauss-Lobatto quadrature",
+"adaptive Gauss-Lobatto",
+"Gauss-Lobatto integration",
+"Lobatto quadrature",
+"adaptive quadrature"
+],
+"summary": "Computes a definite integral over [lo,hi] with adaptive Gauss-Lobatto quadrature, exact for polynomials of degree at most 2n+1, by recursively splitting the interval into six subintervals. It is a standalone program whose main integrates f(x)*f(x+r) over piecewise-linear input, with a machine-epsilon degeneracy guard and a recursion depth limit of 50.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2878
+]
+},
+{
+"id": 3139,
+"core": "polynomial-integration",
+"names": [
+"polynomial-integration",
+"polynomial integral",
+"integrate polynomial",
+"formal integral of polynomial",
+"indefinite integral",
+"definite integral"
+],
+"summary": "Integrates a polynomial given by a coefficient vector over a modular type mint, providing both an indefinite integral as a coefficient vector and a definite integral over [L,R]. It divides each coefficient by i+1 using inv<mint> and computes the definite value as a weighted sum of powers of L and R, with no numerical quadrature involved.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3139
+]
+},
+{
+"id": 3215,
+"core": "adaptive-simpson",
+"names": [
+"adaptive-simpson",
+"adaptive Simpson's rule",
+"adaptive Simpson integration",
+"adaptive Simpson's method",
+"adaptive quadrature",
+"solve"
+],
+"summary": "Computes the definite integral of a hard-coded function f over [l,r] by recursive adaptive Simpson's rule with a fixed absolute tolerance eps=1e-6. It caches endpoint and midpoint values across recursion levels using long double and solves UVa 12997 by integrating f and dividing by the interval length.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2654,
+2655,
+2656,
+2657,
+3215
+]
+},
+{
+"id": 3256,
+"core": "double-exponential-integration",
+"names": [
+"double-exponential-integration",
+"double exponential integration",
+"doubly exponential integration",
+"DE quadrature",
+"tanh-sinh quadrature",
+"tanh-sinh integration"
+],
+"summary": "Computes integrals over finite or infinite intervals by a double-exponential (tanh-sinh) transformation combined with the trapezoid rule, halving the step until successive estimates agree within eps. It handles all four finite/infinite endpoint cases and additionally contains an adaptive Simpson integrator integrate_S used only for comparison in main().",
+"scope": "multi",
+"specialization": "",
+"also": [
+"adaptive-simpson"
+],
+"same_as": [
+3256
+]
+},
+{
+"id": 3185,
+"core": "romberg-integration",
+"names": [
+"romberg-integration",
+"Romberg integration",
+"Romberg's method",
+"Romberg quadrature",
+"Richardson extrapolation integration",
+"Romberg extrapolation"
+],
+"summary": "Computes the definite integral of a hard-coded function f over [l,r] by Romberg integration, repeatedly halving the step and applying Richardson extrapolation until consecutive estimates differ by less than eps=1e-6. It uses long double with an in-place extrapolation tableau and solves UVa 12997 by integrating f and dividing by the interval length.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3185
+]
+},
+{
+"id": 2884,
+"core": "golden-section-search",
+"names": [
+"golden-section-search",
+"golden section search",
+"golden-section method",
+"golden ratio search",
+"golden section optimization",
+"gss"
+],
+"summary": "Finds the argument minimizing a unimodal function on [a,b] in O(log((b-a)/eps)) time using golden-section search with a fixed eps=1e-7. It accepts a plain function pointer double(*)(double), uses r=(sqrt(5)-1)/2, and can be switched to maximization by flipping the comparison.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2884
+]
+}
+]

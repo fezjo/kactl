@@ -1,0 +1,230 @@
+[
+{
+"id": 2264,
+"core": "binary-gcd",
+"names": [
+"binary GCD",
+"Stein's algorithm",
+"binary gcd",
+"fast gcd",
+"binary-gcd",
+"Stein GCD"
+],
+"summary": "Computes the greatest common divisor of two 64-bit integers with Stein's binary GCD algorithm using count-trailing-zeros, and verifies/benchmarks it against std::gcd and a naive modulo-based Euclidean GCD. This is a trial/experimental file whose main content is a BMI-targeted binary_gcd plus randomized and fixed correctness tests and timing, not a reusable library API.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2264
+]
+},
+{
+"id": 2541,
+"core": "pollard-rho",
+"names": [
+"Pollard's rho",
+"Pollard rho",
+"Pollard's Rho factorization",
+"rho algorithm",
+"pollard-rho",
+"Pollard-rho factorization"
+],
+"summary": "Factorizes a 64-bit integer into sorted prime factors using Pollard's rho with Miller-Rabin primality testing and Montgomery modular arithmetic, and additionally provides factor-count and sorted divisor enumeration. It selects a 32-bit or 64-bit Montgomery modint based on input size and handles n up to 2^63.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2541
+]
+},
+{
+"id": 3758,
+"core": "simulated-annealing",
+"names": [
+"simulated annealing",
+"SA",
+"simulated-annealing",
+"annealing",
+"Monte Carlo annealing"
+],
+"summary": "A time-budgeted simulated annealing manager that evolves a population of states with a linear cooling schedule, progressively shrinking the population and accepting moves via a random logarithmic threshold. Unlike a templated State/Diff framework, it takes function pointers for initial-state generation and threshold-driven state update.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3758,
+3759
+]
+},
+{
+"id": 2745,
+"core": "naive-convolution",
+"names": [
+"naive convolution",
+"schoolbook convolution",
+"naive polynomial multiplication",
+"O(nm) convolution",
+"naive-convolution",
+"direct convolution"
+],
+"summary": "Computes the convolution (polynomial product) of two sequences in O(n*m) time with overloads for ordinary numeric types and for modular types. The modular version accumulates products in 64-bit or 128-bit integers before reducing and includes a small-size fast path for moduli below 2^30.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2745
+]
+},
+{
+"id": 2388,
+"core": "gcd-convolution",
+"names": [
+"GCD convolution",
+"gcd convolution",
+"gcd-convolution",
+"greatest common divisor convolution",
+"gcd-convolution via zeta transform"
+],
+"summary": "Computes the GCD convolution of two equal-length sequences by applying the multiple zeta transform, pointwise multiplication, and the multiple Mobius transform, giving O(n log n)-style behavior. It is a thin template wrapper that relies entirely on the included zeta.hpp for the transforms.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2388,
+2387
+]
+},
+{
+"id": 3137,
+"core": "polynomial-gcd",
+"names": [
+"polynomial GCD",
+"polynomial gcd",
+"poly gcd",
+"polynomial-gcd",
+"half-GCD algorithm",
+"fast Euclidean algorithm"
+],
+"summary": "Computes the monic GCD of two polynomials over a field with a fast half-GCD algorithm that tracks 2x2 transformation matrices of formal power series, and also derives modular inverse (PolyInv) from the extended result. It is templated over the coefficient mint type via FormalPowerSeries.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3137
+]
+},
+{
+"id": 3759,
+"core": "simulated-annealing",
+"names": [
+"simulated annealing",
+"SA",
+"simulated-annealing",
+"annealing",
+"Monte Carlo annealing"
+],
+"summary": "A generic simulated annealing framework templated on Input, State, and Diff that runs until a wall-clock deadline with a linear temperature schedule and random logarithmic acceptance threshold. It requires user-defined State/Diff classes exposing score, diff, dump, update and undo, and includes a helper to run and sum scores over test-case files.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3758,
+3759
+]
+},
+{
+"id": 3121,
+"core": "polynomial-composition",
+"names": [
+"polynomial composition",
+"polynomial-composition",
+"FPS composition",
+"function composition",
+"compose"
+],
+"summary": "Computes the composition Q(P(x)) of two formal power series using sqrt decomposition of powers and Strassen matrix multiplication, with NTT-based multiplication when available. It is hard-wired to modulus 998244353 with LazyMontgomeryModInt and is labeled as an older O(N^2) implementation with AVX2/optimize attributes.",
+"scope": "specialized",
+"specialization": "fixed modulus 998244353",
+"also": [],
+"same_as": [
+3121
+]
+},
+{
+"id": 2708,
+"core": "carryless-multiplication",
+"names": [
+"carryless multiplication",
+"carryless convolution",
+"GF(2) polynomial multiplication",
+"CLMUL",
+"PCLMULQDQ multiplication",
+"carryless-multiplication"
+],
+"summary": "Computes the mod-2 polynomial convolution (carryless product) of two Bit_Array inputs using PCLMULQDQ and recursive Karatsuba, returning the product as a Bit_Array. It pads the word counts to a power of two and switches to naive carryless multiplication for small inputs, targeting the pclmul instruction set.",
+"scope": "specialized",
+"specialization": "polynomials over GF(2) (mod 2) only; requires PCLMULQDQ",
+"also": [],
+"same_as": [
+2708,
+2707
+]
+},
+{
+"id": 2707,
+"core": "carryless-multiplication",
+"names": [
+"carryless multiplication",
+"carryless convolution",
+"GF(2) polynomial multiplication",
+"CLMUL",
+"PCLMULQDQ multiplication",
+"carryless-multiplication"
+],
+"summary": "Computes the mod-2 polynomial convolution (carryless product) of two Bit_Array inputs using PCLMULQDQ with recursive Karatsuba and a rectangular-splitting recursion for unequal lengths. It handles arbitrary word lengths without power-of-two padding and targets the pclmul instruction set.",
+"scope": "specialized",
+"specialization": "polynomials over GF(2) (mod 2) only; requires PCLMULQDQ",
+"also": [],
+"same_as": [
+2708,
+2707
+]
+},
+{
+"id": 2387,
+"core": "gcd-convolution",
+"names": [
+"GCD convolution",
+"gcd convolution",
+"gcd-convolution",
+"greatest common divisor convolution",
+"gcd-convolution via divisor transform"
+],
+"summary": "Computes the GCD convolution of two equal-length sequences using the divisor-multiple (zeta/mobius) transform, pointwise product, and inverse mobius transform. It is a short template function over a modular type that delegates the transforms to divisor-multiple-transform.hpp.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2388,
+2387
+]
+},
+{
+"id": 2295,
+"core": "dirichlet-convolution",
+"names": [
+"Dirichlet convolution",
+"dirichlet-convolution",
+"Dirichlet series convolution",
+"arithmetic convolution",
+"Dirichlet product"
+],
+"summary": "Implements Dirichlet convolution and division of arithmetic functions represented as floor-sum tables over a limit N up to 2^50 in sublinear time via hyperbola-style decomposition. It also provides helpers that generate the Zeta, Unit, and Mobius Dirichlet series.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2295
+]
+}
+]

@@ -1,0 +1,62 @@
+[
+{
+"id": 191,
+"file": "multilib/data-structures/aggregate-queue/NyaanNyaan__slide-window-aggregation-deque.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 192,
+"file": "multilib/data-structures/aggregate-queue/NyaanNyaan__slide-window-aggregation.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 200,
+"file": "multilib/data-structures/aggregate-queue/other/kmyk__sliding_window_aggregation.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 196,
+"file": "multilib/data-structures/aggregate-queue/maspypy__sliding_window_aggregation.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 194,
+"file": "multilib/data-structures/aggregate-queue/ei1333__deque-operate-aggregation.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 584,
+"file": "multilib/data-structures/monotonic-queue/NyaanNyaan__sliding-window-minimum.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 195,
+"file": "multilib/data-structures/aggregate-queue/ei1333__queue-operate-aggregation.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 852,
+"file": "multilib/data-structures/slide-split-sum/maspypy__slide_split_sum.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 591,
+"file": "multilib/data-structures/monotonic-queue/other/kmyk__sliding-window.inc.cpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 201,
+"file": "multilib/data-structures/aggregate-queue/other/potatoesandfrenchfries__AggregateQueue.h",
+"repo": "potatoesandfrenchfries/kactl"
+},
+{
+"id": 731,
+"file": "multilib/data-structures/range-slide/beet-aizu__rangeslide.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 199,
+"file": "multilib/data-structures/aggregate-queue/other/indy256__queue_min.cpp",
+"repo": "indy256/codelibrary"
+}
+]

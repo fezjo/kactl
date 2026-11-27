@@ -1,0 +1,266 @@
+[
+{
+"id": 1374,
+"core": "kuhn-algorithm",
+"names": [
+"kuhn-algorithm",
+"Kuhn's algorithm",
+"DFS augmenting path bipartite matching",
+"augmenting path matching",
+"Ford-Fulkerson bipartite matching",
+"bipartite matching (DFS)"
+],
+"summary": "Computes a maximum-cardinality matching in a bipartite graph by repeatedly finding augmenting paths with DFS in O(VE), returning the matching size. The caller passes left-side adjacency lists g and a right-side match array btoa initialized to -1, which ends up holding each right vertex's matched left vertex.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1374,
+1385,
+1393,
+1396,
+1397,
+1400
+]
+},
+{
+"id": 1393,
+"core": "kuhn-algorithm",
+"names": [
+"kuhn-algorithm",
+"Kuhn's algorithm",
+"DFS augmenting path bipartite matching",
+"augmenting path matching",
+"Ford-Fulkerson bipartite matching",
+"bipartite matching (DFS)"
+],
+"summary": "Computes a maximum-cardinality bipartite matching via DFS augmenting paths in O(VE), returning the size and filling btoa with each right vertex's match. This is a verbatim copy of the Kattis DFSMatching implementation with only a source comment added, using the same left-adjacency and right-match interface.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1374,
+1385,
+1393,
+1396,
+1397,
+1400
+]
+},
+{
+"id": 1771,
+"core": "hopcroft-karp",
+"names": [
+"hopcroft-karp",
+"Hopcroft-Karp",
+"Hopcroft\u2013Karp",
+"Hopcroft Karp algorithm",
+"HK",
+"fast bipartite matching"
+],
+"summary": "Finds a maximum bipartite matching in O(E sqrt(V)) using layered BFS to find shortest augmenting paths and DFS to augment along them. It takes left-side adjacency lists g and a -1-initialized right match array btoa, with separate layer arrays A and B for the two partitions.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1766,
+1771
+]
+},
+{
+"id": 1383,
+"core": "general-graph-matching",
+"names": [
+"general-graph-matching",
+"general graph maximum matching",
+"maximum matching",
+"matching heuristic",
+"randomized matching",
+"non-bipartite matching"
+],
+"summary": "Computes a large matching in an undirected, possibly non-bipartite graph using randomized DFS augmenting paths and symmetric mate arrays, in O(EV). It shuffles adjacency lists and vertex order and retries up to a threshold, and is presented as a fast heuristic rather than a guaranteed optimal general-graph algorithm.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1383
+]
+},
+{
+"id": 1397,
+"core": "kuhn-algorithm",
+"names": [
+"kuhn-algorithm",
+"Kuhn's algorithm",
+"DFS augmenting path bipartite matching",
+"augmenting path matching",
+"Ford-Fulkerson bipartite matching",
+"bipartite matching (DFS)"
+],
+"summary": "Computes a maximum bipartite matching in O(EV) with DFS augmenting paths, returning both the cardinality and a right-side matching array. The C++ function max_matching takes left adjacency lists plus the right partition size n2, and findPath uses a per-source visited array over the left vertices.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1374,
+1385,
+1393,
+1396,
+1397,
+1400
+]
+},
+{
+"id": 1766,
+"core": "hopcroft-karp",
+"names": [
+"hopcroft-karp",
+"Hopcroft-Karp",
+"Hopcroft\u2013Karp",
+"Hopcroft Karp algorithm",
+"HK",
+"fast bipartite matching"
+],
+"summary": "Finds a maximum bipartite matching in O(E sqrt(V)) using layered BFS and DFS augmenting paths. This compact rewrite uses a single queue, a distance array d, and a recursive dfs lambda, taking left adjacency g and a -1-initialized right match array r.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1766,
+1771
+]
+},
+{
+"id": 1396,
+"core": "kuhn-algorithm",
+"names": [
+"kuhn-algorithm",
+"Kuhn's algorithm",
+"DFS augmenting path bipartite matching",
+"augmenting path matching",
+"Ford-Fulkerson bipartite matching",
+"bipartite matching (DFS)"
+],
+"summary": "Computes maximum bipartite matching in O(V^3) with DFS augmenting paths over a boolean adjacency matrix, returning the matching cardinality. The Java class MaxBipartiteMatchingV3 scans all columns v for each left vertex inside findPath and exposes a static maxMatching method.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1374,
+1385,
+1393,
+1396,
+1397,
+1400
+]
+},
+{
+"id": 1380,
+"core": "dense-bipartite-matching",
+"names": [
+"dense-bipartite-matching",
+"dense bipartite matching",
+"bitset bipartite matching",
+"bit-parallel bipartite matching",
+"BFS augmenting path matching",
+"bipartite matching (bitset)"
+],
+"summary": "Computes a maximum bipartite matching on dense graphs by running BFS augmenting-path searches with bitset or Bit_Array intersections of adjacency rows, and also provides a minimum vertex cover via K\u0151nig's construction. It takes a vector of bitsets adj with sizes N1 and N2, supports both ordinary bitsets and Bit_Array, and is documented at roughly N1^2 times N2 over the word size.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"minimum-vertex-cover"
+],
+"same_as": [
+1380
+]
+},
+{
+"id": 1975,
+"core": "minimum-vertex-cover",
+"names": [
+"minimum-vertex-cover",
+"minimum vertex cover",
+"min vertex cover",
+"MVC",
+"K\u0151nig's theorem cover",
+"minimum vertex cover in bipartite graphs"
+],
+"summary": "Finds a minimum vertex cover of a bipartite graph using K\u0151nig's theorem, returning vertex indices where right-side vertices are offset by n. It first computes a maximum matching with the included DFS-based Kuhn matcher and then traverses from unmatched left vertices to build the cover; the complement is a maximum independent set.",
+"scope": "specialized",
+"specialization": "bipartite graphs only",
+"also": [],
+"same_as": [
+1975,
+1979
+]
+},
+{
+"id": 1979,
+"core": "minimum-vertex-cover",
+"names": [
+"minimum-vertex-cover",
+"minimum vertex cover",
+"min vertex cover",
+"MVC",
+"K\u0151nig's theorem cover",
+"minimum vertex cover in bipartite graphs"
+],
+"summary": "Finds a minimum vertex cover of a bipartite graph via K\u0151nig's theorem, returning vertex indices with right-side vertices offset by n. This is a verbatim copy of the Kattis MinimumVertexCover implementation with a source comment added, using the included DFS-based matcher and an alternating reachability pass.",
+"scope": "specialized",
+"specialization": "bipartite graphs only",
+"also": [],
+"same_as": [
+1975,
+1979
+]
+},
+{
+"id": 1400,
+"core": "kuhn-algorithm",
+"names": [
+"kuhn-algorithm",
+"Kuhn's algorithm",
+"DFS augmenting path bipartite matching",
+"augmenting path matching",
+"Ford-Fulkerson bipartite matching",
+"bipartite matching (DFS)"
+],
+"summary": "Computes maximum-cardinality bipartite matching in O(mn) with a Ford-Fulkerson-style DFS augmenting-path routine. It wraps the graph in a struct with L left and R right vertices, keeps a symmetric mate array over all L+R nodes, and reads input in main.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1374,
+1385,
+1393,
+1396,
+1397,
+1400
+]
+},
+{
+"id": 1385,
+"core": "kuhn-algorithm",
+"names": [
+"kuhn-algorithm",
+"Kuhn's algorithm",
+"DFS augmenting path bipartite matching",
+"augmenting path matching",
+"Ford-Fulkerson bipartite matching",
+"bipartite matching (DFS)"
+],
+"summary": "Computes a maximum bipartite matching by repeatedly running DFS augmenting-path passes from every unmatched left vertex until no further augmentation is found. The function maxMatch builds adjacency from an edge list and is described as fast in practice but possibly having counterexample cases.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1374,
+1385,
+1393,
+1396,
+1397,
+1400
+]
+}
+]

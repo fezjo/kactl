@@ -1,0 +1,262 @@
+[
+{
+"id": 76,
+"core": "matroid-intersection",
+"names": [
+"matroid intersection",
+"MatroidIntersection",
+"MatroidIsect",
+"intersectMatroids",
+"exchange graph augmenting path",
+"matroid-intersection"
+],
+"summary": "Finds a maximum-size set independent in both of two matroids given by check/add/clear oracles, using exchange-graph augmenting paths in O~(N^3) oracle calls. Distinctive: generic MatroidIsect<M1,M2> template with greedy initialization and a dummy-node BFS, documented to receive the matroid with more expensive operations as M1.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+76,
+77,
+79,
+80,
+81,
+82
+]
+},
+{
+"id": 81,
+"core": "matroid-intersection",
+"names": [
+"matroid intersection",
+"MatroidIntersection",
+"MatroidIsect",
+"graphic-colorful matroid intersection",
+"exchange graph algorithm",
+"matroid-intersection"
+],
+"summary": "Computes a maximum-size set independent in both a graphic and a colorful matroid by augmenting along the exchange graph, using O(GI sqrt(GI)) oracle calls. Distinctive: supplies a DSU-based Gmat and a color-based Cmat plus a generic MatroidIsect<M1,M2> template whose constructor solves the problem directly.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+76,
+77,
+79,
+80,
+81,
+82
+]
+},
+{
+"id": 82,
+"core": "matroid-intersection",
+"names": [
+"matroid intersection",
+"MatroidIntersection",
+"matroidIsect_Old",
+"graphic-colorful matroid intersection",
+"exchange graph augmenting path",
+"matroid-intersection"
+],
+"summary": "Computes a maximum-size common independent set of a graphic and a colorful matroid via exchange-graph augmenting paths, using O(GI sqrt(GI)) oracle calls. Distinctive: older non-templated version with hard-wired graph and color oracles (DSU copies omitting one element), explicit independent-set positions, and a calc() driver.",
+"scope": "specialized",
+"specialization": "graphic and colorful matroids only",
+"also": [],
+"same_as": [
+76,
+77,
+79,
+80,
+81,
+82
+]
+},
+{
+"id": 84,
+"core": "matroid-partition",
+"names": [
+"matroid partition",
+"MatroidPartition",
+"matroid union",
+"MatroidPart",
+"edge-disjoint spanning trees",
+"matroid-partition"
+],
+"summary": "Partitions a ground set into k independent sets of a matroid (e.g. three edge-disjoint spanning trees) using augmenting-path swaps in the exchange graph. Distinctive: generic MatroidPart<M> template whose example graphic-matroid oracle additionally enumerates fundamental-cycle back edges by DFS to support exchange.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+84
+]
+},
+{
+"id": 184,
+"core": "weighted-matroid-intersection",
+"names": [
+"weighted matroid intersection",
+"WeightedMatroidIsect",
+"maxMatroidIsect",
+"weighted-matroid-intersection",
+"maximum weight matroid intersection",
+"min-cost matroid intersection"
+],
+"summary": "Finds a maximum-weight common independent set of two matroids, largest size then maximal weight, by repeated minimum-weight augmenting paths found with Bellman-Ford, in O(r^2(init+n\u00b7add)+r n^3). Distinctive: generic maxMatroidIsect template with a negation trick for minimization and bundled LimOracle, GraphOracle, CographOracle and XorOracle examples.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+78,
+184
+]
+},
+{
+"id": 77,
+"core": "matroid-intersection",
+"names": [
+"matroid intersection",
+"MatroidIntersection",
+"intersectMatroids",
+"unweighted matroid intersection",
+"exchange graph BFS",
+"matroid-intersection"
+],
+"summary": "Finds a maximum-size set independent in both matroids A and B, given by init/canAdd oracles, using exchange-graph augmenting paths in O(r^2(init+n\u00b7add)). Distinctive: generic intersectMatroids template with a greedy unweighted speedup and BFS, plus bundled example oracles (LimOracle, GraphOracle, CographOracle, XorOracle).",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+76,
+77,
+79,
+80,
+81,
+82
+]
+},
+{
+"id": 1741,
+"core": "graphic-matroid",
+"names": [
+"graphic matroid",
+"GraphicMatroid",
+"graphic-matroid",
+"cycle matroid",
+"forest matroid",
+"graphic matroid oracle"
+],
+"summary": "Provides a graphic-matroid oracle for graph edges: can_add(i) tests whether edge i connects two components of the current forest, and for_add_rm(i,f) enumerates edges removable when adding i. Distinctive: prepare() builds the forest by BFS over the current independent set, and exchange enumeration walks parent pointers instead of rebuilding DSU structures.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1741
+]
+},
+{
+"id": 1800,
+"core": "k-forest",
+"names": [
+"k-forest",
+"k forest",
+"k-forest recognition",
+"matroid union of graphic matroids",
+"Nash-Williams condition",
+"k-forest check"
+],
+"summary": "Decides whether a multigraph with edge multiplicities is a k-forest (every subgraph has at most K(V-1) edges) by testing max-flow for each choice of deleted root vertex. Distinctive: single-purpose is_k_forest(K,N,dat) function that builds a bipartite flow network with capacity K on vertices and edge multiplicity toward the sink.",
+"scope": "specialized",
+"specialization": "k-forest recognition for multigraphs with edge multiplicities only",
+"also": [],
+"same_as": [
+1800
+]
+},
+{
+"id": 78,
+"core": "weighted-matroid-intersection",
+"names": [
+"weighted matroid intersection",
+"Matroid_Intersection",
+"weighted-matroid-intersection",
+"maximum weight matroid intersection",
+"matroid intersection with potentials",
+"Dijkstra matroid intersection"
+],
+"summary": "Finds a maximum-weight common independent set of two matroids by augmenting along a shortest path in the reduced-weight exchange graph, using potentials and a priority queue so each size step yields the max-weight set of that size. Distinctive: generic Matroid_Intersection<M1,M2,WT> template requiring prepare/can_add/for_rm_add/for_add_rm methods and assuming each input set is already max-weight for its size.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+78,
+184
+]
+},
+{
+"id": 113,
+"core": "partition-matroid",
+"names": [
+"partition matroid",
+"PartitionMatroid",
+"partition-matroid",
+"colorful matroid",
+"partition matroid oracle",
+"uniform matroid sum"
+],
+"summary": "Implements a partition matroid oracle: can_add(i) checks that the color of i is below its class capacity, and for_rm_add(i,f) enumerates elements of that color removable when the class is full. Distinctive: precomputes per-color element lists via indptr/IDS for fast exchange enumeration and is parameterized by color and capacity arrays.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+113
+]
+},
+{
+"id": 79,
+"core": "matroid-intersection",
+"names": [
+"matroid intersection",
+"MatroidIntersection",
+"colorful graphic matroid intersection",
+"rainbow forest",
+"exchange graph augmenting path",
+"matroid-intersection"
+],
+"summary": "Finds a maximum-size set of colored edges that forms a forest and uses each color at most once, via augmenting paths in the exchange graph. Distinctive: hard-wired GraphicOracle (DSU basis plus per-element basis-without copies) and ColorfulOracle with a fixed maximum independent-set size of 105.",
+"scope": "specialized",
+"specialization": "graphic and colorful matroids only",
+"also": [],
+"same_as": [
+76,
+77,
+79,
+80,
+81,
+82
+]
+},
+{
+"id": 80,
+"core": "matroid-intersection",
+"names": [
+"matroid intersection",
+"MatroidIntersection",
+"colorful linear matroid intersection",
+"linear matroid intersection",
+"exchange graph augmenting path",
+"matroid-intersection"
+],
+"summary": "Finds a maximum-size set of colored numbers that is linearly independent over GF(2) and uses each color at most once, via augmenting paths in the exchange graph. Distinctive: hard-wired LinearOracle (Gaussian-eliminated XOR basis plus basis-without copies) and ColorfulOracle with a fixed maximum independent-set size of 120.",
+"scope": "specialized",
+"specialization": "XOR linear matroid and colorful matroid only",
+"also": [],
+"same_as": [
+76,
+77,
+79,
+80,
+81,
+82
+]
+}
+]

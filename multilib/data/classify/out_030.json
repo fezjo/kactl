@@ -1,0 +1,232 @@
+[
+{
+"id": 85,
+"core": "max-min-partition",
+"names": [
+"max-min-partition",
+"max-min partition",
+"maxmin_partition",
+"maximin partition",
+"maximum minimum subset sum partition",
+"K-way subset partition maximin"
+],
+"summary": "Computes the largest achievable minimum subset sum when n weighted elements are split into exactly K subsets, in O(n*2^n) time with a subset DP over masks and (k, w) states. The function takes K and a generic weight vector, enumerates masks in increasing order, and updates states only through chmax.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+85
+]
+},
+{
+"id": 116,
+"core": "partition-number-dp",
+"names": [
+"partition-number-dp",
+"partition number DP",
+"integer partition DP",
+"partition table",
+"partition function DP",
+"p(n,k) recurrence"
+],
+"summary": "Builds an (n+1)x(k+1) table where entry dp[i][j] counts the partitions of i into at most j parts, using dp[i][j] = dp[i][j-1] + dp[i-j][j] in O(nk) time. It is a plain templated iterative table builder that returns all values at once and only requires addition on T.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+116,
+120
+]
+},
+{
+"id": 120,
+"core": "partition-number-dp",
+"names": [
+"partition-number-dp",
+"partition number",
+"integer partition number",
+"partition_number",
+"partition function p(n,k)",
+"partitions into k parts"
+],
+"summary": "Computes the partition number p(n,k), the number of non-decreasing length-k sequences summing to n, on demand with O(nk) memoization and O(1) amortized queries via p(n,k) = p(n,k-1) + p(n-k,k). It is a lazily memoized recursive function over a modular integer type mint<MOD>, with unary_partition_number(n) as a thin wrapper for p(n,n).",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+116,
+120
+]
+},
+{
+"id": 121,
+"core": "euler-pentagonal-number-theorem",
+"names": [
+"euler-pentagonal-number-theorem",
+"Euler's pentagonal number theorem",
+"pentagonal number theorem",
+"Euler pentagonal recurrence",
+"partition numbers via pentagonal theorem",
+"Euler's recurrence for p(n)"
+],
+"summary": "Computes all partition numbers p(0 through n) modulo m in O(n sqrt(n)) time using Euler's pentagonal number theorem recurrence p(i) = sum_{k>=1} (-1)^(k+1) (p(i-g1) + p(i-g2)) with the two generalized pentagonal numbers. It returns a vector of long long residues for an arbitrary caller-supplied modulus and uses no k-part restriction.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+121
+]
+},
+{
+"id": 2666,
+"core": "and-convolution",
+"names": [
+"and-convolution",
+"AND convolution",
+"subset AND convolution",
+"bitmask AND convolution",
+"intersection convolution",
+"superset zeta AND convolution"
+],
+"summary": "Computes the AND (subset) convolution of two equal-length vectors in O(N*2^N) time for length 2^N by superset zeta transforming both inputs, multiplying pointwise, and applying the superset Mobius transform. It is a generic-T wrapper around maspypy's zeta routines and requires the inputs to be sized as a subset domain.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2666
+]
+},
+{
+"id": 3288,
+"core": "xor-convolution",
+"names": [
+"xor-convolution",
+"XOR convolution",
+"Walsh-Hadamard convolution",
+"FWHT convolution",
+"fast Walsh-Hadamard transform convolution",
+"bitwise XOR convolution"
+],
+"summary": "Computes the XOR convolution of two length-2^N vectors in O(N*2^N) time with the fast Walsh-Hadamard transform: transform both, multiply pointwise, transform back and divide by the length. It is generic over T but needs division (or an inverse) by the array length and assumes a power-of-two size.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3288
+]
+},
+{
+"id": 3196,
+"core": "set-power-series-exp",
+"names": [
+"set-power-series-exp",
+"set power series exponential",
+"sps_exp",
+"SPS exp",
+"exponential of set power series",
+"set function exponential"
+],
+"summary": "Computes the exponential of a set power series s with s[0] = 0, namely the sum of s^i/i! under subset convolution, using N successive subset convolutions on growing halves. It requires a power-of-two sized vector of modular integers, a compile-time LIM bound for ranked subset convolution, and returns dp with dp[0] = 1.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3196
+]
+},
+{
+"id": 3198,
+"core": "set-power-series-log",
+"names": [
+"set-power-series-log",
+"set power series logarithm",
+"sps_log",
+"SPS log",
+"logarithm of set power series",
+"set function logarithm"
+],
+"summary": "Computes the logarithm of a set power series with dp[0] = 1, the inverse operation of sps_exp, by processing blocks in decreasing size and dividing ranked zeta coefficients with an in-place series inversion. It requires a power-of-two sized vector of modular integers and a compile-time LIM bound for the ranked zeta and Mobius transforms.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3198
+]
+},
+{
+"id": 176,
+"core": "surjection-count",
+"names": [
+"surjection-count",
+"surjection count",
+"count_surjection",
+"number of onto functions",
+"surjective functions count",
+"surjections inclusion-exclusion"
+],
+"summary": "Counts surjections from an n-element set onto an m-element set by inclusion-exclusion, sum_{i=0}^m (-1)^(m-i) C(m,i) i^n, in O(m) modular operations. It returns zero when n < m and is templated over a modular integer type mint.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+176
+]
+},
+{
+"id": 3197,
+"core": "set-power-series-inverse",
+"names": [
+"set-power-series-inverse",
+"set power series inverse",
+"sps_inv",
+"SPS inverse",
+"inverse under subset convolution",
+"set function inverse"
+],
+"summary": "Computes the inverse of a set power series under subset convolution, assuming dp[0] = 1, by solving a recurrence in the ranked zeta domain for every mask and then applying the ranked Mobius transform. It requires a power-of-two sized vector of modular integers and a compile-time LIM bound.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3197
+]
+},
+{
+"id": 3106,
+"core": "online-or-convolution",
+"names": [
+"online-or-convolution",
+"online OR convolution",
+"online_or_convolution",
+"incremental OR convolution",
+"online subset convolution OR",
+"streaming OR convolution"
+],
+"summary": "Computes OR convolution online: after supplying a[i] and b[i], set() returns coefficient i of the convolution in O(LOG) time using online subset zeta and Mobius structures. It is parameterised by LOG and also offers assume(), which queries without advancing the input pointer.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3106
+]
+},
+{
+"id": 152,
+"core": "symmetric-chain-decomposition",
+"names": [
+"symmetric-chain-decomposition",
+"Sperner symmetric chain decomposition",
+"SCD",
+"de Bruijn-Tengbergen-Kruyswijk decomposition",
+"Boolean lattice chain decomposition",
+"sperner chain decomposition"
+],
+"summary": "Provides symmetric chain decomposition helpers for the Boolean lattice: get_chain returns the starting set, added elements and rank of the chain matching a predicate, while rm_element and add_element locate removable or addable elements. It is a predicate-driven O(N) utility namespace without preprocessing or stored state.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+152
+]
+}
+]

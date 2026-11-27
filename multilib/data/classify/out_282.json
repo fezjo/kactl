@@ -1,0 +1,250 @@
+[
+{
+"id": 2391,
+"core": "hurwitz-integers",
+"names": [
+"hurwitz-integers",
+"Hurwitz integers",
+"Hurwitz quaternions",
+"quaternion arithmetic",
+"Euclidean quaternion GCD",
+"Lipschitz quaternions"
+],
+"summary": "Implements Hurwitz integer quaternion arithmetic with addition, subtraction, multiplication, conjugate, norm, and Euclidean left/right division and left/right GCD. Values are stored as (a+bi+cj+dk)/2 with integer coordinates plus a parity validation check, and the type is templated on ll or i128.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2391
+]
+},
+{
+"id": 3386,
+"core": "manacher",
+"names": [
+"manacher",
+"Manacher",
+"Manacher's algorithm",
+"palindrome radii",
+"longest palindromic substring radii",
+"d1/d2 palindrome arrays"
+],
+"summary": "Computes in O(n) time the radii of all longest odd- and even-length palindromes centered at each position and supports O(1) is_palindrome(l, r) queries. This C++ implementation stores half-length radii in Manacher::p[2] and includes a main() that prints the palindrome radii for a input string.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3386,
+3392,
+3393,
+3394,
+3395
+]
+},
+{
+"id": 3392,
+"core": "manacher",
+"names": [
+"manacher",
+"Manacher",
+"Manacher's algorithm",
+"palindrome radii",
+"longest palindromic substring radii",
+"d1/d2 palindrome arrays"
+],
+"summary": "Finds all odd- and even-length palindrome radii of a string in linear time using Manacher's algorithm. This Java version exposes two static methods oddPalindromes/evenPalindromes, includes slow reference implementations, and has a randomized test main().",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3386,
+3392,
+3393,
+3394,
+3395
+]
+},
+{
+"id": 3394,
+"core": "manacher",
+"names": [
+"manacher",
+"Manacher",
+"Manacher's algorithm",
+"palindrome radii",
+"longest palindromic substring radii",
+"d1/d2 palindrome arrays"
+],
+"summary": "Implements Manacher's algorithm over a random-access iterator to compute odd palindrome radii and both odd/even palindrome lengths in O(n), plus a prepared_manacher object for substring palindrome queries. Distinctive features are the generic iterator interface, the sentinel-separated string used for even palindromes, and a direct palindrome-substring predicate.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3386,
+3392,
+3393,
+3394,
+3395
+]
+},
+{
+"id": 3393,
+"core": "manacher",
+"names": [
+"manacher",
+"Manacher",
+"Manacher's algorithm",
+"palindrome radii",
+"longest palindromic substring radii",
+"d1/d2 palindrome arrays"
+],
+"summary": "Computes the odd and even palindrome-radius arrays d1 and d2 for a string in linear time using Manacher's algorithm. This C++ implementation exposes them as the free functions odd_palindromes and even_palindromes with a simple main() usage example.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3386,
+3392,
+3393,
+3394,
+3395
+]
+},
+{
+"id": 3395,
+"core": "manacher",
+"names": [
+"manacher",
+"Manacher",
+"Manacher's algorithm",
+"palindrome radii",
+"longest palindromic substring radii",
+"d1/d2 palindrome arrays"
+],
+"summary": "Computes in O(n) the lengths of the longest even- and odd-length palindromes at every center, returning them as std::array<vector<int>, 2> of even_len and odd_len. This C++ header uses one loop over z = 0, 1 with the mirror-min optimization and converts half-lengths to full lengths before returning.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3386,
+3392,
+3393,
+3394,
+3395
+]
+},
+{
+"id": 2863,
+"core": "rational-number",
+"names": [
+"rational-number",
+"Rational",
+"rational number",
+"fraction",
+"arbitrary-precision rational",
+"exact rational arithmetic"
+],
+"summary": "Provides exact rational arithmetic (add, subtract, multiply, divide, reciprocal, comparison) using BigInteger numerator and denominator with automatic normalization and gcd reduction. Distinctive details are the enforced positive denominator, normalization of zero to 0/1, cross-multiplication comparison, and ZERO/ONE constants.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2863
+]
+},
+{
+"id": 2422,
+"core": "mertens-function",
+"names": [
+"mertens-function",
+"Mertens function",
+"Mertens",
+"summatory Mobius function",
+"Mobius prefix sum",
+"M(n)"
+],
+"summary": "Computes the Mertens function M(n) = sum of mu(i) for i up to n for all values n = floor(N/i) in sublinear time, using a precomputed Mobius prefix table up to a cutoff K (default N^0.67) plus floor-decomposition recursion. Results are stored in an Array_on_Floor and retrieved with operator[](n) after build().",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2422
+]
+},
+{
+"id": 2638,
+"core": "sum-of-two-squares",
+"names": [
+"sum-of-two-squares",
+"sum of two squares",
+"two squares",
+"two-square representation",
+"Fermat two-square theorem",
+"a^2+b^2 representation"
+],
+"summary": "Enumerates all representations of a given N as a sum of two squares a^2 + b^2, optionally restricted to nonnegative pairs, by factoring in the Gaussian integers through solve_norm_equation. The only_nonnegative flag selects between returning canonical representatives plus the axis case and generating the full set of four sign and rotation variants.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2638
+]
+},
+{
+"id": 2685,
+"core": "big-integer",
+"names": [
+"big-integer",
+"BigInt",
+"big integer",
+"arbitrary precision integer",
+"bignum",
+"BigInteger"
+],
+"summary": "Implements arbitrary-precision signed integers with sign-magnitude representation and base-10^9 limbs, supporting stream I/O, comparison, and the usual arithmetic operators. The file also defines a custom cplx<T> complex-number type with a polar macro and fixes BASE = 1e9 with DIG = 9.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2685
+]
+},
+{
+"id": 3208,
+"core": "simplex-algorithm",
+"names": [
+"simplex-algorithm",
+"simplex algorithm",
+"simplex method",
+"two-phase simplex",
+"steepest-edge simplex",
+"LP solver"
+],
+"summary": "Solves linear programs of the form maximize c^T x subject to Ax <= b and x >= 0 with a two-phase simplex method using steepest-edge pricing, returning inf if unbounded and -inf if infeasible. It is templated on a floating-point type with EPS = 1e-12, uses index-based tie-breaking for stability, takes A, b, c in the constructor, and returns the primal solution through solve(x).",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3208
+]
+},
+{
+"id": 3148,
+"core": "durand-kerner-method",
+"names": [
+"durand-kerner-method",
+"Durand-Kerner method",
+"Weierstrass method",
+"Durand-Kerner-Weierstrass",
+"polynomial root finding",
+"simultaneous root finding"
+],
+"summary": "Finds all complex roots of a polynomial in O(N^2) per iteration using the simultaneous Durand-Kerner (Weierstrass) iteration. It initializes guesses as powers of (0.456 + 0.976i), runs a fixed maximum of 1000 iterations with complex<double>, and explicitly notes that convergence is not guaranteed for all polynomials or starting points.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3148
+]
+}
+]

@@ -1,0 +1,236 @@
+[
+{
+"id": 559,
+"core": "misof-tree",
+"names": [
+"misof-tree",
+"Misof tree",
+"binary trie",
+"bit trie",
+"counting trie",
+"order-statistics trie"
+],
+"summary": "Maintains a multiset of integers in [0,2^15) with insert, erase and 0-indexed k-th smallest (nth) in O(BITS) time and O(2^BITS) memory. It implements a Misof tree as BITS flat counter arrays where cnt[i][x] counts values with v>>i=x, hard-coding BITS=15 and requiring nth(n) only when the multiset holds more than n elements.",
+"scope": "specialized",
+"specialization": "fixed 15-bit integer universe (BITS=15); multiset with only insert, erase and k-th smallest",
+"also": [],
+"same_as": [
+559
+]
+},
+{
+"id": 3776,
+"core": "subset-sum",
+"names": [
+"subset-sum",
+"subset sum",
+"bitset subset sum",
+"binary splitting subset sum",
+"knapsack reachability",
+"all subset sums"
+],
+"summary": "Returns a sorted list of all achievable subset sums of a multiset whose element multiplicities are given by cnt, using a bitset with binary decomposition of counts in O(s sqrt(s)/32) time. The bitset size is a compile-time template parameter N that effectively must exceed 3s/4, and the input count array is mutated as the DP consumes multiplicities.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3776
+]
+},
+{
+"id": 3721,
+"core": "kth-smallest-in-sorted-matrix",
+"names": [
+"kth-smallest-in-sorted-matrix",
+"k-th smallest in sorted matrix",
+"nth element from sorted matrix",
+"sorted matrix selection",
+"kth smallest matrix element",
+"selection in sorted matrix"
+],
+"summary": "Finds the K-th smallest (or, with MINIMIZE=false, largest) cell value of an N by M matrix whose rows and columns are sorted, returning for each row how many cells to take. The matrix is accessed only through a callback f(i,j), values are restricted to int/long long/__int128, and it uses recursive halving plus a min-heap with transposed recursive calls.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3721
+]
+},
+{
+"id": 3612,
+"core": "dynamic-submask-count",
+"names": [
+"dynamic-submask-count",
+"dynamic submask count",
+"submask counting",
+"dynamic subset count",
+"counting submasks",
+"submask query structure"
+],
+"summary": "Maintains a multiset of 16-bit integers under add, del and cnt queries, where cnt(s) counts stored values that are submasks of s (x & s = x), in O(8*2^8) per operation. It splits values by popcount into small and large arrays using a sqrt-style decomposition over 16 bits, hard-codes the 2^16 universe, and implements a full stdin-driven main().",
+"scope": "specialized",
+"specialization": "16-bit universe; multiset over integers with only add, del and submask-count queries",
+"also": [],
+"same_as": [
+3612
+]
+},
+{
+"id": 702,
+"core": "quadtree",
+"names": [
+"quadtree",
+"quad tree",
+"region quadtree",
+"2D quadtree",
+"point quadtree",
+"spatial quadtree"
+],
+"summary": "Supports adding d points at (x,y) and counting points in a half-open rectangle [x1,x2) by [y1,y2) in a region quadtree over [0,2^K)^2, taking O(K) per add and roughly O(sqrt n) per count. It uses dynamic nodes with per-node point counts and prunes empty or fully covered subtrees, and is restricted to point-add and rectangle-count queries (nearest neighbours are deferred to kdTree.h).",
+"scope": "specialized",
+"specialization": "2D point multiset over [0,2^K)^2 with only add and half-open rectangle count",
+"also": [],
+"same_as": [
+702
+]
+},
+{
+"id": 627,
+"core": "order-statistics-tree",
+"names": [
+"order-statistics-tree",
+"order statistics tree",
+"ordered set",
+"GNU PBDS tree",
+"policy-based ordered set",
+"ranked balanced tree"
+],
+"summary": "Provides a set supporting insert, erase, find_by_order (n-th element) and order_of_key (index of a key) in O(log N) via GNU policy-based data structures. The file is only a typedef/wrapper around __gnu_pbds::tree with tree_order_statistics_node_update plus a main() example, and it holds distinct elements rather than a multiset; changing null_type yields a map.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+627
+]
+},
+{
+"id": 3720,
+"core": "kth-smallest-in-sorted-lists",
+"names": [
+"kth-smallest-in-sorted-lists",
+"k-th smallest from sorted lists",
+"nth element from sorted lists",
+"kth smallest union of sorted arrays",
+"sorted lists selection",
+"k-way merge kth element"
+],
+"summary": "Finds the K-th smallest (or largest, when MINIMIZE=false) element in the union of N sorted lists given their lengths S and an accessor f(i,j), returning per-list take counts in O(N(logN+logK)) time. It restricts T to int/long long/__int128, requires each list sorted in the chosen direction, and uses recursive halving on a bit index k together with a priority queue.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3720
+]
+},
+{
+"id": 3467,
+"core": "suffix-array",
+"names": [
+"suffix-array",
+"suffix array",
+"suffix array with LCP",
+"SA",
+"prefix-doubling suffix array",
+"Kasai LCP suffix array"
+],
+"summary": "Builds the suffix array and Kasai LCP array of a string in O(n log n) using prefix doubling with counting sort, with sa of size n+1 where sa[0]=n and lcp[i]=lcp(sa[i],sa[i-1]). This is the compact KACTL-style variant with no inverse-rank array and no RMQ, and the input string must not contain NUL characters.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3467,
+3480,
+3475
+]
+},
+{
+"id": 3366,
+"core": "letter-position-index",
+"names": [
+"letter-position-index",
+"letter positions",
+"position lists per letter",
+"next occurrence index",
+"character occurrence index",
+"subsequence query index"
+],
+"summary": "Precomputes sorted position lists for each of the 26 lowercase letters of a string to answer nxt(i,c) (first occurrence of c at or after i) in O(log n) and test subsequence membership in O(|t| log n). It builds in O(n), is restricted to lowercase a-z, and also supports range letter counts via binary search on the position lists.",
+"scope": "specialized",
+"specialization": "lowercase English letters a-z only; next-occurrence and subsequence queries",
+"also": [],
+"same_as": [
+3366
+]
+},
+{
+"id": 3480,
+"core": "suffix-array",
+"names": [
+"suffix-array",
+"suffix array",
+"suffix array with rank and RMQ",
+"SA",
+"prefix-doubling suffix array",
+"Kasai LCP suffix array"
+],
+"summary": "Builds the suffix array of a string in O(n log n) via prefix doubling with counting sort, computes Kasai LCP, and additionally stores rank plus an RMQ over lcp to answer getLCP(i,j) queries. Compared with the minimal variant it keeps an explicit rank array and RMQ, takes the string by reference, and exposes a configurable alphabet limit.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3467,
+3480,
+3475
+]
+},
+{
+"id": 3475,
+"core": "suffix-array",
+"names": [
+"suffix-array",
+"suffix array",
+"suffix array with RMQ",
+"SA",
+"prefix-doubling suffix array",
+"Kasai LCP suffix array"
+],
+"summary": "Sorts suffixes of a string in O(N log N) by prefix doubling with counting sort, builds the Kasai LCP array, and uses an RMQ over lcp for getLCP(a,b) queries. It exposes init/genSa/genLcp with an inverse suffix array isa, includes the empty suffix at sa[0], and relies on an external RMQ.h.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3467,
+3480,
+3475
+]
+},
+{
+"id": 571,
+"core": "mo-algorithm",
+"names": [
+"mo-algorithm",
+"Mo's algorithm",
+"Mo algorithm",
+"offline interval queries",
+"TSP-ordered queries",
+"Mo's algorithm on trees"
+],
+"summary": "Answers offline interval queries, or tree path queries via moTree, by sorting queries in a block-based TSP-like order and moving L/R endpoints with user-supplied add/del/calc, in O(N sqrt Q). The file is a framework with placeholder add/del/calc functions and a hard-coded block size of about 350, offering both the flat mo() and the Euler-tour-based moTree() variant.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+571
+]
+}
+]

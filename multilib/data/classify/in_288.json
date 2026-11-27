@@ -1,0 +1,62 @@
+[
+{
+"id": 2470,
+"file": "multilib/number-theory/modint/beet-aizu__rint.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2922,
+"file": "multilib/numerical/lagrange-interpolation/beet-aizu__lagrangeinterpolation.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2989,
+"file": "multilib/numerical/matrix-arithmetic/ei1333__square-matrix.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 3715,
+"file": "multilib/various/monotone-minima/beet-aizu__monotoneminima.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2733,
+"file": "multilib/numerical/convolution-arbitrary-mod/beet-aizu__arbitrarymod.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 3446,
+"file": "multilib/strings/string-hashing/beet-aizu__hash.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2669,
+"file": "multilib/numerical/berlekamp-massey/beet-aizu__berlekampmassey.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2781,
+"file": "multilib/numerical/fft/beet-aizu__fastfouriertransform.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2998,
+"file": "multilib/numerical/matrix-arithmetic/other/ngthanhtrung23__Matrix.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 3348,
+"file": "multilib/strings/kmp/beet-aizu__knuthmorrispratt.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2834,
+"file": "multilib/numerical/formal-power-series/maspypy__fps_sqrt.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3349,
+"file": "multilib/strings/kmp/beet-aizu__morrispratt.cpp",
+"repo": "beet-aizu/library"
+}
+]

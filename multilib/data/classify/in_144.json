@@ -1,0 +1,62 @@
+[
+{
+"id": 752,
+"file": "multilib/data-structures/rope/other/sharaelong__Rope.h",
+"repo": "sharaelong/kactl"
+},
+{
+"id": 2741,
+"file": "multilib/numerical/convolution-leq/maspypy__convolution_leq.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3408,
+"file": "multilib/strings/minimum-rotation/other/sharaelong__MinRotation.h",
+"repo": "sharaelong/kactl"
+},
+{
+"id": 2365,
+"file": "multilib/number-theory/floor-sum/FloorSum.h",
+"repo": "kth/kactl"
+},
+{
+"id": 3435,
+"file": "multilib/strings/runs/Runs.h",
+"repo": "kth/kactl"
+},
+{
+"id": 3378,
+"file": "multilib/strings/main-lorentz/other/bqi343__tandemRepeats_old.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 3469,
+"file": "multilib/strings/suffix-array/beet-aizu__suffixarray.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 3470,
+"file": "multilib/strings/suffix-array/ei1333__suffix-array.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 2193,
+"file": "multilib/graph/tree-isomorphism/other/sharaelong__TreeIsomorphism.h",
+"repo": "sharaelong/kactl"
+},
+{
+"id": 2337,
+"file": "multilib/number-theory/euler-totient/other/hockyy__phiFunction.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 3438,
+"file": "multilib/strings/runs/other/bqi343__TandemRepeats.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 2341,
+"file": "multilib/number-theory/euler-totient/phiFunction.h",
+"repo": "kth/kactl"
+}
+]

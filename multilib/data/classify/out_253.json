@@ -1,0 +1,242 @@
+[
+{
+"id": 1920,
+"core": "maximum-independent-set",
+"names": [
+"Maximum Independent Set",
+"max independent set",
+"MIS",
+"maximum stable set",
+"largest independent set",
+"independent set"
+],
+"summary": "Computes a maximum independent set of an undirected graph by branch-and-bound DFS, using per-vertex bitsets for adjacency and pruning branches where a vertex conflicts with the current set or has at least two remaining neighbors. Distinctive for being templated on a compile-time vertex bound m, accepting an adjacency list, and returning the actual vertex indices of a maximum-size independent set.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1920,
+1922,
+1925,
+1926
+]
+},
+{
+"id": 1922,
+"core": "maximum-independent-set",
+"names": [
+"Maximum Independent Set",
+"MIS",
+"max independent set",
+"maximum stable set",
+"randomized greedy MIS",
+"largest independent set"
+],
+"summary": "Finds a large independent set of an undirected graph by repeatedly shuffling the vertex order and greedily adding vertices whose neighbors are not yet used, over a fixed number of random trials. Distinctive for being a randomized heuristic (not guaranteed optimal) limited to at most 64 vertices via a uint64_t bitmask, with a default of 1e6 trials, returning vertex indices.",
+"scope": "specialized",
+"specialization": "graphs with at most 64 vertices; randomized heuristic, not guaranteed optimal",
+"also": [],
+"same_as": [
+1920,
+1922,
+1925,
+1926
+]
+},
+{
+"id": 1926,
+"core": "maximum-independent-set",
+"names": [
+"Maximum Independent Set",
+"MIS",
+"max independent set",
+"maximum stable set",
+"largest independent set",
+"independent set"
+],
+"summary": "Computes the exact size of a maximum independent set of a graph given as an adjacency matrix, via recursive branching with a degree-at-least-two pruning rule in O(1.466^n). Distinctive for its simple adjacency-matrix interface and for returning only the cardinality (an int) rather than the chosen vertices.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1920,
+1922,
+1925,
+1926
+]
+},
+{
+"id": 3636,
+"core": "independent-set-knapsack",
+"names": [
+"independent set knapsack",
+"tree independent set knapsack",
+"tree knapsack",
+"dependent knapsack on tree",
+"knapsack on tree",
+"tree dependent knapsack"
+],
+"summary": "Solves a knapsack problem on a tree where selected vertices must form an independent set, returning the maximum total value achievable for each weight up to LIM in O(LIM\u00b7n^1.59). Distinctive for using heavy-child decomposition with collect_light DP and generic VAL/weight vectors, following the 1807.04942 paper.",
+"scope": "specialized",
+"specialization": "trees only; selected vertices must form an independent set; weight-limit knapsack",
+"also": [],
+"same_as": [
+3636
+]
+},
+{
+"id": 1924,
+"core": "maximum-weight-independent-set",
+"names": [
+"maximum weight independent set",
+"maximum weighted independent set",
+"weighted MIS",
+"MWIS",
+"weighted independent set",
+"maximum weight independent set problem"
+],
+"summary": "Computes the maximum total weight of an independent set in a graph via branch and bound in O(3^(n/3)), branching over the neighbors of the highest-degree vertex in the remaining graph. Distinctive for using a long[] adjacency bitmask with each vertex's own bit set, returning only the optimal weight, and including a brute-force random test.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1924
+]
+},
+{
+"id": 3269,
+"core": "linear-basis",
+"names": [
+"linear basis",
+"XOR basis",
+"xor linear basis",
+"basis vector",
+"binary linear basis",
+"Gaussian elimination basis"
+],
+"summary": "Maintains a weighted XOR linear basis over GF(2) supporting insertion of a vector with an associated weight and a query returning the maximum sum of linearly independent vectors. Distinctive for storing a weight alongside each basis vector and swapping in heavier vectors during insertion, instantiated here with 127-bit __int128 vectors encoding graph edges.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3269
+]
+},
+{
+"id": 1925,
+"core": "maximum-independent-set",
+"names": [
+"Maximum Independent Set",
+"MIS",
+"max independent set",
+"maximum stable set",
+"largest independent set",
+"independent set"
+],
+"summary": "Computes the exact maximum independent set size of a graph in O(3^(n/3)) by branch and bound, selecting the vertex of maximum degree in the remaining subgraph and branching over its neighbors. Distinctive for representing adjacency as a vector of 64-bit masks with each vertex's own bit set and returning just the cardinality, with a usage example on a triangle.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1920,
+1922,
+1925,
+1926
+]
+},
+{
+"id": 3697,
+"core": "maximal-rectangle",
+"names": [
+"maximal rectangle",
+"largest rectangle in histogram",
+"maximum zero submatrix",
+"largest rectangle in binary matrix",
+"maximal rectangle in binary matrix",
+"maximum all-zero rectangle"
+],
+"summary": "Finds the maximum-area all-zero rectangle in a binary matrix in O(R\u00b7C) by maintaining per-column zero-run heights for each row and using monotonic stacks to compute each column's maximal horizontal span. Distinctive for computing nearest-smaller boundaries in both directions and including a brute-force verifier for random tests.",
+"scope": "specialized",
+"specialization": "binary (0/1) matrices only; maximum-area all-zero rectangle",
+"also": [],
+"same_as": [
+3697
+]
+},
+{
+"id": 3650,
+"core": "inversion-count",
+"names": [
+"inversion count",
+"count inversions",
+"inversions",
+"merge sort inversion count",
+"number of inversions",
+"inversion counting"
+],
+"summary": "Counts the number of inversions (pairs i<j with a[i]>a[j]) in an integer array in O(n log n) using merge-sort-style divide and conquer with a temporary buffer. Distinctive for sorting subarrays in place (explicitly warning that the input is modified) and including a brute-force random test.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3650
+]
+},
+{
+"id": 3586,
+"core": "connected-set-knapsack",
+"names": [
+"connected set knapsack",
+"connected subtree knapsack",
+"tree knapsack",
+"subtree knapsack",
+"connected knapsack on tree",
+"rooted subtree knapsack"
+],
+"summary": "Solves a knapsack problem on a tree where selected vertices must form a connected ancestor-closed subset, returning the best value for each weight up to LIM in O(LIM\u00b7n log n). Distinctive for rerunning the heavy-child DP from every chain head as root and using an upd_ans flag to accumulate answers over all rooted subtrees.",
+"scope": "specialized",
+"specialization": "trees only; selected vertices must form a connected/ancestor-closed rooted subset; weight-limit knapsack",
+"also": [],
+"same_as": [
+3586
+]
+},
+{
+"id": 3316,
+"core": "bitset-string-matching",
+"names": [
+"bitset string matching",
+"bit-parallel string matching",
+"bitset pattern matching",
+"bitset substring search",
+"bitwise string matching",
+"bitset occurrence search"
+],
+"summary": "Answers pattern-occurrence queries by precomputing one bitset per alphabet character marking text positions, then ANDing the bitsets for the pattern's characters shifted by their indices to obtain all match positions. Distinctive for efficiently supporting occurrence counts, position enumeration, and 1-indexed range counts over many queries, restricted to lowercase a-z and a fixed text capacity N=1e5+9.",
+"scope": "specialized",
+"specialization": "lowercase a-z alphabet; fixed maximum text length 100009",
+"also": [],
+"same_as": [
+3316
+]
+},
+{
+"id": 2564,
+"core": "meissel-lehmer",
+"names": [
+"Meissel-Lehmer",
+"Meissel-Lehmer algorithm",
+"prime counting",
+"Legendre prime counting",
+"Lehmer prime counting",
+"prime counting function pi(x)"
+],
+"summary": "Computes the prime counting function \u03c0(N) in O(N^(2/3)) by sieving primes up to \u221aN and evaluating a Legendre/Meissel-style recurrence over the distinct values floor(N/i). Distinctive for the Lucy-Hedgehog-style refinement that uses a Fenwick tree for the middle range and a double-precision division helper, returning a single int64 value.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2564
+]
+}
+]

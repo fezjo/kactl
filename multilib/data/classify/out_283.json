@@ -1,0 +1,246 @@
+[
+{
+"id": 2396,
+"core": "jacobi-symbol",
+"names": [
+"jacobi-symbol",
+"Jacobi symbol",
+"binary Jacobi symbol",
+"quadratic reciprocity",
+"Legendre symbol",
+"jacobiIsOne"
+],
+"summary": "Computes whether the Jacobi symbol (n/m) equals 1 for odd positive m and coprime n, m in O(log m) using binary gcd with ctz-based factor removal and quadratic reciprocity, with no modular exponentiation. Distinctive: it returns only a boolean assuming gcd(n, m) = 1, rather than the full -1/0/1 value, and stores the sign as a single bit that is flipped by the reciprocity and factor rules.",
+"scope": "specialized",
+"specialization": "coprime n and m only, odd positive m; returns a boolean (true iff the symbol is 1) rather than the full -1/0/1 value",
+"also": [],
+"same_as": [
+2396,
+2397
+]
+},
+{
+"id": 2397,
+"core": "jacobi-symbol",
+"names": [
+"jacobi-symbol",
+"Jacobi symbol",
+"Jacobi symbol computation",
+"quadratic reciprocity",
+"Legendre symbol",
+"jacobi"
+],
+"summary": "Computes the Jacobi symbol (a/n) for odd n greater than 0 in O(log n), returning 1, -1, or 0 (0 when gcd(a, n) is greater than 1), using the standard quadratic-reciprocity algorithm with powers-of-two and odd/even reductions. Distinctive: a compact standalone function that normalizes negative a by a modulo, handles the full three-valued result, matches the Legendre symbol for prime n, and remains only a necessary test for composite n.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2396,
+2397
+]
+},
+{
+"id": 3330,
+"core": "earley-parser",
+"names": [
+"earley-parser",
+"Earley parser",
+"Earley algorithm",
+"Earley parsing",
+"Earley recognizer",
+"Earley's algorithm"
+],
+"summary": "Decides whether an input string belongs to a context-free grammar using the Earley chart algorithm, running in O(|G|^2 n^3) worst case and typically O(|G|^2 n^2) for simple grammars. Distinctive: a recognition-only implementation with memoized (rule, position-in-rule, position-in-text) states, integer-encoded symbols with character terminals, and an explicit restriction that epsilon productions must be expanded by hand.",
+"scope": "specialized",
+"specialization": "epsilon productions not supported; recognition only (boolean result); character terminals only",
+"also": [],
+"same_as": [
+3330
+]
+},
+{
+"id": 3482,
+"core": "suffix-array",
+"names": [
+"suffix-array",
+"suffix array",
+"SA",
+"prefix-doubling suffix array",
+"suffix array construction"
+],
+"summary": "Builds the suffix array of a CharSequence in O(n log n) using prefix doubling with equivalence classes and counting-sort style placement of shifted suffixes. Distinctive: a Kotlin implementation that emulates the missing terminal by requiring sa[i-1] + len < n, initializes the order with a reversed stable sort by character, and returns only the array without LCP or rank helpers.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3481,
+3482,
+3487
+]
+},
+{
+"id": 3487,
+"core": "suffix-array",
+"names": [
+"suffix-array",
+"suffix array",
+"SA",
+"prefix-doubling suffix array",
+"suffix array construction"
+],
+"summary": "Builds the suffix array of a string in O(n log n) via prefix doubling with equivalence classes and counting sort, and additionally computes the LCP array in O(n) with Kasai's algorithm. Distinctive: a C++ implementation that initializes by stable_sort on characters with reverse index order, emulates the terminal 0-symbol through the sa[i-1] + len < n condition, and includes a one-million-character timing demo.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3481,
+3482,
+3487
+]
+},
+{
+"id": 3290,
+"core": "aho-corasick",
+"names": [
+"aho-corasick",
+"Aho-Corasick",
+"Aho-Corasick automaton",
+"AC automaton",
+"Aho-Corasick algorithm",
+"multiple pattern matching automaton"
+],
+"summary": "Builds an Aho-Corasick automaton from a set of patterns in O(26N) and, for a text, returns the index of the longest pattern ending at each position via find or all patterns starting at each position via findAll. Distinctive: it stores failure links as back pointers plus a backp linked list of suffix matches with start, end, and nmatches fields, allows duplicate patterns but not empty ones, and fixes the alphabet to 26 uppercase letters with a change-this hint.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3290,
+3304
+]
+},
+{
+"id": 3304,
+"core": "aho-corasick",
+"names": [
+"aho-corasick",
+"Aho-Corasick",
+"Aho-Corasick automaton",
+"AC automaton",
+"Aho-Corasick algorithm",
+"multiple pattern matching automaton"
+],
+"summary": "Builds an Aho-Corasick automaton from a set of patterns in O(26N) and, for a text, returns the index of the longest pattern ending at each position via find or all patterns starting at each position via findAll. Distinctive: it is a verbatim copy of the canonical kth/kactl header, with failure links as back pointers, a backp suffix-match list, duplicate patterns allowed, empty patterns disallowed, and a fixed 26-letter uppercase alphabet.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3290,
+3304
+]
+},
+{
+"id": 3159,
+"core": "polynomial-arithmetic",
+"names": [
+"polynomial-arithmetic",
+"polynomial arithmetic",
+"polynomial operations",
+"polynomial library",
+"poly",
+"polynomial division"
+],
+"summary": "Implements basic polynomial arithmetic over the modular type mi, replaceable by double or complex, including addition, subtraction, scalar operations, naive O(n^2) multiplication, Horner evaluation, formal derivative and integral, long division with quotient and remainder, and resultants. Distinctive: a compact header of overloaded operators built on V<T>, featuring the deliberately simple quoRemSlow division routine, precomputed modular inverses for integration, and a recursive Euclidean resultant with a sign-correction factor.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"polynomial-long-division",
+"polynomial-resultant",
+"horner-evaluation",
+"polynomial-derivative-and-integral",
+"naive-polynomial-multiplication"
+],
+"same_as": [
+3159
+]
+},
+{
+"id": 3481,
+"core": "suffix-array",
+"names": [
+"suffix-array",
+"suffix array",
+"SA",
+"prefix-doubling suffix array",
+"suffix array construction"
+],
+"summary": "Builds the suffix array of a CharSequence in O(n log n) using prefix doubling with equivalence classes and counting sort, and also provides Kasai's LCP array and a rotation array that sorts cyclic rotations in O(n log n). Distinctive: a Java class using IntStream-based stable sorting and a shared doubling routine whose modulo indexing yields the rotation order, plus a randomized self-test comparing suffixes against rotations.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3481,
+3482,
+3487
+]
+},
+{
+"id": 2495,
+"core": "fast-power",
+"names": [
+"fast-power",
+"fast pow",
+"fast exponentiation",
+"power table",
+"precomputed powers",
+"FastPow"
+],
+"summary": "Precomputes three power tables for a fixed base, namely base to the power i, base to the power 2^LOG times i, and base to the power 2^(2*LOG) times i for i below 2^LOG, so that base to a nonnegative exponent below 2^(3*LOG) is answered by multiplying at most three entries in O(1). Distinctive: a templated FastPow struct with compile-time LOG, default 21, and an identity value I that trades O(2^LOG) preprocessing and three vectors of memory for constant-time queries instead of binary exponentiation.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2495
+]
+},
+{
+"id": 2619,
+"core": "sieve-of-eratosthenes",
+"names": [
+"sieve-of-eratosthenes",
+"Sieve of Eratosthenes",
+"prime sieve",
+"Eratosthenes' sieve",
+"sieve",
+"bit-packed prime sieve"
+],
+"summary": "Generates all primes up to a compile-time bound SZ using a bitset-based Sieve of Eratosthenes in O(SZ log log SZ), marking even indices separately and collecting primes into a vector. Distinctive: a templated struct with a static bitset that stores only primality flags, with a commented-out smallest-prime-factor linear sieve alternative, and marking loops that step by 2*i to skip even candidates.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2619
+]
+},
+{
+"id": 3410,
+"core": "subset-construction",
+"names": [
+"subset-construction",
+"subset construction",
+"powerset construction",
+"NFA to DFA",
+"NFA determinization",
+"Robin-Scott construction"
+],
+"summary": "Compiles a regular expression into an epsilon-NFA by recursive-descent parsing with Thompson-style symbol, union, concatenation and star fragments, then applies Robin-Scott subset construction to produce a DFA recognizing the same language. Distinctive: fixed static capacities of 128 NFA states, 1000 DFA states and a 256-character alphabet, epsilon transitions encoded as symbol 0, DFA states keyed by bitset subsets in a hash map, and a worst-case exponential blowup to O(2^n) states.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"thompson-construction",
+"recursive-descent-parser"
+],
+"same_as": [
+3410
+]
+}
+]

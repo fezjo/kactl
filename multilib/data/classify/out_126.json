@@ -1,0 +1,260 @@
+[
+{
+"id": 599,
+"core": "offline-dynamic-connectivity",
+"names": [
+"offline dynamic connectivity",
+"offline dynamic connectivity problem",
+"dynamic connectivity offline",
+"offline incremental connectivity",
+"segment tree dynamic connectivity",
+"rollback DSU dynamic connectivity"
+],
+"summary": "Answers offline dynamic connectivity queries by mapping edge lifetimes onto a segment tree over time and DFS-ing it with a rollback union-find in O((n + m log Q) alpha(n)). Distinctive: a callback-based run(add, del, query) interface and a custom hash map that tracks edge multiplicities to compute each alive interval.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+599,
+600,
+606,
+601,
+603,
+1600
+]
+},
+{
+"id": 600,
+"core": "offline-dynamic-connectivity",
+"names": [
+"offline dynamic connectivity",
+"offline dynamic connectivity problem",
+"dynamic connectivity offline",
+"segment tree dynamic connectivity",
+"rollback union-find dynamic connectivity",
+"offline connectivity with undo DSU"
+],
+"summary": "Answers offline dynamic connectivity queries by placing each edge's alive interval on a segment tree over time and traversing it with an undo union-find. Distinctive: std::map-based edge counting, a tracked component counter, and a single run(f) callback invoked at each time leaf.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+599,
+600,
+606,
+601,
+603,
+1600
+]
+},
+{
+"id": 606,
+"core": "offline-dynamic-connectivity",
+"names": [
+"offline dynamic connectivity",
+"offline dynamic connectivity problem",
+"dynamic connectivity offline",
+"segment tree dynamic connectivity",
+"rollback UF dynamic connectivity",
+"offline edge-interval connectivity"
+],
+"summary": "Processes offline dynamic connectivity by storing edges alive during [l,r) on a segment tree and DFS-ing with a rollback union-find, taking O((n + m log T) log n). Distinctive: add(l,r,a,b) edge-interval input and run(f), which passes the live rollback UF to the callback so callers may use find/size or count components.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+599,
+600,
+606,
+601,
+603,
+1600
+]
+},
+{
+"id": 601,
+"core": "offline-dynamic-connectivity",
+"names": [
+"offline dynamic connectivity",
+"offline dynamic connectivity problem",
+"dynamic connectivity offline",
+"rollback DSU dynamic connectivity",
+"USACO connect",
+"segment tree dynamic connectivity"
+],
+"summary": "Solves the offline dynamic connectivity problem by assigning each edge its alive time interval, placing it on a segment tree, and counting components with a rollback DSU during DFS. Distinctive: a full program with connect.in/connect.out file IO, fixed capacity N = 3e5+9, and '+'/'-'/'?' operations parsed from stdin.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+599,
+600,
+606,
+601,
+603,
+1600
+]
+},
+{
+"id": 603,
+"core": "offline-dynamic-connectivity",
+"names": [
+"offline dynamic connectivity",
+"offline dynamic connectivity problem",
+"dynamic connectivity offline",
+"divide and conquer dynamic connectivity",
+"rollback DSU dynamic connectivity",
+"conectividade dinamica"
+],
+"summary": "Solves offline dynamic connectivity with a divide-and-conquer over time and a rollback DSU in O(n log^2 n). Distinctive: a global-array, Portuguese-commented implementation that only exposes a component-count query() and uses ponta[]/qu[] instead of a segment tree of node intervals.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+599,
+600,
+606,
+601,
+603,
+1600
+]
+},
+{
+"id": 1600,
+"core": "offline-dynamic-connectivity",
+"names": [
+"offline dynamic connectivity",
+"offline dynamic connectivity problem",
+"dynamic connectivity offline",
+"segment tree dynamic connectivity",
+"undo union-find dynamic connectivity",
+"persistent DSU dynamic connectivity"
+],
+"summary": "Answers offline dynamic connectivity queries by inserting edge lifetimes into a segment tree and DFS-ing with an undo union-find, calling f at each leaf. Distinctive: a class named PersistentUnionFind that is really a rollback DSU with undo(t), std::map edge counting, and a templated exec(f) callback.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+599,
+600,
+606,
+601,
+603,
+1600
+]
+},
+{
+"id": 1866,
+"core": "tarjan-offline-lca",
+"names": [
+"Tarjan's offline LCA",
+"offline LCA",
+"Tarjan LCA",
+"offline lowest common ancestor",
+"DSU-based LCA",
+"Tarjan's algorithm"
+],
+"summary": "Computes LCA for a batch of offline queries on a tree using Tarjan's DSU-based offline algorithm, answering all queries in near-linear time. Distinctive: an iterative DFS simulation with ptr/mark arrays over a template Graph<T>, returning answers in the original query order.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1866
+]
+},
+{
+"id": 2044,
+"core": "bridge-finding",
+"names": [
+"bridge-finding",
+"bridges",
+"Tarjan's bridge algorithm",
+"bridge tree",
+"bridge-block tree",
+"2-edge-connected components"
+],
+"summary": "Builds a low-link/bridge DFS structure that answers, for a removed edge, whether u and v stay connected, the resulting component count, and v's component size. Distinctive: uses Euler-tour subtree intervals (LID/RID) plus a bridge flag instead of an explicit compressed bridge tree, and is templated on the graph type.",
+"scope": "specialized",
+"specialization": "connectivity, component-count and component-size queries after deleting one edge only (undirected graphs)",
+"also": [],
+"same_as": [
+2044
+]
+},
+{
+"id": 2115,
+"core": "three-edge-connected-components",
+"names": [
+"three-edge-connected components",
+"3-edge-connected components",
+"3-edge-connectivity",
+"TEC",
+"3-edge-connected components decomposition",
+"three edge connectivity"
+],
+"summary": "Finds all three-edge-connected components of an undirected graph in O(n) using a DFS with in/out/low values and successor-linked component absorption. Distinctive: a self-contained program with a Components helper using nxt-swap unions, taking adjacency lists and printing the component groups.",
+"scope": "specialized",
+"specialization": "three-edge-connected components of undirected graphs only, adjacency-list input",
+"also": [],
+"same_as": [
+2115
+]
+},
+{
+"id": 2000,
+"core": "incremental-bridge-connectivity",
+"names": [
+"incremental bridge connectivity",
+"online bridge finding",
+"online bridges",
+"incremental bridges",
+"incremental bridge-connected components",
+"dynamic bridge connectivity (insertions only)"
+],
+"summary": "Maintains bridge-connected components of an undirected graph under edge insertions online, using two union-finds and LCA-based path compression in amortized near-linear time. Distinctive: insertion-only (no deletions), exposes bridge_size() and find(), and uses a hash set to detect the cycle LCA.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2000
+]
+},
+{
+"id": 1997,
+"core": "offline-dag-reachability",
+"names": [
+"offline DAG reachability",
+"DAG reachability queries offline",
+"offline reachability on DAG",
+"bitset DAG reachability",
+"topological-sort reachability",
+"offline transitive closure queries"
+],
+"summary": "Answers offline reachability queries on a DAG by packing 64 queries per pass into 64-bit bitsets and propagating them along a topological order. Distinctive: the l += 64 batching loop and a dependence on topological_sort, with a template Graph<T> input.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1997
+]
+},
+{
+"id": 608,
+"core": "range-union",
+"names": [
+"range union",
+"offline range union",
+"static range union",
+"range union-find",
+"range union DSU",
+"shifted range union"
+],
+"summary": "Implements offline range unions where merge(a,b,len) unites a+k with b+k for all k < len, processing lengths from longest to shortest in O((n + Q) alpha(n)). Distinctive: drops pairs already connected and only shifts successful unions one step to the next shorter length, with exec() returning a plain UF.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+608
+]
+}
+]

@@ -1,0 +1,232 @@
+[
+{
+"id": 1134,
+"core": "convex-hull-tangents",
+"names": [
+"convex-hull-tangents",
+"hull tangents",
+"tangent points on convex hull",
+"tangent from point to convex polygon",
+"external tangents from a point",
+"getTangent/hullTangents"
+],
+"summary": "Finds the left and right tangent points from a query point to a convex polygon in O(log n) time using binary search over hull vertices. It requires a ccw hull of at least three vertices and a point on or outside the hull, returns vertex indices, and picks the farther vertex when the point is collinear with a side.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1134
+]
+},
+{
+"id": 1218,
+"core": "point-in-polygon",
+"names": [
+"point-in-polygon",
+"point in polygon test",
+"PIP",
+"even-odd rule test",
+"ray casting",
+"InsidePolygon"
+],
+"summary": "Tests whether a point is inside, outside, or on the boundary of a simple polygon in O(n) time by counting intersections with a ray to positive infinity, returning 1, -1, or 0. It uses cross products in intermediate steps so overflow is possible, relies on an external OnSegment helper, and documents an epsilon-based on-segment variant.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1218
+]
+},
+{
+"id": 1202,
+"core": "convex-layers",
+"names": [
+"convex layers",
+"onion peeling",
+"onion decomposition",
+"convex hull peeling",
+"iterated convex hull",
+"convex-layers"
+],
+"summary": "Computes the convex layers of a point set by repeatedly peeling the upper and lower hulls, returning the layer index of every input point. Points are first sorted lexicographically and hull maintenance is delegated to an external DecrementalUpperHull structure, with the result indexed by original input order.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1202
+]
+},
+{
+"id": 1258,
+"core": "polygon-stabbing",
+"names": [
+"polygon stabbing",
+"stab polygon with line",
+"line-polygon intersection",
+"ray casting through polygon",
+"polygon stab",
+"rayCast"
+],
+"summary": "Given a simple polygon and a directed segment from a to b, it finds all edge intersections along the line and returns the squared distance of the longest stab segment lying inside the polygon. Intersections are sorted by projection onto the line direction in O(n log n) per query, with commented options for starting strictly inside the polygon or stopping at b.",
+"scope": "specialized",
+"specialization": "one ray or line at a time, reporting only the longest inside segment via squared distance",
+"also": [],
+"same_as": [
+1258
+]
+},
+{
+"id": 1197,
+"core": "minkowski-sum",
+"names": [
+"Minkowski sum",
+"Minkowski sum of convex polygons",
+"Minkowski addition",
+"hullSum",
+"convex polygon Minkowski sum",
+"edge sequence merge"
+],
+"summary": "Computes the Minkowski sum of two convex polygons in O(n+m) time by merging their edge sequences sorted by angle, starting from the lowest-leftmost vertices. Vertices must be given in ccw order, an external Angle comparator is used for merging, and the returned polygon may contain collinear vertices.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1197
+]
+},
+{
+"id": 2347,
+"core": "extended-euclidean-algorithm",
+"names": [
+"extended Euclidean algorithm",
+"extended gcd",
+"exgcd",
+"extgcd",
+"Bezout coefficients",
+"modular inverse via extended Euclid"
+],
+"summary": "Finds integers x and y such that ax+by equals gcd(a,b) using the recursive extended Euclidean algorithm, and provides a modular-inverse wrapper for coprime inputs. Coefficients are returned through long long references, and mod_inverse returns -1 when the gcd is not 1 and otherwise normalizes the inverse into the range from 0 to m-1.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2347
+]
+},
+{
+"id": 1266,
+"core": "visibility-graph",
+"names": [
+"visibility graph",
+"polygon visibility",
+"all-pairs visibility",
+"visible vertex pairs",
+"polygon visibility graph",
+"isBad memoization"
+],
+"summary": "Determines for every pair of vertices of a simple polygon whether the segment joining them lies entirely inside the polygon, in O(N^3) time. It uses a recursive memoized DP in a fixed 205 by 205 table, checking polygon edges for intersections and an external inPolygon test on the segment midpoint.",
+"scope": "specialized",
+"specialization": "visibility only between vertices of a simple polygon, capped at 205 vertices by a fixed table",
+"also": [],
+"same_as": [
+1266
+]
+},
+{
+"id": 2903,
+"core": "josephus-problem",
+"names": [
+"Josephus problem",
+"Josephus permutation",
+"josephus",
+"Josephus circle",
+"kill every k-th problem",
+"josephus(n,k)"
+],
+"summary": "Computes the Josephus survivor position for n people and step k in O(k log n) time by recursively eliminating n/k people per step. It returns a 0-indexed position, treats k equal to 1 and k greater than n as special cases, and is designed for large n with small k.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2903
+]
+},
+{
+"id": 1315,
+"core": "voronoi-diagram",
+"names": [
+"Voronoi diagram",
+"Voronoi diagram via inversion",
+"Dirichlet tessellation",
+"Voronoi cells",
+"point Voronoi diagram",
+"voronoi"
+],
+"summary": "Builds the Voronoi diagram of a set of points by inverting the other points around each site, taking a convex hull of the inversions, and intersecting the resulting bisectors in O(N^2 log N) time. It is a standalone program with fixed 1024-element arrays that prints the cell vertices around every input site and contains its own convexHull routine.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"convex-hull"
+],
+"same_as": [
+1315
+]
+},
+{
+"id": 3496,
+"core": "suffix-automaton",
+"names": [
+"suffix automaton",
+"SAM",
+"suffix automaton (SAM)",
+"DAWG",
+"directed acyclic word graph",
+"suffixAutomaton"
+],
+"summary": "Builds a suffix automaton of a string in O(n) time and returns a pointer to the root, with clone states, suffix links, and terminal flags fully constructed. Transitions are stored in a std::map from char to state pointer, states are heap allocated, and each state carries an extra pos field with terminal marking for substring occurrence queries.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3496
+]
+},
+{
+"id": 2902,
+"core": "jacobian-matrix",
+"names": [
+"Jacobian matrix",
+"finite-difference Jacobian",
+"numerical Jacobian",
+"forward difference Jacobian",
+"makeJacobian",
+"Jacobian via finite differences"
+],
+"summary": "Computes the square n by n Jacobian matrix of a vector-valued function at a point using forward finite differences. It is templated on the function and scalar type, perturbs each coordinate by a global eps one at a time, and evaluates the function once at the unperturbed point.",
+"scope": "specialized",
+"specialization": "forward finite differences with a single fixed eps and a square n by n Jacobian",
+"also": [],
+"same_as": [
+2902
+]
+},
+{
+"id": 1312,
+"core": "medial-axis",
+"names": [
+"medial axis",
+"edge Voronoi diagram",
+"Voronoi diagram of polygon edges",
+"convex polygon edge Voronoi",
+"medial axis transform",
+"Convex_Polygon_Edge_Voronoi"
+],
+"summary": "Builds the Voronoi diagram of the edges of a convex polygon restricted to its interior, representing each Voronoi edge as linearly interpolated center and radius values along a segment. It uses an event-driven sweep with a priority queue in O(N log N) time, assumes a ccw polygon with no consecutive collinear edges, and may break simultaneous-event ties arbitrarily due to floating error.",
+"scope": "specialized",
+"specialization": "edges of a ccw convex polygon only, interior cells only, center and radius per Voronoi edge",
+"also": [],
+"same_as": [
+1312
+]
+}
+]

@@ -1,0 +1,62 @@
+[
+{
+"id": 1001,
+"file": "multilib/geometry/3d-convex-hull/other/dacin21__convex_hull3d_merge_perturbation.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 2856,
+"file": "multilib/numerical/fraction/other/bqi343__Frac.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 2847,
+"file": "multilib/numerical/fps-fraction/NyaanNyaan__fps-fraction.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3630,
+"file": "multilib/various/fraction-binary-search/other/bicsi__FracBinarySearch.h",
+"repo": "bicsi/kactl"
+},
+{
+"id": 2629,
+"file": "multilib/number-theory/stern-brocot/FracBinarySearch.h",
+"repo": "kth/kactl"
+},
+{
+"id": 2511,
+"file": "multilib/number-theory/modular-inverse/maspypy__O1_inverse.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3629,
+"file": "multilib/various/fraction-binary-search/other/ShahjalalShohag__Fraction_Binary_Search.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3420,
+"file": "multilib/strings/palindromic-tree/ei1333__palindromic-tree.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 1090,
+"file": "multilib/geometry/delaunay-triangulation/other/dacin21__delaunay_randomized_incremental.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 3767,
+"file": "multilib/various/sorting-algorithms/other/indy256__Sort.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 3111,
+"file": "multilib/numerical/partial-fraction-decomposition/maspypy__partial_frac_decomposition_1.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1073,
+"file": "multilib/geometry/convex-polygon-dp-order/maspypy__convex_polygon_dp_order.hpp",
+"repo": "maspypy/library"
+}
+]

@@ -1,0 +1,1 @@
+{"gid": "p905", "outliers": [{"id": 2199, "what_it_is": "tree path union (a graph/tree algorithm for the union of two tree paths via LCA/binary lifting; uses a segment tree only as an internal helper)"}]}

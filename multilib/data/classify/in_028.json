@@ -1,0 +1,62 @@
+[
+{
+"id": 76,
+"file": "multilib/combinatorial/matroid-intersection/MatroidIntersection.h",
+"repo": "kth/kactl"
+},
+{
+"id": 81,
+"file": "multilib/combinatorial/matroid-intersection/other/bqi343__MatroidIsect.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 82,
+"file": "multilib/combinatorial/matroid-intersection/other/bqi343__matroidIsect_Old.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 84,
+"file": "multilib/combinatorial/matroid-partition/other/bqi343__MatroidPart.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 184,
+"file": "multilib/combinatorial/weighted-matroid-intersection/other/ahsoltan__WeightedMatroidIsect.h",
+"repo": "ahsoltan/kactl2"
+},
+{
+"id": 77,
+"file": "multilib/combinatorial/matroid-intersection/graph__MatroidIntersection.h",
+"repo": "kth/kactl"
+},
+{
+"id": 1741,
+"file": "multilib/graph/graphic-matroid/maspypy__graphic_matroid.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1800,
+"file": "multilib/graph/k-forest/maspypy__K_forest.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 78,
+"file": "multilib/combinatorial/matroid-intersection/maspypy__matroid_intersection.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 113,
+"file": "multilib/combinatorial/partition-matroid/maspypy__partition_matroid.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 79,
+"file": "multilib/combinatorial/matroid-intersection/other/ShahjalalShohag__Matroid_Intersection_Color_Graphic_Matroid.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 80,
+"file": "multilib/combinatorial/matroid-intersection/other/ShahjalalShohag__Matroid_Intersection_Color_Linear_Matroid.cpp",
+"repo": "ShahjalalShohag/code-library"
+}
+]

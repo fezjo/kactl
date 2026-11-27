@@ -1,0 +1,230 @@
+[
+{
+"id": 61,
+"core": "huffman-coding",
+"names": [
+"Huffman coding",
+"Huffman tree",
+"Huffman algorithm",
+"optimal prefix code",
+"optimal merge pattern",
+"Huffman code"
+],
+"summary": "Computes the depth (codeword length) of each symbol in an optimal prefix code by repeatedly merging the two smallest weights with a min-heap, in O(n log n). This implementation returns only the lengths (a lone symbol gets 0) and does not record the merge tree, so actual codewords are not produced.",
+"scope": "specialized",
+"specialization": "returns only codeword lengths/depths from long long frequencies; codewords are not constructed",
+"also": [],
+"same_as": [
+61
+]
+},
+{
+"id": 2020,
+"core": "prim",
+"names": [
+"Prim",
+"Prim's algorithm",
+"Prim algorithm",
+"Jarnik's algorithm",
+"MST Prim",
+"minimum spanning tree"
+],
+"summary": "Computes the total weight of a minimum spanning tree of the connected component containing node 0 using a binary-heap priority queue, in O(E log V). The graph is given as adjacency lists of (weight, vertex) pairs and the tree parent is returned through an output parameter, with -1 for the root and for unreached nodes; an O(V^2) array version is faster on dense graphs.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2020
+]
+},
+{
+"id": 1973,
+"core": "minimum-path-cover",
+"names": [
+"minimum path cover",
+"path cover",
+"DAG path cover",
+"minimum path cover in DAG",
+"path partition",
+"min path cover"
+],
+"summary": "Computes a minimum vertex-disjoint path cover of a DAG by finding a maximum matching in the split graph with DFS augmenting paths, returning the paths themselves in O(VE). The graph must be acyclic, and adding transitive-closure edges first allows paths to share vertices and yields a maximum antichain via Dilworth and Konig.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1973
+]
+},
+{
+"id": 954,
+"core": "trie",
+"names": [
+"trie",
+"prefix tree",
+"digital tree",
+"word tree",
+"trie data structure",
+"prefix trie"
+],
+"summary": "Stores lowercase strings in a 26-way trie supporting insert with signed multiplicity (negative removes a copy), countPrefix and exact count queries, each in O(|s|). Node 0 is the root and doubles as the null node, while pass and end counters per node track multiplicities.",
+"scope": "specialized",
+"specialization": "lowercase 'a'-'z' alphabet only (fixed 26-way branching); counts copies and prefix counts",
+"also": [],
+"same_as": [
+954
+]
+},
+{
+"id": 1506,
+"core": "dag-shortest-path",
+"names": [
+"DAG shortest path",
+"shortest path in a DAG",
+"dag-shortest-path",
+"topological-order shortest path",
+"DAG SSSP",
+"shortest paths in a directed acyclic graph"
+],
+"summary": "Computes shortest distances from s to every node of a DAG and the number of distinct shortest paths modulo 1000000007, in O(V+E) using Kahn topological order. Negative weights are allowed, a cycle yields an empty result, and longest paths can be obtained by negating the weights.",
+"scope": "specialized",
+"specialization": "DAGs only; path counts modulo 10^9+7; returns an empty result if a cycle is detected",
+"also": [],
+"same_as": [
+1506
+]
+},
+{
+"id": 771,
+"core": "arithmetic-progression-range-update",
+"names": [
+"arithmetic progression range update",
+"AP range update",
+"second difference array",
+"range add arithmetic progression",
+"offline AP range update",
+"AP difference array"
+],
+"summary": "Supports offline range updates adding an arithmetic progression a, a+d, a+2d, ... to positions l..r-1 in O(1) each, stored in a second difference array, then reconstructs the final array in O(n) through get(). The class is hard-wired to long long values and requires all updates to be applied before the single final reconstruction.",
+"scope": "specialized",
+"specialization": "offline arithmetic-progression range updates over long long values with one final get() reconstruction",
+"also": [],
+"same_as": [
+771
+]
+},
+{
+"id": 2064,
+"core": "girth",
+"names": [
+"girth",
+"shortest cycle",
+"shortest cycle length",
+"girth of a graph",
+"minimum cycle length",
+"shortest undirected cycle"
+],
+"summary": "Computes the girth, the length of the shortest cycle of an undirected simple graph, by BFS from every root and minimizing d[u]+d[v]+1 over non-tree edges, in O(V(V+E)). It returns INT_MAX for a forest, and the description notes a directed variant using edges into a fixed source.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2064
+]
+},
+{
+"id": 2592,
+"core": "primitive-root",
+"names": [
+"primitive root",
+"primitive root modulo prime",
+"smallest primitive root",
+"generator of multiplicative group",
+"primitive root finder",
+"generator mod p"
+],
+"summary": "Finds the smallest primitive root modulo a prime p by factoring p-1 and testing g^((p-1)/q) != 1 for each prime factor q, with a modular exponentiation helper, in O(sqrt(p) + log^2 p times tries). It assumes p is prime and p*p fits in a long long, and returns 1 for p = 2.",
+"scope": "specialized",
+"specialization": "prime moduli only (p*p must fit in ll); returns the smallest primitive root",
+"also": [],
+"same_as": [
+2592
+]
+},
+{
+"id": 3741,
+"core": "radix-sort",
+"names": [
+"radix sort",
+"LSD radix sort",
+"least significant digit radix sort",
+"radixsort",
+"counting-sort-based radix sort",
+"16-bit radix sort"
+],
+"summary": "Sorts 32-bit unsigned integers by two stable counting-sort passes over 16-bit digits (LSD radix sort), in O(n + 2^16). Signed keys require flipping the sign bit before and after, 64-bit keys need four passes, and the approach is only worthwhile for n around 100000 or more.",
+"scope": "specialized",
+"specialization": "32-bit unsigned integers only, exactly two 16-bit LSD passes; signed and 64-bit keys need manual adaptation",
+"also": [],
+"same_as": [
+3741
+]
+},
+{
+"id": 1316,
+"core": "a-star",
+"names": [
+"A*",
+"A-star",
+"A* search",
+"A-star search",
+"heuristic shortest path",
+"A* algorithm"
+],
+"summary": "Finds a shortest path from s to t with A* using an admissible heuristic h and nonnegative edge weights, allowing node re-opening when h is inconsistent, in O(E log V) worst case. Setting h = 0 reduces it to Dijkstra, and the function returns the distance or -1 when t is unreachable.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1316
+]
+},
+{
+"id": 2081,
+"core": "steiner-tree",
+"names": [
+"Steiner tree",
+"minimum Steiner tree",
+"Steiner tree DP",
+"Dreyfus-Wagner",
+"Steiner tree problem",
+"minimum Steiner tree algorithm"
+],
+"summary": "Computes a minimum Steiner tree spanning k terminals with subset DP over an all-pairs shortest-path matrix, merging subsets at each vertex and relaxing along shortest paths, in O(3^k n + 2^k n^2). It expects a precomputed APSP matrix with unreachable entries below 1e17, and sparse graphs should replace the relaxation with per-mask Dijkstra.",
+"scope": "specialized",
+"specialization": "requires a precomputed all-pairs shortest-path matrix (unreachable < 1e17) and an explicit terminal list",
+"also": [],
+"same_as": [
+2081
+]
+},
+{
+"id": 544,
+"core": "kadane-algorithm",
+"names": [
+"Kadane's algorithm",
+"maximum subarray",
+"max subarray",
+"maximum sum subarray",
+"max contiguous subarray",
+"maximum subarray sum"
+],
+"summary": "Finds a maximum-sum non-empty contiguous subarray in O(n) with Kadane's algorithm, returning the sum and a half-open range [l,r). Negating the input gives the minimum, and a circular variant requires combining this with a separate minimum-subarray computation.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+544
+]
+}
+]

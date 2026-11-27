@@ -1,0 +1,62 @@
+[
+{
+"id": 83,
+"file": "multilib/combinatorial/matroid-intersection/other/brunomaletta__matroid.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 1946,
+"file": "multilib/graph/min-cost-max-flow/other/brunomaletta__minCostMaxFlow.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 444,
+"file": "multilib/data-structures/interval-set/other/brunomaletta__rangeColor.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 506,
+"file": "multilib/data-structures/lazy-segment-tree/other/brunomaletta__segTree.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 2079,
+"file": "multilib/graph/steiner-tree/other/brunomaletta__steinerTree.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 234,
+"file": "multilib/data-structures/color-update/other/brunomaletta__segTreeColor.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 1414,
+"file": "multilib/graph/block-cut-tree/other/brunomaletta__blockCutTree.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 1125,
+"file": "multilib/geometry/half-plane-intersection/other/brunomaletta__halfPlaneIntersection.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 1340,
+"file": "multilib/graph/bellman-ford/other/brunomaletta__bellmanFord.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 861,
+"file": "multilib/data-structures/slope-trick/other/brunomaletta__slopeTrick.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 2070,
+"file": "multilib/graph/spfa/other/kmyk__shortest_path_faster_algorithm.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 547,
+"file": "multilib/data-structures/merge-sort-tree/other/brunomaletta__mergeSortTree.cpp",
+"repo": "brunomaletta/Biblioteca"
+}
+]

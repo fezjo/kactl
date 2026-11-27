@@ -1,0 +1,62 @@
+[
+{
+"id": 131,
+"file": "multilib/combinatorial/permutation-group/other/indy256__schreier_sims.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 2590,
+"file": "multilib/number-theory/primitive-root/other/indy256__primitive_root.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 281,
+"file": "multilib/data-structures/disjoint-sparse-table/ei1333__disjoint-sparse-table.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 2317,
+"file": "multilib/number-theory/discrete-root/other/indy256__discrete_root.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 2580,
+"file": "multilib/number-theory/prime-factorization/other/indy256__factorization.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 2957,
+"file": "multilib/numerical/linear-recurrence/other/indy256__linear_recurrence.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 872,
+"file": "multilib/data-structures/sparse-table/ei1333__sparse-table.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 2311,
+"file": "multilib/number-theory/discrete-logarithm/other/indy256__discrete_log.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 284,
+"file": "multilib/data-structures/disjoint-sparse-table/maspypy__static_range_product_group.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1701,
+"file": "multilib/graph/functional-graph/other/kmyk__periodic-function-power.inc.cpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 135,
+"file": "multilib/combinatorial/permutation-rank/maspypy__kth_next_permutation.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3161,
+"file": "multilib/numerical/polynomial/other/indy256__polynom.h",
+"repo": "indy256/codelibrary"
+}
+]

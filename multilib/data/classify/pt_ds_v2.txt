@@ -1,0 +1,3 @@
+opencode-go/deepseek-v4.1-flash tp 25 fn 5 fp 11 none 0 time 186s
+ false positives: ['fractional-cascading = merge-sort-tree', 'boolean-matrix-multiplication = matrix-multiplication', 'line-2d = line-intersection', 'wavelet-matrix = wavelet-tree', 'factoradic = kth-next-permutation', 'range-chmin-chmax = add-chmin-chmax-monoid', 'pair-hash = vector-hash', 'delaunay-triangulation = delaunay-triangulation-3d-hull', 'grundy-number = mex', 'dynamic-modint = montgomery-modint', 'gcd-monoid = monoid']
+ misses: ['du-jiao-sieve = multiplicative-function-prefix-sum', 'dirichlet-convolution-prefix-sum = multiplicative-function-prefix-sum', 'count-labeled-dags = dag-counting', 'hill-climbing = local-search', 'area-of-union-of-rectangles = union-rectangle']

@@ -1,0 +1,62 @@
+[
+{
+"id": 316,
+"file": "multilib/data-structures/dsu/maspypy__blackbox__unionfind.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1796,
+"file": "multilib/graph/interval-graph-unionfind/maspypy__interval_graph_unionfind.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1352,
+"file": "multilib/graph/bfs/maspypy__bfs.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1479,
+"file": "multilib/graph/complement-graph/maspypy__complement_graph_unionfind.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2230,
+"file": "multilib/graph/union-find-merge-tree/maspypy__tree_of_unionfind.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 645,
+"file": "multilib/data-structures/persistent-dsu/maspypy__dynamic_unionfind.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2136,
+"file": "multilib/graph/topological-sort/maspypy__toposort.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1403,
+"file": "multilib/graph/blackbox-scc/maspypy__scc.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1402,
+"file": "multilib/graph/blackbox-mst/maspypy__mst.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1477,
+"file": "multilib/graph/complement-graph/maspypy__complement_graph_bfs.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 294,
+"file": "multilib/data-structures/dsu-rollback/maspypy__rollback_potentialized_unionfind.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 340,
+"file": "multilib/data-structures/dual-unionfind/maspypy__dual_unionfind.hpp",
+"repo": "maspypy/library"
+}
+]

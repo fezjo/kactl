@@ -1,0 +1,62 @@
+[
+{
+"id": 550,
+"file": "multilib/data-structures/mex/maspypy__mex.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 729,
+"file": "multilib/data-structures/range-mex/maspypy__range_mex_change.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 552,
+"file": "multilib/data-structures/mex/other/kmyk__mex_calculator.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 549,
+"file": "multilib/data-structures/mex-of-subarrays/other/ShahjalalShohag__MEX_of_all_Subarrays.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2873,
+"file": "multilib/numerical/fwht/other/ShahjalalShohag__FWHT_in_Any_Base.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 909,
+"file": "multilib/data-structures/sqrt-decomposition/other/ShahjalalShohag__MOs_Online.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1459,
+"file": "multilib/graph/chordal-graph-recognition/other/ShahjalalShohag__Chordal_Graph.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3345,
+"file": "multilib/strings/inverse-z-algorithm/maspypy__inverse_z_algorithm.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3703,
+"file": "multilib/various/merge-sort/maspypy__merge_sort.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2862,
+"file": "multilib/numerical/fraction/other/ngthanhtrung23__Fraction.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 3614,
+"file": "multilib/various/exponential-search/maspypy__exp_search.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3544,
+"file": "multilib/various/all-but-one-products/maspypy__all_but_one_products.hpp",
+"repo": "maspypy/library"
+}
+]

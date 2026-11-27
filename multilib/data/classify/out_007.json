@@ -1,0 +1,240 @@
+[
+{
+"id": 29,
+"core": "number-theoretic-transform",
+"names": [
+"NTT",
+"Number Theoretic Transform",
+"number-theoretic-transform",
+"radix-4 NTT",
+"FFT over a prime field",
+"convolution via NTT"
+],
+"summary": "Implements an in-place radix-4 number-theoretic transform and linear or cyclic polynomial convolution over compile-time prime moduli in O(n log n). It uses word-sized modular arithmetic with precomputed inverse and r2 constants, fixed static buffers of size 2^16, and is written for computing sums of binomial coefficients at a large fixed n.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+29
+]
+},
+{
+"id": 2542,
+"core": "pollard-rho",
+"names": [
+"Pollard's rho",
+"Pollard rho factorization",
+"pollard-rho",
+"rho algorithm",
+"Pollard's rho algorithm",
+"fast prime factorization"
+],
+"summary": "Factors unsigned 64-bit integers with Pollard's rho, using Miller-Rabin tests with fixed witness sets for primality and expected O(n^{1/4}) time. It provides a set_mod-based UnsafeMod helper instantiated for both 32-bit and 64-bit words, with a deterministic small-modulus Miller-Rabin path for values below 2^31.",
+"scope": "specialized",
+"specialization": "unsigned 64-bit integers only, with fixed Miller-Rabin witness sets",
+"also": [],
+"same_as": [
+2542
+]
+},
+{
+"id": 3037,
+"core": "montgomery-modint",
+"names": [
+"Montgomery modint",
+"Montgomery modular integer",
+"montgomery-modint",
+"Montgomery multiplication",
+"Montgomery reduction modint",
+"modint Montgomery"
+],
+"summary": "Provides a modular integer type supporting addition, subtraction, multiplication, division, exponentiation and inverse, using Montgomery reduction for multiplication and Fermat exponentiation for the inverse. The modulus is an odd compile-time template parameter below 2^30, with an optional fast construction flag and aliases for 998244353 and 1000000007.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2466,
+3037
+]
+},
+{
+"id": 2473,
+"core": "dynamic-modint",
+"names": [
+"dynamic modint",
+"Dynamic_Modint",
+"dynamic-modint",
+"runtime modulus modint",
+"Barrett dynamic modint",
+"modint with runtime modulus"
+],
+"summary": "Provides a modular integer type with a modulus set at runtime, supporting arithmetic, pow and inverse using Barrett reduction for O(1) multiplication. It exposes NTT metadata consisting of two-adicity and a primitive-root power, recomputed whenever set_mod is called.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2473,
+2474
+]
+},
+{
+"id": 2466,
+"core": "montgomery-modint",
+"names": [
+"lazy Montgomery modint",
+"Montgomery modint",
+"montgomery-modint",
+"LazyMontgomeryModInt",
+"Montgomery modular integer",
+"lazy Montgomery multiplication"
+],
+"summary": "Provides a constexpr modular integer type with full arithmetic, pow and inverse, using Montgomery reduction for multiplication and extended Euclid for the inverse. It is a lazy variant that keeps values in Montgomery form until get() is called, and requires an odd compile-time modulus below 2^30.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2466,
+3037
+]
+},
+{
+"id": 2940,
+"core": "polynomial-convolution",
+"names": [
+"polynomial convolution",
+"polynomial-convolution",
+"convolution",
+"large convolution",
+"block convolution",
+"FFT convolution"
+],
+"summary": "Computes the convolution of two polynomials longer than one NTT block by splitting them into blocks, NTT-ing each block, multiplying corresponding blocks pointwise and inverse-transforming with overlap-add. It is templated on a polynomial type providing ntt and intt, derives the block length from the 2-adicity of the modulus minus one, and falls back to ordinary multiplication when the inputs already fit.",
+"scope": "specialized",
+"specialization": "polynomials longer than one NTT block; requires a polynomial type with ntt/intt and a modulus with sufficient two-adicity",
+"also": [],
+"same_as": [
+2940
+]
+},
+{
+"id": 2476,
+"core": "modint",
+"names": [
+"modint",
+"static modint",
+"modular integer",
+"compile-time modint",
+"modular arithmetic class",
+"Zmod"
+],
+"summary": "Provides a modular integer type parameterized by a compile-time 32-bit modulus, supporting arithmetic, pow with negative exponents and inverse via extended Euclid. Multiplication uses a 64-bit product and division, and ntt_info exposes two-adicity and primitive roots for a fixed list of supported moduli.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2465,
+2476,
+2478
+]
+},
+{
+"id": 2681,
+"core": "bigint",
+"names": [
+"bigint",
+"big integer",
+"arbitrary precision integer",
+"bignum",
+"multiprecision integer",
+"binary bigint"
+],
+"summary": "Implements signed arbitrary-precision integers as base-2^32 limb vectors with comparison, addition, subtraction, shifts, multiplication and binary GCD, where multiplication is delegated to an external NTT routine. Zero is represented by an empty limb vector with a separate sign flag, construction accepts hexadecimal strings, and shifts are implemented by limb insertion and bit rotation.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2681
+]
+},
+{
+"id": 2474,
+"core": "dynamic-modint",
+"names": [
+"dynamic modint",
+"dynamic-modint",
+"Dynamic_Modint_64",
+"runtime modulus modint",
+"Barrett dynamic modint",
+"64-bit dynamic modint"
+],
+"summary": "Provides a modular integer type with a 64-bit modulus set at runtime, supporting arithmetic, pow and inverse with multiplication performed by Barrett_64 reduction. Values are stored as u64 using 128-bit intermediates, and unlike the 32-bit dynamic variant it does not track NTT modulus information.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2473,
+2474
+]
+},
+{
+"id": 2465,
+"core": "modint",
+"names": [
+"modint",
+"static modint",
+"modular integer",
+"compile-time modint",
+"ModInt",
+"modular arithmetic class"
+],
+"summary": "Provides a simple static modular integer type parameterized by a compile-time int modulus, supporting arithmetic, pow and inverse. Multiplication uses a 64-bit intermediate with one conditional subtraction, inverses use extended Euclid, and there is no NTT metadata.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2465,
+2476,
+2478
+]
+},
+{
+"id": 2506,
+"core": "modular-inverse",
+"names": [
+"modular inverse",
+"modular-inverse",
+"multiplicative inverse modulo",
+"inverse modulo prime",
+"binary GCD inverse",
+"extended Euclid inverse"
+],
+"summary": "Computes modular inverses modulo the fixed prime 998244353 by four methods: Fermat exponentiation, extended Euclid, a BMI-accelerated binary GCD, and Montgomery multiplication with exponentiation. This is an experimental benchmarking and unit-test utility that times each method and cross-checks their outputs on random and small inputs.",
+"scope": "specialized",
+"specialization": "fixed modulus 998244353; benchmark utility rather than a reusable library type",
+"also": [],
+"same_as": [
+2506
+]
+},
+{
+"id": 2478,
+"core": "modint",
+"names": [
+"modint",
+"64-bit modint",
+"modular integer",
+"static modint",
+"modint with 128-bit multiplication",
+"modular arithmetic class"
+],
+"summary": "Provides a modular integer type parameterized by a compile-time modulus below 2^63, supporting arithmetic, pow and inverse with multiplication via 128-bit products. Its ntt_info always reports no NTT support and its inverse uses extended Euclid.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2465,
+2476,
+2478
+]
+}
+]

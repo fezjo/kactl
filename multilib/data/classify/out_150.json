@@ -1,0 +1,240 @@
+[
+{
+"id": 792,
+"core": "fractional-cascading",
+"names": [
+"fractional cascading",
+"fractional-cascading",
+"merge sort tree",
+"merge-sort-tree",
+"segment tree with sorted vectors",
+"2D range counting"
+],
+"summary": "Builds a segment tree whose nodes hold sorted element lists plus cascading index tables (LL/RR) so that prod(a,b,l,r) counts in O(log n) the elements of the subarray [a,b) with values in [l,r), i.e. static 2D orthogonal range counting. Distinctive: templated on the value type, value bounds are converted to ranks by lower_bound on the root, and the recursive prod walks the cascade arrays; there is no update operation.",
+"scope": "specialized",
+"specialization": "counting queries only (static 2D range counting); no updates",
+"also": [],
+"same_as": [
+792
+]
+},
+{
+"id": 1230,
+"core": "point-segment-distance",
+"names": [
+"point-segment distance",
+"point-segment-distance",
+"segment distance",
+"distance from point to segment",
+"point-line distance",
+"SegDist"
+],
+"summary": "Computes the Euclidean distance from point p to line AB via the cross product divided by |AB|, and the distance to segment AB by returning the nearer endpoint when the projection falls outside the segment, both in O(1). Distinctive: templated on a scalar type T with custom Point/Line types, and it uses dot-product sign tests to detect the endpoint cases.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1230,
+1229
+]
+},
+{
+"id": 1229,
+"core": "point-segment-distance",
+"names": [
+"point-segment distance",
+"point-segment-distance",
+"segment distance",
+"SegmentDistance",
+"projection onto segment",
+"point line distance"
+],
+"summary": "Returns the shortest distance from point p to segment [a,b] in O(1), clamping the projection parameter to [0,1] and degenerating to |p-a| when a equals b. Distinctive: hard-wired to double-precision KACTL Point, and it additionally exposes ProjectPointOnSegment which projects p onto the segment or returns the nearest endpoint.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1229,
+1230
+]
+},
+{
+"id": 1294,
+"core": "segment-intersection",
+"names": [
+"segment intersection",
+"segment-intersection",
+"line segment intersection",
+"intersection of two segments",
+"SegInter",
+"segment intersection point"
+],
+"summary": "Given two segments a-b and c-d, returns a vector holding the unique intersection point, or the two endpoints of the common sub-segment when the segments overlap collinearly, in O(1). Distinctive: uses orientation determinants with sgn tests for the strict interior case and falls back to collecting endpoint coincidences via OnSegment in a set to cover all degenerate configurations.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1294,
+1295
+]
+},
+{
+"id": 1295,
+"core": "segment-intersection",
+"names": [
+"segment intersection",
+"segment-intersection",
+"line segment intersection",
+"SegIsect",
+"line intersection",
+"strict segment intersection"
+],
+"summary": "Provides lineIsect of two infinite lines, strictIsect for the unique interior intersection of two segments, and segIsect which also handles degenerate or overlapping segments by collecting endpoints lying on the other segment, all in O(1). Distinctive: templated on scalar type T with cp-notebook Point/Line types, with a vector-of-points return convention that distinguishes no intersection, equal lines, and a single point.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1295,
+1294
+]
+},
+{
+"id": 3664,
+"core": "0-1-knapsack",
+"names": [
+"0-1 knapsack",
+"0-1-knapsack",
+"knapsack problem",
+"0/1 knapsack",
+"branch-and-bound knapsack",
+"expanding-core knapsack"
+],
+"summary": "Solves the 0/1 knapsack problem by sorting items by profit-to-weight ratio, taking a greedy fractional prefix as the initial incumbent, and recursively branching over a shrinking core [s,t] with a determinant-based bound, taking O(2^c) time for core size c. Distinctive: a templated knapsack<T> class with add_item and solve methods; the description mentions capacity-DP and profit-DP alternatives but only the branch-and-bound expanding-core version is implemented.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3664
+]
+},
+{
+"id": 1290,
+"core": "segment-intersection-detection",
+"names": [
+"segment intersection detection",
+"segment-intersection-detection",
+"sweep line segment intersection",
+"sweep line",
+"Bentley-Ottmann",
+"segmentsIntersect"
+],
+"summary": "Detects one intersecting pair among N line segments in O(N log N) by sweeping endpoint events and checking only adjacent segments in an ordered set with segInter on insertion and deletion. Distinctive: uses a directed-segment wrapper and a custom comparator that compares heights as fractions at the leftmost common x, with a comment noting the comparator must be changed to compare segments at their left end.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1290,
+1012,
+1011
+]
+},
+{
+"id": 1223,
+"core": "point-location",
+"names": [
+"point location",
+"point-location",
+"point in polygon",
+"polygon point location",
+"point location sweep line",
+"polygon containment"
+],
+"summary": "Sweeps polygon edges and query points to build a parent tree of possibly non-convex polygons and to determine for each query point which polygon contains it, including boundaries, in O(n log n). Distinctive: uses directed segments with a custom ordered-set comparator, returns both the polygon-parent array and the per-point answers, and treats points lying on vertical edges specially.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1223
+]
+},
+{
+"id": 1012,
+"core": "segment-intersection-detection",
+"names": [
+"segment intersection detection",
+"segment-intersection-detection",
+"all pair segment intersection",
+"sweep line segment intersection",
+"Bentley-Ottmann",
+"segment intersection sweep"
+],
+"summary": "Provides the setup for an all-pairs segment-intersection sweep: a long-double Point and vector toolkit, an O(1) segment-intersection predicate, a segment ordering comparator evaluating heights at the leftmost common x, and an event struct ordered by x then type. Distinctive: the shown excerpt is a header-like fragment ending at the sweep-set iterator typedef, so the actual sweep driver is not present in this portion of the file.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1012,
+1290,
+1011
+]
+},
+{
+"id": 1011,
+"core": "segment-intersection-detection",
+"names": [
+"segment intersection detection",
+"segment-intersection-detection",
+"sweep line segment intersection",
+"sweep line",
+"any intersecting segments",
+"Bentley-Ottmann"
+],
+"summary": "Sweeps segment endpoints from left to right, maintaining an ordered set of active segments and checking a new segment against its neighbors (and the neighbors of a deleted segment against each other) to find one intersecting pair in O(n log n), returning their ids or (-1,-1). Distinctive: uses plain double coordinates with EPS comparisons, custom prev/next helpers, and an event order that processes segment starts before ends at the same x.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1011,
+1290,
+1012
+]
+},
+{
+"id": 1765,
+"core": "heavy-light-decomposition",
+"names": [
+"heavy-light decomposition",
+"heavy-light-decomposition",
+"HLD",
+"heavy light decomposition",
+"tree path decomposition",
+"path query decomposition"
+],
+"summary": "Decomposes a rooted tree into heavy paths in O(n) and provides O(log n) lca, kth ancestor, kth vertex on a path, distance, and path update or query helpers that invoke a callback over contiguous ranges of a user-supplied segment tree. Distinctive: supports both vertex and edge modes via an is_edge flag, exposes order and in/out arrays for building the segment tree, and includes a templated helper for non-commutative path products.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1765
+]
+},
+{
+"id": 1604,
+"core": "global-minimum-cut",
+"names": [
+"global minimum cut",
+"global-minimum-cut",
+"minimum cut",
+"global min cut",
+"dynamic global minimum cut",
+"star augmented graph min cut"
+],
+"summary": "Maintains the global minimum cut of a star-augmented graph under changes to the star-edge cost of a vertex: an extreme vertex set tree is decomposed with heavy-light decomposition, a lazy segment tree supports range-add and range-min over its edges, and update(v,cost) returns the new minimum cut. Distinctive: restricted to dynamic star-augmented graphs and to updates that change one vertex's star-edge cost uniformly along a heavy path.",
+"scope": "specialized",
+"specialization": "dynamic star-augmented graphs only; updates change a single vertex star-edge cost",
+"also": [],
+"same_as": [
+1604
+]
+}
+]

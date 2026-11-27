@@ -1,0 +1,62 @@
+[
+{
+"id": 1474,
+"file": "multilib/graph/clique-counting/other/ShahjalalShohag__Number_of_Different_Cliques.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1904,
+"file": "multilib/graph/maximal-cliques/maspypy__clique.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1903,
+"file": "multilib/graph/maximal-cliques/ei1333__enumerate-cliques.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 1902,
+"file": "multilib/graph/maximal-cliques/MaximalCliques.h",
+"repo": "kth/kactl"
+},
+{
+"id": 1915,
+"file": "multilib/graph/maximum-clique/other/dacin21__clique.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 1913,
+"file": "multilib/graph/maximum-clique/other/ShahjalalShohag__Maximum_Clique_and_Maximum_Independent_Set_Super_Fast.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2566,
+"file": "multilib/number-theory/prime-counting/Pi.h",
+"repo": "kth/kactl"
+},
+{
+"id": 2569,
+"file": "multilib/number-theory/prime-counting/other/bqi343__PrimeCnt.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 2078,
+"file": "multilib/graph/steiner-tree/other/ShahjalalShohag__Steiner_Tree_Problem.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2450,
+"file": "multilib/number-theory/misc-number-theory/other/ShahjalalShohag__Prime_Number_System.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3116,
+"file": "multilib/numerical/permanent/other/ShahjalalShohag__Permanent_of_a_Matrix.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2558,
+"file": "multilib/number-theory/power-tower/other/ShahjalalShohag__Power_Tower.cpp",
+"repo": "ShahjalalShohag/code-library"
+}
+]

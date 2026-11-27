@@ -1,0 +1,262 @@
+[
+{
+"id": 359,
+"core": "2d-fenwick-tree",
+"names": [
+"2d-fenwick-tree",
+"2D Fenwick tree",
+"2D BIT",
+"2D binary indexed tree",
+"sparse 2D BIT",
+"offline 2D Fenwick tree"
+],
+"summary": "Supports point increments and prefix-sum queries a[i,j] for i<I, j<J in O(log^2 N) using nested Fenwick trees over compressed y-coordinates. Distinctive: all update coordinates must be registered with fakeUpdate() before init(), it uses 0-based indexing with ll sums, and the same FT2 code reappears unchanged as id 373.",
+"scope": "specialized",
+"specialization": "sparse/offline 2D: updated points must be declared before init; point increments and prefix/rectangle sums only",
+"also": [],
+"same_as": [
+359,
+373,
+368,
+375,
+369,
+372
+]
+},
+{
+"id": 373,
+"core": "2d-fenwick-tree",
+"names": [
+"2d-fenwick-tree",
+"2D Fenwick tree",
+"2D BIT",
+"2D binary indexed tree",
+"sparse 2D BIT",
+"offline 2D Fenwick tree"
+],
+"summary": "Supports point increments and prefix-sum queries a[i,j] for i<I, j<J in O(log^2 N) using nested Fenwick trees over compressed y-coordinates. Distinctive: this is a verbatim copy of the FT2 implementation from id 359, requiring fakeUpdate() before init() and using 0-based indexing with ll sums.",
+"scope": "specialized",
+"specialization": "sparse/offline 2D: updated points must be declared before init; point increments and prefix/rectangle sums only",
+"also": [],
+"same_as": [
+359,
+373,
+368,
+375,
+369,
+372
+]
+},
+{
+"id": 368,
+"core": "2d-fenwick-tree",
+"names": [
+"2d-fenwick-tree",
+"2D Fenwick tree",
+"2D BIT",
+"2D binary indexed tree",
+"sparse 2D BIT",
+"offline 2D Fenwick tree"
+],
+"summary": "Supports point updates and prefix-sum queries on a coordinate-compressed 2D grid in O(log^2 N) with a Fenwick2D struct using 1-based indices. Distinctive: it requires FakeUpdate() before Build(), deduplicates compressed coordinates with unique(), uses upper_bound for ranks, and returns int sums.",
+"scope": "specialized",
+"specialization": "sparse/offline 2D with coordinate compression; point updates and prefix/rectangle sums with int values only",
+"also": [],
+"same_as": [
+359,
+373,
+368,
+375,
+369,
+372
+]
+},
+{
+"id": 375,
+"core": "2d-fenwick-tree",
+"names": [
+"2d-fenwick-tree",
+"2D Fenwick tree",
+"2D BIT",
+"2D binary indexed tree",
+"sparse 2D BIT",
+"offline 2D Fenwick tree"
+],
+"summary": "Offline batch solver that takes a list of ADD and QUERY requests, compresses arbitrary int coordinates, applies point adds, and returns rectangle sums in O(log^2 N). Distinctive: the sparse 2D BIT is wrapped in solve() with templated Query<T> structs and CompressorBuilder, with manual setup via fakeUpdate() and initNodes() when the direct interface cannot be used.",
+"scope": "specialized",
+"specialization": "offline batch of ADD/QUERY requests with arbitrary int coordinates compressed; point adds and rectangle sums only",
+"also": [],
+"same_as": [
+359,
+373,
+368,
+375,
+369,
+372
+]
+},
+{
+"id": 370,
+"core": "dynamic-2d-fenwick-tree",
+"names": [
+"dynamic-2d-fenwick-tree",
+"BIT of ordered sets",
+"Fenwick tree of treaps",
+"2D Fenwick tree with sets",
+"dynamic 2D BIT",
+"point-counting BIT"
+],
+"summary": "A BIT over x whose levels are indexed sets of (y,x) pairs, supporting point insert/erase and counting points in a prefix or rectangle in O(log^2 SZ). Distinctive: values are restricted to 0/1 point presence via Tree<pi> sets, the grid size SZ is a compile-time constant, and memory is O(N log N).",
+"scope": "specialized",
+"specialization": "values restricted to 0/1 point presence; fixed SZ grid; dynamic insert/erase and rectangle counting only",
+"also": [],
+"same_as": [
+370
+]
+},
+{
+"id": 367,
+"core": "2d-lazy-fenwick-tree",
+"names": [
+"2d-lazy-fenwick-tree",
+"2D lazy BIT",
+"2D BIT with range update and range query",
+"2D range-add range-sum BIT",
+"lazy 2D binary indexed tree",
+"2D segment-add BIT"
+],
+"summary": "A 2D BIT that supports rectangle-add and rectangle-sum queries in O(log^2 N) by maintaining two auxiliary Fenwick layers M and A that encode a linear function in each coordinate. Distinctive: it uses a fixed static 1010 by 1010 grid of long long arrays with 1-based inclusive rectangles and includes a main() that reads operations from stdin.",
+"scope": "specialized",
+"specialization": "fixed 1010x1010 grid, long long values, rectangle-add and rectangle-sum only",
+"also": [],
+"same_as": [
+367
+]
+},
+{
+"id": 865,
+"core": "sparse-fenwick-tree",
+"names": [
+"sparse-fenwick-tree",
+"sparse Fenwick tree",
+"offline sparse BIT",
+"compressed Fenwick tree",
+"N-dimensional Fenwick tree",
+"sparse binary indexed tree"
+],
+"summary": "Generic offline sparse Fenwick tree templated over dimension dim, supporting point updates and prefix or box queries in O(log^dim N) via nested coordinate-compressed trees. Distinctive: it uses template recursion with pop_front over std::array positions, separate fake_update and compile phases, a dim=0 specialization, and a main that demonstrates the 2D case.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+865
+]
+},
+{
+"id": 369,
+"core": "2d-fenwick-tree",
+"names": [
+"2d-fenwick-tree",
+"2D Fenwick tree",
+"2D BIT",
+"2D binary indexed tree",
+"sparse 2D BIT",
+"offline 2D Fenwick tree"
+],
+"summary": "Offline 2D BIT for point updates and rectangle-sum queries in O(log^2 N), storing all per-x Fenwick levels in a single flat vector. Distinctive: updates issued before init() are collected in a todo list and materialized by init(), with a fixed template parameter SZ and generic value type T.",
+"scope": "specialized",
+"specialization": "offline 2D: update points collected before init; point updates and rectangle sums only; fixed SZ grid",
+"also": [],
+"same_as": [
+359,
+373,
+368,
+375,
+369,
+372
+]
+},
+{
+"id": 372,
+"core": "2d-fenwick-tree",
+"names": [
+"2d-fenwick-tree",
+"2D Fenwick tree",
+"2D BIT",
+"2D binary indexed tree",
+"sparse 2D BIT",
+"offline 2D Fenwick tree"
+],
+"summary": "Sparse 2D BIT supporting point increments and prefix or rectangle sum queries in O(log^2 N) after being built from the complete list of points that will ever be updated. Distinctive: the constructor takes a vector<pair<T,T>>, compresses both dimensions with upper_bound ranks, uses a 1-indexed layout, and defaults to template type int.",
+"scope": "specialized",
+"specialization": "offline: constructor needs all updatable points; point increments and prefix/rectangle sums only in 2D",
+"also": [],
+"same_as": [
+359,
+373,
+368,
+375,
+369,
+372
+]
+},
+{
+"id": 378,
+"core": "3d-fenwick-tree",
+"names": [
+"3d-fenwick-tree",
+"3D Fenwick tree",
+"3D BIT",
+"3D binary indexed tree",
+"three-dimensional Fenwick tree",
+"3D prefix-sum tree"
+],
+"summary": "Dense 3D Fenwick tree over a caller-provided int array supporting point additions and prefix sums over box [(0,0,0),(x,y,z)] in O(log^3 N). Distinctive: static add/sum methods operate on a fixed-size 3D array with a 0-based scheme using i |= i+1 and i = (i & (i+1)) - 1, and a main demonstrates it on a 10 by 20 by 30 grid.",
+"scope": "specialized",
+"specialization": "3D dense fixed-size grid, int values, point additions and prefix sums only",
+"also": [],
+"same_as": [
+378
+]
+},
+{
+"id": 765,
+"core": "2d-range-tree",
+"names": [
+"2d-range-tree",
+"2D range tree",
+"segment tree of treaps",
+"2D segment tree",
+"segment tree of ordered sets",
+"range tree"
+],
+"summary": "2D range structure built as a segment tree over x whose nodes are treaps over y, supporting rectangle sum queries, point insert and remove in O(log^2 N). Distinctive: the C++ tree_2d wrapper uses 2*n treaps with global ::query, ::insert and ::remove helpers and a usage main.",
+"scope": "specialized",
+"specialization": "sum aggregation only; 2D grid; point insert/remove and rectangle-sum queries",
+"also": [],
+"same_as": [
+765,
+764
+]
+},
+{
+"id": 764,
+"core": "2d-range-tree",
+"names": [
+"2d-range-tree",
+"2D range tree",
+"segment tree of treaps",
+"2D segment tree",
+"segment tree of ordered sets",
+"range tree"
+],
+"summary": "Java 2D range structure using an array of Treap.Node as a segment tree over x, supporting rectangle sum queries, point insert and rectangle range-add modify in O(log^2 N). Distinctive: Treap.query returns a TreapAndResult so roots are reassigned after queries, and it adds a modify operation not present in the C++ tree_2d of id 765.",
+"scope": "specialized",
+"specialization": "sum aggregation only; 2D grid; point insert and rectangle range-add modify; fixed-size treap array",
+"also": [],
+"same_as": [
+765,
+764
+]
+}
+]

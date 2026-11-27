@@ -1,0 +1,232 @@
+[
+{
+"id": 365,
+"core": "2d-fenwick-tree",
+"names": [
+"2D Fenwick Tree",
+"FenwickTree_2D",
+"2D BIT",
+"2D Binary Indexed Tree",
+"Sparse 2D Fenwick Tree",
+"Fenwick Tree of Fenwick Trees"
+],
+"summary": "Supports point updates and rectangle (prefix) product queries over weighted 2D points in O(log^2 N) using a Fenwick tree of Fenwick trees over a commutative monoid. Distinctive: X coordinates are compressed (or dense integers with SMALL_X), each outer Fenwick node stores a sparse sorted list of Y coordinates via indptr/keyY, and range products require a monoid inverse.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+365
+]
+},
+{
+"id": 757,
+"core": "2d-segment-tree",
+"names": [
+"2D Segment Tree",
+"SegTree_2D",
+"2D Segment Tree with Fractional Cascading",
+"2D SegTree",
+"Segment Tree of Segment Trees",
+"Rectangle Product Segment Tree"
+],
+"summary": "Supports point set/multiply updates by initial point index and rectangle product queries in O(log^2 N) over a commutative monoid. Distinctive: builds a segment tree over X with a sorted Y list per node and uses fractional cascading (to_left) to map child positions, so only initially supplied points can be updated.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+757
+]
+},
+{
+"id": 1673,
+"core": "max-flow-with-lower-bounds",
+"names": [
+"Max Flow with Lower Bounds",
+"Lower-Bounded Max Flow",
+"Feasible Flow",
+"Flow with Demands",
+"MaxFlow_with_Lower_Bound",
+"Circulation with Lower Bounds"
+],
+"summary": "Computes a feasible maximum s-t flow when every edge has lower and upper capacity bounds, returning -1 if no feasible flow exists. Distinctive: reduces bounds with a super source/sink transformation, runs Dinic-style internal flows (S-T, S-t, s-T, s-t) and combines them, and exposes get_flow_result() in insertion order.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1673
+]
+},
+{
+"id": 918,
+"core": "static-range-frequency",
+"names": [
+"Static Range Frequency",
+"Range Frequency Query",
+"Range Frequency",
+"Range Occurrence Count",
+"Range Count by Value",
+"static-range-frequency"
+],
+"summary": "Preprocesses a static array so that query(L, R, x) returns the number of occurrences of value x in A[L, R) in O(log n) time. Distinctive: compresses values with To_Small_Key and stores sorted position lists per distinct value (indptr/pos), then answers with two binary searches and supports no updates.",
+"scope": "specialized",
+"specialization": "static array (no updates); counts occurrences of one queried u64 value per query; values compressed via To_Small_Key",
+"also": [],
+"same_as": [
+918
+]
+},
+{
+"id": 1901,
+"core": "dinic",
+"names": [
+"Dinic",
+"Dinic's Algorithm",
+"Dinic Max Flow",
+"Dinitz Algorithm",
+"Max Flow (Dinic)",
+"Blocking Flow Algorithm"
+],
+"summary": "Computes maximum flow from a fixed source to sink using Dinic's algorithm: BFS level graph plus a recursive blocking-flow DFS over CSR-sorted edges. Distinctive: caches the result, traverses backwards from the sink during DFS, and supports change_capacity() by pushing flow back along residual paths.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1901
+]
+},
+{
+"id": 381,
+"core": "range-add-range-sum-fenwick-tree",
+"names": [
+"Range Add Range Sum Fenwick Tree",
+"Range Add Range Sum BIT",
+"Two Fenwick Trees",
+"Fenwick Tree with Lazy Range Add",
+"RARQ BIT",
+"Range Update Range Query BIT"
+],
+"summary": "Supports range add and range product (sum) queries over an abelian group in O(log n) using two internal Fenwick trees. Distinctive: generalizes the classic two-BIT trick with group power and inverse (G::power(val, -L)), requires an AbelianGroup, and is noted in comments as 4-5x faster than a lazy segment tree.",
+"scope": "specialized",
+"specialization": "only range add plus range product/sum; requires an abelian group with integer power; two BITs over n+1 positions",
+"also": [],
+"same_as": [
+381
+]
+},
+{
+"id": 689,
+"core": "prefix-max-segment-tree",
+"names": [
+"Prefix Max Segment Tree",
+"Prefix Max SegTree",
+"Prefix Maximum Segment Tree",
+"Visible Prefix Max Query",
+"Prefix-Max Monoid Product Tree",
+"Prefix Max Visibility Segment Tree"
+],
+"summary": "Answers monoid products over the visible elements of [l, r), i.e. elements whose key is a record prefix maximum from index 0, in O(log^2 n) per query. Distinctive: each node stores max/prod/rprod plus a dfs() helper, supports point set, and is restricted to prefix-maximum visibility.",
+"scope": "specialized",
+"specialization": "answers monoid product of elements whose key is a prefix maximum ('visible'); O(log^2 n) queries; point updates only",
+"also": [],
+"same_as": [
+689
+]
+},
+{
+"id": 1448,
+"core": "centroid-decomposition",
+"names": [
+"Centroid Decomposition",
+"Centroid Decomposition of a Tree",
+"centroid tree",
+"CD",
+"Tree Centroid Decomposition",
+"Centroid_Decomposition"
+],
+"summary": "Decomposes a tree into a centroid tree, recording each vertex's centroid depth, and provides helpers to collect path data or distances from a centroid and to extract induced subgraphs. Distinctive: old iterative implementation over a generic tree type GT, using find() to locate centroids from subtree sizes.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1448
+]
+},
+{
+"id": 1869,
+"core": "lca-sparse-table",
+"names": [
+"LCA with Sparse Table",
+"Euler Tour RMQ LCA",
+"Fast LCA",
+"Sparse Table LCA",
+"LCA via Euler Tour and Sparse Table",
+"lowest common ancestor (sparse table)"
+],
+"summary": "Answers lowest-common-ancestor queries, and unweighted or weighted distances, in O(1) after O(N log N) preprocessing by applying RMQ with a sparse table over an Euler tour of depths. Distinctive: uses the tree's ELID/ERID entry and exit ids to build the tour and stores the vertex id with minimum depth via Monoid_Min.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1869
+]
+},
+{
+"id": 2045,
+"core": "articulation-point",
+"names": [
+"Articulation Points",
+"Biconnected Components",
+"Vertex Biconnectivity",
+"Remove One Vertex Connectivity",
+"Block-Cut Tree",
+"Tarjan Articulation Points"
+],
+"summary": "Preprocesses an undirected graph with a DFS low-link computation so that after deleting any single vertex it can answer connectivity of two vertices, the component count, and component sizes in logarithmic time. Distinctive: stores DFS intervals LID/RID, low values, and per-root child lists, and handles each connected component independently.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2045
+]
+},
+{
+"id": 728,
+"core": "range-types",
+"names": [
+"Range Types",
+"RangeTypes",
+"Range Type Assignment",
+"Range Type Coloring",
+"offline range types",
+"range coloring with bounded colors"
+],
+"summary": "Implements an offline data structure for the range-types problem: assign one of m types to ranges and support updates while querying type occurrences. Distinctive: bundles two structures, RangeCount (a segment tree over positions with per-node Fenwick trees over pre-collected values for offline 2D range counting) and RangeTypes (which tracks ranges and breakpoints, uses RangeCount, and keeps a rollback log mvs).",
+"scope": "multi",
+"specialization": "",
+"also": [
+"2d-range-count"
+],
+"same_as": [
+728
+]
+},
+{
+"id": 972,
+"core": "wavelet-matrix",
+"names": [
+"Wavelet Matrix",
+"WaveletMatrix",
+"Wavelet Matrix (old)",
+"Wavelet Matrix with Sums",
+"Static Wavelet Matrix",
+"Bit-Vector Wavelet Matrix"
+],
+"summary": "Stores a static sequence as a wavelet matrix of bit vectors, supporting kth/quantile, range count, range value-sum, key-rank interval sums, and next-value queries in O(log sigma). Distinctive: old version templated on COMPRESS, USE_SUM, and int or ll, with an optional explicit log and XOR transform (xor_val) for XOR-style usage.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+972
+]
+}
+]

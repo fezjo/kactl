@@ -1,0 +1,239 @@
+[
+{
+"id": 2913,
+"core": "karatsuba-multiplication",
+"names": [
+"Karatsuba multiplication",
+"Karatsuba algorithm",
+"Karatsuba-Ofman multiplication",
+"fast multiplication",
+"divide-and-conquer multiplication",
+"karatsuba-multiplication"
+],
+"summary": "Computes the convolution/product of two integer-polynomial coefficient arrays in O(n^log2 3) by recursively splitting operands into high and low halves and combining with three recursive multiplications. This implementation uses long long coefficients, switches to naive O(nm) multiplication when the shorter operand has length at most 32, and wraps the multiplication with base-10^6 big-integer parsing, carry normalization and printing.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2913
+]
+},
+{
+"id": 3361,
+"core": "knuth-morris-pratt",
+"names": [
+"KMP",
+"Knuth-Morris-Pratt",
+"KMP algorithm",
+"prefix function",
+"failure function",
+"knuth-morris-pratt"
+],
+"summary": "Finds all occurrences of a pattern in a text in O(n + |occurrences|) after O(m) preprocessing by building the failure-link automaton from the pattern. This file also contains a complete Boyer-Moore matcher with bad-character and good-suffix heuristics for comparison, and the driver prints 1-based occurrence positions for multiple test cases.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"boyer-moore"
+],
+"same_as": [
+3361
+]
+},
+{
+"id": 3695,
+"core": "matrix-chain-multiplication",
+"names": [
+"matrix chain multiplication",
+"matrix chain ordering",
+"matrix chain parenthesization",
+"optimal matrix chain",
+"MCM",
+"matrix-chain-multiplication"
+],
+"summary": "Computes the minimum number of scalar multiplications for parenthesizing a matrix chain in O(n log n) using arcs whose ceilings are merged via a pairing heap ordered by rational support values. This implementation rotates the dimension vector so the smallest dimension comes first, handles n<=3 directly with long arithmetic, and returns only the optimal cost rather than the parenthesization.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3695
+]
+},
+{
+"id": 3738,
+"core": "radix-sort",
+"names": [
+"radix sort",
+"LSD radix sort",
+"radixsort",
+"8-bit radix sort",
+"counting-sort-based radix sort",
+"radix-sort"
+],
+"summary": "Sorts arrays of 32- or 64-bit integers in linear time using stable LSD radix passes over 8-bit digits, with a reusable scratch buffer and a final rotation to move negative values to the front. A companion routine sorts pairs by their first component only, both fall back to standard sorting for N<=64, and the digit counters are fixed global 256-entry arrays.",
+"scope": "specialized",
+"specialization": "arithmetic keys of exactly 4 or 8 bytes only; 8-bit LSD digits; separate variant sorts pairs by first component",
+"also": [],
+"same_as": [
+3738
+]
+},
+{
+"id": 3087,
+"core": "ridders-method",
+"names": [
+"Ridder's method",
+"Ridders method",
+"Richardson extrapolation differentiation",
+"numerical differentiation",
+"Ridders' algorithm",
+"ridders-method"
+],
+"summary": "Approximates the first derivative of a unary function at a point by Richardson extrapolation of successively smaller central-difference estimates, stopping early when the estimated error falls below a tolerance. The implementation caps extrapolation at 10 levels with a step-shrink factor of 1.4, and the driver checks it against the exact derivative of exp(-x^2).",
+"scope": "specialized",
+"specialization": "first derivative of a univariate scalar function at a single point; fixed depth 10 and shrink factor 1.4",
+"also": [],
+"same_as": [
+3087
+]
+},
+{
+"id": 3510,
+"core": "suffix-automaton",
+"names": [
+"suffix automaton",
+"SAM",
+"suffix directed acyclic word graph",
+"SDAWG",
+"Blumer's suffix automaton",
+"suffix-automaton"
+],
+"summary": "Builds a suffix automaton of a string in O(n) time online via extend with state cloning, then visits states in topological and reverse-topological order for dynamic-programming queries. This implementation uses std::map for transitions, includes countDistinctSubstrings and kthSubstring helpers, and notes that marking all states terminal yields a factor automaton.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3510
+]
+},
+{
+"id": 3188,
+"core": "runge-kutta-method",
+"names": [
+"RK4",
+"Runge-Kutta",
+"classical Runge-Kutta method",
+"fourth-order Runge-Kutta",
+"RK 4",
+"runge-kutta-method"
+],
+"summary": "Numerically integrates dx/dt = f(t,x) with the classical fourth-order Runge-Kutta method using a fixed step of 1e-5 and a final partial step to land exactly on the end time. A fixed-step Euler solver is included for comparison, and the driver applies both to f(t,x)=t*x and prints the exact answer exp(1/2).",
+"scope": "multi",
+"specialization": "",
+"also": [
+"euler-method"
+],
+"same_as": [
+3188
+]
+},
+{
+"id": 3626,
+"core": "shunting-yard",
+"names": [
+"shunting-yard algorithm",
+"Shunting yard",
+"infix to postfix",
+"Dijkstra's shunting yard",
+"operator precedence parsing",
+"shunting-yard"
+],
+"summary": "Converts an infix expression to postfix (Reverse Polish Notation) using Dijkstra's shunting-yard algorithm with an operator stack and a precedence rank table. This implementation is limited to single-character alphanumeric operands and the fixed operator set parentheses, ^, /, *, -, +, and appends a sentinel symbol to flush remaining operators.",
+"scope": "specialized",
+"specialization": "single-character operands/operators with a fixed precedence table and parentheses only",
+"also": [],
+"same_as": [
+3626
+]
+},
+{
+"id": 3337,
+"core": "nfa-edit-distance",
+"names": [
+"edit distance of NFAs",
+"NFA edit distance",
+"edit distance of regular languages",
+"regex edit distance",
+"product-automaton Dijkstra",
+"nfa-edit-distance"
+],
+"summary": "Computes the minimum edit distance between the languages recognized by two NFAs by running Dijkstra over the product of their state sets with insertion, deletion and substitution edges. It also constructs the NFAs from regular expressions using Thompson-style epsilon-NFA building and a recursive-descent parser, and is restricted to the two-symbol alphabet a,b plus epsilon transitions.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"thompson-construction"
+],
+"same_as": [
+3337
+]
+},
+{
+"id": 3187,
+"core": "dormand-prince",
+"names": [
+"Dormand-Prince",
+"Dormand-Prince 5(4)",
+"RK45",
+"ode45",
+"embedded Runge-Kutta",
+"dormand-prince"
+],
+"summary": "Solves dx/dt = f(t,x) with the adaptive Dormand-Prince embedded fifth/fourth-order Runge-Kutta method, choosing the next step from the local error estimate (the method behind Matlab's ode45). The file also provides fixed-step classical RK4 and Euler solvers for comparison, with a 1e-5 tolerance and step-size multiplier clamped to the range 1/4 through 4.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"runge-kutta-method",
+"euler-method"
+],
+"same_as": [
+3187
+]
+},
+{
+"id": 3312,
+"core": "all-substrings-lcs",
+"names": [
+"ALCS",
+"all-substrings LCS",
+"all-substring LCS",
+"compressed LCS matrix",
+"LCS query preprocessing",
+"all-substrings-lcs"
+],
+"summary": "Precomputes an O(nm) compressed matrix ih of LCS values between a prefix A[:i) and substrings B[j:k), then answers |LCS(A[:i), B[j:k))| in O(k-j) time. It also recovers an actual LCS subsequence and can return LCS lengths for all prefixes of a suffix of B, relying on the property that extending the substring raises the LCS by at most one.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3312
+]
+},
+{
+"id": 3478,
+"core": "suffix-array",
+"names": [
+"suffix array",
+"SA",
+"suffix sorting",
+"prefix-doubling suffix array",
+"suffix array with LCP",
+"suffix-array"
+],
+"summary": "Constructs the suffix array of an integer or character sequence in O(n log n) by prefix doubling with MSD counting/radix sort, then computes the LCP array in O(n) using Kasai's algorithm. The compact class exposes sa, inv and lcp vectors and provides constructors for int arrays, char arrays and std::strings.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3478
+]
+}
+]

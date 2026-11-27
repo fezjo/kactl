@@ -1,0 +1,1 @@
+{"gid": "p775", "outliers": [{"id": 3397, "what_it_is": "Many_String_Compare \u2014 multi-string substring LCP and lexicographic comparison structure (uses an external Suffix_Array, does not implement it)"}, {"id": 3488, "what_it_is": "suffix-array binary-search pattern matching helpers (sa_lower_bound, sa_prefix_upper_bound, sa_match) that operate on a pre-built suffix array"}]}

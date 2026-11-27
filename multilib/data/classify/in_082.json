@@ -1,0 +1,62 @@
+[
+{
+"id": 332,
+"file": "multilib/data-structures/dsu/other/spaghetti-source__union_find2.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 644,
+"file": "multilib/data-structures/persistent-dsu/ei1333__persistent-union-find.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 642,
+"file": "multilib/data-structures/persistent-dsu/NyaanNyaan__persistent-union-find.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 736,
+"file": "multilib/data-structures/range-union-find/NyaanNyaan__range-union-find.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 304,
+"file": "multilib/data-structures/dsu-with-potentials/ei1333__weighted-union-find.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 643,
+"file": "multilib/data-structures/persistent-dsu/ei1333__partially-persistent-union-find.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 1589,
+"file": "multilib/graph/dsu-bipartite/ei1333__bipartite-graph.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 302,
+"file": "multilib/data-structures/dsu-with-potentials/NyaanNyaan__union-find-with-potential.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 651,
+"file": "multilib/data-structures/persistent-dsu/other/spaghetti-source__partially_persistent_union_find.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 647,
+"file": "multilib/data-structures/persistent-dsu/other/ShahjalalShohag__Persistent_UnionFind.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 628,
+"file": "multilib/data-structures/parallel-union-find/NyaanNyaan__parallel-union-find.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 301,
+"file": "multilib/data-structures/dsu-sparse/NyaanNyaan__dynamic-union-find.hpp",
+"repo": "NyaanNyaan/library"
+}
+]

@@ -1,0 +1,62 @@
+[
+{
+"id": 95,
+"file": "multilib/combinatorial/multichoose/other/kmyk__multichoose.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 96,
+"file": "multilib/combinatorial/multichoose/other/kmyk__multichoose_simple.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 170,
+"file": "multilib/combinatorial/stirling-numbers/other/kmyk__stirling_number_of_the_second_kind_direct.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 2515,
+"file": "multilib/number-theory/modular-inverse/other/kmyk__modinv.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 180,
+"file": "multilib/combinatorial/twelvefold-way/other/kmyk__twelvefold_way.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 2505,
+"file": "multilib/number-theory/modular-exponentiation/other/kmyk__modpow.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 169,
+"file": "multilib/combinatorial/stirling-numbers/other/kmyk__stirling_number_of_the_second_kind_convolution.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 2280,
+"file": "multilib/number-theory/chinese-remainder-theorem/other/kmyk__garner.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 3061,
+"file": "multilib/numerical/ntt-arbitrary-modulus/other/kmyk__number_theoretic_transformation_with_garner.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 171,
+"file": "multilib/combinatorial/stirling-numbers/other/kmyk__stirling_number_of_the_second_kind_table.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 2489,
+"file": "multilib/number-theory/modint/other/kmyk__mint_with_zero.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 2652,
+"file": "multilib/number-theory/tonelli-shanks/other/kmyk__modsqrt.hpp",
+"repo": "kmyk/competitive-programming-library"
+}
+]

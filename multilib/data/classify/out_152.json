@@ -1,0 +1,234 @@
+[
+{
+"id": 868,
+"core": "2d-sparse-table",
+"names": [
+"2D Sparse Table",
+"Sparse Table 2D",
+"2D RMQ",
+"2D Range Minimum Query",
+"Sparse2D",
+"Bivariate Sparse Table"
+],
+"summary": "Builds a 2D sparse table over a grid so static two-dimensional range-minimum queries are answered in O(1) after O(N log^2 N) preprocessing. Distinctive: hard-wired to the min operation with fixed constants LOGN=13 and a 205x205 grid, and expects exclusive 1-based query ranges converted to 0-based indices.",
+"scope": "specialized",
+"specialization": "2D range-minimum (min only) on a fixed-size grid (LOGN=13, 205x205)",
+"also": [],
+"same_as": [
+868
+]
+},
+{
+"id": 1892,
+"core": "euler-tour-rmq-lca",
+"names": [
+"Euler Tour RMQ LCA",
+"LCA via RMQ",
+"Sparse Table LCA",
+"Euler Tour + RMQ",
+"LCA with sparse table",
+"Range Minimum Query LCA"
+],
+"summary": "Computes the lowest common ancestor as a range-minimum query over node depths on an Euler tour, using a sparse table for O(1) queries after O(n log n) preprocessing. Distinctive: stores first-occurrence positions plus the tour and its depths, and the sparse table holds argmin indices; implemented as a C++ tree struct rooted at node 0.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1892,
+1882
+]
+},
+{
+"id": 2809,
+"core": "sparse-formal-power-series-power",
+"names": [
+"Sparse FPS Power",
+"fps_pow sparse 2D",
+"Sparse Formal Power Series Power",
+"2D power series exponentiation sparse",
+"Sparse bivariate FPS power",
+"Power of 2D series via ODE"
+],
+"summary": "Computes f^n for a bivariate formal power series in O(NMK) using the differential identity f dF = n df F. Distinctive: requires f[0][0] = 1, iterates only over the nonzero terms stored as (i, j, coefficient) tuples, and obtains the base row from 1D fps_pow_1_sparse.",
+"scope": "specialized",
+"specialization": "sparse bivariate series with f[0][0]=1, min-only-style term iteration, O(NMK)",
+"also": [],
+"same_as": [
+2809
+]
+},
+{
+"id": 1885,
+"core": "binary-lifting-lca",
+"names": [
+"Binary Lifting LCA",
+"Doubling LCA",
+"Binary Lifting",
+"LCA with up table",
+"Lowest Common Ancestor by doubling",
+"Ancestor table LCA"
+],
+"summary": "Answers lowest-common-ancestor queries in O(log n) using a binary-lifting table together with Euler tin/tout subtree-contained tests, after O(n log n) DFS preprocessing. Distinctive: despite the class and file name 'LcaSparseTable', it uses doubling (up[i][u]) rather than RMQ, and is implemented in Java with the lifting table built inside the constructor's DFS.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1885,
+1865
+]
+},
+{
+"id": 2810,
+"core": "ntt-formal-power-series-power",
+"names": [
+"NTT FPS Power",
+"fps_pow 2D",
+"Formal Power Series Power (2D NTT)",
+"2D power series exponentiation",
+"Bivariate FPS power via NTT",
+"Power of 2D series"
+],
+"summary": "Computes F^K for a bivariate formal power series by reindexing coefficients to (i, i+j), applying NTT along one axis and 1D fps_pow to each column, then the inverse NTT. Distinctive: templated on mint and only practical for near-square dimensions because the running time is (H+W)^2 log(H+W).",
+"scope": "specialized",
+"specialization": "bivariate series requiring near-square dimensions, templated on mint",
+"also": [],
+"same_as": [
+2810
+]
+},
+{
+"id": 3462,
+"core": "lcp-query",
+"names": [
+"LCP Query",
+"Longest Common Prefix",
+"LCP Array",
+"Suffix Array LCP",
+"LCP with RMQ",
+"Longest Common Prefix Query"
+],
+"summary": "Supports O(1) longest-common-prefix queries and lexicographic comparisons between suffixes or arbitrary substrings of a string. Distinctive: wraps atcoder::suffix_array and lcp_array into a StringSearch struct with an inverse suffix array and a sparse table over the LCP array, exposing lcp() and strcmp() overloads.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3462
+]
+},
+{
+"id": 2979,
+"core": "gaussian-elimination",
+"names": [
+"Gaussian Elimination",
+"Gauss Elimination",
+"Row Reduction",
+"Gaussian Elimination with Partial Pivoting",
+"Solve Linear System",
+"Linear Equation Solver"
+],
+"summary": "Solves A*x = b by Gaussian elimination with partial pivoting in O(n^2 m), returning the rank, an arbitrary solution when underdetermined, or -1 if the system is inconsistent. Distinctive: hard-wired to double arithmetic with eps=1e-12, tracks column permutations to recover the solution, and destroys the input A and b.",
+"scope": "specialized",
+"specialization": "real-valued (double) systems with floating-point epsilon 1e-12",
+"also": [],
+"same_as": [
+2979
+]
+},
+{
+"id": 2808,
+"core": "formal-power-series-logarithm",
+"names": [
+"Formal Power Series Log",
+"FPS Logarithm",
+"Power Series Logarithm",
+"fps_log",
+"Bivariate FPS log",
+"Logarithm of power series"
+],
+"summary": "Computes log F for a bivariate formal power series using G' = F'/F, via a derivative, 2D inversion and 2D convolution. Distinctive: requires F[0][0] = 1, builds on fps_inv_2d and convolution2d, and seeds the constant row with the 1D fps_log of F[0].",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2808
+]
+},
+{
+"id": 1865,
+"core": "binary-lifting-lca",
+"names": [
+"Doubling LCA",
+"Binary Lifting LCA",
+"Binary Lifting",
+"Doubling Lowest Common Ancestor",
+"LCA by doubling",
+"Ancestor jumping LCA"
+],
+"summary": "Computes LCA on a weighted tree by equalizing depths with climb() and then jumping both nodes upward with a doubling table, and additionally supports weighted distance via root-to-node sums. Distinctive: templated on a graph type, stores parent table, depth and sum arrays, and exposes climb() and dist() helpers with O(n log n) preprocessing and O(log n) queries.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1885,
+1865
+]
+},
+{
+"id": 1882,
+"core": "euler-tour-rmq-lca",
+"names": [
+"Euler Tour RMQ LCA",
+"LCA with RMQ",
+"RMQ-based LCA",
+"Euler Tour LCA",
+"Lowest Common Ancestor via RMQ",
+"Sparse table LCA"
+],
+"summary": "Answers LCA queries by taking the minimum DFS entry time on the path between two nodes via an RMQ structure over the Euler-tour path, in O(N log N + Q). Distinctive: uses an external RMQ<int> over entry-time values, fixes the root to node 0, and accepts either directed or undirected adjacency lists.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1892,
+1882
+]
+},
+{
+"id": 2807,
+"core": "formal-power-series-inverse",
+"names": [
+"Formal Power Series Inverse",
+"FPS Inverse",
+"Power Series Inversion",
+"fps_inv",
+"Bivariate FPS inversion",
+"Newton iteration inverse"
+],
+"summary": "Computes the multiplicative inverse of a bivariate formal power series by Newton iteration with NTT along both axes. Distinctive: templated on mint, requires F[0][0] != 0, uses the 1D fps_inv for the constant row and iteratively doubles the polynomial degree with padded transforms.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2807
+]
+},
+{
+"id": 1310,
+"core": "point-in-triangle-count",
+"names": [
+"Point in Triangle Count",
+"Count Points in Triangle",
+"Triangle Point Count",
+"Points Inside Triangle",
+"Interior Point Counting",
+"TriangleCount"
+],
+"summary": "Counts how many points lie inside a triangle i j k in O(1) using a precomputed cntTop table built in O(n^3) with ccw orientation tests. Distinctive: it is an incomplete fragment that depends on externally defined global arrays (cntTop, isi) and helper values, and adjusts the count with a signed correction for boundary cases.",
+"scope": "specialized",
+"specialization": "point counting inside triangles via precomputed ccw-based tables, O(n^3) preprocessing; code fragment",
+"also": [],
+"same_as": [
+1310
+]
+}
+]

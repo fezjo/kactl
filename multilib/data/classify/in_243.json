@@ -1,0 +1,62 @@
+[
+{
+"id": 1710,
+"file": "multilib/graph/game-on-graph/other/potatoesandfrenchfries__GameOnGraph.h",
+"repo": "potatoesandfrenchfries/kactl"
+},
+{
+"id": 3548,
+"file": "multilib/various/alpha-beta-pruning/other/spaghetti-source__alphabeta.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 3114,
+"file": "multilib/numerical/partizan-game/maspypy__solve_partizan_game.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3551,
+"file": "multilib/various/backtracking/other/potatoesandfrenchfries__Backtracking.h",
+"repo": "potatoesandfrenchfries/kactl"
+},
+{
+"id": 3625,
+"file": "multilib/various/expression-parser/other/potatoesandfrenchfries__ExprParse.h",
+"repo": "potatoesandfrenchfries/kactl"
+},
+{
+"id": 1820,
+"file": "multilib/graph/kruskal/other/potatoesandfrenchfries__Kruskal.h",
+"repo": "potatoesandfrenchfries/kactl"
+},
+{
+"id": 1742,
+"file": "multilib/graph/green-hackenbush/GreenHackenbush.h",
+"repo": "kth/kactl"
+},
+{
+"id": 2627,
+"file": "multilib/number-theory/smallest-prime-factor-sieve/other/potatoesandfrenchfries__CountingDivisors.cpp",
+"repo": "potatoesandfrenchfries/kactl"
+},
+{
+"id": 3579,
+"file": "multilib/various/broken-profile-dp/other/potatoesandfrenchfries__BrokenProfile.h",
+"repo": "potatoesandfrenchfries/kactl"
+},
+{
+"id": 2002,
+"file": "multilib/graph/optimal-product-on-tree/maspypy__optimal_product_on_tree.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2023,
+"file": "multilib/graph/prufer-code/maspypy__prufer_code.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2915,
+"file": "multilib/numerical/knight-distance/other/indy256__KnightDistance.java",
+"repo": "indy256/codelibrary"
+}
+]

@@ -1,0 +1,57 @@
+// Source: https://github.com/ei1333/library/blob/5b877b0d84925a027fafa142d3550f3b74efc0ea/graph/others/block-cut-tree.hpp
+#pragma once
+
+#include <utility>
+#include <vector>
+
+#include "../connected-components/bi-connected-components.hpp"
+#include "../graph-template.hpp"
+
+/**
+ * @brief Block Cut Tree
+ * @see https://ei1333.hateblo.jp/entry/2020/03/25/010057
+ */
+template <typename T = int>
+struct BlockCutTree : BiConnectedComponents<T> {
+ public:
+  using BiConnectedComponents<T>::BiConnectedComponents;
+  using BiConnectedComponents<T>::g;
+  using BiConnectedComponents<T>::articulation;
+  using BiConnectedComponents<T>::bc;
+
+  std::vector<int> rev;
+  std::vector<std::vector<int> > group;
+  Graph<T> tree;
+
+  explicit BlockCutTree(const Graph<T>& g) : Graph<T>(g) {}
+
+  int operator[](const int& k) const { return rev[k]; }
+
+  void build() override {
+    BiConnectedComponents<T>::build();
+    rev.assign(g.size(), -1);
+    int ptr = (int)bc.size();
+    for (auto& idx : articulation) {
+      rev[idx] = ptr++;
+    }
+    std::vector<int> last(ptr, -1);
+    tree = Graph<T>(ptr);
+    for (int i = 0; i < (int)bc.size(); i++) {
+      for (auto& e : bc[i]) {
+        for (auto& ver : {e.from, e.to}) {
+          if (rev[ver] >= (int)bc.size()) {
+            if (std::exchange(last[rev[ver]], i) != i) {
+              tree.add_edge(rev[ver], i, e.cost);
+            }
+          } else {
+            rev[ver] = i;
+          }
+        }
+      }
+    }
+    group.resize(ptr);
+    for (int i = 0; i < (int)g.size(); i++) {
+      group[rev[i]].emplace_back(i);
+    }
+  }
+};

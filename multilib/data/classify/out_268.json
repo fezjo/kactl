@@ -1,0 +1,278 @@
+[
+{
+"id": 2263,
+"core": "binary-gcd",
+"names": [
+"binary-gcd",
+"binary GCD",
+"Stein's algorithm",
+"greatest common divisor",
+"gcd",
+"binary gcd"
+],
+"summary": "Computes the greatest common divisor of arbitrary-precision integers with a d-ary reduction that strips factors of two and five, then a binary GCD loop with a 128-bit fast path for small operands. Distinctively it is tied to the bundled base-10^9 `MultiPrecisionInteger` representation and exports `gcd` and `lcm` overloads for bigints rather than a type-generic routine.",
+"scope": "specialized",
+"specialization": "arbitrary-precision integers in the bundled base-10^9 representation",
+"also": [],
+"same_as": [
+2263,
+2265
+]
+},
+{
+"id": 2682,
+"core": "bigint",
+"names": [
+"bigint",
+"big integer",
+"arbitrary-precision integer",
+"bignum",
+"multiple-precision integer",
+"BigInt"
+],
+"summary": "Implements signed arbitrary-precision integers in base 10^9 with the standard arithmetic operators, comparisons, string conversion and a long-double prefix helper, using arbitrary-length NTT for multiplication and Newton inversion for division. The class is named `MultiPrecisionInteger` with a bigint-style interface, and it represents zero as an empty digit vector with a separate sign flag.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2682,
+2683,
+2684,
+2687,
+2688,
+2689,
+2690
+]
+},
+{
+"id": 2265,
+"core": "binary-gcd",
+"names": [
+"binary-gcd",
+"binary GCD",
+"Stein's algorithm",
+"greatest common divisor",
+"gcd",
+"binary gcd"
+],
+"summary": "Computes the greatest common divisor of two integers using Stein's binary GCD algorithm, which strips powers of two with count-trailing-zeros and iterates by subtracting the smaller from the larger and shifting. It supplies 64-bit and 128-bit kernels plus signed wrappers for `long long` and `__int128_t` that take absolute values first.",
+"scope": "specialized",
+"specialization": "unsigned 64-bit and 128-bit integers only, with signed long long and __int128 wrappers",
+"also": [],
+"same_as": [
+2263,
+2265
+]
+},
+{
+"id": 2269,
+"core": "garner-algorithm",
+"names": [
+"garner-algorithm",
+"Garner's algorithm",
+"Chinese remainder theorem",
+"CRT",
+"Garner CRT",
+"mixed-radix reconstruction"
+],
+"summary": "Reconstructs an arbitrary-precision integer from residues modulo pairwise coprime 32-bit moduli using Garner's algorithm and returns the value together with the product of the moduli. It switches between a naive quadratic method for at most 3000 congruences and a divide-and-conquer product-tree method for larger inputs, with modular inverses from the extended Euclidean algorithm.",
+"scope": "specialized",
+"specialization": "pairwise coprime moduli; residues and moduli are 32-bit ints; result is an arbitrary-precision integer",
+"also": [],
+"same_as": [
+2269
+]
+},
+{
+"id": 2690,
+"core": "bigint",
+"names": [
+"bigint",
+"big integer",
+"arbitrary-precision integer",
+"bignum",
+"multiple-precision integer",
+"BigInt"
+],
+"summary": "Implements signed arbitrary-precision integers in base 10^9 with addition, subtraction, multiplication that falls back to FFT for large operands, normalized long division with remainder and an integer square root. It is the indy256/codelibrary reference implementation, keeping the FFT-based multiply in a separate header and representing zero as an empty digit vector.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2682,
+2683,
+2684,
+2687,
+2688,
+2689,
+2690
+]
+},
+{
+"id": 2852,
+"core": "rational-number",
+"names": [
+"rational-number",
+"rational number",
+"fraction",
+"rational",
+"RationalBase",
+"exact rational arithmetic"
+],
+"summary": "Implements exact rational numbers as a reduced numerator/denominator pair with the four arithmetic operations, inverse, integer power, comparisons using a separate wider type and conversion to a modular residue. It is templated on value type `T` and comparison type `U`, with `Rational`/`Fraction` aliases using `long long` and `__int128`, and it offers a `raw` constructor that can even store a zero denominator.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2852
+]
+},
+{
+"id": 2688,
+"core": "bigint",
+"names": [
+"bigint",
+"big integer",
+"arbitrary-precision integer",
+"bignum",
+"multiple-precision integer",
+"BigInt"
+],
+"summary": "Provides an older self-contained signed big integer stored in base-10^9 digits, with addition, subtraction, schoolbook multiplication, normalized long division, integer square root, GCD and LCM. It is the predecessor of the author's `BigInt.h`, written in plain C++ without the abbreviation macros and using an empty digit vector for zero.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2682,
+2683,
+2684,
+2687,
+2688,
+2689,
+2690
+]
+},
+{
+"id": 2684,
+"core": "bigint",
+"names": [
+"bigint",
+"big integer",
+"arbitrary-precision integer",
+"bignum",
+"multiple-precision integer",
+"BigInt"
+],
+"summary": "Implements signed arbitrary-precision integers in base 2^30 with addition, subtraction, comparison and multiplication that uses a 128-bit schoolbook loop for small operands and a three-prime NTT convolution for large ones. Distinctively it chooses a power-of-two radix and intentionally omits division, so it is geared toward exact additive and multiplicative arithmetic.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2682,
+2683,
+2684,
+2687,
+2688,
+2689,
+2690
+]
+},
+{
+"id": 2683,
+"core": "bigint",
+"names": [
+"bigint",
+"big integer",
+"arbitrary-precision integer",
+"bignum",
+"multiple-precision integer",
+"BigInt"
+],
+"summary": "Implements signed arbitrary-precision integers in base 10^9 with addition, subtraction, comparison and multiplication that uses a schoolbook loop for small operands and NTT convolution for large ones. It is a compact header-only class with no division operator and a sign value of zero to denote zero.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2682,
+2683,
+2684,
+2687,
+2688,
+2689,
+2690
+]
+},
+{
+"id": 2687,
+"core": "bigint",
+"names": [
+"bigint",
+"big integer",
+"arbitrary-precision integer",
+"bignum",
+"multiple-precision integer",
+"BigInt"
+],
+"summary": "Provides a signed base-10^9 big integer with addition, subtraction, multiplication by int or bigint (Karatsuba, per the header note), normalized long division, integer square root, GCD, LCM and stream input. It uses the author's abbreviation-heavy style and keeps zero as an empty digit vector with a positive sign.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2682,
+2683,
+2684,
+2687,
+2688,
+2689,
+2690
+]
+},
+{
+"id": 2689,
+"core": "bigint",
+"names": [
+"bigint",
+"big integer",
+"arbitrary-precision integer",
+"bignum",
+"multiple-precision integer",
+"BigInt"
+],
+"summary": "Bundles two arbitrary-precision integer utilities: `Bigint_base10`, a signed base-10^18 type intended only for input and output, and `Bigint_Fixedsize`, a template with a compile-time number of 31-bit limbs and a leading sign bit. This is a lightweight utility collection rather than a full arithmetic library, and the decimal type is explicitly documented as unsuitable for computation.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"fixed-size-bigint"
+],
+"same_as": [
+2682,
+2683,
+2684,
+2687,
+2688,
+2689,
+2690
+]
+},
+{
+"id": 3753,
+"core": "linear-programming",
+"names": [
+"linear-programming",
+"linear programming",
+"LP",
+"low-dimensional LP",
+"fixed-dimensional LP",
+"Seidel's algorithm"
+],
+"summary": "Solves linear programs in low, fixed dimension using exact arithmetic, embedding a full arbitrary-precision integer implementation in the same file to avoid rounding errors. Distinctively it is a self-contained translation unit that bundles RNG, timing and bignum utilities beside the LP code instead of depending on external headers.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"bigint"
+],
+"same_as": [
+3753
+]
+}
+]

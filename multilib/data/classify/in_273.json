@@ -1,0 +1,62 @@
+[
+{
+"id": 2289,
+"file": "multilib/number-theory/coprime-factorization/maspypy__coprime_factorization.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3373,
+"file": "multilib/strings/lyndon-factorization/maspypy__lyndon.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3136,
+"file": "multilib/numerical/polynomial-factorization/other/ShahjalalShohag__Polynomial_Factorization.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2578,
+"file": "multilib/number-theory/prime-factorization/other/indy256__Factorization.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 3415,
+"file": "multilib/strings/palindromic-factorization/other/ShahjalalShohag__Minimum_Palindrome_Factorization.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2544,
+"file": "multilib/number-theory/pollard-rho/other/ShahjalalShohag__Prime_Factorization_Fastest.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2867,
+"file": "multilib/numerical/frobenius-normal-form/maspypy__frobenius.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3211,
+"file": "multilib/numerical/simplex/other/ngthanhtrung23__Simplex.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 2301,
+"file": "multilib/number-theory/discrete-logarithm/ModLog.h",
+"repo": "kth/kactl"
+},
+{
+"id": 2308,
+"file": "multilib/number-theory/discrete-logarithm/other/bicsi__ModLog.h",
+"repo": "bicsi/kactl"
+},
+{
+"id": 2550,
+"file": "multilib/number-theory/pollard-rho/other/dacin21__integer_factorization.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 3241,
+"file": "multilib/numerical/sum-of-rationals/maspypy__sum_of_rationals.hpp",
+"repo": "maspypy/library"
+}
+]

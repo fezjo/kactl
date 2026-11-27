@@ -1,0 +1,62 @@
+[
+{
+"id": 2263,
+"file": "multilib/number-theory/bigint-gcd/NyaanNyaan__bigint-gcd.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2682,
+"file": "multilib/numerical/big-integer/NyaanNyaan__bigint.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2265,
+"file": "multilib/number-theory/binary-gcd/NyaanNyaan__gcd.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2269,
+"file": "multilib/number-theory/chinese-remainder-theorem/NyaanNyaan__bigint-garner.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2690,
+"file": "multilib/numerical/big-integer/other/indy256__bigint.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 2852,
+"file": "multilib/numerical/fraction/NyaanNyaan__rational.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2688,
+"file": "multilib/numerical/big-integer/other/bqi343__bigint_old.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 2684,
+"file": "multilib/numerical/big-integer/maspypy__binary.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2683,
+"file": "multilib/numerical/big-integer/maspypy__base.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2687,
+"file": "multilib/numerical/big-integer/other/bqi343__BigInt.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 2689,
+"file": "multilib/numerical/big-integer/other/dacin21__bignum.hpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 3753,
+"file": "multilib/various/seidel-lp/other/dacin21__lowdim_lp.cpp",
+"repo": "dacin21/dacin21_codebook"
+}
+]

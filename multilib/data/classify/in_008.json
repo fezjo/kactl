@@ -1,0 +1,62 @@
+[
+{
+"id": 30,
+"file": "multilib/combinatorial/combination-generation/maspypy__all_k_subset.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 173,
+"file": "multilib/combinatorial/subset-enumeration/maspypy__bits.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3800,
+"file": "multilib/various/xor-submask-lower-bound/maspypy__xor_submask_lower_bound.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3230,
+"file": "multilib/numerical/subset-convolution/maspypy__subset_convolution.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 32,
+"file": "multilib/combinatorial/combination-generation/other/indy256__enumerating_combinations.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 31,
+"file": "multilib/combinatorial/combination-generation/other/indy256__Combinations.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 3107,
+"file": "multilib/numerical/or-convolution/maspypy__or_convolution.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3247,
+"file": "multilib/numerical/sum-over-subsets/maspypy__online_subset_zeta.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3246,
+"file": "multilib/numerical/sum-over-subsets/maspypy__online_subset_mobius.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 555,
+"file": "multilib/data-structures/misc-data-structure/maspypy__boolean_range_add_point_get.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 123,
+"file": "multilib/combinatorial/permutation-generation/maspypy__permutation.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 810,
+"file": "multilib/data-structures/segment-tree/maspypy__bitwise_function.hpp",
+"repo": "maspypy/library"
+}
+]

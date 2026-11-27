@@ -1,0 +1,252 @@
+[
+{
+"id": 522,
+"core": "li-chao-tree",
+"names": [
+"li-chao-tree",
+"Li Chao tree",
+"LiChao tree",
+"Li-Chao tree",
+"Lichao tree",
+"li chao tree"
+],
+"summary": "Supports inserting lines (y = m*x + c) and querying the minimum value at a point over a fixed integer domain [-sz, sz], in O(log sz) per operation. Uses dynamically allocated pointer nodes with the classic Li Chao swap rule, and exposes init/add_line/query; queries are min-only and coordinates are integers.",
+"scope": "specialized",
+"specialization": "long long linear functions, minimum queries only, fixed integer domain [-sz, sz]",
+"also": [],
+"same_as": [
+522,
+536
+]
+},
+{
+"id": 3732,
+"core": "persistent-li-chao-tree",
+"names": [
+"persistent-li-chao-tree",
+"persistent Li Chao tree",
+"persistent LiChao tree",
+"persistent Li-Chao tree",
+"persistent lichao tree",
+"persistent li chao tree"
+],
+"summary": "Persistent Li Chao tree supporting line insertion into any stored version and point minimum queries in O(log domain) per operation. Uses a fixed array pool of nodes with a roots history vector, and is demonstrated on a tree DP where versions are pushed by add_line and popped with roots.pop_back().",
+"scope": "specialized",
+"specialization": "long long linear functions, minimum queries only, persistent over a fixed integer domain",
+"also": [],
+"same_as": [
+3732
+]
+},
+{
+"id": 536,
+"core": "li-chao-tree",
+"names": [
+"li-chao-tree",
+"Li Chao tree",
+"LiChao tree",
+"Li-Chao tree",
+"Lichao tree",
+"li chao tree"
+],
+"summary": "Maintains a set of lines and returns the minimum value at a point x in O(log(maxx-minx)) after line insertions. Node-based implementation with a sentinel line initialized to a huge intercept, a half-open domain [minx, maxx+1), and a small main showing add_line/get_min.",
+"scope": "specialized",
+"specialization": "long long linear functions, minimum queries only, fixed integer domain [minx, maxx]",
+"also": [],
+"same_as": [
+522,
+536
+]
+},
+{
+"id": 533,
+"core": "li-chao-segment-tree",
+"names": [
+"li-chao-segment-tree",
+"Li Chao segment tree",
+"LiChao segment tree",
+"segment Li Chao tree",
+"range Li Chao tree",
+"Li Chao tree with range add"
+],
+"summary": "Supports adding lines over arbitrary index ranges and querying the maximum at a point in logarithmic time. Implemented as a Li Chao tree layered on a segment tree, with upd dispatching to modify on fully covered nodes, an LLONG_MIN sentinel and max queries via ckmax.",
+"scope": "specialized",
+"specialization": "maximum queries only, int slope and long long intercept lines over a fixed integer index range",
+"also": [],
+"same_as": [
+525,
+531,
+533,
+537,
+538
+]
+},
+{
+"id": 538,
+"core": "li-chao-segment-tree",
+"names": [
+"li-chao-segment-tree",
+"Li Chao segment tree",
+"LiChao segment tree",
+"segment Li Chao tree",
+"range Li Chao tree",
+"Li Chao tree with range add"
+],
+"summary": "Supports adding a line over all compressed coordinates or over a sub-range of them, and returns the minimum value at a query coordinate together with the achieving line's coefficients and id in O(log n). Array-based segment tree with templated value and intermediate types, three-point left/mid/right comparison via xyz metadata, and lower_bound-based coordinate compression.",
+"scope": "specialized",
+"specialization": "minimum queries only, linear functions a*x+b on a fixed sorted compressed coordinate set",
+"also": [],
+"same_as": [
+525,
+531,
+533,
+537,
+538
+]
+},
+{
+"id": 525,
+"core": "li-chao-segment-tree",
+"names": [
+"li-chao-segment-tree",
+"Li Chao segment tree",
+"LiChao segment tree",
+"segment Li Chao tree",
+"range Li Chao tree",
+"Li Chao tree with range add"
+],
+"summary": "Adds lines globally or over a closed coordinate range and answers minimum queries at a given x in O(log n). 0-indexed array-based segment tree over a sorted compressed xset padded with xset.back()+1, with update/update_segment/query_idx/query and INF supplied as a template value parameter.",
+"scope": "specialized",
+"specialization": "minimum queries only, long long lines, compressed coordinates from xset",
+"also": [],
+"same_as": [
+525,
+531,
+533,
+537,
+538
+]
+},
+{
+"id": 531,
+"core": "li-chao-segment-tree",
+"names": [
+"li-chao-segment-tree",
+"Li Chao segment tree",
+"LiChao segment tree",
+"segment Li Chao tree",
+"range Li Chao tree",
+"Li Chao tree with range add"
+],
+"summary": "Supports chmin/chmax insertion of lines or segments and returns the optimal value together with the achieving function in O(log n). Parameterized by FUNC, COMPRESS (coordinate list versus integer interval) and MINIMIZE booleans, with static_assert locking each instantiation to one operation and functions evaluated through operator().",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+525,
+531,
+533,
+537,
+538
+]
+},
+{
+"id": 528,
+"core": "dynamic-li-chao-tree",
+"names": [
+"dynamic-li-chao-tree",
+"dynamic Li Chao tree",
+"dynamic LiChao tree",
+"node-based Li Chao tree",
+"pointer-based Li Chao tree",
+"dynamic li chao tree"
+],
+"summary": "Provides line and segment insertion plus point queries in O(log R) on a node-pool Li Chao tree, optionally persistent, returning the optimal value and the id of the achieving function. Templated on FUNC, PERSISTENT and MINIMIZE so it handles arbitrary, even totally monotone, functions through an overridable evaluate, with roots passed explicitly to each operation.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+528
+]
+},
+{
+"id": 537,
+"core": "li-chao-segment-tree",
+"names": [
+"li-chao-segment-tree",
+"Li Chao segment tree",
+"LiChao segment tree",
+"segment Li Chao tree",
+"range Li Chao tree",
+"Li Chao tree with range add"
+],
+"summary": "Adds lines over intervals of a sorted coordinate list and answers point minimum queries in O(log n). Array-based 1-indexed segment tree storing line pairs in f and leaf minima in y, with separate compressed-space methods and assert-heavy validation.",
+"scope": "specialized",
+"specialization": "minimum queries only, long long linear functions on compressed sorted coordinates",
+"also": [],
+"same_as": [
+525,
+531,
+533,
+537,
+538
+]
+},
+{
+"id": 768,
+"core": "lazy-segment-tree",
+"names": [
+"lazy-segment-tree",
+"lazy segment tree",
+"lazy propagation segment tree",
+"segment tree with lazy propagation",
+"range-add range-sum segment tree",
+"lazy segtree"
+],
+"summary": "Lazy segment tree supporting range addition of an arithmetic progression b, b+d, b+2d and range sum queries in O(log N). Hard-wired to long long sums, it stores base/diff/val per node and pushes the progression with a shifted starting value to the right child.",
+"scope": "specialized",
+"specialization": "range add arithmetic progression and range sum queries, long long only",
+"also": [],
+"same_as": [
+768
+]
+},
+{
+"id": 1159,
+"core": "line-circle-intersection",
+"names": [
+"line-circle-intersection",
+"line-circle intersection",
+"line circle intersection",
+"circle-line intersection",
+"line/circle intersection",
+"intersection of line and circle"
+],
+"summary": "Computes the zero, one or two intersection points between a line through p and q and a circle, by projecting the center onto the line and offsetting by sqrt(r*r - d*d). This is a single standalone geometry utility function rather than a class or data structure, relying on ProjectPointOnLine, norm and sgn from the surrounding library and double arithmetic.",
+"scope": "specialized",
+"specialization": "line-circle intersection with double arithmetic only",
+"also": [],
+"same_as": [
+1159
+]
+},
+{
+"id": 794,
+"core": "segment-tree-merging",
+"names": [
+"segment-tree-merging",
+"segment tree merging",
+"merge sort tree merging",
+"dynamic segment tree merging",
+"segment tree merge",
+"mergeable segment tree"
+],
+"summary": "Implements a dynamic segment tree with merge, split-by-k and k-th element queries, used to maintain a permutation under range sorting in O(log n) per operation. Uses a recycling node pool and pairs the structure with a set of sorted-substring roots plus an increasing/decreasing flag, with counts hard-wired to the value range 1..n.",
+"scope": "specialized",
+"specialization": "merge/split/k-th queries over counts on value range 1..n, used for range-sort permutation",
+"also": [],
+"same_as": [
+794
+]
+}
+]

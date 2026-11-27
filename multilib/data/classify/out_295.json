@@ -1,0 +1,241 @@
+[
+{
+"id": 2630,
+"core": "stern-brocot-tree-binary-search",
+"names": [
+"stern-brocot-tree-binary-search",
+"Stern-Brocot tree binary search",
+"Stern-Brocot search",
+"binary search on Stern-Brocot tree",
+"Farey binary search",
+"rational binary search"
+],
+"summary": "Given a monotonic boolean predicate on nonnegative reduced fractions and a bound INF, it returns the largest fraction where the predicate is false and the smallest where it is true, with numerator and denominator at most INF. The C++ template is built on a separate SternBrocotTreeNode class and explicitly handles the f(0)=true, no-true-value, and INF=0 cases with sentinels.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2630
+]
+},
+{
+"id": 3559,
+"core": "binary-search",
+"names": [
+"binary-search",
+"binary search",
+"binary search first true",
+"lower bound binary search",
+"monotonic predicate binary search",
+"bisection"
+],
+"summary": "Finds the first index where a monotonically false-then-true IntPredicate becomes true in O(log n), and also provides a 1000-step bisection for a DoublePredicate over a real interval. The Java class offers two integer variants, one with sentinel bounds that can overflow and one with an overflow-safe midpoint, plus a randomized self-test.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3559
+]
+},
+{
+"id": 3728,
+"core": "parallel-binary-search",
+"names": [
+"parallel-binary-search",
+"parallel binary search",
+"PBS",
+"simultaneous binary search",
+"batch binary search",
+"divide and conquer on answers"
+],
+"summary": "Solves many independent monotonic threshold queries at once by binary searching all answers in parallel with queries bucketed by their current midpoint, using a Fenwick tree for range adds and point queries during a sweep over time steps. The program is hard-wired to the SPOJ METEORS problem where each item has occurrence times and the answer is the first prefix whose wrapped range accumulates the requested amount.",
+"scope": "specialized",
+"specialization": "hard-wired to the METEORS problem: earliest time per item when accumulated amounts over a circular index range reach a threshold, searched over [1,q] with a Fenwick tree",
+"also": [],
+"same_as": [
+3728
+]
+},
+{
+"id": 3627,
+"core": "fibonacci-search",
+"names": [
+"fibonacci-search",
+"Fibonacci search",
+"Fibonacci section search",
+"Fibonacci minimization",
+"integer Fibonacci search",
+"fib search"
+],
+"summary": "Finds a local minimum of f on the integer interval [L,R) using Fibonacci-number splitting and O(log(R-L)) function evaluations, and can maximize by passing MINIMIZE=false. The templated C++ helper does not require unimodality and maps out-of-range probes to infty so the optimum remains inside the interval.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3627
+]
+},
+{
+"id": 3783,
+"core": "ternary-search",
+"names": [
+"ternary-search",
+"ternary search",
+"ternary search minimization",
+"three-way search",
+"recursive ternary search",
+"ternary search on unimodal function"
+],
+"summary": "Minimizes a strictly decreasing-then-increasing function on a real interval by recursively discarding one third at each step until the width is below 1e-9. This C++ snippet hard-codes eval(x) = (x-5)^2 and a fixed tolerance, so it is a demonstration rather than a reusable predicate-based routine.",
+"scope": "specialized",
+"specialization": "minimization of one hard-coded double function with a fixed 1e-9 tolerance",
+"also": [],
+"same_as": [
+3783
+]
+},
+{
+"id": 3689,
+"core": "longest-increasing-subsequence",
+"names": [
+"longest-increasing-subsequence",
+"longest increasing subsequence",
+"LIS",
+"longest ascending subsequence",
+"patience sorting",
+"tail-array LIS"
+],
+"summary": "Computes a longest increasing subsequence in O(n log n) by maintaining a decreasing array of tail indices and locating each element's position with upper_bound. Because the comparison is x[i] < x[j] with upper_bound, the result is a weak nondecreasing subsequence, and the code reconstructs one optimal sequence by scanning backward, while the demo main calls an undefined lis() helper.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3689
+]
+},
+{
+"id": 2889,
+"core": "golden-section-search",
+"names": [
+"golden-section-search",
+"golden section search",
+"goldsection search",
+"golden ratio search",
+"golden section minimization",
+"GSS"
+],
+"summary": "Finds the minimum of a unimodal function on a real interval by repeatedly narrowing the bracket with golden-ratio probe points until the width is below eps. This generic C++ template defaults eps to 1e-8 and returns the right interior probe c, with a comment noting that flipping the comparison finds a maximum.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2889,
+2888,
+2887
+]
+},
+{
+"id": 3700,
+"core": "meet-in-the-middle",
+"names": [
+"meet-in-the-middle",
+"meet in the middle",
+"MITM",
+"meet-in-the-middle subset sum",
+"half enumeration",
+"bidirectional search"
+],
+"summary": "Computes the largest subset sum of a long array that does not exceed a bound b by enumerating all subset sums of each half, sorting them, and scanning with two pointers in O(2^(n/2) log 2^(n/2)). The Java implementation exposes only this sumsLowerBound operation and is restricted to 64-bit sums and n small enough for half enumeration.",
+"scope": "specialized",
+"specialization": "subset-sum lower bound over long values with n limited by 2^(n/2) enumeration",
+"also": [],
+"same_as": [
+3700
+]
+},
+{
+"id": 3466,
+"core": "suffix-array",
+"names": [
+"suffix-array",
+"suffix array",
+"SA",
+"suffix array with LCP array",
+"suffix array based substring search",
+"suffix sort"
+],
+"summary": "Builds a suffix array in O(n log n) with doubling and counting sort, accompanied by an LCP array computed with Kasai-style scanning and a StringSearch class answering arbitrary LCP queries and pattern searches in O(|T| + log |S|). Distinctive details are that the empty suffix is included via an appended zero sentinel, ranks are retained for RMQ over the LCP array, and a sparse table from the library supplies those range minimum queries.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"lcp-array",
+"substring-search"
+],
+"same_as": [
+3466
+]
+},
+{
+"id": 2888,
+"core": "golden-section-search",
+"names": [
+"golden-section-search",
+"golden section search",
+"gss",
+"golden ratio search",
+"golden section minimization",
+"GSS"
+],
+"summary": "Minimizes a unimodal function over a double interval by golden-section search until the bracket width falls below a hard-coded eps of 1e-7, returning the left endpoint a. The C++ wrapper takes a std::function, warns about choosing the golden-ratio constant precisely to keep the probe order valid, and notes that reversing the comparison maximizes.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2889,
+2888,
+2887
+]
+},
+{
+"id": 3250,
+"core": "sos-dp",
+"names": [
+"sos-dp",
+"SOS DP",
+"sum over subsets DP",
+"subset zeta transform",
+"fast zeta transform",
+"zeta transform"
+],
+"summary": "Implements the sum-over-subsets DP in O(n 2^n), accumulating each dp[i] into all dp[j] where j and i equal i, and composes forward and inverse transforms to compute AND convolution of two arrays. The C++ functions infer the bit width from the array size using __builtin_clz and accept a multiplier x that reverses the transform when set to -1.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"and-convolution"
+],
+"same_as": [
+3250
+]
+},
+{
+"id": 2887,
+"core": "golden-section-search",
+"names": [
+"golden-section-search",
+"golden section search",
+"GoldenSectionSearch",
+"golden ratio search",
+"golden section minimization",
+"GSS"
+],
+"summary": "Finds the minimizer of a unimodal function on [a,b] using golden-section search with a precise golden-ratio constant and a fixed 64 iterations. The templated C++ header returns the midpoint of the final bracket, is marked as tested, and notes that switching the comparison finds a maximum and that a discrete ternary search variant exists elsewhere.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2889,
+2888,
+2887
+]
+}
+]

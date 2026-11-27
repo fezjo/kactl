@@ -1,0 +1,277 @@
+[
+{
+"id": 1505,
+"core": "min-cost-flow",
+"names": [
+"min-cost-flow",
+"min cost flow",
+"minimum-cost flow",
+"MCF",
+"minimum cost circulation",
+"min-cost circulation"
+],
+"summary": "Computes the minimum-cost circulation on a directed cycle with given node supplies and per-edge costs, exploiting convexity by binary searching the wrap-around flow in O(N log(sum supply)). Distinctive: it is a specialized solver that requires total supply to be zero and works only for a single cycle, with no general graph interface.",
+"scope": "specialized",
+"specialization": "single directed cycle; node supplies must sum to zero; costs only on forward edges i->i+1",
+"also": [],
+"same_as": [
+1505,
+2153,
+1928,
+1954,
+1960,
+1952,
+1956
+]
+},
+{
+"id": 3400,
+"core": "booths-algorithm",
+"names": [
+"booths-algorithm",
+"Booth's algorithm",
+"Booth algorithm",
+"minimum cyclic shift",
+"minimal rotation",
+"lexicographically minimal rotation"
+],
+"summary": "Returns the starting index of the lexicographically minimum cyclic shift of a string in O(n) time using Booth's two-pointer comparison. Distinctive: it appends a doubled copy of the input onto itself and is templated over any string-like type whose elements support < and <=.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3400,
+3403
+]
+},
+{
+"id": 2748,
+"core": "cyclic-convolution",
+"names": [
+"cyclic convolution",
+"circular convolution",
+"cyclic convolution via FFT",
+"FFT convolution",
+"circular convolution via FFT",
+"cyclic-convolution"
+],
+"summary": "Computes the cyclic (circular) convolution of two equal-length integer vectors in O(n log n) by zero-padding them to three copies and applying a complex-number FFT-based polynomial multiply. Distinctive: it recovers exact long long coefficients by rounding the inverse-FFT doubles and includes standalone fft and multiply routines.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"fft",
+"polynomial-multiplication"
+],
+"same_as": [
+2748
+]
+},
+{
+"id": 2153,
+"core": "min-cost-flow",
+"names": [
+"min-cost-flow",
+"min cost flow",
+"minimum-cost flow",
+"MCF",
+"minimum cost circulation",
+"min-cost circulation"
+],
+"summary": "Solves the unbalanced transportation problem as a bipartite min-cost flow with K left vertices and N right vertices in O((K^2 log N + K^3)N) time. Distinctive: it returns the cumulative minimum cost after each unit of flow, maintained with per-left-vertex heaps and a shortest-path tree over the left vertices.",
+"scope": "specialized",
+"specialization": "unbalanced bipartite transportation: K supply vertices and N demand vertices each needing one unit, with total supply at least N",
+"also": [],
+"same_as": [
+1505,
+2153,
+1928,
+1954,
+1960,
+1952,
+1956
+]
+},
+{
+"id": 1928,
+"core": "min-cost-flow",
+"names": [
+"min-cost-flow",
+"min cost flow",
+"minimum-cost flow",
+"MCF",
+"minimum cost circulation",
+"min-cost circulation"
+],
+"summary": "Implements a general min-cost b-flow with supplies/demands and edge lower/upper bounds using cost-scaling successive shortest paths with potentials, and works even with negative edge costs. Distinctive: it exposes add_source, add_sink, dynamic vertex addition, and EdgePtr handles for bounds, using a cost-scaling factor of 2.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1505,
+2153,
+1928,
+1954,
+1960,
+1952,
+1956
+]
+},
+{
+"id": 3403,
+"core": "booths-algorithm",
+"names": [
+"booths-algorithm",
+"Booth's algorithm",
+"Booth algorithm",
+"minimum cyclic shift",
+"minimal rotation",
+"lexicographically minimal rotation"
+],
+"summary": "Computes in O(n) the lexicographically maximum or minimum suffix and maximum or minimum cyclic shift of a string via a sentinel-augmented Booth-style comparison. Distinctive: it exposes four functions (max_suffix, min_suffix, max_cyclic_shift, min_cyclic_shift) and implements the minimum variants by negating all elements.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3400,
+3403
+]
+},
+{
+"id": 3321,
+"core": "cyclic-lcs",
+"names": [
+"cyclic LCS",
+"cyclic longest common subsequence",
+"circular LCS",
+"maximum LCS over cyclic shifts",
+"cyclic-shift LCS",
+"cyclic-lcs"
+],
+"summary": "Finds the maximum longest-common-subsequence length over all cyclic shifts of two strings in O(nm) time using a DP table with a rerooting trick that reuses it across rotations. Distinctive: it relies on fixed-size static arrays with a maximum length of 2010 and a main that reads the two strings from stdin.",
+"scope": "specialized",
+"specialization": "LCS over all cyclic shifts of two strings, O(nm) time, fixed maximum length 2010 via static arrays",
+"also": [],
+"same_as": [
+3321
+]
+},
+{
+"id": 1954,
+"core": "min-cost-flow",
+"names": [
+"min-cost-flow",
+"min cost flow",
+"minimum-cost flow",
+"MCF",
+"minimum cost circulation",
+"min-cost circulation"
+],
+"summary": "Computes a min-cost flow from s to t up to maxf using successive shortest augmenting paths, where each path is found by repeated Bellman-Ford-style relaxation over an adjacency matrix. Distinctive: it stores capacities and costs in dense n x n matrices and returns the result as an array {flow, flowCost}.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1505,
+2153,
+1928,
+1954,
+1960,
+1952,
+1956
+]
+},
+{
+"id": 2749,
+"core": "determinant-of-cyclic-matrix",
+"names": [
+"determinant of cyclic matrix",
+"cyclic matrix determinant",
+"circulant determinant",
+"determinant via resultant",
+"resultant-based determinant",
+"determinant-of-cyclic-matrix"
+],
+"summary": "Computes the determinant of an n by n cyclic (circulant) matrix modulo 1000000007 by reducing it to the resultant of x^n-1 and a permutation-derived polynomial in O(n^2). Distinctive: it requires the defining permutation to be a single cycle, otherwise returning zero, and contains self-contained polynomial remainder and Euclidean resultant routines.",
+"scope": "specialized",
+"specialization": "determinant of a cyclic/circulant matrix modulo 1000000007; permutation must consist of a single cycle",
+"also": [],
+"same_as": [
+2749
+]
+},
+{
+"id": 1960,
+"core": "min-cost-flow",
+"names": [
+"min-cost-flow",
+"min cost flow",
+"minimum-cost flow",
+"MCF",
+"minimum cost circulation",
+"min-cost circulation"
+],
+"summary": "Computes min-cost max-flow with a primal-dual approach: an initial Dijkstra-like shortest-path pass sets potentials, then augmenting paths are pushed along zero-reduced-cost edges while labels are repeatedly updated. Distinctive: it uses a priority queue for the initial labeling, modifies edge capacities in place, and accumulates cost in a running totalCost.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1505,
+2153,
+1928,
+1954,
+1960,
+1952,
+1956
+]
+},
+{
+"id": 1952,
+"core": "min-cost-flow",
+"names": [
+"min-cost-flow",
+"min cost flow",
+"minimum-cost flow",
+"MCF",
+"minimum cost circulation",
+"min-cost circulation"
+],
+"summary": "Computes min-cost flow from s to t by repeatedly finding a shortest augmenting path with a queue-based Bellman-Ford relaxation and augmenting along it in O(E V FLOW). Distinctive: it is a Java implementation that stores edges with explicit reverse indices and flow values, allows negative-cost edges, and forbids negative-cost cycles.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1505,
+2153,
+1928,
+1954,
+1960,
+1952,
+1956
+]
+},
+{
+"id": 1956,
+"core": "min-cost-flow",
+"names": [
+"min-cost-flow",
+"min cost flow",
+"minimum-cost flow",
+"MCF",
+"minimum cost circulation",
+"min-cost circulation"
+],
+"summary": "Computes min-cost flow from s to t by repeatedly finding a shortest augmenting path with a queue-based Bellman-Ford relaxation and augmenting along it in O(E V FLOW). Distinctive: it is the C++ version using an Edge struct with rev/cap/f/cost, returns {flow, flow_cost} as a tuple, and permits negative costs but forbids negative cycles.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1505,
+2153,
+1928,
+1954,
+1960,
+1952,
+1956
+]
+}
+]

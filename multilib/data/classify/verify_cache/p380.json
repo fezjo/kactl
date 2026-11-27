@@ -1,0 +1,1 @@
+{"gid": "p380", "outliers": [{"id": 3462, "what_it_is": "StringSearch \u2014 a string-search / lexicographic substring-comparison data structure that wraps atcoder::suffix_array and lcp_array (belongs to string-search, not lcp-array)"}]}

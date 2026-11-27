@@ -1,0 +1,62 @@
+[
+{
+"id": 38,
+"file": "multilib/combinatorial/cycle-decomposition/maspypy__cycle_decomposition.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 896,
+"file": "multilib/data-structures/splay-tree/maspypy__splaytree_basic.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 893,
+"file": "multilib/data-structures/splay-tree/maspypy__splaytree.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 901,
+"file": "multilib/data-structures/splay-tree/other/brunomaletta__splaytree.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 898,
+"file": "multilib/data-structures/splay-tree/maspypy__splaytree_monoid.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 895,
+"file": "multilib/data-structures/splay-tree/maspypy__splaytree_acted_set.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 897,
+"file": "multilib/data-structures/splay-tree/maspypy__splaytree_commutative_monoid.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 902,
+"file": "multilib/data-structures/splay-tree/other/brunomaletta__splaytreeImplicita.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 894,
+"file": "multilib/data-structures/splay-tree/maspypy__splaytree_acted_monoid.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 899,
+"file": "multilib/data-structures/splay-tree/other/SathvikKuthuru__Splay.h",
+"repo": "SathvikKuthuru/CatalanHackpack"
+},
+{
+"id": 888,
+"file": "multilib/data-structures/splay-tree/NyaanNyaan__splay-base.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 905,
+"file": "multilib/data-structures/splay-tree/other/spaghetti-source__splay_tree.cc",
+"repo": "spaghetti-source/algorithm"
+}
+]

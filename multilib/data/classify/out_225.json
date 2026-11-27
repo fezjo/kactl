@@ -1,0 +1,231 @@
+[
+{
+"id": 1513,
+"core": "system-of-difference-constraints",
+"names": [
+"system of difference constraints",
+"difference constraints",
+"SDC",
+"shortest-path difference constraints",
+"SPFA negative-cycle detection",
+"Bellman-Ford difference constraints"
+],
+"summary": "Determines whether a system of difference constraints x_i - x_j <= w is satisfiable and, if so, outputs a solution from shortest paths out of a super-source. Distinctive: uses recursive SPFA with cycle detection, exposes add() for <=, >= and == constraints, and hard-wires the main program to adjacent a[i] constraints plus l <= a[i] <= r with O(n + constraints) average time.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1513
+]
+},
+{
+"id": 3204,
+"core": "simplex-algorithm",
+"names": [
+"simplex algorithm",
+"simplex method",
+"linear programming",
+"LP solver",
+"tableau simplex",
+"simplex"
+],
+"summary": "Maximizes or minimizes a linear objective over non-negative variables subject to <=, >= and = constraints using a simplex tableau with long double arithmetic, reporting infeasibility or unboundedness and returning the optimal variable values. Distinctive: offers init/add_constraint/solve with MINIMIZE and MAXIMIZE flags and documents the fractional-LP substitution, while an unused tree-distance DFS snippet sits at the top of the file.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3204
+]
+},
+{
+"id": 2648,
+"core": "tonelli-shanks",
+"names": [
+"Tonelli-Shanks",
+"Tonelli-Shanks algorithm",
+"modular square root",
+"sqrt modulo prime",
+"quadratic residue square root",
+"SQRT mod p"
+],
+"summary": "Finds a square root of a modulo prime p in O(log^2 p) worst case, returning -1 for non-residues and using the p % 4 == 3 shortcut when possible. Distinctive: a self-contained SQRT(a, p) routine with its own modular exponentiation and a search for a quadratic non-residue, driven by multiple stdin test cases.",
+"scope": "specialized",
+"specialization": "prime modulus only, with a fast path for p congruent to 3 modulo 4",
+"also": [],
+"same_as": [
+2648
+]
+},
+{
+"id": 2516,
+"core": "euclidean-algorithm",
+"names": [
+"Euclidean algorithm",
+"Euclid's algorithm",
+"gcd recursion",
+"modular inequality solver",
+"extended Euclidean algorithm"
+],
+"summary": "Finds the smallest non-negative x with l <= a*x mod p <= r for 0 <= a < p and possibly composite p via a Euclidean-style recursion in O(log p), and reconstructs a hidden value from two residues with CRT in the main program. Distinctive: bundles a standalone __int128 extended_euclid, a CRT helper and the recursive solver, and is driven by an interactive Gym problem with moduli 1e9+7 and 1e9+9.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"extended-euclidean-algorithm",
+"chinese-remainder-theorem"
+],
+"same_as": [
+2516
+]
+},
+{
+"id": 2227,
+"core": "2-sat",
+"names": [
+"2-SAT",
+"2sat",
+"two satisfiability",
+"2-SAT solver",
+"implication graph",
+"2-SAT via SCC"
+],
+"summary": "Decides satisfiability of a 2-CNF formula and returns an assignment by building the implication graph and computing strongly connected components, requiring a variable and its negation to be in different components. Distinctive: supports only x_or_y clauses, delegates SCC computation to DirectedDfs from StronglyConnected.h, and documents forcing variables to false one at a time for a lexicographically minimal solution.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2227
+]
+},
+{
+"id": 2522,
+"core": "sqrt-decomposition",
+"names": [
+"sqrt decomposition",
+"sqrt decomposition of arithmetic progression",
+"modular arithmetic progression decomposition",
+"pigeonhole progression decomposition",
+"square-root decomposition"
+],
+"summary": "Decomposes the modular sequence (a*k+b) mod m for 0 <= k < n into O(sqrt(m)) non-wrapping arithmetic progressions via a pigeonhole small-step, enabling sums of powers x^((a*k+b)%m) mod mod. Distinctive: assumes gcd(a,m)=1 and n<m, reduces gcd>1 cases recursively, and includes a logarithmic pow_sum helper returning both b^n and the geometric sum 1+b+...+b^(n-1).",
+"scope": "specialized",
+"specialization": "modular arithmetic progressions with gcd(a,m)=1 and n<m, used for sums of powers x^((a*k+b)%m)",
+"also": [],
+"same_as": [
+2522
+]
+},
+{
+"id": 2011,
+"core": "planar-min-cut",
+"names": [
+"min cut in planar graph",
+"planar min cut",
+"minimum cut in planar graph",
+"dual graph shortest path",
+"min-cut via dual graph",
+"Dijkstra on dual graph"
+],
+"summary": "Computes the minimum s-t cut of a weighted planar grid graph by reducing it to a shortest path in the dual graph and running Dijkstra. Distinctive: hard-wires an n by n grid with vertex weights a[i][j] (edge weight a[u]+a[v]) and fixed source and sink ids rather than accepting a general planar graph or using max flow.",
+"scope": "specialized",
+"specialization": "n by n weighted grid graph with vertex weights, where min cut equals shortest path in the dual graph",
+"also": [],
+"same_as": [
+2011
+]
+},
+{
+"id": 1675,
+"core": "min-cost-max-flow",
+"names": [
+"min cost max flow",
+"MCMF",
+"min-cost flow",
+"minimum cost maximum flow",
+"successive shortest augmenting path",
+"min cost flow with potentials"
+],
+"summary": "Sends flow with lower and upper bounds at minimum cost using successive shortest augmenting paths, Dijkstra with potentials and Bellman-Ford initialization for negative costs, supporting directed and undirected edges. Distinctive: the LR_Flow wrapper converts lower bounds with an INF penalty, the dijkstra stop condition is d[t] <= 0 for min-cost flow, and solve() returns the flow and cost.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1675,
+1941
+]
+},
+{
+"id": 2983,
+"core": "gaussian-elimination",
+"names": [
+"Gaussian elimination",
+"Gauss-Jordan elimination",
+"gauss",
+"linear system solver",
+"Gaussian elimination with pivoting"
+],
+"summary": "Solves a linear system A x = b by Gauss-Jordan elimination with partial pivoting on doubles, returning 0, 1 or INF and one solution vector when solutions exist. Distinctive: takes an augmented matrix with b in the last column, uses EPS-based checks, and includes commented notes on free variables and precision improvements.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2983
+]
+},
+{
+"id": 1941,
+"core": "min-cost-max-flow",
+"names": [
+"min cost max flow",
+"MCMF",
+"min-cost flow",
+"minimum cost maximum flow",
+"successive shortest augmenting path",
+"min cost flow with potentials"
+],
+"summary": "Computes a maximum flow of minimum cost using successive shortest augmenting paths with Dijkstra and potentials, initializing potentials by Bellman-Ford when negative costs are present. Distinctive: handles directed or undirected edges and negative costs but not negative cycles, records per-edge flow_through, and stops when t becomes unreachable, returning flow and cost.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1675,
+1941
+]
+},
+{
+"id": 3540,
+"core": "monotone-dp-optimization",
+"names": [
+"DP optimization",
+"1D1D DP",
+"decision monotonicity DP",
+"quadrangle inequality DP optimization",
+"Monge DP optimization",
+"monotone opt DP"
+],
+"summary": "Computes dp[x] = min_i (dp[i] + w(i,x)) when w satisfies the quadrangle inequality, maintaining intervals of optimal split points with a stack and binary search in O(n log n). Distinctive: hard-wires the cost w(i,x) = s*(f[n]-f[i]) + t[x]*(f[x]-f[i]) on prefix sums of t and f, and reads n and s directly from stdin.",
+"scope": "specialized",
+"specialization": "hard-wired cost w(i,x) = s*(f[n]-f[i]) + t[x]*(f[x]-f[i]) satisfying the quadrangle inequality",
+"also": [],
+"same_as": [
+3540
+]
+},
+{
+"id": 2411,
+"core": "linear-diophantine-equation",
+"names": [
+"linear Diophantine equation",
+"Diophantine equation",
+"extended Euclid",
+"Bezout's identity",
+"integer linear combination"
+],
+"summary": "Decides whether a target pair (x,y) lies in the integer lattice generated by a sequence of 2D vectors, equivalently whether two linear Diophantine equations in N integer unknowns are solvable. Distinctive: maintains an incremental extended-Euclid representation (a, b, coeff) via add() and answers can(x,y) in constant time, processing type-1 add and type-2 query operations.",
+"scope": "specialized",
+"specialization": "two equations with 2-dimensional targets, using an incremental lattice basis via extended Euclid",
+"also": [],
+"same_as": [
+2411
+]
+}
+]

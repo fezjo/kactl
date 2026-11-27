@@ -1,0 +1,244 @@
+[
+{
+"id": 1458,
+"core": "chordal-graph-recognition",
+"names": [
+"perfect elimination ordering",
+"PEO",
+"chordal graph recognition",
+"chordality test",
+"maximum cardinality search",
+"MCS"
+],
+"summary": "Computes a perfect elimination ordering of an undirected graph in O(n+m) using a bucket-based maximum cardinality search and checks chordality by verifying that the later neighbours of each vertex form a clique. This header offers two reusable functions, perfectEliminationOrder and isChordal(g, ord), with 0-indexed adjacency-list input, and documents coloring and max-clique consequences without implementing them.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1458,
+1460
+]
+},
+{
+"id": 1460,
+"core": "chordal-graph-recognition",
+"names": [
+"chordal graph recognition",
+"perfect elimination ordering",
+"PEO",
+"maximum cardinality search",
+"maximum adjacency search",
+"MCS"
+],
+"summary": "Recognizes chordal graphs via maximum adjacency search, printing NO together with a witnessing induced cycle or YES followed by a perfect elimination ordering. This is a standalone program using set<int> adjacency arrays bounded by a global MX, with a BFS helper find_path that reconstructs the certificate cycle.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1458,
+1460
+]
+},
+{
+"id": 1462,
+"core": "chromatic-number",
+"names": [
+"chromatic number",
+"graph coloring number",
+"minimum number of colors",
+"inclusion-exclusion chromatic number",
+"Bjorklund-Husfeldt algorithm",
+"exact chromatic number"
+],
+"summary": "Computes the exact chromatic number of a graph given as neighbour bitmasks in O(n 2^n) by inclusion-exclusion over independent sets and returns the smallest k whose cover count is nonzero modulo a fixed prime. This header-only function chromaticNumber(vi g) forbids self-loops and uses the single modulus 1000500103, and the author notes it actually counts covering k-tuples of independent sets rather than the chromatic polynomial claimed by the source.",
+"scope": "specialized",
+"specialization": "neighbour bitmasks with n limited by int width, no self-loops, single fixed modulus 1000500103",
+"also": [],
+"same_as": [
+1462,
+1463,
+1470
+]
+},
+{
+"id": 2137,
+"core": "topological-sort",
+"names": [
+"topological sort",
+"topological sorting",
+"topological ordering",
+"toposort",
+"topo sort",
+"DFS topological sort"
+],
+"summary": "Produces a topological ordering of a directed graph by DFS postorder reversed, then verifies every edge including self-loops and prints IMPOSSIBLE if the order is invalid. This standalone program reads 1-indexed adjacency lists with n up to 100000 and prints an explicit order only when the check succeeds.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2137
+]
+},
+{
+"id": 1910,
+"core": "maximum-clique",
+"names": [
+"maximum clique",
+"max clique",
+"largest clique",
+"maximum complete subgraph",
+"BBMC",
+"bit-parallel maximum clique"
+],
+"summary": "Finds a maximum clique of a graph given as a symmetric bitset matrix with self-edges ignored, using the BBMC bit-parallel branch-and-bound algorithm with greedy colouring bounds and exponential runtime reported as roughly 1s at n about 165 on dense random graphs. This header-only maxClique(vb g) function uses a fixed bitset<200> capacity, GCC _Find_first and _Find_next intrinsics, an initial degree-based reordering, and returns vertex indices mapped back to the original labels.",
+"scope": "specialized",
+"specialization": "symmetric bitset<200> matrix input, n <= 200, self-edges ignored, returns vertex indices",
+"also": [],
+"same_as": [
+1910,
+1912,
+1916
+]
+},
+{
+"id": 1916,
+"core": "maximum-clique",
+"names": [
+"maximum clique",
+"max clique",
+"largest clique",
+"maximum complete subgraph",
+"clique number",
+"bitset maximum clique"
+],
+"summary": "Finds a maximum clique of an undirected graph by a bitset branch-and-bound search over candidate vertices with a current-clique accumulator and degree-sorted relabelling. The MaxClique struct supports addEdge for 0-based vertices, uses uint64_t masks limited to n <= 64, and returns the actual clique vertex indices in the original labelling.",
+"scope": "specialized",
+"specialization": "n <= 64 via uint64_t adjacency masks, 0-based vertex indexing",
+"also": [],
+"same_as": [
+1910,
+1912,
+1916
+]
+},
+{
+"id": 1470,
+"core": "chromatic-number",
+"names": [
+"chromatic number",
+"graph coloring number",
+"minimum number of colors",
+"inclusion-exclusion chromatic number",
+"Bjorklund-Husfeldt algorithm",
+"exact chromatic number"
+],
+"summary": "Computes the exact chromatic number in O(n 2^n) using Bjorklund and Husfeldt inclusion-exclusion over set partitions with a Gray-code traversal and modular arithmetic to avoid multiprecision. This standalone file defines a Graph with addEdge, uses a Monte-Carlo check modulo 1e9+7, and includes a main that runs a six-vertex example.",
+"scope": "specialized",
+"specialization": "Monte-Carlo with a single modulus 1000000007, n limited by int bitmasks",
+"also": [],
+"same_as": [
+1462,
+1463,
+1470
+]
+},
+{
+"id": 1463,
+"core": "chromatic-number",
+"names": [
+"chromatic number",
+"graph coloring number",
+"minimum number of colors",
+"inclusion-exclusion chromatic number",
+"Bjorklund-Husfeldt algorithm",
+"exact chromatic number"
+],
+"summary": "Computes the exact chromatic number in O(n 2^n) by inclusion-exclusion over independent sets, compressing subset dp counts into a histogram of values with parity signs. The templated ChromaticNumber(G& g) function is marked with the avx2 target attribute and takes the minimum of two runs with fixed moduli 1000000021 and 1000000033 to reduce Monte-Carlo error.",
+"scope": "specialized",
+"specialization": "AVX2 target attribute, two fixed moduli 1000000021 and 1000000033, neighbour bitmasks limited by int width",
+"also": [],
+"same_as": [
+1462,
+1463,
+1470
+]
+},
+{
+"id": 2964,
+"core": "gaussian-elimination-mod-2",
+"names": [
+"Gaussian elimination modulo 2",
+"GF(2) Gaussian elimination",
+"binary Gaussian elimination",
+"XOR Gaussian elimination",
+"Gauss over F2",
+"linear equations over GF(2)"
+],
+"summary": "Solves a system of linear equations over GF(2) by bitset forward elimination and backward substitution, returning the number of free variables or -1 when inconsistent and writing a lexicographically largest solution. This standalone program parses propositional-style input with variables, not, and and parentheses into equation bitsets of fixed size N=2010 and prints T or F for each variable.",
+"scope": "specialized",
+"specialization": "GF(2) only, fixed bitset capacity N=2010, custom propositional input parser",
+"also": [],
+"same_as": [
+2964
+]
+},
+{
+"id": 1475,
+"core": "cograph-recognition",
+"names": [
+"cograph recognition",
+"cograph testing",
+"P4-free graph recognition",
+"is cograph",
+"cograph decomposition",
+"complement-component cograph test"
+],
+"summary": "Decides in O(n^3) whether a graph is a cograph, equivalently P4-free, by recursively checking connected components of the complement graph and rejecting when both the graph and its complement are connected. This standalone program reads n and m from stdin and prints Yes or No, although the shown main calls a misspelled is_cograph_n instead of the defined is_cograph.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1475
+]
+},
+{
+"id": 1578,
+"core": "dominator-tree",
+"names": [
+"dominator tree",
+"dominators",
+"immediate dominators",
+"idom",
+"Lengauer-Tarjan algorithm",
+"Tarjan dominators"
+],
+"summary": "Computes the immediate dominator of every vertex reachable from a root in a directed graph in O(E log V), returning idom as a parent array with idom[root] equal to root and -1 for unreachable vertices. The header-only dominators(G, root) function uses DFS preorder numbers, semidominator queries with path compression and buckets, then resolves idom in a second pass over the DFS order.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1578
+]
+},
+{
+"id": 1912,
+"core": "maximum-clique",
+"names": [
+"maximum clique",
+"max clique",
+"largest clique",
+"maximum complete subgraph",
+"clique number",
+"Bron-Kerbosch maximum clique"
+],
+"summary": "Computes the size of a maximum clique using Bron-Kerbosch with pivoting over candidate and excluded vertex bitmasks, noted as O(3^(n/3)) worst case for n <= 42. This standalone program reads a group-structured graph, complements the adjacency matrix for the final m vertices, clears the diagonal and prints only the clique size from max_clique(m) rather than the vertices.",
+"scope": "specialized",
+"specialization": "n <= 42 using 64-bit masks and an adjacency matrix, returns size only",
+"also": [],
+"same_as": [
+1910,
+1912,
+1916
+]
+}
+]

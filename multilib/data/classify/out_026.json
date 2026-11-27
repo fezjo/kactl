@@ -1,0 +1,242 @@
+[
+{
+"id": 74,
+"core": "linear-diophantine-equation",
+"names": [
+"linear-diophantine-equation",
+"linear Diophantine equation",
+"Diophantine equation",
+"Bezout equation",
+"extended Euclid",
+"a*x + b*y = c"
+],
+"summary": "Counts the integer solutions of a*x + b*y = c with x in [lx, rx] and y in [ly, ry] using the extended Euclidean algorithm in O(log min(|a|, |b|)). It is templated on the integer type (default long long, __int128 suggested for large inputs) and notes that the returned b is b/gcd(a, b) and that squares of the values must not overflow.",
+"scope": "specialized",
+"specialization": "two variables with x and y restricted to finite integer intervals",
+"also": [],
+"same_as": [
+74,
+2408,
+2410
+]
+},
+{
+"id": 2978,
+"core": "gaussian-elimination",
+"names": [
+"gaussian-elimination",
+"Gaussian elimination",
+"Gauss-Jordan elimination",
+"linear system solver",
+"row reduction",
+"pivoting elimination"
+],
+"summary": "Solves a linear system A x = b by Gauss-Jordan elimination with partial pivoting, returning the solution count (0, 1 or INF) and one solution when it exists in O(n^2 * m). The scalar type is templated and a fixed eps of 1e-6 is used for pivot selection and consistency checks.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2978
+]
+},
+{
+"id": 2409,
+"core": "coin-problem",
+"names": [
+"coin-problem",
+"coin problem",
+"Frobenius coin problem",
+"linear Diophantine equation with nonnegative solutions",
+"numerical semigroup membership",
+"change-making feasibility"
+],
+"summary": "Uses Dijkstra over residues modulo the smallest coefficient to precompute the least representable value d[r] for each residue, then can(k) tests feasibility and count(l, r) counts achievable k in [l, r]. Construction takes O(min(a[i]) * n * log min(a[i])) and the solver is restricted to nonnegative solutions x[i] with positive integer a[i].",
+"scope": "specialized",
+"specialization": "nonnegative solutions only, with positive integer coefficients",
+"also": [],
+"same_as": [
+2407,
+2409
+]
+},
+{
+"id": 2408,
+"core": "linear-diophantine-equation",
+"names": [
+"linear-diophantine-equation",
+"linear Diophantine equation",
+"Diophantine equation with N variables",
+"extended Euclid",
+"suffix gcd method",
+"Bezout equation"
+],
+"summary": "Finds one arbitrary integer solution of sum(a[i]*x[i]) = c for n variables using suffix gcds and the extended Euclidean algorithm in O(n log MAX). It includes a two-variable solver, reduces the variables to those changing the suffix gcd, and minimizes each intermediate x0 to limit growth.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+74,
+2408,
+2410
+]
+},
+{
+"id": 3082,
+"core": "number-theoretic-transform",
+"names": [
+"number-theoretic-transform",
+"number theoretic transform",
+"NTT",
+"modular convolution",
+"FFT over finite field",
+"ntt convolution"
+],
+"summary": "Implements the radix-2 number-theoretic transform for polynomial convolution: ntt() performs the forward or inverse transform and convolution() pads to a power of two, multiplies pointwise and rescales by 1/n. It is hard-wired to modulus 998244353, requires power-of-two lengths, and depends on an external mod_int<MOD> type while locating a primitive root by scanning.",
+"scope": "specialized",
+"specialization": "fixed modulus 998244353 and power-of-two transform lengths",
+"also": [],
+"same_as": [
+3082
+]
+},
+{
+"id": 2410,
+"core": "linear-diophantine-equation",
+"names": [
+"linear-diophantine-equation",
+"linear Diophantine equation",
+"diophantine equation",
+"extended Euclid",
+"Bezout equation",
+"bounded Diophantine solutions"
+],
+"summary": "Finds one integer solution of a*x + b*y = c via extended Euclid and counts solutions with x in [minx, maxx] and y in [miny, maxy] in O(log min(|a|, |b|)). It exposes separate find_any_solution, shift_solution and find_all_solutions functions and handles the zero-coefficient cases explicitly.",
+"scope": "specialized",
+"specialization": "two variables with x and y restricted to finite integer intervals",
+"also": [],
+"same_as": [
+74,
+2408,
+2410
+]
+},
+{
+"id": 2389,
+"core": "gcd-convolution",
+"names": [
+"gcd-convolution",
+"GCD convolution",
+"gcd-lcm convolution",
+"multiple transform",
+"divisor transform",
+"zeta/Mobius transform over divisibility"
+],
+"summary": "Computes gcd_convolution and lcm_convolution of two arrays in O(n log n) using multiple (zeta) and divisor (Mobius) transforms over divisibility. All routines are templated on T and require only addition/subtraction and multiplication, with indices starting at 1.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"lcm-convolution",
+"divisor-transform",
+"multiple-transform"
+],
+"same_as": [
+2389
+]
+},
+{
+"id": 2278,
+"core": "chinese-remainder-theorem",
+"names": [
+"chinese-remainder-theorem",
+"Chinese Remainder Theorem",
+"CRT",
+"generalized CRT",
+"non-coprime CRT",
+"modular congruence combination"
+],
+"summary": "Merges congruences x = a (mod m) into one congruence modulo the lcm of the moduli via the extended Euclidean algorithm, encoding an inconsistent system as a = -1. The moduli need not be coprime, the type is templated (default long long), and merging is provided as operator* on the crt struct.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2278
+]
+},
+{
+"id": 2675,
+"core": "berlekamp-massey",
+"names": [
+"berlekamp-massey",
+"Berlekamp-Massey",
+"BM algorithm",
+"linear recurrence recovery",
+"minimal polynomial synthesis",
+"LFSR synthesis"
+],
+"summary": "Recovers the shortest linear recurrence of a sequence with Berlekamp-Massey and evaluates its k-th term either in O(n^2 log k) via polynomial exponentiation or in O(n log n log k) through the NTT-based fast_evaluate. Arithmetic is modular, with fast_evaluate requiring the external mint/poly and divmod/convolution facilities, and guess_kth chains recovery with evaluation.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2675
+]
+},
+{
+"id": 2970,
+"core": "linear-equation-solver",
+"names": [
+"linear-equation-solver",
+"linear equation solver",
+"linear system solver",
+"solution space of linear system",
+"RREF solver",
+"Gaussian elimination"
+],
+"summary": "Returns the complete solution set of a linear system A x = b as a particular solution plus a basis of the null space, or an empty vector if the system is inconsistent. It delegates row reduction to an external GaussElimination helper, checks the augmented column for inconsistency, and is noted as likely working for double or Rational types.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2970
+]
+},
+{
+"id": 2407,
+"core": "coin-problem",
+"names": [
+"coin-problem",
+"coin problem",
+"denumerant",
+"linear Diophantine equation in three variables",
+"Popoviciu formula",
+"nonnegative Diophantine solutions"
+],
+"summary": "Counts nonnegative integer solutions of a*x + b*y + c*z = n in O(log max(a, b, c)) using modular inverses, a closed-form expression and a floor_sum routine. A wrapper reduces general coefficients by their common gcd, but the core count() requires a, b, c to be pairwise coprime, and brute() is only a test oracle.",
+"scope": "specialized",
+"specialization": "three variables with nonnegative solutions; count() requires pairwise coprime coefficients",
+"also": [],
+"same_as": [
+2407,
+2409
+]
+},
+{
+"id": 3207,
+"core": "simplex-algorithm",
+"names": [
+"simplex-algorithm",
+"simplex algorithm",
+"Simplex method",
+"linear programming solver",
+"two-phase simplex",
+"Dantzig simplex"
+],
+"summary": "Maximizes c^T x subject to A x <= b and x >= 0 with a two-phase simplex algorithm, returning the optimal value and solution vector in typical O(n^3) time. It uses double precision with eps = 1e-7, signals infeasible and unbounded cases with sentinel values, and has exponential worst-case complexity.",
+"scope": "specialized",
+"specialization": "linear programs in max c^T x, Ax <= b, x >= 0 form using double precision",
+"also": [],
+"same_as": [
+3207
+]
+}
+]

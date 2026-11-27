@@ -1,0 +1,62 @@
+[
+{
+"id": 145,
+"file": "multilib/combinatorial/rsk-correspondence/maspypy__rsk_correspondence.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 146,
+"file": "multilib/combinatorial/rsk-correspondence/other/bqi343__RSK.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 147,
+"file": "multilib/combinatorial/rsk-correspondence/other/bqi343__RSKrecover.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 2756,
+"file": "multilib/numerical/determinant/other/ShahjalalShohag__Determinant.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3109,
+"file": "multilib/numerical/p-recursive-sequence/maspypy__p_recursive.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2757,
+"file": "multilib/numerical/determinant/other/ShahjalalShohag__Determinant_under_Composite_Modulo.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2758,
+"file": "multilib/numerical/determinant/other/ShahjalalShohag__Determinant_under_Prime_Modulo.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2974,
+"file": "multilib/numerical/linear-system-solver/other/ShahjalalShohag__Gaussian_Elimination.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2975,
+"file": "multilib/numerical/linear-system-solver/other/ShahjalalShohag__Gaussian_Elimination_Modular.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2712,
+"file": "multilib/numerical/characteristic-polynomial/other/ShahjalalShohag__Characteristic_Polynomial_Faster.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 217,
+"file": "multilib/data-structures/bitset/NyaanNyaan__dynamic_bitset_matrix.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3668,
+"file": "multilib/various/larsch-algorithm/maspypy__larsch.hpp",
+"repo": "maspypy/library"
+}
+]

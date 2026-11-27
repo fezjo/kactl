@@ -1,0 +1,62 @@
+[
+{
+"id": 342,
+"file": "multilib/data-structures/dynamic-range-count-distinct/other/brunomaletta__distinctUpdate.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 726,
+"file": "multilib/data-structures/range-count-distinct/other/brunomaletta__distinct.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 621,
+"file": "multilib/data-structures/order-statistic-tree/other/ShahjalalShohag__Ordered_Set.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 618,
+"file": "multilib/data-structures/order-statistic-tree/beet-aizu__online.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 3649,
+"file": "multilib/various/inversion-count/other/brunomaletta__inversionCount.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 580,
+"file": "multilib/data-structures/mo-algorithm/other/brunomaletta__mo.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 625,
+"file": "multilib/data-structures/order-statistic-tree/other/indy256__ordered_set.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 382,
+"file": "multilib/data-structures/fenwick-tree-range-update/other/ShahjalalShohag__BIT_with_Range_Update_and_Range_Query.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3329,
+"file": "multilib/strings/dynamic-suffix-array/other/brunomaletta__dynamicSuffixArray.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 727,
+"file": "multilib/data-structures/range-count/beet-aizu__dynamic_offline.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 3682,
+"file": "multilib/various/longest-increasing-subsequence/other/brunomaletta__lis.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 1292,
+"file": "multilib/geometry/segment-intersection-detection/other/brunomaletta__segmentIntersection.cpp",
+"repo": "brunomaletta/Biblioteca"
+}
+]

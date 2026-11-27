@@ -1,0 +1,236 @@
+[
+{
+"id": 613,
+"core": "order-maintenance",
+"names": [
+"order-maintenance",
+"order maintenance problem",
+"order-maintenance data structure",
+"Dietz-Sleator order maintenance",
+"list labeling",
+"dynamic list ordering"
+],
+"summary": "Maintains a dynamic ordered list supporting create_node, insert-after, erase, and before/order queries in worst-case O(1) for all but insert, which is amortized O(log n). Distinctive points: 64-bit labels with relabeling when gaps run out, a sentinel head node with raw node pointers, and a direct implementation of Dietz-Sleator order maintenance.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+613
+]
+},
+{
+"id": 1740,
+"core": "reachability-labeling",
+"names": [
+"reachability-labeling",
+"DAG reachability labeling",
+"interval reachability labeling",
+"reachability oracle",
+"topological reachability",
+"transitive closure labeling"
+],
+"summary": "Answers reachability queries on a directed acyclic graph by computing interval-based labels over DFS postorder ranks until a fixed point, then testing whether rank[v] lies in u's interval set. Distinctive points: preprocessing is iterative relaxation over vertices in postorder using sorted interval merging, and a brute-force DFS query is included for verification.",
+"scope": "specialized",
+"specialization": "directed acyclic graphs (DAGs) only",
+"also": [],
+"same_as": [
+1740
+]
+},
+{
+"id": 3779,
+"core": "subset-sum",
+"names": [
+"subset-sum",
+"subset sum problem",
+"meet-in-the-middle subset sum",
+"Horowitz-Sahni algorithm",
+"MITM subset sum",
+"Schroeppel-Shamir"
+],
+"summary": "Determines whether a subset of a generic numeric vector sums to a target using Horowitz-Sahni meet-in-the-middle in O(n 2^{n/2}) time and space, and additionally counts solutions and offers a low-memory variant. Distinctive points: the main routine uses sorted vectors with binary search, the counting version uses hash maps, and the third routine is Schroeppel-Shamir using four quarters and two priority queues.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"schroeppel-shamir-subset-sum"
+],
+"same_as": [
+3779
+]
+},
+{
+"id": 2152,
+"core": "transitive-reduction",
+"names": [
+"transitive-reduction",
+"transitive reduction of a DAG",
+"minimum equivalent digraph",
+"DAG transitive reduction",
+"transitive reduction algorithm",
+"reduction of directed acyclic graph"
+],
+"summary": "Computes the transitive reduction of a directed acyclic graph in O(nm) by deleting every edge whose longest-path distance exceeds one. Distinctive points: it works directly on the adjacency list with DFS and dynamic programming in topological order, and such a reduction is unique only for DAGs.",
+"scope": "specialized",
+"specialization": "directed acyclic graphs (DAGs) only",
+"also": [],
+"same_as": [
+2152
+]
+},
+{
+"id": 2340,
+"core": "euler-totient",
+"names": [
+"euler-totient",
+"Euler's totient function",
+"Euler phi",
+"phi function",
+"totient function",
+"euler_phi"
+],
+"summary": "Computes Euler's totient phi(n) either for a single value by trial division in O(sqrt n) or for a whole range [lo,hi) via a segmented sieve in O((hi-lo) loglog hi). Distinctive points: single and range APIs share a segmented prime sieve helper and the code uses long long throughout.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"segmented-prime-sieve"
+],
+"same_as": [
+2340
+]
+},
+{
+"id": 3520,
+"core": "suffix-tree",
+"names": [
+"suffix-tree",
+"suffix tree",
+"Ukkonen's algorithm",
+"Ukkonen suffix tree",
+"compressed suffix trie",
+"PATRICIA suffix tree"
+],
+"summary": "Builds a suffix tree of a C string in O(n) time using Ukkonen's online left-to-right algorithm with suffix links and canonization. Distinctive points: edges are stored in 256-entry arrays per node, a display routine is provided, and the header notes it is only practical for n around 10000 due to a large constant factor.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3520
+]
+},
+{
+"id": 1906,
+"core": "bron-kerbosch",
+"names": [
+"bron-kerbosch",
+"Bron-Kerbosch algorithm",
+"maximal clique enumeration",
+"BK algorithm",
+"maximal clique search",
+"Bron Kerbosch"
+],
+"summary": "Enumerates all maximal cliques of an undirected graph using the Bron-Kerbosch recursive search with a pivot, in O(3^{n/3}) time. Distinctive points: vertices are packed into 64-bit masks with adjacency stored as an unordered_map, and a companion routine enumerates maximal independent sets with the same recursion on the complement graph.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"maximal-independent-set-enumeration"
+],
+"same_as": [
+1906
+]
+},
+{
+"id": 1330,
+"core": "bridge-block-tree",
+"names": [
+"bridge-block-tree",
+"bridge tree",
+"two-edge-connected components",
+"2-edge-connected components",
+"bridge finding",
+"cut edge decomposition"
+],
+"summary": "Finds all bridges and two-edge-connected components of an undirected graph in O(n+m) and builds the bridge-block tree whose nodes are those components. Distinctive points: an iterative DFS with a low-link style stack pops out components, and the result exposes vertex-to-block indices, block memberships, and the component adjacency tree.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1330
+]
+},
+{
+"id": 1918,
+"core": "maximum-cut",
+"names": [
+"maximum-cut",
+"max-cut",
+"MAX-CUT",
+"maximum cut approximation",
+"Sahni-Gonzalez greedy",
+"greedy max cut"
+],
+"summary": "Finds a weighted maximum cut via the Sahni-Gonzalez greedy heuristic, achieving a 1/2 approximation ratio in O(m log n) time. Distinctive points: it uses a priority queue keyed by the score difference between the two sides and is a heuristic rather than exact, since max-cut is NP-hard.",
+"scope": "specialized",
+"specialization": "greedy 1/2-approximation (Sahni-Gonzalez), not exact; weighted undirected graphs only",
+"also": [],
+"same_as": [
+1918
+]
+},
+{
+"id": 1963,
+"core": "min-cost-max-flow",
+"names": [
+"min-cost-max-flow",
+"minimum cost maximum flow",
+"MCMF",
+"successive shortest path",
+"minimum-cost flow",
+"primal-dual min cost flow"
+],
+"summary": "Computes a minimum-cost maximum flow by the successive shortest path primal-dual method with node potentials, using Bellman-Ford once to handle initial negative costs and Dijkstra thereafter, in O(F m log n). Distinctive points: capacities and costs are int typedefs, augmentation is recursive, and it returns the (flow, cost) pair.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1963
+]
+},
+{
+"id": 1577,
+"core": "minimum-arborescence",
+"names": [
+"minimum-arborescence",
+"minimum spanning arborescence",
+"Chu-Liu/Edmonds",
+"Edmonds' branching algorithm",
+"optimum branching",
+"directed minimum spanning tree"
+],
+"summary": "Computes the minimum-weight rooted arborescence of a directed weighted graph in O(mn) by the Chu-Liu/Edmonds recursive cycle-contraction algorithm. Distinctive points: edges are kept in a flat list that is rewritten at each contraction step, and the routine returns -1 when no arborescence exists.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1577
+]
+},
+{
+"id": 754,
+"core": "segment-recognizer",
+"names": [
+"segment-recognizer",
+"segment recognizer",
+"factorization forest",
+"substring automaton query",
+"range automaton composition",
+"factorization forest recognizer"
+],
+"summary": "Supports querying the state of a finite automaton after reading a substring x[i,j) from an initial state s in O(|M|) time after O(|M||x|) preprocessing. Distinctive points: it is generic over an Automaton interface, merges identical runs into shared tapes in factorization-forest style, and ships with modulo and independence automata examples rather than a segment tree.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+754
+]
+}
+]

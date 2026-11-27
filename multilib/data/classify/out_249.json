@@ -1,0 +1,238 @@
+[
+{
+"id": 1790,
+"core": "inclusion-tree",
+"names": [
+"inclusion tree",
+"inclusion-tree",
+"containment tree",
+"laminar tree",
+"interval inclusion tree",
+"tree of intervals"
+],
+"summary": "Builds the inclusion (containment) tree of a laminar family of half-open intervals [L, R), adding a super-root (-1, N+1) and returning an adjacency list of parent-child edges. It sorts destructively by (first, -second), asserts that intervals never cross, and links each interval to its nearest enclosing ancestor via parent pointers.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1790
+]
+},
+{
+"id": 3117,
+"core": "ryers-formula",
+"names": [
+"Ryser's formula",
+"Ryser formula",
+"ryers-formula",
+"permanent",
+"permanent of a matrix",
+"inclusion-exclusion permanent"
+],
+"summary": "Computes the permanent of an n x n matrix by Ryser's inclusion-exclusion formula in O(n 2^n) time and O(n) extra space. It iterates all nonempty subsets with a least-significant-bit toggle, accumulates row sums incrementally, and reads test cases from stdin using signed 64-bit arithmetic with no modular reduction.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3117
+]
+},
+{
+"id": 3253,
+"core": "fast-zeta-transform",
+"names": [
+"fast zeta transform",
+"fast-zeta-transform",
+"fast M\u00f6bius transform",
+"SOS DP",
+"sum over subsets DP",
+"subset zeta transform"
+],
+"summary": "Computes upward and downward zeta transforms and their inverse M\u00f6bius transforms over the Boolean lattice of a bitmask array in O(n 2^n) time. All four functions are in-place templates over a type with +/-, distinguished only by whether the inner loop uses states with or without the current bit set.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"fast-mobius-transform"
+],
+"same_as": [
+3253
+]
+},
+{
+"id": 2385,
+"core": "gaussian-integer",
+"names": [
+"Gaussian integer",
+"gaussian-integer",
+"Gaussian integers",
+"complex integer",
+"Z[i]",
+"Gaussian integer arithmetic"
+],
+"summary": "Defines a templated Gaussian integer x + yi with norm, conjugate, arithmetic operators, rounded exact division, remainder, exponentiation and a Euclidean gcd. Division rounds the numerator by n/2 and corrects negative quotients so it works with integer template types, and gcd iterates using that same division and remainder.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2385
+]
+},
+{
+"id": 3574,
+"core": "branch-and-bound-knapsack",
+"names": [
+"branch and bound",
+"branch-and-bound-knapsack",
+"branch and bound knapsack",
+"B&B knapsack",
+"0-1 knapsack branch and bound",
+"fractional relaxation knapsack"
+],
+"summary": "Solves the 0-1 knapsack problem by depth-first branch and bound, sorting items by value/weight density and using a fractional-capacity relaxation as the pruning bound. It is templated on value, weight and bound types (bound defaults to long double), asserts equal vector sizes, and returns the maximum attainable value in O(2^n) worst-case time.",
+"scope": "specialized",
+"specialization": "0-1 knapsack only; fractional relaxation bound; value/weight/bound template types with bound defaulting to long double",
+"also": [],
+"same_as": [
+3574
+]
+},
+{
+"id": 2296,
+"core": "divisor-transform",
+"names": [
+"divisor zeta transform",
+"divisor M\u00f6bius transform",
+"divisor-transform",
+"multiple transform",
+"multiple zeta transform",
+"number-theoretic zeta transform"
+],
+"summary": "Implements zeta and M\u00f6bius transforms on the divisor lattice and its dual on multiples, for arrays indexed 1..N and for std::map key sets, using a prime sieve. The vector versions use prime-enumerate plus loops over multiples, while the map versions compare keys by divisibility in either direction.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"multiple-transform"
+],
+"same_as": [
+2296
+]
+},
+{
+"id": 2573,
+"core": "prime-factorization",
+"names": [
+"prime factorization",
+"prime-factorization",
+"integer factorization",
+"smallest prime factor factorization",
+"spf factorization",
+"osak"
+],
+"summary": "Factors an integer n up to a compile-time MAX by repeatedly dividing out entries of a cached smallest-prime-factor table built from factor_enumerate(MAX), returning the flat prime list or (prime, exponent) pairs. A companion routine enumerates all divisors from the exponent table by DFS and sorts the result, with special cases for n == 0 and n == 1.",
+"scope": "specialized",
+"specialization": "compile-time MAX bound, cached smallest-prime-factor sieve, int inputs only",
+"also": [],
+"same_as": [
+2573
+]
+},
+{
+"id": 2721,
+"core": "composite-exp",
+"names": [
+"composite exp",
+"composite-exp",
+"f(exp(cx))",
+"exponential substitution",
+"FPS composition with exp",
+"composite exponential"
+],
+"summary": "Computes the formal power series f(exp(cx)) modulo x^deg by pairing terms into rational numerators/denominators, multiplying them by divide-and-conquer and inverting the denominator, with a second routine recovering coefficients of sum a_i exp(c i x). Both functions are templated on a modint FPS type, require c != 0, and default deg to f.size().",
+"scope": "specialized",
+"specialization": "formal power series over a modint type; substitution f(exp(cx)) with nonzero c and its inverse only",
+"also": [],
+"same_as": [
+2721
+]
+},
+{
+"id": 2048,
+"core": "rerooting-dp",
+"names": [
+"rerooting DP",
+"rerooting-dp",
+"all-direction tree DP",
+"tree rerooting",
+"\u5168\u65b9\u4f4d\u6728DP",
+"rerooting"
+],
+"summary": "Performs rerooting (all-direction) tree DP: a bottom-up DFS computes subtree values memo[i], then a second DFS computes dp[i] for every node as a root using prefix and suffix cumulative merges over children. It is templated on the merge operation f1, edge transform f2 and leaf value, roots the tree at node 0, and exposes results through operator[].",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2048
+]
+},
+{
+"id": 2851,
+"core": "bigint-rational",
+"names": [
+"bigint rational",
+"bigint-rational",
+"arbitrary precision rational",
+"rational number",
+"BigRational",
+"big integer fraction"
+],
+"summary": "Defines BigRational as RationalBase instantiated with bigint for both numerator and denominator, providing exact arbitrary-precision rational arithmetic through the included rational.hpp. The file adds only a to_double helper that converts the dfp() mantissa/exponent pairs, so it is a type alias and utility rather than a standalone algorithm.",
+"scope": "specialized",
+"specialization": "rational numbers backed by arbitrary-precision bigint; only a type alias plus to_double conversion",
+"also": [],
+"same_as": [
+2851
+]
+},
+{
+"id": 3654,
+"core": "0-1-knapsack",
+"names": [
+"0-1 knapsack",
+"0-1-knapsack",
+"0/1 knapsack",
+"zero-one knapsack",
+"knapsack01",
+"binary knapsack"
+],
+"summary": "Solves the 0-1 knapsack maximum-value problem by selecting the cheapest of three approaches: DP over capacity W, DP over total value, or meet-in-the-middle enumeration of both halves with sorted prefix maxima. It estimates log2-based costs to choose the method, uses long long values and weights, and returns the best value that fits in W.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"capacity-dp-knapsack",
+"value-dp-knapsack",
+"meet-in-the-middle"
+],
+"same_as": [
+3654
+]
+},
+{
+"id": 1876,
+"core": "binary-lifting",
+"names": [
+"binary lifting",
+"binary-lifting",
+"binary jumping",
+"LCA with binary lifting",
+"level ancestor",
+"doubling LCA"
+],
+"summary": "Computes least common ancestors and tree distances by binary lifting: a DFS fills depth and the par[k][v] doubling table in O(N log N), then lca and getPar answer queries in O(log N). It uses fixed-size static arrays templated on SZ, roots the tree at node 1, and measures distance as the number of edges on the path.",
+"scope": "specialized",
+"specialization": "static tree with compile-time size SZ, fixed root 1, and adjacency stored in static arrays",
+"also": [],
+"same_as": [
+1876
+]
+}
+]

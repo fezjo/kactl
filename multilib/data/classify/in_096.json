@@ -1,0 +1,62 @@
+[
+{
+"id": 386,
+"file": "multilib/data-structures/fenwick-tree/BIT.h",
+"repo": "kth/kactl"
+},
+{
+"id": 397,
+"file": "multilib/data-structures/fenwick-tree/other/ShahjalalShohag__BIT.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 398,
+"file": "multilib/data-structures/fenwick-tree/other/bicsi__FenwickTree.h",
+"repo": "bicsi/kactl"
+},
+{
+"id": 411,
+"file": "multilib/data-structures/fenwick-tree/other/sharaelong__FenwickTree.h",
+"repo": "sharaelong/kactl"
+},
+{
+"id": 387,
+"file": "multilib/data-structures/fenwick-tree/FenwickTree.h",
+"repo": "kth/kactl"
+},
+{
+"id": 403,
+"file": "multilib/data-structures/fenwick-tree/other/hockyy__FenwickTree.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 379,
+"file": "multilib/data-structures/fenwick-tree-range-update/NyaanNyaan__range-sum-range-add-bit.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 406,
+"file": "multilib/data-structures/fenwick-tree/other/indy256__fenwick_tree.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 733,
+"file": "multilib/data-structures/range-tree/NyaanNyaan__fenwick-tree-on-range-tree.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 383,
+"file": "multilib/data-structures/fenwick-tree-range-update/other/bqi343__BITrange.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 400,
+"file": "multilib/data-structures/fenwick-tree/other/bqi343__BIT.kt",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 408,
+"file": "multilib/data-structures/fenwick-tree/other/indy256__fenwick_tree_on_map.cpp",
+"repo": "indy256/codelibrary"
+}
+]

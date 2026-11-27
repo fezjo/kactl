@@ -1,0 +1,242 @@
+[
+{
+"id": 1737,
+"core": "graph-cut",
+"names": [
+"graph cut",
+"min cut",
+"graph cut inference",
+"min-cut energy minimization",
+"submodular binary energy minimization",
+"graphcut"
+],
+"summary": "Computes the optimal binary labeling minimizing a sum of unary and pairwise potentials by reducing submodular pairwise energies to an s-t min cut, solved with one Dinic max flow on n+2 nodes. Distinctive: accepts phi tables for i<j, supports both minimization and maximization by reversing the submodularity inequality, and returns the value while filling the assignment via leftOfMinCut.",
+"scope": "specialized",
+"specialization": "binary variables with submodular pairwise potentials only (supermodular for maximization)",
+"also": [],
+"same_as": [
+1737
+]
+},
+{
+"id": 3463,
+"core": "substring-abundant-string",
+"names": [
+"substring abundant string",
+"substring-abundant string",
+"maximum distinct substrings binary string",
+"de Bruijn-like sequence",
+"A094913",
+"substring abundance construction"
+],
+"summary": "Constructs a binary string of length N with the maximum possible number of distinct substrings by recursively extending a short base word via shift, xor-prefix and run-length operations. Distinctive: hard-wired to the binary alphabet and to this specific maximal-substring-count construction, returning only the first N characters of the generated word.",
+"scope": "specialized",
+"specialization": "binary strings only; maximal number of distinct substrings",
+"also": [],
+"same_as": [
+3463
+]
+},
+{
+"id": 2845,
+"core": "formal-power-series",
+"names": [
+"formal power series",
+"power series operations",
+"poly ops",
+"Newton's method on power series",
+"polynomial inverse/log/exp",
+"FPS"
+],
+"summary": "Implements polynomial inverse, logarithm and exponential truncated to x^n in O(N log N) over the NTT prime via Newton iteration and convolution. Distinctive: all routines return exactly n coefficients and require the normalizations a[0] != 0 for inverse, a[0] = 1 for log and a[0] = 0 for exp.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"polynomial-inverse",
+"polynomial-logarithm",
+"polynomial-exponential"
+],
+"same_as": [
+2845
+]
+},
+{
+"id": 2224,
+"core": "2-sat",
+"names": [
+"2-SAT",
+"2sat",
+"two-satisfiability",
+"2-satisfiability",
+"TwoSat",
+"boolean 2-CNF satisfiability"
+],
+"summary": "Finds a satisfying assignment for a 2-CNF formula or reports unsatisfiability by building the implication graph and computing strongly connected components in O(N+E). Distinctive: negated literals are encoded by bit inversion, the solver exposes either/setValue/atMostOne helpers, and it returns the assignment through the values array.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2212,
+2224
+]
+},
+{
+"id": 2212,
+"core": "2-sat",
+"names": [
+"2-SAT",
+"2sat",
+"two-satisfiability",
+"2-satisfiability",
+"TwoSat",
+"boolean 2-CNF satisfiability"
+],
+"summary": "Finds a satisfying assignment for a 2-CNF formula or reports unsatisfiability by building the implication graph and computing strongly connected components in O(N+E). Distinctive: negated literals are encoded by bit inversion, an optional addVar helper supports the atMostOne encoding, and the result is reported by solve() with values holding the assignment.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2212,
+2224
+]
+},
+{
+"id": 2267,
+"core": "carmichael-function",
+"names": [
+"Carmichael function",
+"Carmichael lambda",
+"lambda(n)",
+"universal totient function",
+"Carmichael's totient function",
+"psi(n)"
+],
+"summary": "Computes the Carmichael function lambda(n), the exponent of the multiplicative group modulo n, for a single value by trial division in O(sqrt n) or for all values in a range by a segmented sieve in O((hi-lo) log log hi). Distinctive: includes its own gcd/lcm and segmented prime sieve, applies the rule that n divisible by 8 uses n/2, and has a main that cross-checks both versions up to 10^6.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2267
+]
+},
+{
+"id": 2556,
+"core": "modular-tetration",
+"names": [
+"mod tetration",
+"modular tetration",
+"tetration modulo m",
+"power tower modulo m",
+"a^^b mod m",
+"iterated exponentiation mod m"
+],
+"summary": "Computes the tetration a^^b modulo m, i.e. the height-b power tower of a, by recursively reducing the exponent through Euler's totient and applying modular exponentiation. Distinctive: it is templated over the integer type, handles m = 1, a = 0 and small b as explicit base cases, and adds phi to a zero intermediate exponent to fix the non-coprime case.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2556
+]
+},
+{
+"id": 2418,
+"core": "linear-sieve",
+"names": [
+"linear sieve",
+"Euler's sieve",
+"sieve of Euler",
+"linear multiplicative function sieve",
+"linear sieve for phi",
+"Euler sieve"
+],
+"summary": "Computes multiplicative functions for every integer below n in O(n) using a linear sieve driven by a smallest-prime-factor loop. Distinctive: it provides separate global-array routines for SPF, Euler's totient and the divisor count with a fixed maximum bound of 2e7, and is explicitly noted as not being a fast segmented sieve.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"smallest-prime-factor-sieve",
+"euler-totient-sieve",
+"divisor-counting-sieve"
+],
+"same_as": [
+2418
+]
+},
+{
+"id": 2030,
+"core": "ford-fulkerson",
+"names": [
+"Ford-Fulkerson",
+"Ford-Fulkerson algorithm",
+"augmenting path max flow",
+"simple max flow",
+"DFS augmenting path",
+"EZFlow"
+],
+"summary": "Finds a maximum flow by repeatedly searching with DFS for an augmenting path from s to t and reversing edges along it, taking O(EF) time. Distinctive: capacities are encoded by parallel edges in a vector<vector<int>>, the graph is mutated in place, and the caller loops on PushFlow until no path exists.",
+"scope": "specialized",
+"specialization": "capacities encoded as parallel unit edges (integer capacities), graph mutated in place",
+"also": [],
+"same_as": [
+2030
+]
+},
+{
+"id": 2731,
+"core": "fft-convolution",
+"names": [
+"FFT",
+"fast Fourier transform",
+"FFT modular convolution",
+"convMod",
+"FFT with coefficient splitting",
+"arbitrary modulus convolution via FFT"
+],
+"summary": "Computes the convolution of two integer sequences modulo an arbitrary template modulus M using complex FFTs with coefficients split into high and low parts, in O(N log N). Distinctive: it uses four transforms and a sqrt(M) split to control precision, requires inputs in [0,M) and N log2 N times M below about 8.6e14.",
+"scope": "specialized",
+"specialization": "convolution modulo template integer M with N log2(N)*M < ~8.6e14 and inputs in [0,M)",
+"also": [],
+"same_as": [
+2731,
+2739
+]
+},
+{
+"id": 2739,
+"core": "fft-convolution",
+"names": [
+"FFT",
+"fast Fourier transform",
+"FFT modular convolution",
+"convMod",
+"FFT with coefficient splitting",
+"arbitrary modulus convolution via FFT"
+],
+"summary": "Computes the convolution of two integer sequences modulo an arbitrary template modulus M using complex FFTs with coefficients split into high and low parts, in O(N log N). Distinctive: it uses four transforms and a sqrt(M) split to control precision, requires inputs in [0,M) and N log2 N times M below about 8.6e14.",
+"scope": "specialized",
+"specialization": "convolution modulo template integer M with N log2(N)*M < ~8.6e14 and inputs in [0,M)",
+"also": [],
+"same_as": [
+2731,
+2739
+]
+},
+{
+"id": 2971,
+"core": "gaussian-elimination",
+"names": [
+"Gaussian elimination",
+"Gauss elimination",
+"linear system solver",
+"row reduction",
+"Gaussian elimination with partial pivoting",
+"solve linear equations"
+],
+"summary": "Solves A*x = b by Gaussian elimination with partial pivoting, returning the rank or -1 if the system is inconsistent and writing one solution with free variables set to zero into x. Distinctive: it works entirely in double precision with an eps threshold, destroys A and b, and tracks column permutations so that underdetermined systems yield an arbitrary solution.",
+"scope": "specialized",
+"specialization": "floating-point (double) systems only",
+"also": [],
+"same_as": [
+2971
+]
+}
+]

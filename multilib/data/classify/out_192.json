@@ -1,0 +1,290 @@
+[
+{
+"id": 1319,
+"core": "lowlink",
+"names": [
+"lowlink",
+"Low Link",
+"Tarjan's algorithm",
+"bridge-finding algorithm",
+"articulation-point detection",
+"DFS low values"
+],
+"summary": "Computes DFS order and low values to enumerate all bridges and articulation points of an undirected graph in O(V+E). Distinctive: templated on the graph type, stores bridges as normalized (min,max) vertex pairs, and uses a second-edge flag so parallel edges to the parent are handled correctly.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1319,
+1321,
+1322,
+1323,
+1324,
+1325,
+1327,
+1328
+]
+},
+{
+"id": 1321,
+"core": "lowlink",
+"names": [
+"lowlink",
+"Low Link",
+"Tarjan's algorithm",
+"bridge-finding algorithm",
+"articulation-point detection",
+"DFS low values"
+],
+"summary": "Computes ord/low arrays and collects articulation points and bridges of an undirected graph in O(V+E). Distinctive: derives from the library Graph<T> with a build()/dfs() interface, uses std::exchange to skip only the first parent edge (so multi-edges work), and stores bridges as Edge<T> objects.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1319,
+1321,
+1322,
+1323,
+1324,
+1325,
+1327,
+1328
+]
+},
+{
+"id": 1327,
+"core": "lowlink",
+"names": [
+"lowlink",
+"Low Link",
+"Tarjan's algorithm",
+"bridge-finding algorithm",
+"articulation-point detection",
+"UndirectedDfs"
+],
+"summary": "Computes low/num DFS values to list bridges and articulation points of an undirected graph in O(V+E). Distinctive: counts occurrences of each undirected vertex pair in a map so only edges appearing once can be bridges, and exposes results through bridges and articulation_points vectors.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1319,
+1321,
+1322,
+1323,
+1324,
+1325,
+1327,
+1328
+]
+},
+{
+"id": 1322,
+"core": "lowlink",
+"names": [
+"lowlink",
+"Low Link",
+"Tarjan's algorithm",
+"articulation points",
+"cut vertices",
+"DFS low values"
+],
+"summary": "Finds the articulation points of an undirected graph in O(V+E) using recursive DFS low values. Distinctive: a standalone main() with fixed global arrays (N = 3e5+9) that reads 1-indexed edges from stdin, clears state per test case, and reports only the articulation-point count.",
+"scope": "specialized",
+"specialization": "articulation points only (no bridges), fixed global vertex limit, 1-indexed stdin input",
+"also": [],
+"same_as": [
+1319,
+1321,
+1322,
+1323,
+1324,
+1325,
+1327,
+1328
+]
+},
+{
+"id": 1328,
+"core": "lowlink",
+"names": [
+"lowlink",
+"Low Link",
+"Tarjan's bridge-finding algorithm",
+"bridges",
+"cut edges",
+"DFS low values"
+],
+"summary": "Finds all bridges of an undirected connected graph in O(V+E) by returning the minimum discovery time reachable from each DFS subtree. Distinctive: uses global adjacency arrays with a fixed MAX_N (1e5+1) and skips the parent by vertex id, so it assumes a simple graph without self-loops or multi-edges.",
+"scope": "specialized",
+"specialization": "bridges only; simple undirected graph with no self-loops or multi-edges; fixed MAX_N global arrays",
+"also": [],
+"same_as": [
+1319,
+1321,
+1322,
+1323,
+1324,
+1325,
+1327,
+1328
+]
+},
+{
+"id": 1325,
+"core": "lowlink",
+"names": [
+"lowlink",
+"Low Link",
+"Tarjan's algorithm",
+"articulation points",
+"cut vertices",
+"DFS low values"
+],
+"summary": "Computes articulation points of an undirected graph in O(V+E) with Tarjan DFS low values. Distinctive: uses globally defined graph, arrays and a trav macro with an explicit curroot/curchild root check, while the bridge-detection statement is commented out in this version.",
+"scope": "specialized",
+"specialization": "articulation points only (bridge detection commented out); depends on externally defined global graph and arrays",
+"also": [],
+"same_as": [
+1319,
+1321,
+1322,
+1323,
+1324,
+1325,
+1327,
+1328
+]
+},
+{
+"id": 1614,
+"core": "two-edge-connected-components",
+"names": [
+"two-edge-connected-components",
+"2-edge-connected components",
+"bridge-connected components",
+"bridge blocks",
+"2ECC",
+"bridge tree decomposition"
+],
+"summary": "Decomposes an undirected graph into 2-edge-connected components and records the bridges between them in O(V+E). Distinctive: the TECC struct combines a lowlink dfs with dfs2 to label components and build a bridge tree via build_tree(), using a mul flag so parallel edges are not mistaken for bridges.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1610,
+1614
+]
+},
+{
+"id": 2232,
+"core": "biconnected-components",
+"names": [
+"biconnected-components",
+"biconnected components",
+"vertex-biconnected components",
+"blocks",
+"bicomp",
+"block decomposition"
+],
+"summary": "Decomposes an undirected graph into vertex-biconnected components in O(V+E) using a DFS edge stack over lowlink values. Distinctive: inherits LowLink<G> and is templated on the graph type, emitting each component as a vector of normalized vertex-pair edges.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1408,
+2232
+]
+},
+{
+"id": 1323,
+"core": "lowlink",
+"names": [
+"lowlink",
+"Low Link",
+"Tarjan's algorithm",
+"articulation points",
+"cut vertices",
+"DFS low values"
+],
+"summary": "Finds articulation points in O(V+E) with DFS low values and stores for each vertex how many new components its removal creates. Distinctive: uses a vertex stack popped at each split and an integer counter instead of a boolean flag, with the root case decremented by one; bridge detection appears only as a comment.",
+"scope": "specialized",
+"specialization": "articulation points only (counts components created, no bridges)",
+"also": [],
+"same_as": [
+1319,
+1321,
+1322,
+1323,
+1324,
+1325,
+1327,
+1328
+]
+},
+{
+"id": 1324,
+"core": "lowlink",
+"names": [
+"lowlink",
+"Low Link",
+"Tarjan's algorithm",
+"bridge-finding algorithm",
+"articulation-point detection",
+"DFS low values"
+],
+"summary": "Finds bridges and articulation points of an undirected graph in O(V+E) using iterative DFS with low-link values. Distinctive: avoids recursion via an explicit stack and per-vertex adjacency pointers, and identifies edges by unique ids so parallel edges are handled correctly.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1319,
+1321,
+1322,
+1323,
+1324,
+1325,
+1327,
+1328
+]
+},
+{
+"id": 1610,
+"core": "two-edge-connected-components",
+"names": [
+"two-edge-connected-components",
+"2-edge-connected components",
+"bridge-connected components",
+"bridge blocks",
+"2ECC",
+"bridge tree decomposition"
+],
+"summary": "Computes the 2-edge-connected components of an undirected graph and the bridge tree connecting them in O(V+E). Distinctive: inherits LowLink<G>, uses its bridge list to build the tree, and exposes component ids through operator[] plus groups and tree adjacency lists.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1610,
+1614
+]
+},
+{
+"id": 1408,
+"core": "biconnected-components",
+"names": [
+"biconnected-components",
+"biconnected components",
+"vertex-biconnected components",
+"blocks",
+"bicomp",
+"block decomposition"
+],
+"summary": "Decomposes an undirected graph into vertex-biconnected components in O(V+E) using lowlink values and an edge stack. Distinctive: inherits LowLink<T> from ei1333's graph template and returns each component as a vector of Edge<T> values, skipping only the first parent edge.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1408,
+2232
+]
+}
+]

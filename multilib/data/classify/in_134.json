@@ -1,0 +1,62 @@
+[
+{
+"id": 654,
+"file": "multilib/data-structures/persistent-lazy-red-black-tree/ei1333__persistent-lazy-red-black-tree.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 662,
+"file": "multilib/data-structures/persistent-red-black-tree/ei1333__persistent-red-black-tree.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 742,
+"file": "multilib/data-structures/red-black-tree/ei1333__red-black-tree.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 743,
+"file": "multilib/data-structures/red-black-tree/other/kmyk__red-black-tree.inc.cpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 930,
+"file": "multilib/data-structures/treap/ei1333__randomized-binary-search-tree-lazy.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 988,
+"file": "multilib/data-structures/weight-balanced-tree/ei1333__weight-balanced-tree.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 891,
+"file": "multilib/data-structures/splay-tree/ei1333__lazy-reversible-splay-tree.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 1100,
+"file": "multilib/geometry/empty-triangle-count/other/hockyy__CountEmptyTriangle.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 892,
+"file": "multilib/data-structures/splay-tree/ei1333__reversible-splay-tree.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 2701,
+"file": "multilib/numerical/black-box-linear-algebra/NyaanNyaan__black-box-linear-algebra.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 715,
+"file": "multilib/data-structures/randomized-bst/beet-aizu__ushi.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 986,
+"file": "multilib/data-structures/weight-balanced-leafy-tree/maspypy__wbt_basic.hpp",
+"repo": "maspypy/library"
+}
+]

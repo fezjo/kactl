@@ -1,0 +1,250 @@
+[
+{
+"id": 1306,
+"core": "spherical-coordinate-conversion",
+"names": [
+"spherical-coordinate-conversion",
+"spherical coordinates",
+"cartesian to spherical",
+"spherical to cartesian",
+"spherical coords",
+"3D spherical coordinates"
+],
+"summary": "Converts between 3D Cartesian points (Point3) and spherical coordinates (radius r, azimuth theta, polar angle phi) with direct trigonometric formulas in O(1). This is a small geometry utility of two structs with mutual conversion constructors rather than a standalone algorithm.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1306
+]
+},
+{
+"id": 2747,
+"core": "cubic-equation-solver",
+"names": [
+"cubic-equation-solver",
+"cubic equation",
+"solve cubic",
+"cubic roots",
+"Cardano's formula",
+"cubic polynomial roots"
+],
+"summary": "Solves a real cubic equation ax^3+bx^2+cx+d=0 and returns the number of real roots (1 or 3) plus their values using a closed-form trigonometric/Cardano method in O(1). It assumes a is nonzero, works with double and long double coefficients with EPS=1e-6, and packs the results into a Result struct.",
+"scope": "specialized",
+"specialization": "real roots of cubic polynomials with floating-point coefficients, a must be nonzero",
+"also": [],
+"same_as": [
+2747
+]
+},
+{
+"id": 2335,
+"core": "euler-totient",
+"names": [
+"euler-totient",
+"Euler's totient",
+"Euler phi function",
+"phi function",
+"totient",
+"euler_phi"
+],
+"summary": "Computes Euler's totient phi(i) for every i up to a fixed bound N=1e5+9 into a global array using the standard totient sieve recurrence in O(N log log N). It is a table-only builder with a parameterless totient() function and hard-coded array size rather than a single-value query.",
+"scope": "specialized",
+"specialization": "fixed table bound N=1e5+9, phi values only",
+"also": [],
+"same_as": [
+2335,
+2334,
+2333,
+2339,
+2332
+]
+},
+{
+"id": 2334,
+"core": "euler-totient",
+"names": [
+"euler-totient",
+"Euler's totient",
+"Euler phi function",
+"phi function",
+"totient",
+"euler_phi"
+],
+"summary": "Computes Euler's totient phi(n) for one 64-bit n by factoring n and applying phi(n) = n * prod(1-1/p), and also builds the table phi(1..n) via a divisor Mobius (zeta) transform. It depends on external factor() and divisor_mobius() helpers from the maspypy number-theory library and templates the table output type.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2335,
+2334,
+2333,
+2339,
+2332
+]
+},
+{
+"id": 2333,
+"core": "euler-totient",
+"names": [
+"euler-totient",
+"Euler's totient",
+"Euler phi function",
+"phi function",
+"totient",
+"euler_phi"
+],
+"summary": "Computes Euler's totient phi(n) for a single value by trial division up to sqrt(n), subtracting ret/prime for each distinct prime factor in O(sqrt(n)). It is a templated one-shot function with no precomputation, table, or external dependencies.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2335,
+2334,
+2333,
+2339,
+2332
+]
+},
+{
+"id": 1437,
+"core": "maximum-closure",
+"names": [
+"maximum-closure",
+"maximum closure",
+"maximum weight closure",
+"burn bury",
+"maximum closure problem",
+"min-cut maximum closure"
+],
+"summary": "Solves the maximum-weight closure problem (Burn Bury) with constant, unary, pairwise, and higher-order cost terms by reducing it to a min-cut solved with Dinic max-flow and Union-Find preprocessing. It supports both minimization and maximization through a template flag, returns nullopt when higher-order terms are infeasible, and encodes literal signs using negative and positive integer indices.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1437
+]
+},
+{
+"id": 2339,
+"core": "euler-totient",
+"names": [
+"euler-totient",
+"Euler's totient",
+"Euler phi function",
+"phi function",
+"totient",
+"euler_phi"
+],
+"summary": "Provides three Euler totient implementations: a single-value trial-division query eulerPhi, a lazy precomputed lookup table up to N=1e6, and a segmented sieve computing phi over an interval [l,r]. The segmented version uses global arrays of size N=100111 and requires the caller to precompute primes up to sqrt(r) in a separate primes vector.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2335,
+2334,
+2333,
+2339,
+2332
+]
+},
+{
+"id": 2332,
+"core": "euler-totient",
+"names": [
+"euler-totient",
+"Euler's totient",
+"Euler phi function",
+"phi function",
+"totient",
+"euler_phi"
+],
+"summary": "Builds a vector euler_phi_table(n) containing phi(i) for i=0..n with a sieve in which each prime i updates its multiples by euler[j] = euler[j]/i*(i-1), taking O(n log log n). It is a simple one-shot table generator with no single-value query, factorization, or external helper dependencies.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2335,
+2334,
+2333,
+2339,
+2332
+]
+},
+{
+"id": 2414,
+"core": "linear-sieve",
+"names": [
+"linear-sieve",
+"linear sieve",
+"Euler sieve",
+"sieve of Euler",
+"multiplicative function sieve",
+"linear sieve prefix sums"
+],
+"summary": "Implements an O(N) linear (Euler) sieve that computes Euler's totient phi(i), the prime list, exponent counts, and prefix sums prefPhi for all i up to n. It is hard-wired to the totient multiplicative function through the dPhi transition rule and exposes results as public vectors instead of a generic multiplicative-function interface.",
+"scope": "specialized",
+"specialization": "hard-wired to Euler's totient (phi) and its prefix sums",
+"also": [],
+"same_as": [
+2414
+]
+},
+{
+"id": 2788,
+"core": "fast-fourier-transform",
+"names": [
+"fast-fourier-transform",
+"FFT",
+"Fast Fourier Transform",
+"Cooley-Tukey FFT",
+"complex FFT",
+"radix-2 FFT"
+],
+"summary": "Implements an iterative radix-2 FFT over Complex<double> with precomputed twiddle roots, then polynomial multiplication by convolution and a blocked convolution that recovers coefficients modulo an arbitrary modulus using base-30000 splitting. It requires power-of-two transform lengths via get_size and rounds inverse coefficients with llround after dividing by n.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2788
+]
+},
+{
+"id": 2591,
+"core": "primitive-root",
+"names": [
+"primitive-root",
+"primitive root",
+"primitive root modulo p",
+"generator",
+"multiplicative generator",
+"primitive element"
+],
+"summary": "Finds a primitive root modulo p by factoring p-1 and testing successive candidates with powmod until g^((p-1)/q) is not 1 for every distinct prime factor q. It returns -1 when no generator is found and includes a binary modular-exponentiation helper; the method assumes p is prime by setting phi = p-1.",
+"scope": "specialized",
+"specialization": "prime modulus only, assumes phi = p-1",
+"also": [],
+"same_as": [
+2591
+]
+},
+{
+"id": 2886,
+"core": "golden-section-search",
+"names": [
+"golden-section-search",
+"golden section search",
+"golden search",
+"golden ratio search",
+"golden section method",
+"unimodal optimization"
+],
+"summary": "Finds the extremum of a unimodal function on [lx,rx] by golden-section search, shrinking the bracket by a factor 1/phi^iter and returning (f(x), x) after 2+iter function evaluations. It is templated on the real type and a MINIMIZE boolean to select minimization or maximization, with iter defaulting to 50.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2886
+]
+}
+]

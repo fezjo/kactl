@@ -1,0 +1,62 @@
+[
+{
+"id": 100,
+"file": "multilib/combinatorial/ncr-mod-arbitrary-modulus/NyaanNyaan__arbitrary-mod-binomial.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2460,
+"file": "multilib/number-theory/modint/NyaanNyaan__arbitrary-modint.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 101,
+"file": "multilib/combinatorial/ncr-mod-arbitrary-modulus/other/ShahjalalShohag__nCr_Modulo_Any_Mod.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 103,
+"file": "multilib/combinatorial/ncr-mod-arbitrary-modulus/other/hockyy__Lucas.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 2260,
+"file": "multilib/number-theory/barrett-reduction/NyaanNyaan__barrett-reduction.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2534,
+"file": "multilib/number-theory/ncr-mod-prime-power/maspypy__binomial.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3545,
+"file": "multilib/various/alpha-beta-pruning/other/ShahjalalShohag__Alpha_Beta_Pruning.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 102,
+"file": "multilib/combinatorial/ncr-mod-arbitrary-modulus/other/brunomaletta__binomial.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 2471,
+"file": "multilib/number-theory/modint/ei1333__arbitrary-mod-int.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 2261,
+"file": "multilib/number-theory/barrett-reduction/maspypy__barrett.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2813,
+"file": "multilib/numerical/formal-power-series/NyaanNyaan__mod-pow.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2644,
+"file": "multilib/number-theory/tonelli-shanks/NyaanNyaan__mod-sqrt.hpp",
+"repo": "NyaanNyaan/library"
+}
+]

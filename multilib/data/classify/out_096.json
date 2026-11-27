@@ -1,0 +1,278 @@
+[
+{
+"id": 386,
+"core": "multidimensional-fenwick-tree",
+"names": [
+"multidimensional-fenwick-tree",
+"BIT",
+"D-dimensional BIT",
+"N-dimensional Fenwick tree",
+"multi-dimensional binary indexed tree",
+"ND BIT"
+],
+"summary": "Supports point updates and range-sum queries over D dimensions in O((log N)^D) using nested binary indexed trees parameterized by a variadic template dimension list. Distinctive: the dimensions are fixed at compile time (e.g. BIT<int,10,10> is 2D) via recursive partial specialization, and the value type is generic and additive.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+386
+]
+},
+{
+"id": 397,
+"core": "fenwick-tree",
+"names": [
+"fenwick-tree",
+"BIT",
+"Binary Indexed Tree",
+"1-indexed BIT",
+"prefix sum tree",
+"range update BIT"
+],
+"summary": "Supports point add, prefix sum, range sum and range add on a one-indexed binary indexed tree in O(log n) per operation. Distinctive: it is templated over the value type and offers convenience overloads that express a range update as two point updates.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+397,
+411,
+387,
+403,
+406,
+408,
+400
+]
+},
+{
+"id": 398,
+"core": "range-add-range-sum-fenwick-tree",
+"names": [
+"range-add-range-sum-fenwick-tree",
+"two BITs",
+"FenwickTree",
+"range update range query BIT",
+"prefix-sum range-add tree",
+"binary indexed tree"
+],
+"summary": "Supports adding a value to a half-open range [b,e) and computing the sum of a half-open range with two Fenwick trees in O(log N). Distinctive: it is fixed to long long values, uses half-open intervals with a recursive update when e < n, and relies on the val*(b-1) weighting term in T2.",
+"scope": "specialized",
+"specialization": "long long values; half-open range add and range sum only",
+"also": [],
+"same_as": [
+379,
+383,
+398
+]
+},
+{
+"id": 411,
+"core": "fenwick-tree",
+"names": [
+"fenwick-tree",
+"BIT",
+"Binary Indexed Tree",
+"prefix sum tree",
+"0-indexed BIT",
+"point update prefix sum"
+],
+"summary": "Supports point add and prefix sum on a zero-indexed Fenwick tree in O(log n). Distinctive: a minimal int-only implementation that uses 1-based indices internally and exposes just add(pos,val) and sum(pos).",
+"scope": "specialized",
+"specialization": "integers only (int); point update and prefix sum only",
+"also": [],
+"same_as": [
+397,
+411,
+387,
+403,
+406,
+408,
+400
+]
+},
+{
+"id": 387,
+"core": "fenwick-tree",
+"names": [
+"fenwick-tree",
+"BIT",
+"Binary Indexed Tree",
+"prefix sum tree",
+"lower_bound BIT",
+"order statistic BIT"
+],
+"summary": "Supports point add, prefix sum and a lower_bound that returns the smallest prefix whose sum reaches a target, all in O(log n). Distinctive: values are long long, indexing is 0-based, and lower_bound uses binary lifting with special results -1 for non-positive targets and n when no prefix is large enough.",
+"scope": "specialized",
+"specialization": "long long values; lower_bound requires non-negative tree entries",
+"also": [],
+"same_as": [
+397,
+411,
+387,
+403,
+406,
+408,
+400
+]
+},
+{
+"id": 403,
+"core": "fenwick-tree",
+"names": [
+"fenwick-tree",
+"BIT",
+"Binary Indexed Tree",
+"prefix sum tree",
+"lower_bound BIT",
+"order statistic BIT"
+],
+"summary": "Supports point add, prefix sum and a lower_bound that returns the smallest prefix whose sum reaches a target, all in O(log n). Distinctive: values are long long, indexing is 0-based, and lower_bound uses binary lifting with special results -1 for non-positive targets and n when no prefix is large enough.",
+"scope": "specialized",
+"specialization": "long long values; lower_bound requires non-negative tree entries",
+"also": [],
+"same_as": [
+397,
+411,
+387,
+403,
+406,
+408,
+400
+]
+},
+{
+"id": 379,
+"core": "range-add-range-sum-fenwick-tree",
+"names": [
+"range-add-range-sum-fenwick-tree",
+"RangeAddRangeSumBIT",
+"two BITs",
+"range update range query BIT",
+"binary indexed tree with range updates",
+"RURQ BIT"
+],
+"summary": "Supports adding a value to a half-open range [l,r) and querying the sum of a half-open range in O(log n) using two underlying binary indexed trees. Distinctive: it composes BinaryIndexedTree<T>, applies the x*(1-l) / x*(r-1) weighting trick, and is templated over a generic additive type.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+379,
+383,
+398
+]
+},
+{
+"id": 406,
+"core": "fenwick-tree",
+"names": [
+"fenwick-tree",
+"BIT",
+"Binary Indexed Tree",
+"prefix sum tree",
+"lower_bound BIT",
+"order statistic tree"
+],
+"summary": "Supports point add, inclusive prefix sum and a lower_bound finding the first position whose prefix sum reaches a target, each in O(log n). Distinctive: it is templated over the value type, derives the highest power of two from the tree size for binary lifting, requires non-negative entries for lower_bound, and includes a worked usage example.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+397,
+411,
+387,
+403,
+406,
+408,
+400
+]
+},
+{
+"id": 733,
+"core": "two-dimensional-fenwick-tree",
+"names": [
+"two-dimensional-fenwick-tree",
+"2D BIT",
+"Fenwick tree on range tree",
+"offline 2D BIT",
+"range tree BIT",
+"2D binary indexed tree"
+],
+"summary": "Supports point add and prefix/rectangle sum queries on a coordinate-compressed 2-D Fenwick tree in O(log^2 n) after an offline build. Distinctive: points are collected with add_point and compressed per outer-BIT node in build(), and sum(xl,yl,xr,yr) returns a rectangle sum via four prefix calls.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+733
+]
+},
+{
+"id": 383,
+"core": "range-add-range-sum-fenwick-tree",
+"names": [
+"range-add-range-sum-fenwick-tree",
+"BITrange",
+"two BITs",
+"range update range query BIT",
+"piecewise linear BIT",
+"D-dimensional range BIT"
+],
+"summary": "Supports range increment and range sum queries in O(log N) for the 1-D case of a D-dimensional scheme that uses two BITs storing piecewise-linear functions. Distinctive: it builds on the variadic BIT<T,SZ> template, uses 1-based inclusive ranges, and exposes upd(lo,hi,val) together with sum(x) and query(x,y).",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+379,
+383,
+398
+]
+},
+{
+"id": 400,
+"core": "fenwick-tree",
+"names": [
+"fenwick-tree",
+"BIT",
+"Binary Indexed Tree",
+"prefix sum tree",
+"Kotlin BIT",
+"0-indexed BIT"
+],
+"summary": "Supports point update (upd) and prefix sum (query) on a zero-indexed Fenwick tree in O(log n). Distinctive: it is a short Kotlin implementation using a fixed-size global LongArray (SZ) with 1-based internal indexing and no range-query or lower_bound support.",
+"scope": "specialized",
+"specialization": "Long values, fixed-size global array SZ, point update and prefix sum only",
+"also": [],
+"same_as": [
+397,
+411,
+387,
+403,
+406,
+408,
+400
+]
+},
+{
+"id": 408,
+"core": "fenwick-tree",
+"names": [
+"fenwick-tree",
+"BIT",
+"Binary Indexed Tree",
+"sparse BIT",
+"map-backed BIT",
+"implicit Fenwick tree"
+],
+"summary": "Supports point add and prefix sum in O(log n) over a huge fixed domain (n = 2e9) by storing only touched Fenwick nodes in an unordered_map. Distinctive: the operations are free functions on a sparse hash map rather than methods on a vector, which allows updates on an enormous index range with memory proportional to touched nodes.",
+"scope": "specialized",
+"specialization": "sparse domain via unordered_map; fixed n = 2e9; int values; point add and prefix sum only",
+"also": [],
+"same_as": [
+397,
+411,
+387,
+403,
+406,
+408,
+400
+]
+}
+]

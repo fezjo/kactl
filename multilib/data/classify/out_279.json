@@ -1,0 +1,244 @@
+[
+{
+"id": 2329,
+"core": "euclidean-algorithm",
+"names": [
+"gcd",
+"Euclidean algorithm",
+"greatest common divisor",
+"Euclid's algorithm",
+"lcm",
+"least common multiple"
+],
+"summary": "Computes the greatest common divisor and least common multiple of two values of a generic type by repeated division. This is a minimal header providing free-function templates `gcd` and `lcm`, with a note that negative arguments may produce a negative result.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2329
+]
+},
+{
+"id": 2895,
+"core": "half-gcd",
+"names": [
+"half-GCD",
+"half gcd",
+"half-GCD algorithm",
+"fast Euclidean algorithm",
+"polynomial gcd",
+"Euclidean algorithm for polynomials"
+],
+"summary": "Implements the half-GCD (fast Euclidean) algorithm for polynomials to compute GCDs and modular inverses in O(N log^2 N). It represents transformations as 2x2 polynomial matrices multiplied via convolution, with recursive `hGCD`/`euclid` and a `getInv` routine, depending on `PolyInv.h` and assuming a normal remainder sequence.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2895,
+3138
+]
+},
+{
+"id": 2346,
+"core": "extended-euclidean-algorithm",
+"names": [
+"extended Euclidean algorithm",
+"extended gcd",
+"exgcd",
+"egcd",
+"Bezout's identity",
+"ext_gcd"
+],
+"summary": "Computes the extended GCD as `{g, x, y}` with `g = a*x + b*y` for `int`/`ll` using the iterative extended Euclidean algorithm. It additionally provides `farey_lr`, which returns the neighboring Farey fractions around `a/b` via a related recursive step.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2346,
+2451,
+2352
+]
+},
+{
+"id": 2786,
+"core": "fast-fourier-transform",
+"names": [
+"FFT",
+"fast Fourier transform",
+"Cooley-Tukey FFT",
+"DFT",
+"discrete Fourier transform",
+"radix-2 FFT"
+],
+"summary": "Implements a Cooley-Tukey-like discrete Fourier transform on `vector<complex<double>>` in O(N log N), where `DFT(a, rev)` selects forward or inverse transform with 1/N scaling on the inverse. It is an iterative radix-2 implementation using `polar` twiddle factors and is noted as having lower precision than the library's NTT.",
+"scope": "specialized",
+"specialization": "complex<double> and power-of-two transform length",
+"also": [],
+"same_as": [
+2786
+]
+},
+{
+"id": 3138,
+"core": "half-gcd",
+"names": [
+"half-GCD",
+"half gcd",
+"fast Euclidean algorithm",
+"polynomial gcd",
+"extended polynomial gcd",
+"hgcd"
+],
+"summary": "Implements the half-GCD algorithm in namespace `half_gcd` with `hgcd`, `cgcd`, `poly_ext_gcd` and `poly_gcd` to compute polynomial GCDs and Bezout coefficients in O(N log^2 N). It is templated on coefficient type T, uses convolution for polynomial multiplication, and normalizes the returned GCD to be monic.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2895,
+3138
+]
+},
+{
+"id": 2384,
+"core": "frobenius-number",
+"names": [
+"Frobenius number",
+"coin problem",
+"Frobenius coin problem",
+"largest nonrepresentable integer",
+"Chicken McNuggets theorem"
+],
+"summary": "Computes the Frobenius number, the largest integer not expressible as a nonnegative combination of the given positive integers, using Dijkstra over residues modulo the smallest element in O(n m log m). It requires gcd(a_i) = 1, returns -1 if every integer is representable, and takes a `vector<ll>` of coin values.",
+"scope": "specialized",
+"specialization": "positive integers with gcd(a_i) = 1",
+"also": [],
+"same_as": [
+2384
+]
+},
+{
+"id": 2451,
+"core": "extended-euclidean-algorithm",
+"names": [
+"extended Euclidean algorithm",
+"extended gcd",
+"exgcd",
+"Euclid's algorithm",
+"modular inverse",
+"Chinese remainder"
+],
+"summary": "A Java number-theory utility class centered on the Euclidean and extended Euclidean algorithms, providing `gcd`, `lcm`, `euclid`/`euclid2`, modular inverse, and Chinese-remainder reconstruction via `garnerRestore` and `simpleRestore`. Distinctive details are iterative and recursive variants of both GCD and extended GCD, `generateInverses` for all inverses modulo a prime, and a `main` that cross-checks results against BigInteger.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"euclidean-algorithm",
+"modular-inverse",
+"chinese-remainder-theorem"
+],
+"same_as": [
+2346,
+2451,
+2352
+]
+},
+{
+"id": 2854,
+"core": "rational-number",
+"names": [
+"rational number",
+"rational",
+"fraction",
+"reduced fraction",
+"rational arithmetic",
+"exact rational"
+],
+"summary": "Defines a templated `Rational<T>` class that stores numerator and denominator in reduced form and supports arithmetic, comparison, and increment/decrement operators with gcd-based normalization. Distinctive details are cross-cancellation in multiplication and division, `explicit` constructors, and overloads mixing `Rational` with the underlying type T.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2854
+]
+},
+{
+"id": 3145,
+"core": "cantor-zassenhaus",
+"names": [
+"Cantor-Zassenhaus",
+"Cantor-Zassenhaus algorithm",
+"root finding",
+"polynomial root finding",
+"equal-degree factorization",
+"randomized root finding"
+],
+"summary": "Finds all roots of a polynomial over a prime finite field using a randomized Cantor-Zassenhaus-style approach: gcd(f, x^p - x) isolates linear factors, then gcd(g, s^((p-1)/2) - 1) with random shifts splits higher-degree factors. It is templated on the modular integer type `mint`, uses a fixed-seed `mt19937_64`, and special-cases p = 2 by direct evaluation.",
+"scope": "specialized",
+"specialization": "polynomials over a prime finite field (mint)",
+"also": [],
+"same_as": [
+3145
+]
+},
+{
+"id": 2352,
+"core": "extended-euclidean-algorithm",
+"names": [
+"extended Euclidean algorithm",
+"extended gcd",
+"exgcd",
+"Bezout's identity",
+"modular inverse",
+"linear congruence solver"
+],
+"summary": "A C++ number-theory toolkit built around the extended Euclidean algorithm, providing `euclid`, modular inverse, a solver for `a*x = b (mod m)` and a solver for `a*x + b*y = c`. It templates `euclid` on the integer type, returns `std::optional` from the Diophantine solver, and includes a `main` with usage examples.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"modular-inverse",
+"linear-congruence-equation",
+"linear-diophantine-equation"
+],
+"same_as": [
+2346,
+2451,
+2352
+]
+},
+{
+"id": 2545,
+"core": "pollard-rho",
+"names": [
+"Pollard rho",
+"Pollard's rho algorithm",
+"Pollard rho factorization",
+"rho algorithm",
+"integer factorization"
+],
+"summary": "Implements Pollard's rho randomized integer factorization with cycle finding and batched GCD accumulation over 40 differences for speed. `Factor(n)` recursively factors an `ull` using `IsPrime` (Miller-Rabin) and a `modmul` helper, returning prime factors in arbitrary order.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2545
+]
+},
+{
+"id": 3745,
+"core": "xorshift",
+"names": [
+"xorshift",
+"xorshift128",
+"XOR shift",
+"PRNG",
+"pseudo-random number generator",
+"xorshift generator"
+],
+"summary": "Defines a xorshift128 pseudo-random number generator with 128 bits of state and 32-bit output, seeded through a 32-bit `set_seed`. It exposes `operator()`, `min()` and `max()` so it can serve as a C++ UniformRandomBitGenerator; this is a generator utility rather than a problem-solving algorithm.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3745
+]
+}
+]

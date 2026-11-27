@@ -1,0 +1,62 @@
+[
+{
+"id": 354,
+"file": "multilib/data-structures/equivalence-relation/other/spaghetti-source__equivalence.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 3213,
+"file": "multilib/numerical/simplex/other/spaghetti-source__simplex_method.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 2040,
+"file": "multilib/graph/quotient-graph/other/kmyk__quotient_graph.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 3503,
+"file": "multilib/strings/suffix-automaton/other/dacin21__suffix_automaton.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 1890,
+"file": "multilib/graph/lowest-common-ancestor/other/spaghetti-source__least_common_ancestor_doubling.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 3298,
+"file": "multilib/strings/aho-corasick/other/ShahjalalShohag__Aho_Corasick_All_Pair_Occurrence_Relation.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2027,
+"file": "multilib/graph/prufer-code/other/spaghetti-source__prufer_code.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 2714,
+"file": "multilib/numerical/chebyshev-polynomials/other/spaghetti-source__chebyshev.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 1857,
+"file": "multilib/graph/link-cut-tree/other/spaghetti-source__link_cut_tree.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 2107,
+"file": "multilib/graph/strongly-connected-components/other/spaghetti-source__strongly_connected_component_tarjan.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 2105,
+"file": "multilib/graph/strongly-connected-components/other/spaghetti-source__strongly_connected_component_gabow.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 1606,
+"file": "multilib/graph/dynamic-reachability/other/spaghetti-source__dynamic_reachability_dag.cc",
+"repo": "spaghetti-source/algorithm"
+}
+]

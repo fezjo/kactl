@@ -1,0 +1,62 @@
+[
+{
+"id": 1306,
+"file": "multilib/geometry/spherical-geometry/other/ngthanhtrung23__spherical.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 2747,
+"file": "multilib/numerical/cubic-equation/other/ngthanhtrung23__Cubic.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 2335,
+"file": "multilib/number-theory/euler-totient/other/ShahjalalShohag__Phi_Function.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2334,
+"file": "multilib/number-theory/euler-totient/maspypy__euler_phi.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2333,
+"file": "multilib/number-theory/euler-totient/ei1333__euler-phi.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 1437,
+"file": "multilib/graph/burn-bury/ei1333__burn-bury.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 2339,
+"file": "multilib/number-theory/euler-totient/other/ngthanhtrung23__EulerPhi.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 2332,
+"file": "multilib/number-theory/euler-totient/ei1333__euler-phi-table.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 2414,
+"file": "multilib/number-theory/linear-sieve/LinearSieve.h",
+"repo": "kth/kactl"
+},
+{
+"id": 2788,
+"file": "multilib/numerical/fft/other/dacin21__FFT_double.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 2591,
+"file": "multilib/number-theory/primitive-root/other/ngthanhtrung23__PrimitiveRoot.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 2886,
+"file": "multilib/numerical/golden-section-search/maspypy__golden_search.hpp",
+"repo": "maspypy/library"
+}
+]

@@ -1,0 +1,244 @@
+[
+{
+"id": 283,
+"core": "static-range-product",
+"names": [
+"static-range-product",
+"static range product",
+"Static_Range_Product",
+"blocked sparse table",
+"block decomposition range query",
+"sparse table with blocks"
+],
+"summary": "Static range-product structure that splits the array into blocks of size 2^LOG, keeps inclusive prefix and suffix products inside each block, and stores block products in a sparse table to answer a range product in O(1) when the query spans blocks and by a direct scan otherwise. Distinctive: fully templated on the monoid, the sparse-table backend (ordinary sparse table or disjoint sparse table) and the block-size exponent LOG, with additional max_right and min_left binary-search methods.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+283
+]
+},
+{
+"id": 286,
+"core": "disjoint-sparse-table",
+"names": [
+"disjoint-sparse-table",
+"disjoint sparse table",
+"DST",
+"non-idempotent sparse table",
+"blocked prefix-suffix sparse table",
+"disjoint sparse table product"
+],
+"summary": "Disjoint sparse table that precomputes prefix and suffix products modulo a modulus in O(n log n) and answers inclusive range-product queries in O(1) by combining the suffix of the left block with the prefix of the right block. Distinctive: the operation is hard-wired to multiplication modulo a runtime modulus read from input, and the file is a standalone program with an obfuscated query loop.",
+"scope": "specialized",
+"specialization": "multiplication modulo a runtime modulus only, on int values",
+"also": [],
+"same_as": [
+286,
+288,
+289,
+880
+]
+},
+{
+"id": 288,
+"core": "disjoint-sparse-table",
+"names": [
+"disjoint-sparse-table",
+"disjoint sparse table",
+"DST",
+"non-idempotent sparse table",
+"blocked prefix-suffix sparse table",
+"disjoint sparse table product"
+],
+"summary": "Disjoint sparse table supporting any associative operation with O(n log n) build time and O(1) range queries on a closed interval [l, r], by combining a suffix product and a prefix product inside the level that separates the endpoints. Distinctive: the operation is hard-wired to min, the array sizes come from compile-time MAX2 and MAX constants, and n is rounded up to a power of two.",
+"scope": "specialized",
+"specialization": "min operation only, with fixed global array bounds MAX2 and MAX",
+"also": [],
+"same_as": [
+286,
+288,
+289,
+880
+]
+},
+{
+"id": 289,
+"core": "disjoint-sparse-table",
+"names": [
+"disjoint-sparse-table",
+"disjoint sparse table",
+"DST",
+"non-idempotent sparse table",
+"blocked prefix-suffix sparse table",
+"disjoint sparse table product"
+],
+"summary": "Generic disjoint sparse table over an associative operator, built in O(n log n) by storing for every level the prefix and suffix products within each block, so that prod(i,j) on the half-open interval [i,j) is answered in O(1). Distinctive: templated on the value type and operator object with a makeDisjointSparseTable helper, and includes a brute-force verification main using max.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+286,
+288,
+289,
+880
+]
+},
+{
+"id": 884,
+"core": "sparse-table",
+"names": [
+"sparse-table",
+"sparse table",
+"ST",
+"RMQ sparse table",
+"range minimum query sparse table",
+"idempotent sparse table"
+],
+"summary": "Classic sparse table that precomputes overlapping power-of-two interval aggregates in O(n log n) and answers a static range query by merging two overlapping intervals in O(1). Distinctive: templated on the value type and a callable binary function, queries use inclusive indices [from, to], and a portable __builtin_clz fallback is provided for MSVC.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+884,
+885
+]
+},
+{
+"id": 825,
+"core": "segment-tree",
+"names": [
+"segment-tree",
+"segment tree",
+"seg tree",
+"range max segment tree",
+"max segment tree",
+"RMQ segment tree"
+],
+"summary": "Segment tree for static and point-updatable range maximum queries with max_right and min_left boundary searches, implemented by negating values and delegating all operations to an underlying minimum segment tree. Distinctive: restricted to int or long long via a static_assert, exposes set and multiply point updates, and inherits its complexity from the wrapped Range_Min structure.",
+"scope": "specialized",
+"specialization": "range maximum only, on int or long long, with point updates",
+"also": [],
+"same_as": [
+825
+]
+},
+{
+"id": 880,
+"core": "disjoint-sparse-table",
+"names": [
+"disjoint-sparse-table",
+"disjoint sparse table",
+"DST",
+"non-idempotent sparse table",
+"blocked prefix-suffix sparse table",
+"disjoint sparse table product"
+],
+"summary": "Disjoint sparse table built recursively, with an iterative alternative, by writing a prefix table and a suffix table into every block of each level, giving O(n log n) preprocessing and O(1) static range queries for an associative operation. Distinctive: the operation is supplied through an op_class with a node_t type and static op method, the example instantiation uses bitwise OR on int, and the file lives under a trees directory despite being a 1D structure.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+286,
+288,
+289,
+880
+]
+},
+{
+"id": 885,
+"core": "sparse-table",
+"names": [
+"sparse-table",
+"sparse table",
+"ST",
+"RMQ sparse table",
+"range minimum query sparse table",
+"idempotent sparse table"
+],
+"summary": "Sparse table for an idempotent monoid, built in O(N log N) time and O(N log N) space, answering range_get(l,r) on the half-open interval in O(1) by combining two overlapping blocks. Distinctive: the monoid type supplies mult and unit, the structure explicitly documents the idempotence requirement, and it uses a fixed count of 32 levels.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+884,
+885
+]
+},
+{
+"id": 2198,
+"core": "binary-lifting",
+"names": [
+"binary-lifting",
+"binary lifting",
+"doubling",
+"ancestor table",
+"kth ancestor",
+"binary lifting LCA"
+],
+"summary": "Binary lifting table over a rooted tree that supports depth, parent, kth ancestor, next node on a path, ancestor-based LCA, path reconstruction and jumping along a path in O(log n) per query after O(n log n) preprocessing. Distinctive: the lifting table is a fixed array of 24 levels, the structure borrows a mutable reference to the graph, and it relies on a separate graph-template header.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2198
+]
+},
+{
+"id": 3364,
+"core": "longest-common-prefix",
+"names": [
+"longest-common-prefix",
+"longest common prefix",
+"LCP",
+"LCP query",
+"LCP array",
+"suffix array LCP"
+],
+"summary": "Longest common prefix query structure that builds the Kasai LCP array for a string in linear time and stores it in a min sparse table so that the LCP of any two suffixes is returned in O(1). Distinctive: the suffix array and rank are either computed by an external helper or supplied by the caller, and the answer is clamped by the final sentinel suffix length.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3364
+]
+},
+{
+"id": 867,
+"core": "2d-sparse-table",
+"names": [
+"2d-sparse-table",
+"2D sparse table",
+"two-dimensional sparse table",
+"2D RMQ sparse table",
+"2D range maximum query",
+"sparse table 2D"
+],
+"summary": "Two-dimensional sparse table for static 2D range maximum queries, built with power-of-two intervals along both axes and answering a rectangular max query in O(1) after O(n m log n log m) preprocessing. Distinctive: hard-wired to max on int with compile-time limits N=505 and LG=10, and the surrounding program solves a grid problem by binary searching the answer length.",
+"scope": "specialized",
+"specialization": "2D range maximum only, on int, with fixed N=505 grid and LG=10",
+"also": [],
+"same_as": [
+867
+]
+},
+{
+"id": 2364,
+"core": "floor-monoid-product",
+"names": [
+"floor-monoid-product",
+"floor monoid product",
+"floor_monoid_product",
+"floor-linear monoid product",
+"monoid product with floor",
+"Beatty monoid product"
+],
+"summary": "Computes the product of a monoid over the floor-linear pattern in which copies of y are inserted floor((a k + b) / m) times between successive copies of x, using a Euclidean-style recursive reduction. Distinctive: a single free function templated on the monoid and integer type, requiring monoid pow and id, and relying on the unsigned type to keep intermediate values from overflowing.",
+"scope": "specialized",
+"specialization": "the floor-linear (a k + b) / m pattern only, with integer arithmetic and monoid pow available",
+"also": [],
+"same_as": [
+2364
+]
+}
+]

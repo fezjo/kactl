@@ -1,0 +1,62 @@
+[
+{
+"id": 2271,
+"file": "multilib/number-theory/chinese-remainder-theorem/beet-aizu__garner.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2282,
+"file": "multilib/number-theory/chinese-remainder-theorem/other/ngthanhtrung23__ChineseRemainder.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 2279,
+"file": "multilib/number-theory/chinese-remainder-theorem/other/kmyk__chinese_remainder_theorem.py",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 3075,
+"file": "multilib/numerical/ntt/beet-aizu__numbertheoretictransform.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2732,
+"file": "multilib/numerical/convolution-arbitrary-mod/NyaanNyaan__arbitrary-ntt.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2277,
+"file": "multilib/number-theory/chinese-remainder-theorem/other/bqi343__CRT.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 2737,
+"file": "multilib/numerical/convolution-arbitrary-mod/other/bqi343__FFT.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 3086,
+"file": "multilib/numerical/ntt/other/ngthanhtrung23__NTT_chemthan.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 2273,
+"file": "multilib/number-theory/chinese-remainder-theorem/maspypy__crt3.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2281,
+"file": "multilib/number-theory/chinese-remainder-theorem/other/ngthanhtrung23__CRT_chemthan.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 2275,
+"file": "multilib/number-theory/chinese-remainder-theorem/other/ShahjalalShohag__Intersection_of_Arithmetic_Progressions.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2272,
+"file": "multilib/number-theory/chinese-remainder-theorem/maspypy__crt.hpp",
+"repo": "maspypy/library"
+}
+]

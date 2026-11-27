@@ -1,0 +1,238 @@
+[
+{
+"id": 235,
+"core": "common-interval-decomposition",
+"names": [
+"common interval decomposition",
+"common-interval decomposition",
+"common interval tree",
+"CID tree",
+"permutation common intervals",
+"common interval decomposition tree"
+],
+"summary": "Builds a tree that decomposes a sequence/permutation of integers into common intervals, labeling nodes as leaf, increasing, decreasing, or prime, using monotonic stacks and a lazy segment tree with a min-add acted monoid in O(N log N). This implementation is hard-wired to integer vectors, allocates nodes from a fixed pool of size 2N, and exposes only construction and a debug printer.",
+"scope": "specialized",
+"specialization": "integer sequences only; builds a static decomposition tree with no query API",
+"also": [],
+"same_as": [
+235
+]
+},
+{
+"id": 337,
+"core": "dual-segment-tree",
+"names": [
+"dual segment tree",
+"dual segtree",
+"dual lazy segment tree",
+"range-update point-query segment tree",
+"lazy segment tree without push",
+"Dynamic_Dual_SegTree"
+],
+"summary": "Supports range application of a monoid element accumulated at segment nodes and point queries that fold the root-to-leaf path, plus copy_interval to overwrite a range from another tree, in O(log N) over a dynamic coordinate range [L0,R0). Nodes come from a reusable pool and the PERSISTENT flag makes every update path-copying via clone, so multiple roots can share structure.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+337
+]
+},
+{
+"id": 345,
+"core": "lazy-segment-tree",
+"names": [
+"lazy segment tree",
+"lazy segtree",
+"acted-monoid segment tree",
+"range-update range-query segment tree",
+"dynamic lazy segtree",
+"Dynamic_Lazy_SegTree"
+],
+"summary": "A dynamic pointer-based lazy segment tree over any acted monoid supporting prod, set, multiply, apply, max_right, min_left, enumerate and copy_interval in O(log N). The coordinate domain [L0,R0) and a default_prod functor allow sparse implicit nodes, while the PERSISTENT flag path-copies updates from a node pool.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+345,
+490,
+492
+]
+},
+{
+"id": 347,
+"core": "segment-tree",
+"names": [
+"segment tree",
+"segtree",
+"dynamic segment tree",
+"sparse segment tree",
+"pointer-based segment tree",
+"Dynamic_SegTree"
+],
+"summary": "A dynamic pointer-based segment tree over an arbitrary monoid supporting range product, point set/multiply, max_right, min_left and enumeration in O(log N). The domain [L0,R0) and a default_prod callback let absent children act as identity, and PERSISTENT toggles between in-place and path-copying updates from a node pool.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+347
+]
+},
+{
+"id": 490,
+"core": "lazy-segment-tree",
+"names": [
+"range add range max",
+"range-add-range-max segment tree",
+"lazy segment tree",
+"add-max segtree",
+"range add range maximum",
+"difference lazy segtree"
+],
+"summary": "Supports range add, range max (prod), set, multiply and max_right/min_left in O(log N) using a segment tree over consecutive differences plus a global offset. It is specialized to additive updates and maximum queries without INF+x handling, and the file also provides a dynamic sparse variant built on Dynamic_SegTree_Sparse.",
+"scope": "specialized",
+"specialization": "range add and range max only (T must support add/max/negation; no INF+x handling)",
+"also": [],
+"same_as": [
+345,
+490,
+492
+]
+},
+{
+"id": 492,
+"core": "lazy-segment-tree",
+"names": [
+"range add range min",
+"range-add-range-min segment tree",
+"lazy segment tree",
+"add-min segtree",
+"range add range minimum",
+"difference lazy segtree"
+],
+"summary": "Supports range add, range min (prod), set, multiply and max_right/min_left in O(log N) using a segment tree over consecutive differences plus a global offset. It is specialized to additive updates and minimum queries without INF+x handling, built on a static SegTree with identity {0, 2*infty}.",
+"scope": "specialized",
+"specialization": "range add and range min only (T must support add/min; no INF+x handling)",
+"also": [],
+"same_as": [
+345,
+490,
+492
+]
+},
+{
+"id": 519,
+"core": "leftist-heap",
+"names": [
+"leftist heap",
+"meldable heap",
+"mergeable heap",
+"leftist tree",
+"min leftist heap",
+"leftist priority queue"
+],
+"summary": "Implements a meldable heap with O(log N) meld/push/pop using the null-path-length (dist) rank to maintain the leftist property, with a TOP_IS_MIN flag choosing min or max ordering. The plain and lazy variants both use a node pool, support optional persistence via clone, and expose top and get_all; the lazy variant adds whole-heap addition.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+519
+]
+},
+{
+"id": 717,
+"core": "implicit-treap",
+"names": [
+"implicit treap",
+"randomized BST",
+"RBST",
+"rope",
+"treap",
+"implicit-key treap"
+],
+"summary": "A randomized implicit (position-indexed) treap supporting merge, split by size, reverse, acted-monoid range apply, set/multiply/get, product queries and split_max_right in expected O(log N). It uses an xorshift-128 priority generator, stores lazy and rev flags with node cloning for persistence, and maintains subtree product for arbitrary acted monoids.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+717
+]
+},
+{
+"id": 722,
+"core": "range-add-make-monotonic",
+"names": [
+"range add make decreasing",
+"range-add-make-monotonic",
+"monotonic range add",
+"make decreasing segtree",
+"range add monotonic structure",
+"decreasing monotonic segtree"
+],
+"summary": "Maintains an integer array under range add, set, assign and a make-monotonic operation that flattens a range so values become non-increasing from the prefix side, using a dual segment tree over representative points and a FastSet of break positions. It is hard-wired to long long with the add monoid and is the mirror image of the increasing version, differing in comparing v[i-1] < v[i] and tracking INC breaks.",
+"scope": "specialized",
+"specialization": "long long arrays only; add monoid and decreasing-monotonic repair only",
+"also": [],
+"same_as": [
+722,
+723
+]
+},
+{
+"id": 723,
+"core": "range-add-make-monotonic",
+"names": [
+"range add make increasing",
+"range-add-make-monotonic",
+"monotonic range add",
+"make increasing segtree",
+"range add monotonic structure",
+"increasing monotonic segtree"
+],
+"summary": "Maintains an integer array under range add, set, assign and a make-monotonic operation that flattens a range so values become non-decreasing from the prefix side, using a dual segment tree over representative points and a FastSet of break positions. It is hard-wired to long long with the add monoid and is the mirror image of the decreasing version, differing in comparing v[i-1] > v[i] and tracking DEC breaks.",
+"scope": "specialized",
+"specialization": "long long arrays only; add monoid and increasing-monotonic repair only",
+"also": [],
+"same_as": [
+722,
+723
+]
+},
+{
+"id": 793,
+"core": "segment-tree-decomposition",
+"names": [
+"segment tree decomposition",
+"range decomposition",
+"divide interval",
+"canonical segment tree cover",
+"segment tree range nodes",
+"segtree interval decomposition"
+],
+"summary": "A utility that, for a power-of-two segment-tree shape, returns the O(log N) node indices that exactly cover a half-open range [l,r), and offers push and update callbacks to propagate or merge values over that shape. It stores no values itself and models a virtual graph of 2B vertices in which B+i corresponds to original vertex i.",
+"scope": "specialized",
+"specialization": "static power-of-two segment tree index decomposition only; no stored values",
+"also": [],
+"same_as": [
+793
+]
+},
+{
+"id": 864,
+"core": "sortable-segment-tree",
+"names": [
+"sortable segment tree",
+"sortable segtree",
+"segment tree with sort",
+"sortable segment tree with keys",
+"key-sort segment tree",
+"Sortable_SegTree"
+],
+"summary": "A segment tree over keyed elements supporting point set, range product and sort_inc/sort_dec that reorder a subarray by integer key while maintaining monoid aggregates in O(log KEY_MAX) per merged element. Each segment is an implicit treap over key space with reversal support tracked by a FastSet of segment starts; the monoid is generic while keys are bounded by KEY_MAX.",
+"scope": "specialized",
+"specialization": "integer keys below KEY_MAX only; ordering by key with general monoid values",
+"also": [],
+"same_as": [
+864
+]
+}
+]

@@ -1,0 +1,238 @@
+[
+{
+"id": 1994,
+"core": "find-nontransitive-triple",
+"names": [
+"find-nontransitive-triple",
+"find nontransitive triple",
+"non-transitive triple",
+"induced P3",
+"induced path on three vertices",
+"P3 detection"
+],
+"summary": "Finds a triple (a, b, c) in an undirected graph such that edges ab and bc exist but edge ac does not, returning {-1,-1,-1} if none exists, in O(N+M) time. The implementation scans connected components with a queue, flagging a vertex whose number of already-finished neighbors differs from its position in the queue, and recovers the triple by temporarily clearing neighbor marks.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1994
+]
+},
+{
+"id": 2593,
+"core": "pythagorean-triple",
+"names": [
+"pythagorean-triple",
+"Pythagorean triple",
+"Pythagorean triples",
+"Pythagorean triplet",
+"Pythagorean triplets",
+"Pythagorean triple generator"
+],
+"summary": "Enumerates Pythagorean triples (a,b,c) with c <= LIM in O(LIM) time, optionally restricted to primitive coprime triples, calling a callback that can stop the enumeration early. It traverses Berggren's triple-generation tree starting from (3,4,5) with three linear transforms and, in non-coprime mode, enumerates all multiples of each primitive triple.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2593,
+2594,
+2595
+]
+},
+{
+"id": 2595,
+"core": "pythagorean-triple",
+"names": [
+"pythagorean-triple",
+"Pythagorean triple",
+"primitive Pythagorean triples",
+"Pythagorean triplet",
+"PythagoreTriple",
+"Euclid formula for Pythagorean triples"
+],
+"summary": "Generates all primitive Pythagorean triples (x,y,z) with z <= n using Euclid's formula (m^2-n^2, 2mn, m^2+n^2) for coprime m>n of opposite parity, and returns them sorted. It is a simple double loop over r and s up to sqrt(n) with a gcd test, hard-wired to primitive triples only.",
+"scope": "specialized",
+"specialization": "primitive (coprime) triples only",
+"also": [],
+"same_as": [
+2593,
+2594,
+2595
+]
+},
+{
+"id": 2594,
+"core": "pythagorean-triple",
+"names": [
+"pythagorean-triple",
+"Pythagorean triple",
+"Pythagorean triplets",
+"Pythagorean triplet generation",
+"Pythagorean triples table"
+],
+"summary": "Generates Pythagorean triples with hypotenuse c < N = 10^6 from coprime opposite-parity pairs via Euclid's formula, storing every multiple k*(a,b,c) in ans[c] and printing those with c <= 1000. It is a standalone main program that precomputes a table indexed by hypotenuse rather than exposing a reusable generator.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2593,
+2594,
+2595
+]
+},
+{
+"id": 3437,
+"core": "find-runs",
+"names": [
+"find-runs",
+"find runs",
+"string runs",
+"run enumeration",
+"maximal repetitions",
+"all runs in a string"
+],
+"summary": "Finds all runs of a string S, i.e. maximal substrings S[l:r] with period p and length r-l >= 2p; there are at most n of them and the sum of (r-l)/p is O(n). It uses divide-and-conquer over the string with Z-algorithms on reversed and concatenated halves, buckets candidates by period, and keeps maximal ones via a sweep with a set.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3437
+]
+},
+{
+"id": 3263,
+"core": "todd-coxeter",
+"names": [
+"todd-coxeter",
+"Todd-Coxeter",
+"Todd-Coxeter algorithm",
+"coset enumeration",
+"Todd-Coxeter coset enumeration",
+"monoid presentation"
+],
+"summary": "Implements Todd-Coxeter coset enumeration for a finitely presented monoid with K generators and relations R, returning the transition table of the resulting finite monoid. States are created lazily, union-find merges states forced equal by the relations, and only representative classes are kept and reindexed at the end.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3263
+]
+},
+{
+"id": 2616,
+"core": "segmented-sieve",
+"names": [
+"segmented-sieve",
+"segmented sieve",
+"segmented Sieve of Eratosthenes",
+"prime sieve",
+"prime table",
+"sieve of Eratosthenes"
+],
+"summary": "Returns all primes up to LIM using a segmented sieve over odd numbers with a 32768-element block, in about O(LIM log log LIM) time with only base primes stored. The sieve and result list are cached in static variables so repeated calls with growing limits extend the computation, and the output element type T is templated.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2616
+]
+},
+{
+"id": 3553,
+"core": "beam-search",
+"names": [
+"beam-search",
+"beam search",
+"beam search optimization",
+"1D beam search",
+"beam-search minimization",
+"limited-width best-first search"
+],
+"summary": "Minimizes or maximizes an integer function f over the half-open interval [x1, x2) by beam search, repeatedly splitting the current best intervals at their midpoints while keeping at most beam_width candidates. It returns the pair (f(x), x) for the best point found; a small beam width trades exactness for speed, while a sufficiently large width finds the exact optimum.",
+"scope": "specialized",
+"specialization": "one-dimensional integer function optimization over a single half-open interval only",
+"also": [],
+"same_as": [
+3553
+]
+},
+{
+"id": 2061,
+"core": "series-parallel-graph",
+"names": [
+"series-parallel-graph",
+"series-parallel graph",
+"SP graph",
+"two-terminal series-parallel graph",
+"series-parallel reduction",
+"series-parallel decomposition"
+],
+"summary": "Recognizes two-terminal series-parallel graphs and builds a canonical decomposition tree by repeatedly contracting degree-2 vertex paths (series) and parallel multi-edges, returning false when the graph is not series-parallel. Nodes are tagged EDGE, S or P with normalized endpoint order and flattened same-type children, so the root stands for the whole S-T network as one edge.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2061
+]
+},
+{
+"id": 3062,
+"core": "ntt-doubling",
+"names": [
+"ntt-doubling",
+"NTT doubling",
+"doubling NTT",
+"NTT length extension",
+"cyclic convolution NTT extension",
+"NTT"
+],
+"summary": "Extends a polynomial given at NTT length 2^k to length 2^(k+1) by a forward/inverse NTT cyclic convolution of the doubled coefficients plus root-of-unity twiddles, with a transposed variant applying the adjoint operation. It requires an NTT-friendly modulus mint, caches roots per modulus, and runs in O(M log M) for input size M.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3062
+]
+},
+{
+"id": 3327,
+"core": "dfa-minimization",
+"names": [
+"dfa-minimization",
+"DFA minimization",
+"Hopcroft minimization",
+"Hopcroft's algorithm",
+"DFA minimisation",
+"automaton minimization"
+],
+"summary": "Defines a deterministic finite automaton with word evaluation and Hopcroft's partition-refinement algorithm that minimizes it to an equivalent DFA with the fewest states. The file also provides infer_DFA, which reconstructs an unknown DFA from lexicographically ordered output sequences for all words up to lengths A and B using random-hash fingerprints.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"dfa-inference",
+"active-automata-learning"
+],
+"same_as": [
+3327
+]
+},
+{
+"id": 3319,
+"core": "bracket-sequence-to-tree",
+"names": [
+"bracket-sequence-to-tree",
+"bracket graph",
+"bracket tree",
+"regular bracket sequence tree",
+"RBS to tree",
+"bracket sequence tree"
+],
+"summary": "Converts a regular bracket sequence into a rooted tree where each matched bracket pair becomes a node parented by its enclosing pair, and also returns the [l,r) interval of every node; the result has N/2+1 vertices including a synthetic root. It is a conversion utility that assumes a valid regular bracket sequence (padding with () is suggested otherwise) and calls Graph::build() on the result.",
+"scope": "specialized",
+"specialization": "regular bracket sequences only",
+"also": [],
+"same_as": [
+3319
+]
+}
+]

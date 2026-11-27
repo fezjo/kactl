@@ -1,0 +1,62 @@
+[
+{
+"id": 190,
+"file": "multilib/data-structures/absolute-deviation-sum/beet-aizu__absolutesum.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 314,
+"file": "multilib/data-structures/dsu/beet-aizu__unionfind.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 392,
+"file": "multilib/data-structures/fenwick-tree/beet-aizu__binaryindexedtree.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 3646,
+"file": "multilib/various/inversion-count/beet-aizu__inversion.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 362,
+"file": "multilib/data-structures/fenwick-tree-2d/beet-aizu__BIT2D.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 218,
+"file": "multilib/data-structures/bitset/beet-aizu__bitvector.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 313,
+"file": "multilib/data-structures/dsu/beet-aizu__quickfind.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 871,
+"file": "multilib/data-structures/sparse-table/beet-aizu__sparsetable.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 1136,
+"file": "multilib/geometry/kd-tree/beet-aizu__kdtree.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 847,
+"file": "multilib/data-structures/skew-heap/beet-aizu__skewheap.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 303,
+"file": "multilib/data-structures/dsu-with-potentials/beet-aizu__weightedunionfind.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 1895,
+"file": "multilib/graph/matrix-tree-theorem/beet-aizu__tree_theorem.cpp",
+"repo": "beet-aizu/library"
+}
+]

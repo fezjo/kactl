@@ -1,0 +1,244 @@
+[
+{
+"id": 95,
+"core": "multichoose",
+"names": [
+"multichoose",
+"combinations with repetition",
+"n H r",
+"stars and bars",
+"multiset coefficient",
+"binomial coefficient with repetition"
+],
+"summary": "Computes the number of multisets of size r chosen from n types, i.e. the multichoose number n H r = C(n+r-1, r), modulo a compile-time MOD in O(1) after O(n) factorial precomputation via choose. This is a thin wrapper returning mint<MOD>, asserting n and r are nonnegative and special-casing n = r = 0.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+95,
+96
+]
+},
+{
+"id": 96,
+"core": "multichoose",
+"names": [
+"multichoose",
+"combinations with repetition",
+"n H r",
+"stars and bars",
+"multiset coefficient",
+"binomial coefficient with repetition"
+],
+"summary": "Computes the multichoose number n H r = C(n+r-1, r) modulo a compile-time MOD in O(r) time via choose_simple, with no precomputation required. It accepts a 64-bit n and a 32-bit r, returns mint<MOD>, and special-cases n = r = 0.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+95,
+96
+]
+},
+{
+"id": 170,
+"core": "stirling-number-of-the-second-kind",
+"names": [
+"stirling-number-of-the-second-kind",
+"Stirling numbers of the second kind",
+"S(n,k)",
+"S2(n,k)",
+"Stirling set numbers",
+"stirling2"
+],
+"summary": "Computes a single Stirling number of the second kind S(n, k) modulo MOD using the inclusion-exclusion formula (1/k!) times the sum over i of (-1)^(k-i) C(k,i) i^n, in O(k log n) time. It is a direct one-shot formula built from choose, inv_fact, and mint::pow, with no precomputation or memoization.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+169,
+170,
+171
+]
+},
+{
+"id": 2515,
+"core": "modular-inverse",
+"names": [
+"modular-inverse",
+"modular inverse",
+"modinv",
+"multiplicative inverse modulo",
+"extended Euclidean inverse",
+"inverse element mod n"
+],
+"summary": "Computes the modular inverse of value modulo an arbitrary MOD using an iterative extended Euclidean algorithm in O(log MOD). modinv_nocheck returns -1 when no inverse exists, including value == 0, while modinv asserts that the input is invertible.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2515
+]
+},
+{
+"id": 180,
+"core": "twelvefold-way",
+"names": [
+"twelvefold-way",
+"twelvefold way",
+"12-fold way",
+"balls into boxes counting",
+"mapping counting twelve cases",
+"twelvefold-way counting functions"
+],
+"summary": "Provides the twelvefold-way counting functions for labeled or unlabeled balls and boxes under arbitrary, injective, and surjective maps, returning mint<MOD> values derived from binomial coefficients, permutations, Stirling and Bell numbers, and partition numbers. This header is a toolkit of 11 small stateless wrapper functions that leave the actual computations to the included combinatorial helpers.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"binomial-coefficient",
+"permutation",
+"stirling-number-of-the-second-kind",
+"bell-number",
+"partition-number"
+],
+"same_as": [
+180
+]
+},
+{
+"id": 2505,
+"core": "modular-exponentiation",
+"names": [
+"modular-exponentiation",
+"modular exponentiation",
+"binary exponentiation",
+"square-and-multiply",
+"exponentiation by squaring",
+"modpow"
+],
+"summary": "Computes x^k mod MOD by binary exponentiation (square-and-multiply) in O(log k) time, taking a runtime int32_t modulus and a uint64_t exponent. It asserts x < MOD and keeps intermediate products in uint_fast64_t, making it a standalone helper with no precomputation.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2505
+]
+},
+{
+"id": 169,
+"core": "stirling-number-of-the-second-kind",
+"names": [
+"stirling-number-of-the-second-kind",
+"Stirling numbers of the second kind",
+"S(n,k)",
+"S2(n,k)",
+"Stirling set numbers",
+"stirling2"
+],
+"summary": "Computes the entire row S(n, 0..n) of Stirling numbers of the second kind for a fixed n modulo MOD in O(n log n), by convolving the sequence i^n / i! with the alternating 1/i! sequence. Because MOD need not be NTT-friendly, it delegates the convolution to ntt_convolution, which uses three NTT-friendly primes and Garner reconstruction.",
+"scope": "specialized",
+"specialization": "computes the whole row for a fixed n at once, and requires a modulus handled by NTT convolution with three fixed primes plus Garner reconstruction",
+"also": [],
+"same_as": [
+169,
+170,
+171
+]
+},
+{
+"id": 2280,
+"core": "garner-algorithm",
+"names": [
+"garner-algorithm",
+"Garner's algorithm",
+"Garner algorithm",
+"Chinese remainder theorem",
+"CRT reconstruction",
+"CRT"
+],
+"summary": "Reconstructs the minimal nonnegative solution of a system of congruences x = a_i (mod m_i) using Garner's algorithm in time quadratic in the number of equations. It appends (0, MOD) as a final equation so the returned int32_t answer is reduced modulo MOD, and it relies on modinv, hence on invertible residues and pairwise coprime moduli.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2280
+]
+},
+{
+"id": 3061,
+"core": "number-theoretic-transform",
+"names": [
+"number-theoretic-transform",
+"NTT",
+"NTT convolution",
+"ntt-convolution",
+"fast number-theoretic transform",
+"FNT"
+],
+"summary": "Computes the convolution (polynomial product) of two sequences modulo an arbitrary int32_t MOD by running three NTT convolutions modulo 1004535809, 998244353, and 985661441 and recombining coefficients with a templated Garner reconstruction. Inputs of size at most 32 use a naive O(nm) double loop, and the overload is enabled only when MOD is not a Proth prime, since Proth-prime moduli use the direct NTT path.",
+"scope": "specialized",
+"specialization": "polynomial convolution for non-Proth-prime moduli via three fixed NTT primes and Garner reconstruction, with a naive fallback for size at most 32",
+"also": [],
+"same_as": [
+3061
+]
+},
+{
+"id": 171,
+"core": "stirling-number-of-the-second-kind",
+"names": [
+"stirling-number-of-the-second-kind",
+"Stirling numbers of the second kind",
+"S(n,k)",
+"S2(n,k)",
+"Stirling set numbers",
+"stirling2"
+],
+"summary": "Computes S(n, k), the number of ways to partition an n-element set into k nonempty subsets, modulo MOD via the recurrence S(n,k) = S(n-1,k-1) + k*S(n-1,k) with memoized recursion in a static table, giving O(nk) preprocessing and O(1) per query. It handles the base cases n < k, n == k, and k == 0 and takes the modulus as a template parameter.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+169,
+170,
+171
+]
+},
+{
+"id": 2489,
+"core": "modular-number-with-zero",
+"names": [
+"modular-number-with-zero",
+"zmint",
+"modular integer with zero tracking",
+"zero-aware modular integer",
+"modint with zero exponent",
+"p-adic unit with valuation"
+],
+"summary": "Defines zmint<MOD>, a data structure representing a value as a unit part modulo MOD together with an exponent counting factors of MOD, and supporting multiplication, division, negation, equality, exponentiation, and conversion to mint<MOD>. Its constructors normalize by stripping powers of MOD from the nonzero part, so arithmetic can track values divisible by the modulus; division requires the unit part to be invertible via modinv.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2489
+]
+},
+{
+"id": 2652,
+"core": "tonelli-shanks-algorithm",
+"names": [
+"tonelli-shanks-algorithm",
+"Tonelli-Shanks algorithm",
+"Tonelli-Shanks",
+"modular square root",
+"square root modulo prime",
+"Shanks-Tonelli"
+],
+"summary": "Finds a square root b of a modulo a prime p, that is b^2 = a (mod p), using the Tonelli-Shanks algorithm and returns -1 when no root exists. It special-cases a = 0 and p = 2, uses Euler's criterion through modpow to test residuosity and to find a quadratic non-residue, and asserts p >= 3 otherwise.",
+"scope": "specialized",
+"specialization": "prime modulus only, and returns -1 for quadratic non-residues",
+"also": [],
+"same_as": [
+2652
+]
+}
+]

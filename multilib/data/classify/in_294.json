@@ -1,0 +1,62 @@
+[
+{
+"id": 2620,
+"file": "multilib/number-theory/sieve-of-eratosthenes/other/brunomaletta__crivo.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 2875,
+"file": "multilib/numerical/fwht/other/brunomaletta__fwht.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 2717,
+"file": "multilib/numerical/chirp-z-transform/other/brunomaletta__chirpz.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 2909,
+"file": "multilib/numerical/karatsuba/other/brunomaletta__karatsuba.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 2699,
+"file": "multilib/numerical/binary-vector-space/other/brunomaletta__gaussZ2.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 3389,
+"file": "multilib/strings/manacher/other/brunomaletta__manacher.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 3477,
+"file": "multilib/strings/suffix-array/other/brunomaletta__suffixArray2.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 3240,
+"file": "multilib/numerical/sum-of-prefix-suffix-products/maspypy__sum_of_prefix_suffix_products.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3660,
+"file": "multilib/various/knapsack/other/brunomaletta__mochila.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 3632,
+"file": "multilib/various/hamiltonian-path/other/bqi343__HamilPath__12.2_.cpp",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 3217,
+"file": "multilib/numerical/simpson-rule/other/bqi343__Integrate.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 2709,
+"file": "multilib/numerical/characteristic-polynomial-of-tree/maspypy__characteristic_poly_of_tree_adjacency_matrix.hpp",
+"repo": "maspypy/library"
+}
+]

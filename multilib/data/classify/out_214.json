@@ -1,0 +1,238 @@
+[
+{
+"id": 1447,
+"core": "centroid-decomposition",
+"names": [
+"centroid decomposition",
+"centroid-decomposition",
+"CD",
+"tree centroid decomposition",
+"\u91cd\u5fc3\u5206\u89e3",
+"centroid decomposition with callbacks"
+],
+"summary": "Recursively decomposes a tree by repeatedly removing a centroid and invoking a user callback on each resulting subtree, with variants that handle paths and virtual nodes. Distinctive feature: a parent-array representation and three callback interfaces (_0/_1/_2) offering different subtree/color reporting conventions.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1447
+]
+},
+{
+"id": 2162,
+"core": "tree-centroid",
+"names": [
+"tree centroid",
+"centroid",
+"tree centroids",
+"centroid of a tree",
+"\u91cd\u5fc3",
+"find centroids"
+],
+"summary": "Computes the one or two centroids of an unweighted tree in O(n) using subtree sizes. Distinctive feature: a standalone program that walks from an arbitrary root toward a heavier neighbouring subtree and returns both vertices when a second centroid exists.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2162,
+2163,
+2164
+]
+},
+{
+"id": 2163,
+"core": "tree-centroid",
+"names": [
+"tree centroid",
+"centroid",
+"tree centroids",
+"centroid of a tree",
+"\u91cd\u5fc3",
+"find centroids"
+],
+"summary": "Computes both centroids of a tree in O(n) via a subtree-size DFS and a descent from the first centroid. Distinctive feature: small reusable centroid()/centroids() helpers that return the same vertex twice when the tree has only one centroid.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2162,
+2163,
+2164
+]
+},
+{
+"id": 2113,
+"core": "tree-distance-frequency",
+"names": [
+"frequency table of tree distances",
+"tree distance frequency",
+"all pairwise tree distances",
+"distance distribution of a tree",
+"tree all distances",
+"pairwise distance counts"
+],
+"summary": "Counts how many vertex pairs in a tree are at each distance k (their sum is binom(N,2)) using centroid decomposition and polynomial convolution. Distinctive feature: a single callback passed to a generic centroid-decomposition routine that builds per-depth histograms for two colour classes and convolves them.",
+"scope": "specialized",
+"specialization": "counts of unordered vertex pairs at each distance only; unweighted tree, requires a convolution routine",
+"also": [],
+"same_as": [
+2113,
+2179
+]
+},
+{
+"id": 2179,
+"core": "tree-distance-frequency",
+"names": [
+"frequency table of tree distances",
+"tree distance frequency",
+"all pairwise tree distances",
+"distance distribution of a tree",
+"tree all distances",
+"pairwise distance counts"
+],
+"summary": "Counts how many vertex pairs in a tree are at each distance using centroid decomposition and NTT convolution. Distinctive feature: a class derived from CentroidDecomposition that uses a fixed modulus 18446744069414584321 and subtracts within-subtree counts before halving to avoid double counting.",
+"scope": "specialized",
+"specialization": "counts of unordered vertex pairs at each distance only; unweighted tree, fixed NTT modulus 18446744069414584321",
+"also": [],
+"same_as": [
+2113,
+2179
+]
+},
+{
+"id": 2188,
+"core": "tree-isomorphism",
+"names": [
+"tree isomorphism",
+"tree isomorphism test",
+"isomorphic trees",
+"tree canonical form",
+"\u6728\u306e\u540c\u578b\u6027\u5224\u5b9a",
+"tree matching"
+],
+"summary": "Tests whether two unrooted trees are isomorphic by rooting them at their centroid(s) and assigning canonical labels level by level from the leaves upward. Distinctive feature: it uses std::map over sorted child-label vectors and retries with the second centroid when a tree has two.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2188
+]
+},
+{
+"id": 1581,
+"core": "dominator-tree",
+"names": [
+"dominator tree",
+"Lengauer-Tarjan",
+"LT algorithm",
+"immediate dominator tree",
+"idom",
+"dominator tree of a directed graph"
+],
+"summary": "Builds the dominator tree of a directed graph from a given root, exposing each vertex's immediate dominator. Distinctive feature: the Lengauer-Tarjan algorithm implemented with DFS numbering, bucket propagation and a custom union-find with path-minimum semi-dominator evaluation, accessed through operator[].",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1581
+]
+},
+{
+"id": 1502,
+"core": "cycle-detection",
+"names": [
+"cycle detection",
+"directed cycle detection",
+"find cycle",
+"DFS cycle detection",
+"cycle detection in a directed graph",
+"back-edge cycle"
+],
+"summary": "Finds a directed cycle in a graph, or reports none, in O(V+E) using white/gray/black DFS colouring and a next[] chain to reconstruct the cycle. Distinctive feature: it returns the closed vertex sequence with the starting vertex repeated at both ends and ships with a short usage example.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1502
+]
+},
+{
+"id": 2164,
+"core": "tree-centroid",
+"names": [
+"tree centroid",
+"centroid",
+"tree centroids",
+"centroid of a tree",
+"\u91cd\u5fc3",
+"find centroid"
+],
+"summary": "Finds a centroid of a tree, i.e. a vertex whose every component after removal has size at most n/2, in O(n). Distinctive feature: one DFS encodes subtree sizes as negative return values for non-centroids, so the caller receives either the centroid or -subtree_size.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2162,
+2163,
+2164
+]
+},
+{
+"id": 2804,
+"core": "division-blocks",
+"names": [
+"division-blocks",
+"division blocks",
+"floor division blocks",
+"ceil division blocks",
+"floor decomposition",
+"quotient grouping"
+],
+"summary": "Enumerates the maximal intervals [l, r) on which ceil(N / x) equals a constant quotient q, ordered by increasing q, using O(sqrt N) callback invocations. Distinctive feature: the callback receives (q, l, r, end) with an early-termination flag, and the routine asserts N <= 2^50.",
+"scope": "specialized",
+"specialization": "ceil(N / x) quotient blocks only; requires N <= 2^50",
+"also": [],
+"same_as": [
+2804
+]
+},
+{
+"id": 1751,
+"core": "heavy-light-decomposition",
+"names": [
+"heavy light decomposition",
+"HLD",
+"heavy-light decomposition",
+"heavy path decomposition",
+"path decomposition",
+"HLD LCA"
+],
+"summary": "Decomposes a tree into heavy paths, supporting O(log n) LCA queries and callback-based iteration over all vertices or edges on a path. Distinctive feature: adjacency-list storage, in-place parent-edge removal during dfs_sz, and for_each/for_each_edge exposing half-open ranges of the base-array indexing.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1751
+]
+},
+{
+"id": 2051,
+"core": "rerooting-dp",
+"names": [
+"rerooting DP",
+"rerooting technique",
+"all-root tree DP",
+"tree DP all roots",
+"\u5168\u65b9\u4f4d\u6728DP",
+"rerooting"
+],
+"summary": "Computes size-K DP values rooted at every vertex of a tree in O(NK) time, combining children through user-supplied merge and attach callbacks. Distinctive feature: it works with OffsetVector<T> slices over [L,R), maintains prefix and upward DPs, and returns only the final size-K answer via get_ANS.",
+"scope": "specialized",
+"specialization": "only size-K DP values are retained; O(NK) time, callback-defined DP over OffsetVector<T>",
+"also": [],
+"same_as": [
+2051
+]
+}
+]

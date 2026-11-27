@@ -1,0 +1,238 @@
+[
+{
+"id": 5,
+"core": "fft",
+"names": [
+"FFT",
+"fast Fourier transform",
+"Fast Fourier Transform",
+"FFT convolution",
+"polynomial multiplication via FFT",
+"convolution"
+],
+"summary": "Provides polynomial convolution of integer vectors in O(n log n) using a complex FFT with a 15-bit splitting trick so that the product is obtained modulo a hard-wired prime. The visible file is a fragment containing only the FFT/multiply and modint boilerplate, with no Bell-number computation shown.",
+"scope": "specialized",
+"specialization": "fixed modulus 1e9+7; convolution of integer-coefficient vectors via complex FFT",
+"also": [],
+"same_as": [
+5,
+3156,
+167
+]
+},
+{
+"id": 3156,
+"core": "fft",
+"names": [
+"FFT",
+"fast Fourier transform",
+"Fast Fourier Transform",
+"FFT convolution",
+"polynomial multiplication via FFT",
+"convolution"
+],
+"summary": "Provides polynomial convolution of integer vectors in O(n log n) using a complex FFT with a 15-bit splitting trick so that the product is obtained modulo a hard-wired prime. The visible file is a fragment containing only the FFT/multiply and modint boilerplate (here with modulus 998244353), with no polynomial-class code shown.",
+"scope": "specialized",
+"specialization": "fixed modulus 998244353; convolution of integer-coefficient vectors via complex FFT",
+"also": [],
+"same_as": [
+5,
+3156,
+167
+]
+},
+{
+"id": 167,
+"core": "fft",
+"names": [
+"FFT",
+"fast Fourier transform",
+"Fast Fourier Transform",
+"FFT convolution",
+"polynomial multiplication via FFT",
+"convolution"
+],
+"summary": "Provides polynomial convolution of integer vectors in O(n log n) using a complex FFT with a 15-bit splitting trick so that the product is obtained modulo a hard-wired prime. The visible file is a fragment containing only the FFT/multiply and modint boilerplate, with no Stirling-number computation shown.",
+"scope": "specialized",
+"specialization": "fixed modulus 1e9+7; convolution of integer-coefficient vectors via complex FFT",
+"also": [],
+"same_as": [
+5,
+3156,
+167
+]
+},
+{
+"id": 3774,
+"core": "polynomial",
+"names": [
+"polynomial",
+"poly",
+"polynomial class",
+"polynomial arithmetic",
+"polynomial with FFT multiplication",
+"vector polynomial"
+],
+"summary": "Defines a polynomial class storing coefficients as modular integers, with normalization, coefficient access, zero testing and arithmetic, relying on the accompanying FFT convolution for multiplication. The file is a truncated fragment: only the class scaffolding is visible and no subset-sum computation appears in the shown source.",
+"scope": "specialized",
+"specialization": "fixed modulus 998244353; coefficients are modint<998244353>",
+"also": [],
+"same_as": [
+3774,
+2773
+]
+},
+{
+"id": 2736,
+"core": "polynomial-exponentiation",
+"names": [
+"polynomial exponentiation",
+"binary exponentiation of polynomials",
+"fast polynomial power",
+"exponentiation by squaring on polynomials",
+"poly pow",
+"polynomial power"
+],
+"summary": "Computes the n-th power of a polynomial with integer coefficients in O(k log k log n) using binary exponentiation and FFT convolution with a three-transform optimization for squaring. The sample main applies it to count lucky tickets (Codeforces 1096G) modulo 998244353, and despite the file name the convolution is a complex FFT, not an NTT.",
+"scope": "specialized",
+"specialization": "fixed modulus 998244353; exponentiation of integer-coefficient polynomials",
+"also": [],
+"same_as": [
+2736
+]
+},
+{
+"id": 2773,
+"core": "polynomial",
+"names": [
+"polynomial",
+"poly",
+"polynomial class",
+"polynomial arithmetic",
+"polynomial with FFT multiplication",
+"vector polynomial"
+],
+"summary": "Defines a polynomial class storing coefficients as modular integers, with normalization, coefficient access, zero testing and arithmetic, relying on the accompanying FFT convolution for multiplication. The file is a truncated fragment: only the class scaffolding is visible and no Faulhaber-formula computation appears in the shown source.",
+"scope": "specialized",
+"specialization": "fixed modulus 1e9+7; coefficients are modint<1e9+7>",
+"also": [],
+"same_as": [
+3774,
+2773
+]
+},
+{
+"id": 2931,
+"core": "lagrange-interpolation",
+"names": [
+"Lagrange interpolation",
+"Lagrange interpolation polynomial",
+"polynomial interpolation",
+"interpolating polynomial",
+"Lagrange method",
+"poly interpolation"
+],
+"summary": "Contains the supporting machinery for Lagrange interpolation at consecutive integer points: FFT-based polynomial multiplication, a modint type and a factorial/inverse-factorial precomputation table. The visible source is a fragment that stops inside the combinatorics helper, so the interpolation routine itself is not shown.",
+"scope": "specialized",
+"specialization": "fixed modulus 1e9+7 with factorials precomputed up to 1e6; interpolation at consecutive integer points",
+"also": [],
+"same_as": [
+2931
+]
+},
+{
+"id": 3096,
+"core": "online-convolution",
+"names": [
+"online convolution",
+"relaxed convolution",
+"online NTT",
+"divide-and-conquer convolution",
+"CDQ DP",
+"online polynomial multiplication"
+],
+"summary": "Computes an online (relaxed) convolution by a divide-and-conquer recursion that convolves the already-known left half of the sequence with the kernel and updates the right half in O(n log^2 n). The sample instantiates it as a DP with Catalan-number weights and prefix-sum states, all modulo 1e9+7.",
+"scope": "specialized",
+"specialization": "fixed modulus 1e9+7; one self-referential convolution recurrence",
+"also": [],
+"same_as": [
+3096
+]
+},
+{
+"id": 8,
+"core": "binomial-sum-convolution",
+"names": [
+"binomial sum by convolution",
+"sum of binomial coefficients via convolution",
+"factorial-weighted convolution",
+"exponential generating function convolution",
+"C(a_i,k) sums",
+"binomial transform convolution"
+],
+"summary": "Computes all values sum_i C(a_i,k) by factorial-weighting the frequency counts of the a_i and convolving with reversed inverse factorials in O(n log n). The sample applies it to subtree sizes of a tree, using modulus 924844033.",
+"scope": "specialized",
+"specialization": "fixed modulus 924844033; counts of binomial coefficients over a multiset of integers",
+"also": [],
+"same_as": [
+8
+]
+},
+{
+"id": 2955,
+"core": "bostan-mori",
+"names": [
+"Bostan-Mori algorithm",
+"Bostan Mori",
+"linear recurrence nth term",
+"fast linear recurrence",
+"nth term of a linear recurrence",
+"linear recurrence via polynomial multiplication"
+],
+"summary": "Computes the n-th term of an order-k linear recurrence in O(k log k log n) using the Bostan-Mori algorithm, repeatedly halving n with polynomial multiplications done by FFT. The implementation is a single function taking the initial values and coefficients as vectors, and is hard-wired to modulus 104857601.",
+"scope": "specialized",
+"specialization": "fixed modulus 104857601; computes one n-th term of an arbitrary-order linear recurrence",
+"also": [],
+"same_as": [
+2955
+]
+},
+{
+"id": 3119,
+"core": "binomial-basis-extraction",
+"names": [
+"binomial coefficient extraction",
+"binomial basis extraction",
+"Newton series coefficients",
+"finite differences via convolution",
+"polynomial extraction",
+"change to binomial basis"
+],
+"summary": "Given the values p(0),...,p(n) of a degree-n polynomial, extracts coefficients a_i such that p(x) equals sum a_i C(x,i) by convolving factorial-scaled values with alternating inverse factorials in O(n log n). The sample uses this to derive Faulhaber sums of powers, and the modulus is fixed at 998244353.",
+"scope": "specialized",
+"specialization": "fixed modulus 998244353; extraction from consecutive integer arguments 0..n",
+"also": [],
+"same_as": [
+3119
+]
+},
+{
+"id": 119,
+"core": "partition-function",
+"names": [
+"partition function",
+"partition numbers",
+"integer partition function",
+"Euler's pentagonal number theorem",
+"p(n)",
+"number of partitions"
+],
+"summary": "Computes the partition numbers p(0..n) in O(n sqrt(n)) using Euler's generalized pentagonal number recurrence. The implementation is a single self-contained function with a modint type, hard-wired to modulus 1e9+7 and requiring no FFT.",
+"scope": "specialized",
+"specialization": "partition numbers modulo 1e9+7, O(n sqrt n) via generalized pentagonal numbers",
+"also": [],
+"same_as": [
+119
+]
+}
+]

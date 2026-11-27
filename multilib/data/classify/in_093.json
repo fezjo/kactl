@@ -1,0 +1,62 @@
+[
+{
+"id": 352,
+"file": "multilib/data-structures/dynamic-segment-tree/other/indy256__sparse-segment-tree.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 675,
+"file": "multilib/data-structures/persistent-segment-tree/other/indy256__PersistentTree.kt",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 832,
+"file": "multilib/data-structures/segment-tree/other/ShahjalalShohag__Segment_Tree.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 532,
+"file": "multilib/data-structures/li-chao-tree/other/ShahjalalShohag__Li_Chao_Tree.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 800,
+"file": "multilib/data-structures/segment-tree/SegmentTree.h",
+"repo": "kth/kactl"
+},
+{
+"id": 840,
+"file": "multilib/data-structures/segment-tree/other/hockyy__SegmentTree.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 834,
+"file": "multilib/data-structures/segment-tree/other/ahsoltan__SegmentTree.h",
+"repo": "ahsoltan/kactl2"
+},
+{
+"id": 3584,
+"file": "multilib/various/connected-component-dp/other/ShahjalalShohag__Connected_Component_DP.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 672,
+"file": "multilib/data-structures/persistent-segment-tree/other/ShahjalalShohag__Segment_Tree_Persistent.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 676,
+"file": "multilib/data-structures/persistent-segment-tree/other/ngthanhtrung23__PersistentSegTree.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 503,
+"file": "multilib/data-structures/lazy-segment-tree/other/ShahjalalShohag__Segment_Tree_Lazy.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1608,
+"file": "multilib/graph/dynamic-tree-diameter/other/ShahjalalShohag__Dynamic_Diameter_Online.cpp",
+"repo": "ShahjalalShohag/code-library"
+}
+]

@@ -1,0 +1,122 @@
+[
+  {
+    "id": 588,
+    "core": "monotonic-queue",
+    "names": ["monotonic queue", "monotone queue", "monotonous queue", "sliding window maximum", "decreasing deque", "max queue"],
+    "summary": "Supports push, pop and top in amortized O(1) by maintaining a decreasing sequence so the front is always the maximum of the live elements. Distinctive: fixed-size arrays with no STL deque, plus a second array storing multiplicity counts so equal values are collapsed rather than stored separately.",
+    "scope": "specialized",
+    "specialization": "maximum only; fixed-capacity int arrays (N = 3e5)",
+    "also": [],
+    "same_as": [588, 593]
+  },
+  {
+    "id": 593,
+    "core": "monotonic-queue",
+    "names": ["monotonic queue", "monotone queue", "MonotoneQueue", "sliding window minimum", "min/max deque", "increasing deque"],
+    "summary": "Supports push at the back, pop of the oldest element and get of the window extremum in amortized O(1) by removing dominated values from a deque of value and index pairs. Distinctive: templated on value type and comparator, with std::less giving the minimum and std::greater the maximum, and explicit indices so expired elements are dropped correctly.",
+    "scope": "general",
+    "specialization": "",
+    "also": [],
+    "same_as": [588, 593]
+  },
+  {
+    "id": 862,
+    "core": "isotonic-regression",
+    "names": ["isotonic regression", "L1 isotonic regression", "monotonic approximation", "monotone regression", "pool adjacent violators", "PAVA"],
+    "summary": "Computes the minimum total absolute deviation between an input array and any non-strictly increasing array, using a single max-heap pass in O(n log n) that caps any value exceeding the current one. Distinctive: returns only the minimum cost rather than the fitted array and includes a slow DP over sorted values purely for randomized verification.",
+    "scope": "specialized",
+    "specialization": "L1 absolute loss, integer values, non-decreasing constraint; cost only",
+    "also": [],
+    "same_as": [862]
+  },
+  {
+    "id": 595,
+    "core": "nearest-smaller-element",
+    "names": ["nearest smaller element", "nearest smaller values", "NSV", "previous smaller element", "next smaller element", "all nearest smaller values"],
+    "summary": "Computes left[i], the largest index j < i with a[j] < a[i] or -1, and right[i], the smallest j > i with a[j] < a[i] or n, in O(n) using a monotonic stack of candidate positions. Distinctive: two standalone vector functions use sentinels -1 and n and pop while the top is greater or equal, so equal values are skipped and only indices are returned.",
+    "scope": "specialized",
+    "specialization": "strictly smaller, int vectors only; returns indices, not values",
+    "also": [],
+    "same_as": [594, 595]
+  },
+  {
+    "id": 703,
+    "core": "rollback-dsu",
+    "names": ["rollback DSU", "rollback union-find", "partially persistent DSU", "undoable union-find", "DSU with rollback", "reversible union-find"],
+    "summary": "A union-find that logs every union so it can undo merges in LIFO order, using XOR parity weights to keep an is_bipartite flag, wrapped in a DSUQueue that realizes push and pop by the two-stack queue undo trick. Distinctive: hard-wired to bipartiteness checking and driven offline to find, for each left endpoint, the longest window of edges that stays bipartite.",
+    "scope": "specialized",
+    "specialization": "parity-weighted DSU for bipartiteness only; offline sliding-window usage",
+    "also": [],
+    "same_as": [703]
+  },
+  {
+    "id": 958,
+    "core": "venice-technique",
+    "names": ["Venice technique", "lazy heap with global tag", "mergeable priority queue with lazy offset", "small-to-large heap merge", "global lazy priority queue", "lazy min-heap with offset"],
+    "summary": "A min-heap wrapper with a global additive offset where push subtracts the offset, pop adds it back, and add shifts every element in O(1) while top and pop stay O(log n). Distinctive: merge uses small-to-large re-insertion of the smaller heap, which is the Venice technique for DSU-on-tree style aggregation, and requires the element type to expose a w field.",
+    "scope": "specialized",
+    "specialization": "min-heap only; element type must have a comparable w field; global lazy addition",
+    "also": [],
+    "same_as": [958]
+  },
+  {
+    "id": 1871,
+    "core": "binary-lifting",
+    "names": ["binary lifting", "lowest common ancestor", "LCA", "ancestor table", "up table", "doubling"],
+    "summary": "Builds a par[u][k] ancestor table in O(n log n) with DFS and answers LCA, k-th ancestor, tree distance and the k-th node on a path in O(log n) each. Distinctive: uses fixed global arrays for n up to 3e5 with LG fixed at 18 and computes lifting by depth comparisons rather than an Euler tour with RMQ.",
+    "scope": "general",
+    "specialization": "",
+    "also": [],
+    "same_as": [1871]
+  },
+  {
+    "id": 933,
+    "core": "implicit-treap",
+    "names": ["implicit treap", "implicit key treap", "FHQ treap", "randomized treap", "rope", "sequence treap"],
+    "summary": "A randomized self-balancing tree used as a sequence container, with O(log n) split by subtree size, merge, insertion, index lookup and a move-range operation. Distinctive: keeps parent pointers with its own seeded mt19937 and additionally offers unite() to union two sorted keyed treaps in O(m log(n/m)), which requires the lower_bound form of split.",
+    "scope": "general",
+    "specialization": "",
+    "also": [],
+    "same_as": [933]
+  },
+  {
+    "id": 833,
+    "core": "segment-tree",
+    "names": ["segment tree", "iterative segment tree", "non-recursive segment tree", "bottom-up segment tree", "array-based segment tree", "flat segment tree"],
+    "summary": "An iterative segment tree over a flat 2n array supporting point update and range query in O(log n), with query accumulating from both ends. Distinctive: Node holds only a sum and combine is plain addition, the public API is 1-based with an internal decrement, and build reads from a global array.",
+    "scope": "specialized",
+    "specialization": "range sum only; int values; non-recursive layout",
+    "also": [],
+    "same_as": [833]
+  },
+  {
+    "id": 744,
+    "core": "lazy-deletion",
+    "names": ["lazy deletion", "lazy heap", "removable priority queue", "lazy removal", "deletable heap", "removable queue"],
+    "summary": "Wraps any priority-queue type to add remove(x): values to delete go into a second queue and are discarded from the top only when the two tops match, keeping push, top and pop at amortized O(log n). Distinctive: generic over QUE_TYPE and matches by top equality rather than by key or id, with get_all and rebuild helpers to drain and consolidate the structure.",
+    "scope": "general",
+    "specialization": "",
+    "also": [],
+    "same_as": [744]
+  },
+  {
+    "id": 1525,
+    "core": "dijkstra",
+    "names": ["Dijkstra's algorithm", "Dijkstra", "single-source shortest path", "priority-queue Dijkstra", "Dijkstra with path counting", "shortest path algorithm"],
+    "summary": "Computes single-source shortest paths with a binary min-heap in O((n+m) log n) and simultaneously counts the number of shortest paths to each vertex modulo 998244353. Distinctive: returns the distance vector by value while filling a path-count vector by reference, and the main routine runs it from both s and t to classify edges in a shortest-path compensation problem.",
+    "scope": "specialized",
+    "specialization": "path counts modulo 998244353; non-negative integer edge weights in (neighbor, weight) pairs",
+    "also": [],
+    "same_as": [1525]
+  },
+  {
+    "id": 594,
+    "core": "nearest-smaller-element",
+    "names": ["nearest smaller element", "nearest smaller values", "NSV", "previous smaller element", "next smaller element", "all nearest smaller values"],
+    "summary": "Computes for each index the nearest strictly smaller element to its left in O(n) by jumping through a parent chain of earlier candidates, then uses that result to compute the largest rectangle in a histogram. Distinctive: returns only the index array from nsv, adds a second largest-rectangle implementation based on an explicit monotonic stack, and cross-checks the two with randomized tests.",
+    "scope": "multi",
+    "specialization": "",
+    "also": ["largest-rectangle-in-histogram"],
+    "same_as": [594, 595]
+  }
+]

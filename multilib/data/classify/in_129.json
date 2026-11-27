@@ -1,0 +1,62 @@
+[
+{
+"id": 613,
+"file": "multilib/data-structures/order-maintenance/other/spaghetti-source__order_maintenance.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 1740,
+"file": "multilib/graph/graph-reachability/other/spaghetti-source__reachability.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 3779,
+"file": "multilib/various/subset-sum/other/spaghetti-source__subset_sum.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 2152,
+"file": "multilib/graph/transitive-reduction/other/spaghetti-source__transitive_reduction_dag.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 2340,
+"file": "multilib/number-theory/euler-totient/other/spaghetti-source__euler_phi.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 3520,
+"file": "multilib/strings/suffix-tree/other/spaghetti-source__suffix_tree.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 1906,
+"file": "multilib/graph/maximal-cliques/other/spaghetti-source__maximal_cliques.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 1330,
+"file": "multilib/graph/articulation-points-and-bridges/other/spaghetti-source__bridge.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 1918,
+"file": "multilib/graph/maximum-cut/other/spaghetti-source__maximum_cut.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 1963,
+"file": "multilib/graph/min-cost-max-flow/other/spaghetti-source__minimum_cost_maximum_flow_tomizawa_edmonds_karp_ssp.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 1577,
+"file": "multilib/graph/directed-mst/other/spaghetti-source__arborescence2.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 754,
+"file": "multilib/data-structures/segment-recognizer/other/spaghetti-source__segment_recognizer.cc",
+"repo": "spaghetti-source/algorithm"
+}
+]

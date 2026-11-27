@@ -1,0 +1,239 @@
+[
+{
+"id": 974,
+"core": "wavelet-tree",
+"names": [
+"wavelet-tree",
+"wavelet tree",
+"Wavelet",
+"WT",
+"range kth order statistic structure",
+"value-domain segment tree"
+],
+"summary": "Implements a wavelet tree for range k-th order statistic queries on an integer array, using O(N log SZ) memory and O(log SZ) time per query. The value domain is a fixed power-of-two range [0, SZ) set by a template parameter, and queries recurse over value buckets within a 0-indexed half-open interval [lo, hi).",
+"scope": "specialized",
+"specialization": "k-th order statistic queries only; values restricted to [0, SZ) with SZ a fixed power of two",
+"also": [],
+"same_as": [
+974
+]
+},
+{
+"id": 3282,
+"core": "xor-basis",
+"names": [
+"xor-basis",
+"XOR basis",
+"linear basis",
+"linear basis over GF(2)",
+"xor linear basis",
+"Gaussian elimination basis"
+],
+"summary": "Provides an XOR linear basis with reduction of a value against the basis and insertion of new values in linear time in the bit width, equivalent to Gaussian elimination over GF(2). The basis is maintained in descending order and insertion reports whether the added value was linearly independent, with a short usage example.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3282
+]
+},
+{
+"id": 1131,
+"core": "rotating-calipers",
+"names": [
+"rotating-calipers",
+"rotating calipers",
+"convex polygon diameter",
+"diameter of convex polygon",
+"antipodal pair scan",
+"shamos rotating calipers"
+],
+"summary": "Computes the squared diameter of a 2D point set, i.e. the maximum squared distance between two points, using rotating calipers in O(N) time once the hull is built. The routine first calls the included convex hull builder, then advances antipodal indices around the polygon while comparing crosses.",
+"scope": "specialized",
+"specialization": "computes only the squared diameter (maximum pairwise squared distance) of 2D points, taking the convex hull as input",
+"also": [],
+"same_as": [
+1131
+]
+},
+{
+"id": 1048,
+"core": "closest-pair",
+"names": [
+"closest-pair",
+"closest pair of points",
+"closest-pair-of-points",
+"plane sweep closest pair",
+"line sweep closest pair",
+"nearest pair"
+],
+"summary": "Finds the closest pair of points in the plane by a sweep line with an ordered set in O(N log N) time and returns the pair (or an exact duplicate pair if points coincide). Points are sorted lexicographically, the active set drops entries whose x-distance exceeds the current best, and candidates are checked only within a y-window of that best distance.",
+"scope": "specialized",
+"specialization": "2D points only; returns the closest pair (or a duplicate point pair)",
+"also": [],
+"same_as": [
+1048
+]
+},
+{
+"id": 3658,
+"core": "bounded-knapsack",
+"names": [
+"bounded-knapsack",
+"bounded knapsack",
+"knapsack with bounded weights",
+"bounded subset sum",
+"balanced knapsack",
+"knapsack with small weights"
+],
+"summary": "Solves a knapsack variant with bounded weights in O(N * max weight) time, returning the largest achievable sum not exceeding a global capacity c. It applies a balancing trick with a fixed 2*BIG+1 entry DP window (BIG = 20000) and a tmp array that lowers item multiplicities as better DP values are found.",
+"scope": "specialized",
+"specialization": "bounded item weights with a global capacity c and a fixed array of 2*BIG+1 entries (BIG=20000); returns the maximum achievable sum not exceeding c",
+"also": [],
+"same_as": [
+3658
+]
+},
+{
+"id": 2571,
+"core": "prime-counting",
+"names": [
+"prime-counting",
+"prime counting",
+"prime counting function",
+"Legendre prime counting",
+"pi(x)",
+"prime-count"
+],
+"summary": "Counts the number of primes up to N in roughly O(N^(3/4)/log N) time using Legendre-style counting with a sieve of primes up to sqrt(N) and arrays for counts at i and N/i. The file also contains a recursive routine summing the number of divisors of i^3 up to n and a helper for the count at an arbitrary x.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"divisor-sum"
+],
+"same_as": [
+2571
+]
+},
+{
+"id": 1061,
+"core": "andrew-monotone-chain",
+"names": [
+"andrew-monotone-chain",
+"Andrew's monotone chain",
+"monotone chain",
+"monotone-chain convex hull",
+"top-bottom convex hull",
+"lexicographic hull scan"
+],
+"summary": "Builds the convex hull of 2D points in O(N log N) using the top-bottom monotone chain method over lexicographically sorted indices. It exposes ulHull for the two chains, hullInd for CCW vertex indices and hull for the point sequence, with a guard for duplicate points.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1061
+]
+},
+{
+"id": 1060,
+"core": "graham-scan",
+"names": [
+"graham-scan",
+"Graham scan",
+"Graham's scan",
+"polar angle sort hull",
+"angle-sorted convex hull",
+"graham convex hull"
+],
+"summary": "Computes the convex hull of 2D points in O(N log N) with Graham scan, sorting candidates by polar angle around the lexicographically smallest point and by distance on ties. The code returns hull indices in CCW order via hullInd and leaves the companion hull point-conversion helper commented out.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1060
+]
+},
+{
+"id": 2577,
+"core": "trial-division-factorization",
+"names": [
+"trial-division-factorization",
+"trial division",
+"naive factorization",
+"integer factorization by trial division",
+"prime factorization",
+"sqrt factorization"
+],
+"summary": "Factors an integer by trial division in O(sqrt N) time and additionally computes Euler's totient and enumerates all divisors from that factorization. The routines are templated on the integer type, and divisor enumeration recursively expands exponent ranges before sorting the result.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"euler-totient",
+"divisor-enumeration"
+],
+"same_as": [
+2577
+]
+},
+{
+"id": 1755,
+"core": "heavy-light-decomposition",
+"names": [
+"heavy-light-decomposition",
+"heavy-light decomposition",
+"HLD",
+"heavy light decomposition",
+"heavy-path decomposition",
+"path decomposition tree"
+],
+"summary": "Decomposes a tree into heavy paths with O(N) preprocessing so that any path splits into O(log N) chains, and supports range add plus path/subtree sum queries through an included lazy segment tree. The fixed-size template fixes the vertex count and a VALS_IN_EDGES flag shifts path ranges to edge values, while processPath exposes the chain traversal as a callback.",
+"scope": "specialized",
+"specialization": "range-add and range-sum on paths/subtrees only, over ll values on a fixed-size tree with an optional VALS_IN_EDGES mode",
+"also": [],
+"same_as": [
+1755
+]
+},
+{
+"id": 3048,
+"core": "multipoint-evaluation",
+"names": [
+"multipoint-evaluation",
+"multipoint evaluation",
+"multi-point evaluation",
+"fast multipoint evaluation",
+"polynomial multipoint evaluation",
+"evaluation at many points"
+],
+"summary": "Evaluates a polynomial at many points and interpolates one from point-value pairs in O(N log^2 N) using a segment tree whose nodes store product polynomials built by convolution. Evaluation descends the tree taking remainders modulo node products, and interpolation rescales divided-difference values then recombines them using the mirrored tree products.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"polynomial-interpolation"
+],
+"same_as": [
+3048
+]
+},
+{
+"id": 3374,
+"core": "lyndon-factorization",
+"names": [
+"lyndon-factorization",
+"Lyndon factorization",
+"Duval's algorithm",
+"Duval algorithm",
+"minimal rotation via Lyndon words",
+"Lyndon word factorization"
+],
+"summary": "Computes the Lyndon factorization of a string in O(N) with Duval's algorithm and derives the index of the lexicographically minimal cyclic rotation from it. The factorization greedily emits non-increasing simple factors, and the rotation routine works on the doubled string, accumulating whole factors and backing off over equal trailing ones.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"minimum-rotation"
+],
+"same_as": [
+3374
+]
+}
+]

@@ -1,0 +1,242 @@
+[
+{
+"id": 2245,
+"core": "annulus-walk-generating-function",
+"names": [
+"annulus walk generating function",
+"cycle walk generating function",
+"walk generating function on a cycle",
+"annulus walk GF",
+"rational generating function for cycle walks",
+"random walk on a cycle generating function"
+],
+"summary": "Computes polynomials P, Q such that the number of walks of length K from s to t on an N-cycle equals [x^K] P(x)/Q(x). It builds P and Q from closed-form Chebyshev-like polynomials D_m and, when a nonzero self-loop weight stay is given, applies a Taylor shift in O(N log N) (O(N) when stay is zero).",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2245
+]
+},
+{
+"id": 3265,
+"core": "tree-walk-generating-function",
+"names": [
+"tree walk generating function",
+"walk generating function on a tree",
+"tree walk GF",
+"rational generating function for tree walks",
+"tree random walk generating function",
+"walks on tree generating function"
+],
+"summary": "Computes polynomials P, Q such that the number of weighted walks from s to t in a tree is given by [x^K] P(x)/Q(x). The denominator is the characteristic polynomial of the tree adjacency matrix, and the numerator is formed by cutting the tree along the s-t path and convolving the characteristic polynomials of the off-path components.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3265
+]
+},
+{
+"id": 3550,
+"core": "annulus-scheduling",
+"names": [
+"annulus scheduling",
+"cycle scheduling",
+"circular scheduling",
+"annulus scheduling problem",
+"Codeforces 526E",
+"jump game on a circle"
+],
+"summary": "Given N and per-vertex forward jump distances dist satisfying interval monotonicity, returns the minimum number of steps needed to go at least once around the cycle and a valid starting vertex. It computes end[i] and cnt[i] by a backward DP in O(N), asserting the monotonicity preconditions.",
+"scope": "specialized",
+"specialization": "integers only; assumes interval-monotone jump distances on a cycle (dist[i] <= 1 + dist[i+1])",
+"also": [],
+"same_as": [
+3550
+]
+},
+{
+"id": 3257,
+"core": "taylor-shift",
+"names": [
+"Taylor shift",
+"Taylor shift of FPS",
+"F(x + a)",
+"polynomial translation",
+"power series translation",
+"shifted formal power series"
+],
+"summary": "Given a formal power series f and a field element a, returns the series f(x + a) truncated to the same length. It uses factorials and inverse factorials together with a single convolution after reversing, running in O(N log N).",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3257
+]
+},
+{
+"id": 3193,
+"core": "set-power-series-composition",
+"names": [
+"polynomial composite set power series",
+"set power series composition",
+"composite set power series",
+"set-function composition",
+"subset convolution composition",
+"f(g) for set functions"
+],
+"summary": "Computes the composition f(g) where f is an ordinary polynomial and g is a set function (set power series) on an n-element ground set, returning a set power series. It works via subset convolution with zeta and Mobius transforms over a segment tree of polynomial coefficients, with n capped by the template parameter MAX (default 21).",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3193
+]
+},
+{
+"id": 2706,
+"core": "rational-fps-coefficient",
+"names": [
+"coefficient of rational formal power series",
+"Bostan-Mori algorithm",
+"nth term of linear recurrence",
+"Kitamasa",
+"rational generating function coefficient",
+"nth coefficient of P(x)/Q(x)"
+],
+"summary": "Computes the N-th coefficient of the rational formal power series P(x)/Q(x) for very large N. It provides three strategies: a small-degree linear-recurrence exponentiation, an NTT-based halving method in the style of Bostan-Mori, and a convolution-based halving method, with normalization and polynomial division when deg P >= deg Q.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2706
+]
+},
+{
+"id": 3125,
+"core": "polynomial-composition",
+"names": [
+"polynomial composition",
+"FPS composition",
+"composing polynomials",
+"f(g(x))",
+"polynomial substitution",
+"formal power series composition"
+],
+"summary": "Computes the composition f(g(x)) truncated to length n using a divide-and-conquer NTT algorithm in O(n log^2 n), with an older square-root decomposition implementation also provided. Both routines require len(f) == len(g).",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3125
+]
+},
+{
+"id": 3110,
+"core": "partial-fraction-decomposition",
+"names": [
+"partial fraction decomposition",
+"partial fractions",
+"PFD",
+"decompose rational function into simple fractions",
+"residue computation",
+"simple fraction expansion"
+],
+"summary": "Decomposes a rational function f(x) over a product of linear factors into partial fractions. One overload handles distinct linear roots and returns the residues, while the other handles (root, multiplicity) pairs and returns coefficient vectors, both using a product tree and divide-and-conquer polynomial reductions.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3110
+]
+},
+{
+"id": 2750,
+"core": "determinant-polynomial",
+"names": [
+"determinant polynomial",
+"det(A + xB)",
+"matrix pencil determinant",
+"generalized characteristic polynomial",
+"determinant of a matrix pencil",
+"polynomial determinant"
+],
+"summary": "Computes the degree-N polynomial f(x) = det(A + xB) over a finite field in O(N^3). It evaluates at a random point a, inverts A + aB, takes the characteristic polynomial of the transformed matrix, and shifts back with a Taylor shift; the randomized approach has failure probability at most N/mod.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2750
+]
+},
+{
+"id": 2833,
+"core": "fps-pow",
+"names": [
+"FPS power",
+"formal power series exponentiation",
+"polynomial power",
+"fps_pow",
+"power of a power series",
+"integer power of FPS"
+],
+"summary": "Computes f(x)^k truncated to n terms for a nonnegative integer k, factoring out the lowest nonzero coefficient to reduce to a series with constant term 1. Dense series use log and exp in O(n log n), while sparse series use a direct recurrence in O(n * t) where t is the number of nonzero terms.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2833
+]
+},
+{
+"id": 3189,
+"core": "sample-point-shift",
+"names": [
+"sample point shift",
+"shift of polynomial sample points",
+"evaluate polynomial at consecutive shifted points",
+"consecutive evaluation points shift",
+"y(t), y(t+1), ...",
+"FPS sample point shift"
+],
+"summary": "Given the values y(0), ..., y(n-1) of a polynomial at consecutive integer points, returns y(t), ..., y(t+m-1) for a field element t. It uses a convolution with factorial-based weights in O((n + m) log(n + m)) and recursively handles wraparound modulo the field characteristic.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3189
+]
+},
+{
+"id": 3157,
+"core": "polynomial-arithmetic",
+"names": [
+"polynomial arithmetic",
+"FFT polynomial library",
+"poly operations",
+"formal polynomial toolkit",
+"FFTPoly",
+"fast polynomial operations"
+],
+"summary": "A header providing FFT-based operations on polynomials over a modular type: addition, multiplication, inverse, derivative, integral, log, exp, integer power, division/modulo, Taylor shift, multipoint evaluation, interpolation, and subset-sum/Euler transforms. Arithmetic is O(n log n), while multipoint evaluation and interpolation are O(n log^2 n).",
+"scope": "multi",
+"specialization": "",
+"also": [
+"fast-fourier-transform",
+"polynomial-multiplication",
+"polynomial-inverse",
+"polynomial-logarithm",
+"polynomial-exponential",
+"polynomial-power",
+"polynomial-division",
+"taylor-shift",
+"multipoint-evaluation",
+"polynomial-interpolation",
+"euler-transform"
+],
+"same_as": [
+3157
+]
+}
+]

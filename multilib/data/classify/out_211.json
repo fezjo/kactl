@@ -1,0 +1,225 @@
+[
+{
+"id": 1436,
+"core": "bridgeless-subgraph-counting",
+"names": [
+"bridgeless subgraph counting",
+"count bridgeless subgraphs",
+"bridgeless subgraph count",
+"2-edge-connected subgraph counting",
+"count 2-edge-connected subgraphs",
+"count_bridgeless_subgraph"
+],
+"summary": "Counts the number of bridgeless (2-edge-connected) subgraphs of a simple undirected graph in O(N^3 2^N) time, optionally restricted to connected ones, over an arbitrary ring T. It starts from connected-subgraph counts, processes vertices one by one, and uses an SPS exponential plus a subset convolution to remove bridges, applying a final SPS exponential when disconnected subgraphs are wanted.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1436
+]
+},
+{
+"id": 1473,
+"core": "clique-counting",
+"names": [
+"clique counting",
+"count cliques",
+"number of cliques",
+"all-clique counting",
+"count_clique"
+],
+"summary": "Counts all cliques, including the empty clique, of an undirected simple graph by repeatedly choosing a minimum-degree vertex and counting independent sets in the complement of its neighbourhood. Each iteration rebuilds a graph on that vertex's neighbours, calls the external count_independent_set routine, and deletes the pivot, accumulating the answer in a u64.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1473
+]
+},
+{
+"id": 2210,
+"core": "tutte-polynomial",
+"names": [
+"Tutte polynomial",
+"Tutte polynomial evaluation",
+"dichromatic polynomial",
+"Tutte polynomial at a point",
+"tutte_polynomial_eval",
+"Tutte polynomial via subset exp"
+],
+"summary": "Evaluates the Tutte polynomial of an undirected simple graph at a given point (X, Y) over a modular field, splitting the graph into connected components with UnionFind and multiplying their contributions. For each component it derives per-subset cycle weights from binomial sums, applies an SPS exponential, and optionally an EGF composition when X is nonzero.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2210
+]
+},
+{
+"id": 1794,
+"core": "independent-set-counting",
+"names": [
+"independent set counting",
+"counting independent sets",
+"number of independent sets",
+"count independent sets",
+"#IS",
+"count_independent_set"
+],
+"summary": "Counts independent sets, including the empty set, in an undirected graph in about O(1.381^N), with variants returning counts by size or by weighted size. It strips degree-zero vertices, branches on a maximum-degree vertex when one exists, and otherwise decomposes the residual graph into paths and cycles whose precomputed DP values are multiplied (with naive convolution in the by-size versions).",
+"scope": "specialized",
+"specialization": "N < 64 using u64 bitmask neighbourhoods; unweighted, by-size and weighted-by-size counting variants only",
+"also": [],
+"same_as": [
+1794
+]
+},
+{
+"id": 2108,
+"core": "small-subgraph-counting",
+"names": [
+"small subgraph counting",
+"counting subgraphs with at most 4 edges",
+"subgraph shape counting",
+"small subgraph enumeration",
+"4-edge subgraph counting",
+"Shapes"
+],
+"summary": "Counts all subgraph shapes with at most four edges (triangles, 3- and 4-edge paths, 3- and 4-stars, 4-cycles, paw and Y shapes) of a simple undirected graph in O(m sqrt m). It orients edges by a degree-based order, uses incrementally maintained counters over forward edges to derive each shape, and subtracts overlaps at the end.",
+"scope": "specialized",
+"specialization": "only subgraphs with at most 4 edges; simple graphs without loops or multiedges",
+"also": [],
+"same_as": [
+2108,
+2109
+]
+},
+{
+"id": 1919,
+"core": "maximum-density-subgraph",
+"names": [
+"maximum density subgraph",
+"densest subgraph",
+"max density subgraph",
+"maximum density induced subgraph",
+"densest subgraph problem"
+],
+"summary": "Finds a maximum-density induced subgraph of an undirected graph by binary searching the density and testing feasibility with a Dinic max-flow network whose capacities come from edges and degree-dependent source/sink arcs. After each feasible test it recovers one side of the min cut via residual DFS to output the vertex set, using double capacities with epsilon tolerances.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1919
+]
+},
+{
+"id": 2109,
+"core": "small-subgraph-counting",
+"names": [
+"small subgraph counting",
+"counting 3- and 4-edge subgraphs",
+"subgraph shape counting",
+"small subgraph enumeration",
+"triangle and square counting",
+"Subgraphs"
+],
+"summary": "Counts all 3-edge and 4-edge subgraph shapes (triangles, paths, stars, 4-cycles, paw and Y shapes) of a simple undirected graph in O(E sqrt E). It sorts vertices by degree, counts triangles and rectangles with a forward-edge marking scheme, then derives the remaining shapes from degree products with overlap corrections.",
+"scope": "specialized",
+"specialization": "only subgraphs with at most 4 edges; simple undirected graphs",
+"also": [],
+"same_as": [
+2108,
+2109
+]
+},
+{
+"id": 2891,
+"core": "hafnian",
+"names": [
+"hafnian",
+"Hafnian",
+"perfect matching counting",
+"hafnian algorithm",
+"count perfect matchings"
+],
+"summary": "Computes the hafnian of a symmetric matrix, equivalently the number of perfect matchings of the graph it represents, using an SPS exponential over subsets. It iterates over pairs of vertices to build an array of weighted partial-matching terms indexed by bitmasks and returns the final SPS exponential coefficient, with n <= LIM (default 20) over a modular field.",
+"scope": "specialized",
+"specialization": "even-size symmetric matrix, n <= LIM (default 20) subset DP, modular field type mint",
+"also": [],
+"same_as": [
+2891
+]
+},
+{
+"id": 1927,
+"core": "maximum-independent-set",
+"names": [
+"maximum independent set",
+"maximum weight independent set",
+"MWIS",
+"weighted maximum independent set",
+"maximum stable set"
+],
+"summary": "Finds a maximum-weight independent set of a graph in O(N 2^{N/2}) by meet-in-the-middle and returns the actual vertex list, with self-loops treated as vertices that cannot be used. It precomputes neighbourhood masks and weights for both halves, invalidates non-independent subsets, takes subset maxima on the right half, and scans the left half for the best compatible pair.",
+"scope": "specialized",
+"specialization": "weighted version only, N <= 64 via u64 bitmasks and meet-in-the-middle",
+"also": [],
+"same_as": [
+1927
+]
+},
+{
+"id": 3287,
+"core": "division-free-xor-convolution",
+"names": [
+"division-free XOR convolution",
+"XOR convolution",
+"xor convolution without division",
+"ranked-zeta XOR convolution",
+"division-free xor convolution"
+],
+"summary": "Computes the XOR convolution of two arrays over an arbitrary ring without any division, by reducing it to ranked subset convolution and ordinary polynomial convolution. It applies superset and subset zeta/Mobius transforms, stores values by popcount rank, convolves the per-rank polynomials, and unranks after the change of variable y = x + 1.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3287
+]
+},
+{
+"id": 3195,
+"core": "set-power-series-exp",
+"names": [
+"exp of set power series",
+"set power series exp",
+"set exponential",
+"sps exp",
+"exponential of set power series"
+],
+"summary": "Computes the exponential of a set power series, i.e. the subset exponential generating function, for n variables given g with g[empty] = 0. It builds the result incrementally by subset-multiplying the current series with each successive block of g using a static SubsetConvolution instance, requiring n <= MAX (default 21) over a field type.",
+"scope": "specialized",
+"specialization": "n <= MAX (default 21) subset-indexed arrays over a field type mint; requires g[0] = 0",
+"also": [],
+"same_as": [
+3195
+]
+},
+{
+"id": 3177,
+"core": "ranked-zeta-transform",
+"names": [
+"ranked zeta transform",
+"ranked zeta",
+"ranked M\u00f6bius transform",
+"ranked subset zeta",
+"popcount-ranked zeta transform"
+],
+"summary": "Computes the ranked zeta transform of a subset-indexed array, storing at each subset a vector of values indexed by popcount, together with its inverse ranked Mobius transform. It is a thin wrapper that places f[s] at rank popcnt(s) and delegates both directions to a bitwise transform routine, templated on ring type T and size limit LIM.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3177
+]
+}
+]

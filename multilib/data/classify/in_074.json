@@ -1,0 +1,62 @@
+[
+{
+"id": 265,
+"file": "multilib/data-structures/coordinate-compression/NyaanNyaan__compress.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 266,
+"file": "multilib/data-structures/coordinate-compression/ei1333__compress.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 273,
+"file": "multilib/data-structures/coordinate-compression/other/spaghetti-source__coordinate_compression.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 272,
+"file": "multilib/data-structures/coordinate-compression/other/potatoesandfrenchfries__CoordCompress.h",
+"repo": "potatoesandfrenchfries/kactl"
+},
+{
+"id": 269,
+"file": "multilib/data-structures/coordinate-compression/other/bqi343__Coordinate_Compression.cpp",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 271,
+"file": "multilib/data-structures/coordinate-compression/other/ngthanhtrung23__compress.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 274,
+"file": "multilib/data-structures/coordinate-compression/other/spaghetti-source__dictionary.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 268,
+"file": "multilib/data-structures/coordinate-compression/maspypy__to_small_key.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2239,
+"file": "multilib/graph/virtual-tree/maspypy__compress_tree.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2241,
+"file": "multilib/graph/virtual-tree/other/bicsi__CompressTree.h",
+"repo": "bicsi/kactl"
+},
+{
+"id": 2243,
+"file": "multilib/graph/virtual-tree/other/hockyy__CompressTree.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 2236,
+"file": "multilib/graph/virtual-tree/CompressTree.h",
+"repo": "kth/kactl"
+}
+]

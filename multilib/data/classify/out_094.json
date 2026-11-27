@@ -1,0 +1,235 @@
+[
+{
+"id": 354,
+"core": "disjoint-set-union",
+"names": [
+"disjoint-set-union",
+"union-find",
+"disjoint set",
+"DSU",
+"equivalence classes",
+"union-find algorithm"
+],
+"summary": "Computes the equivalence classes of a sequence of elements under a user-supplied equality predicate using a parent-array union-find with path compression, in O(n^2) time for n elements. This is a WIP fragment (it contains a `for (int i = ;` syntax error) that exposes only an `equivalence` function printing each element's representative, rather than a general find/union interface.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+354
+]
+},
+{
+"id": 3213,
+"core": "simplex-method",
+"names": [
+"simplex method",
+"simplex algorithm",
+"linear programming",
+"LP solver",
+"primal simplex",
+"dual simplex",
+"self-dual simplex"
+],
+"summary": "Solves linear programs of the form min c'x s.t. A x <= b, x >= 0 using tableaux, providing primal, dual, and parametric self-dual variants that return the optimum or infinity for infeasible/unbounded cases. Distinctive: it uses stack-allocated VLA-style tableaux, EPS=1e-6 comparisons, a Bland-like ratio test, and the file is truncated partway through an `lp_solve` struct.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3213
+]
+},
+{
+"id": 2040,
+"core": "quotient-graph",
+"names": [
+"quotient graph",
+"graph contraction",
+"condensation graph",
+"component graph",
+"contracted graph",
+"quotient digraph"
+],
+"summary": "Given an adjacency list of a digraph and a mapping of vertices to equivalence classes, constructs the quotient graph in O(V + E) by dropping intra-class edges and deduplicating the remaining edges. Distinctive: it is a standalone utility function that assumes the partition is already known (it does not compute SCCs itself) and it sorts/uniques each resulting adjacency list.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2040
+]
+},
+{
+"id": 3503,
+"core": "suffix-automaton",
+"names": [
+"suffix automaton",
+"SAM",
+"DAWG",
+"directed acyclic word graph",
+"suffix automaton (SAM)",
+"substring automaton"
+],
+"summary": "Builds the suffix automaton of a string in O(|S| log Sigma) using std::map-labeled transitions, suffix links, and state splitting, and supports substring membership via `contains`. Distinctive: the constructor builds the automaton from a std::string in one shot, transitions are looked up in maps keyed by `char`, and no per-state occurrence/aggregate data is stored.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3503
+]
+},
+{
+"id": 1890,
+"core": "binary-lifting",
+"names": [
+"binary lifting",
+"doubling",
+"least common ancestor",
+"LCA",
+"binary lifting LCA",
+"ancestor doubling"
+],
+"summary": "Computes least common ancestors in a rooted tree by storing the 2^k-th ancestor of every vertex (binary lifting), giving O(n log n) preprocessing and O(log n) per query after a DFS rootify. Distinctive: it is packaged as a `tree` class built from an adjacency list, with a chosen root and explicit rank/depth arrays, verified on AOJ GRL_5C.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1890
+]
+},
+{
+"id": 3298,
+"core": "aho-corasick",
+"names": [
+"Aho-Corasick",
+"Aho-Corasick automaton",
+"AC automaton",
+"multi-pattern matching",
+"trie with failure links",
+"Aho-Corasick algorithm"
+],
+"summary": "Builds an Aho-Corasick automaton with failure links and memoized `go` transitions to scan strings and determine which patterns occur in which strings, then applies transitive closure, Kuhn bipartite matching, and a Konig vertex-cover DFS over that relation. Distinctive: it is a multi-algorithm solution hard-wired to a binary alphabet ('a'/'b') with fixed constants N=755 and L=1e7+9, assumes all input strings are distinct, and randomizes the matching with shuffles.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"bipartite-matching",
+"transitive-closure",
+"minimum-vertex-cover"
+],
+"same_as": [
+3298
+]
+},
+{
+"id": 2027,
+"core": "prufer-code",
+"names": [
+"Pr\u00fcfer code",
+"Prufer code",
+"Pr\u00fcfer sequence",
+"Prufer sequence",
+"tree encoding",
+"Pr\u00fcfer coding"
+],
+"summary": "Converts a labeled tree to its Pr\u00fcfer code and reconstructs the labeled tree from a code, both in O(n) time using a DFS parent array and a scan for the smallest degree-one leaf. Distinctive: it exposes two standalone functions `labeledTreeToCode` and `codeToLabeledTree` over a simple `Tree` struct with 0-based labels, plus a demo main on a 6-node tree.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2027
+]
+},
+{
+"id": 2714,
+"core": "chebyshev-approximation",
+"names": [
+"Chebyshev approximation",
+"Chebyshev series",
+"Chebyshev polynomial approximation",
+"Clenshaw approximation",
+"Chebyshev interpolation",
+"Chebyshev expansion"
+],
+"summary": "Approximates a smooth function on an interval [a,b] by a truncated Chebyshev series computed in O(n^2) via cosine-transform sampling and orthogonality, evaluated with Clenshaw's recurrence and accompanied by `differentiate`/`integrate` helpers. Distinctive: it uses `long double` arithmetic, a template constructor with default n=20, and the first-kind Chebyshev basis T_k(cos u)=cos(ku) with an interval-scaling mapping.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2714
+]
+},
+{
+"id": 1857,
+"core": "link-cut-tree",
+"names": [
+"link-cut tree",
+"LCT",
+"dynamic tree",
+"Sleator-Tarjan dynamic trees",
+"splay-based link-cut tree",
+"link cut tree"
+],
+"summary": "Maintains a dynamic rooted forest using splay-tree preferred paths, supporting `link`, `cut` (of the edge toward the root), and `lca` in amortized O(log n). Distinctive: nodes carry only child/parent pointers with no path aggregates or lazy reversal, so it handles unweighted connectivity and LCA only; it is verified on AOJ Spaceships.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1857
+]
+},
+{
+"id": 2107,
+"core": "tarjan-scc",
+"names": [
+"Tarjan's SCC",
+"Tarjan strongly connected components",
+"Tarjan's algorithm",
+"single-stack SCC",
+"SCC Tarjan",
+"strongly connected components"
+],
+"summary": "Finds the strongly connected components of a directed graph in O(V + E) using Tarjan's single-stack DFS and lowlink-style ids, so no reverse edges are needed. Distinctive: it reuses one `id` array with negative values for on-stack vertices and positive component indices afterward, and its main reports the unique sink SCC for SPOJ 6818.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2107
+]
+},
+{
+"id": 2105,
+"core": "gabow-scc",
+"names": [
+"Gabow's SCC",
+"Gabow strongly connected components",
+"Gabow's algorithm",
+"double-stack SCC",
+"SCC Gabow",
+"strongly connected components"
+],
+"summary": "Finds the strongly connected components of a directed graph in O(V + E) using Gabow's double-stack algorithm with a vertex stack and a stack of DFS path roots. Distinctive: it needs no reverse edges and reuses `I[]` both as a visited marker and as the assigned component index (`I[u] - n`), sharing the same sink-SCC main as the Tarjan version.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2105
+]
+},
+{
+"id": 1606,
+"core": "italiano-dynamic-reachability",
+"names": [
+"Italiano's dynamic reachability",
+"dynamic DAG reachability",
+"incremental reachability in DAG",
+"Italiano algorithm",
+"dynamic transitive closure in DAG",
+"reachability tree melding"
+],
+"summary": "Maintains reachability in a directed acyclic graph under `add_edge` insertions (rejecting edges that would create a cycle) and `is_reachable` queries, in amortized O(n) per update by melding per-vertex reachability trees. Distinctive: it is restricted to incremental DAG updates, stores an n-by-n parent matrix plus child lists, and includes a naive reference implementation with a randomized verifier and speed test in the same file.",
+"scope": "specialized",
+"specialization": "DAGs only; edge insertions only (no deletions); reachability queries only",
+"also": [],
+"same_as": [
+1606
+]
+}
+]

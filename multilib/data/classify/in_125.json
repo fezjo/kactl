@@ -1,0 +1,62 @@
+[
+{
+"id": 596,
+"file": "multilib/data-structures/nearest-smaller-element/other/indy256__all_nearest_smaller_values.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 597,
+"file": "multilib/data-structures/nearest-smaller-element/other/spaghetti-source__all_nearest_smaller_values.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 1146,
+"file": "multilib/geometry/kd-tree/other/bqi343__kdtree_KACTL.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 2503,
+"file": "multilib/number-theory/modular-exponentiation/other/indy256__binary_exponentiation.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 1148,
+"file": "multilib/geometry/kd-tree/other/indy256__KdTreePointQuery.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 1150,
+"file": "multilib/geometry/kd-tree/other/indy256__kd_tree.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 1143,
+"file": "multilib/geometry/kd-tree/other/ShahjalalShohag__KD_Tree.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1138,
+"file": "multilib/geometry/kd-tree/kdTree.h",
+"repo": "kth/kactl"
+},
+{
+"id": 2502,
+"file": "multilib/number-theory/modular-exponentiation/other/indy256__BinaryExponentiation.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 1145,
+"file": "multilib/geometry/kd-tree/other/bqi343__KDtree.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 3698,
+"file": "multilib/various/maximum-zero-submatrix/other/indy256__max_zero_sub_matrix.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 3560,
+"file": "multilib/various/binary-search/other/indy256__binary_search.cpp",
+"repo": "indy256/codelibrary"
+}
+]

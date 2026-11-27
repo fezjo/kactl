@@ -1,0 +1,236 @@
+[
+{
+"id": 634,
+"core": "persistent-array",
+"names": [
+"persistent array",
+"PersistentArray",
+"fully persistent array",
+"\u6c38\u7d9a\u914d\u5217",
+"persistent random access array",
+"persistent trie array"
+],
+"summary": "Implements a fully persistent random-access array with O(log_16 n) get and update, where update returns a new root sharing all untouched nodes. Distinctive: uses raw new allocation in a 16-way (shift=4) trie, a default fill value ID for unset indices, and copies only the root-to-leaf path on write.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+634,
+638
+]
+},
+{
+"id": 638,
+"core": "persistent-array",
+"names": [
+"persistent array",
+"persistent_array",
+"fully persistent array",
+"\u6c38\u7d9a\u914d\u5217",
+"b-ary persistent array",
+"persistent random-access array"
+],
+"summary": "Implements a fully persistent array supporting O(log_b n) get and O(b log_b n) set by copying the path in an 8-ary trie of shared_ptr nodes. Distinctive: uses shared_ptr for automatic memory management, exposes an unsafe mutable_reference for fast initialization, and provides a stream printer for debugging.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+634,
+638
+]
+},
+{
+"id": 2110,
+"core": "rerooting-dp",
+"names": [
+"rerooting DP",
+"rerooting dynamic programming",
+"all-direction tree DP",
+"\u5168\u65b9\u4f4d\u6728DP",
+"rerooting",
+"tree distance sum DP"
+],
+"summary": "Computes for every possible root the sum of distances from that root to all vertices, returning a (count, sum) pair, via rerooting DP in O(n). Distinctive: a thin wrapper around a generic Rerooting_DP supplying the monoid and transfer lambdas, with get(v, root) using binary-lifting jumps for arbitrary-root subtree queries.",
+"scope": "specialized",
+"specialization": "tree distance-sum / depth-sum computation (count, sum) for every root on weighted trees",
+"also": [],
+"same_as": [
+2110
+]
+},
+{
+"id": 648,
+"core": "partially-persistent-union-find",
+"names": [
+"partially persistent union-find",
+"partially persistent DSU",
+"persistent DSU",
+"versioned union-find",
+"historical union-find",
+"linear-history DSU"
+],
+"summary": "Implements a partially persistent union-find with linear version history: merge(t, ...) creates version t+1 while getRoot(t, x) and same_component(t, u, v) query connectivity at any past version. Distinctive: stores a union time t_unite per node and uses union by size without path compression, so versions can only be appended, not branched or rolled back arbitrarily.",
+"scope": "specialized",
+"specialization": "linear version history only; plain connectivity; no path compression or rollback to arbitrary versions",
+"also": [],
+"same_as": [
+648,
+649
+]
+},
+{
+"id": 773,
+"core": "segment-tree-beats",
+"names": [
+"segment tree beats",
+"Segment Tree Beats",
+"chmin-chmax segment tree",
+"range chmin chmax segment tree",
+"beats segment tree",
+"seg tree beats"
+],
+"summary": "Implements a segment tree supporting range chmin, chmax, add, assignment and range min/max/sum queries with amortized complexity from the beats potential argument. Distinctive: stores second maximum/minimum values with counts (g2/gc, l2/lc) per node to skip unnecessary descent, is hard-wired to long long, and uses a flat 2*n array with an iterative lazy-push scheme.",
+"scope": "specialized",
+"specialization": "hard-wired to long long (i64) values; range chmin/chmax/add/assign and min/max/sum queries",
+"also": [],
+"same_as": [
+773
+]
+},
+{
+"id": 650,
+"core": "persistent-union-find",
+"names": [
+"persistent union-find",
+"persistent DSU",
+"fully persistent union-find",
+"\u6c38\u7d9aUnionFind",
+"persistent disjoint set union",
+"versioned union-find"
+],
+"summary": "Implements a fully persistent union-find where each merge creates a new version that can be queried and extended independently, with find, merge, same_component and component_size all parameterized by version. Distinctive: backed by a persistent array trie and union by size with no path compression, and explicitly notes high memory/time cost and no edge deletion (so not full dynamic connectivity).",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+650
+]
+},
+{
+"id": 2120,
+"core": "top-tree",
+"names": [
+"top tree",
+"top-tree",
+"top tree distance sum",
+"dynamic tree distance sum",
+"top tree centroid",
+"top-tree application"
+],
+"summary": "Provides a top-tree aggregation (DistanceSum monoid with compress/rake) that maintains the sum of distances among alive vertices in a dynamic tree, plus a centroid(v) query via expose. Distinctive: it is a fragment built on an existing TopTree implementation, relying on Vertex handles and toggle() swapping left/right sums rather than containing the top tree itself.",
+"scope": "specialized",
+"specialization": "top tree restricted to distance-sum aggregation and centroid queries on dynamic trees",
+"also": [],
+"same_as": [
+2120,
+2122
+]
+},
+{
+"id": 681,
+"core": "persistent-weight-balanced-tree",
+"names": [
+"persistent weight-balanced tree",
+"persistent WBT",
+"\u6c38\u7d9a\u91cd\u307f\u5e73\u8861\u6728",
+"persistent weight balanced tree",
+"persistent BB-alpha tree",
+"persistent BB[\u03b1] tree"
+],
+"summary": "Implements a persistent weight-balanced tree (BB-alpha tree) by inheriting the generic WeightBalancedTree and overriding clone() to allocate node copies from a reusable pool, giving O(log n) persistent operations. Distinctive: adds rebuild() via dump/build to recycle the pool and almost_full() to trigger rebuilding once the pool grows past FULL (default 1000).",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+681
+]
+},
+{
+"id": 2122,
+"core": "top-tree",
+"names": [
+"top tree",
+"top-tree",
+"dynamic Steiner tree",
+"Steiner tree on top tree",
+"top tree Steiner tree",
+"top-tree application"
+],
+"summary": "Provides a top-tree aggregation (SteinerTree monoid with compress/rake) for maintaining the size of a minimum Steiner tree connecting colored terminals in a dynamic tree. Distinctive: it is a fragment defining only the monoid data and combine operations (no full top-tree implementation here), with compress/rake handling terminal connectivity through con/lf/rg/md/ans fields.",
+"scope": "specialized",
+"specialization": "top tree restricted to SteinerTree aggregation for dynamic Steiner tree",
+"also": [],
+"same_as": [
+2120,
+2122
+]
+},
+{
+"id": 3743,
+"core": "xor-shift",
+"names": [
+"xorshift",
+"XorShift",
+"XOR shift",
+"xorshift64",
+"xorshift PRNG",
+"Xorshift RNG"
+],
+"summary": "Implements the xorshift pseudo-random number generator: get() advances a 64-bit state with x ^= x<<7 then x ^= x>>9, with bounded get(r), get(l,r) and probability() helpers. Distinctive: uses fixed constants and a default seed of 88172645463325252, with multiplication-based range reduction ((uint64)get<uint32>() * r) >> 32.",
+"scope": "specialized",
+"specialization": "fixed 64-bit xorshift with shifts (7, 9) and a fixed default seed; includes bounded and probability helpers",
+"also": [],
+"same_as": [
+3743
+]
+},
+{
+"id": 649,
+"core": "partially-persistent-union-find",
+"names": [
+"partially persistent union-find",
+"partially persistent DSU with parity",
+"bipartite persistent DSU",
+"persistent weighted union-find",
+"history DSU with colors",
+"partially persistent disjoint set union"
+],
+"summary": "Implements a partially persistent union-find with linear history that also tracks parity (colors), enabling bipartite-style constraint checks and merges at arbitrary past versions. Distinctive: getRoot returns (root, color relative to root), merge links roots with computed colors and returns false on contradictions, and no path compression is used to preserve persistence.",
+"scope": "specialized",
+"specialization": "linear version history; tracks parity/color for bipartite-style constraints",
+"also": [],
+"same_as": [
+648,
+649
+]
+},
+{
+"id": 655,
+"core": "persistent-lazy-weight-balanced-tree",
+"names": [
+"persistent lazy weight-balanced tree",
+"persistent lazy WBT",
+"\u6c38\u7d9a\u9045\u5ef6\u4f1d\u642c\u91cd\u307f\u5e73\u8861\u6728",
+"persistent lazy weight balanced tree",
+"persistent lazy BB-alpha tree",
+"lazy persistent WBT"
+],
+"summary": "Implements a persistent lazy weight-balanced tree by inheriting the lazy WBT and cloning nodes from a pool so that both stored values and lazy operators persist across versions. Distinctive: overrides clone() with pool allocation and adds rebuild()/almost_full() (FULL default 1000) to periodically compact the pool.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+655
+]
+}
+]

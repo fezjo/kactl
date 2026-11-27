@@ -1,0 +1,234 @@
+[
+{
+"id": 35,
+"core": "count-bounded-increasing-sequences",
+"names": [
+"count bounded increasing sequences",
+"bounded increasing sequences",
+"counting bounded increasing sequences",
+"lattice path determinant count",
+"LGV determinant",
+"binomial determinant"
+],
+"summary": "Counts strictly increasing integer sequences meeting per-position lower and upper bounds by reducing the count to a binomial determinant computed with NTT-accelerated middle products. Distinctive: it first makes the bounds monotone and shifts them, then uses a convolution helper that switches between naive small middle products and NTT, backed by an Enumeration factorial table.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+35
+]
+},
+{
+"id": 3172,
+"core": "product-of-f-rk-x",
+"names": [
+"product of f(r^k x)",
+"product of geometrically scaled polynomials",
+"fps geometric product",
+"log-exp composition product",
+"product-of-f-rk-x",
+"product of r^k compositions"
+],
+"summary": "Computes the dense product f(x)f(rx)...f(r^{M-1}x) in O(N log N) by applying fps_log, scaling coefficient i by the geometric sum (r^{iM}-1)/(r^i-1), and applying fps_exp. Distinctive: it assumes f(0)=1, special-cases r^i=1 by multiplying coefficient i by M, and is written for an NTT-friendly modint.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3172
+]
+},
+{
+"id": 2358,
+"core": "fast-factorial-modulo-prime",
+"names": [
+"fast factorial modulo prime",
+"factorial mod p",
+"sqrt factorial",
+"baby-step giant-step factorial",
+"factorial via multipoint evaluation",
+"sample point shift factorial"
+],
+"summary": "Computes n! modulo a prime in roughly O(sqrt(n) log n) by building a doubling product tree of consecutive-integer blocks via repeated sample-point shifts. Distinctive: it is templated on Mint and on a multiply convolution callback, and returns 0 when n reaches Mint::mod().",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2358,
+2357
+]
+},
+{
+"id": 3024,
+"core": "middle-product",
+"names": [
+"middle product",
+"middle product of polynomials",
+"transposed convolution",
+"middle convolution",
+"correlated convolution",
+"cross-correlation middle terms"
+],
+"summary": "Computes the middle product b[i] = sum_k c[k] a[k-i] of two formal power series in O(n log n) by reversing a, performing one NTT convolution, and slicing out the middle coefficients. Distinctive: it requires 0 < |a| <= |c| and an NTT-friendly modulus, and pads both series to a power of two.",
+"scope": "specialized",
+"specialization": "NTT-friendly modulus only (uses FormalPowerSeries::ntt)",
+"also": [],
+"same_as": [
+3024,
+3025
+]
+},
+{
+"id": 2988,
+"core": "matrix",
+"names": [
+"matrix",
+"matrix operations",
+"matrix multiplication",
+"matrix exponentiation",
+"determinant",
+"Gaussian elimination"
+],
+"summary": "Implements a generic Matrix<T> data structure with addition, subtraction, cubic matrix multiplication, repeated-squaring exponentiation, and Gaussian-elimination determinant. Distinctive: it stores elements as vector<vector<T>>, requires a division-capable T for determinant, and provides I(n) plus stream output.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2988
+]
+},
+{
+"id": 2814,
+"core": "formal-power-series",
+"names": [
+"formal power series",
+"FPS",
+"power series arithmetic",
+"FPS inverse",
+"FPS exponential",
+"NTT-friendly FPS"
+],
+"summary": "Provides NTT-based formal power series multiplication, Newton-iteration inverse and Newton-iteration exponential for moduli with a primitive root. Distinctive: it caches a single static NTT object through ntt_ptr and exposes ntt/intt/ntt_doubling/ntt_pr hooks so other FPS routines can reuse it.",
+"scope": "specialized",
+"specialization": "NTT-friendly modulus only (requires primitive root)",
+"also": [],
+"same_as": [
+2814
+]
+},
+{
+"id": 94,
+"core": "factorial",
+"names": [
+"factorial",
+"factorial modulo prime",
+"fact",
+"n!",
+"inverse factorial",
+"memoized factorial"
+],
+"summary": "Provides lazily memoized computation of fact(n) and inv_fact(n) modulo a compile-time prime MOD. Distinctive: inverse factorials are filled downward from about 1.3n+100 using the largest factorial computed so far, and the static tables grow without bound.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+94
+]
+},
+{
+"id": 3063,
+"core": "number-theoretic-transform",
+"names": [
+"number theoretic transform",
+"NTT",
+"modular convolution",
+"FFT over finite field",
+"convolution mod 998244353",
+"NTT convolution"
+],
+"summary": "Implements an in-place radix-2 number theoretic transform and modular polynomial convolution modulo 998244353 in O(N log N). Distinctive: it hard-codes root 62, requires power-of-two transform size, caches bit-reversal and root tables statically, and uses reversed-index output in conv.",
+"scope": "specialized",
+"specialization": "fixed modulus 998244353, power-of-two length only",
+"also": [],
+"same_as": [
+3063
+]
+},
+{
+"id": 55,
+"core": "next-bracket-sequence",
+"names": [
+"next bracket sequence",
+"next regular bracket sequence",
+"balanced parentheses successor",
+"Dyck word enumeration",
+"bracket sequence generation",
+"next balanced parentheses"
+],
+"summary": "Advances a character array to the next lexicographically balanced bracket sequence in O(n) time. Distinctive: it is a static Java utility that returns false after the last sequence, with a main method demonstrating enumeration of length-6 sequences.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+55
+]
+},
+{
+"id": 3025,
+"core": "middle-product",
+"names": [
+"middle product",
+"middle product of polynomials",
+"transposed convolution",
+"middle convolution",
+"Garner middle product",
+"middle product via NTT"
+],
+"summary": "Computes the polynomial middle product c[i] = sum_j b[j] a[i+j] in O(n log n) using a reversed NTT convolution, returning a polynomial of degree |a|-|b|. Distinctive: it dispatches to a naive method for small cases and to a three-prime Garner CRT method when the modulus is not NTT-friendly.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3025,
+3024
+]
+},
+{
+"id": 2357,
+"core": "fast-factorial-modulo-prime",
+"names": [
+"fast factorial modulo prime",
+"factorial mod p",
+"sqrt factorial",
+"factorial via multipoint evaluation",
+"Garner factorial",
+"block product factorial"
+],
+"summary": "Computes n! modulo a prime in roughly O(sqrt(n) log n) using a doubling tree whose evaluation points are shifted by convolutions with reciprocal kernels via Garner CRT. Distinctive: it uses 32-bit Rint arithmetic with a runtime prime MOD, precomputes factorials up to twice the fixed block size 2^15, and returns a plain integer.",
+"scope": "specialized",
+"specialization": "32-bit prime modulus given at runtime, fixed block size 2^15",
+"also": [],
+"same_as": [
+2357,
+2358
+]
+},
+{
+"id": 2927,
+"core": "sample-point-shift",
+"names": [
+"sample point shift",
+"shift of sample points",
+"multipoint evaluation shift",
+"evaluation point shift",
+"equally spaced point shift",
+"polynomial sample shift"
+],
+"summary": "Shifts the sample points of a polynomial, returning the values on m..m+d from the given values on 0..d in one convolution. Distinctive: it accepts an arbitrary multiply callback for the convolution and constructs the rational kernel 1/(m-d+i), then rescales by the product of the shifted evaluation points.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2927
+]
+}
+]

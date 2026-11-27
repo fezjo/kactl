@@ -1,0 +1,278 @@
+[
+{
+"id": 570,
+"core": "mo-algorithm",
+"names": [
+"mo-algorithm",
+"Mo's algorithm",
+"Mo algorithm",
+"Mos algorithm",
+"Hilbert-order Mo",
+"Hilbert curve Mo"
+],
+"summary": "Reorders offline range queries by the Hilbert-curve index of (begin, end) so that the total movement of the current window is O(n sqrt(q)). It provides only hilbert()/moOrder(), which return a permutation of query indices, leaving the actual add/remove processing to the caller.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+570,
+575,
+574,
+581,
+583,
+573,
+578
+]
+},
+{
+"id": 3633,
+"core": "hilbert-curve",
+"names": [
+"hilbert-curve",
+"Hilbert curve",
+"Hilbert order",
+"Hilbert curve index",
+"Hilbert mapping",
+"hilbert()"
+],
+"summary": "Maps a point (x, y) of a 2^k by 2^k grid to its position along the Hilbert curve in O(k) time, useful for ordering Mo's-algorithm queries. It is a standalone iterative bit-twiddling function hard-wired to logn = 21 (a 2^21 by 2^21 grid) with no query-processing logic.",
+"scope": "specialized",
+"specialization": "fixed grid size 2^21 by 2^21 (logn = 21); index computation only",
+"also": [],
+"same_as": [
+3633
+]
+},
+{
+"id": 575,
+"core": "mo-algorithm",
+"names": [
+"mo-algorithm",
+"Mo's algorithm",
+"Mo algorithm",
+"Mos algorithm",
+"Mo's method",
+"offline range query reordering"
+],
+"summary": "Sorts [l, r) range queries by left-end block with alternating right-end order and moves an active window with user callbacks, giving O((n+q) sqrt n) total work. The template calclate_queries() accepts separate add and erase callbacks for each side, with an overload that uses the same callback for both sides; the block width is derived from n and q.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+570,
+575,
+574,
+581,
+583,
+573,
+578
+]
+},
+{
+"id": 574,
+"core": "mo-algorithm",
+"names": [
+"mo-algorithm",
+"Mo's algorithm",
+"Mo algorithm",
+"Mos algorithm",
+"Mo's method",
+"sqrt-decomposed query ordering"
+],
+"summary": "Processes [l, r) range queries in O((n+q) sqrt n) by bucketing on the left endpoint with serpentine right-end ordering and expanding or shrinking the current interval via callbacks. Its build() and process() interface computes the order once and then advances one query per call, taking the block width and std::function callbacks in the constructor.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+570,
+575,
+574,
+581,
+583,
+573,
+578
+]
+},
+{
+"id": 581,
+"core": "mo-algorithm",
+"names": [
+"mo-algorithm",
+"Mo's algorithm",
+"Mo algorithm",
+"Mos algorithm",
+"Mo's method",
+"distinct-count range queries"
+],
+"summary": "Answers static range queries for the number of distinct values in [a, b] in O((n+q) sqrt(n)) using sorted query windows and add/remove callbacks that maintain a frequency count. The implementation is hard-wired to the distinct-count statistic, uses 1-based indices and a fixed 1,000,002-entry count array, and orders queries only by (a/sqrt(n), b).",
+"scope": "specialized",
+"specialization": "distinct-value counting only; 1-based indices; fixed value domain up to 1,000,001",
+"also": [],
+"same_as": [
+570,
+575,
+574,
+581,
+583,
+573,
+578
+]
+},
+{
+"id": 1984,
+"core": "mo-algorithm-on-tree",
+"names": [
+"mo-algorithm-on-tree",
+"Mo's algorithm on trees",
+"Mo on tree",
+"Mo tree",
+"tree Mo",
+"Mo's algorithm for trees"
+],
+"summary": "Answers path queries on a tree in O((n+q) sqrt n) by Euler-flattening the tree with each vertex appearing twice, decomposing an u-v path into an interval plus its LCA, and running serpentine Mo ordering with add/erase toggles. The generic MoTree class derives from Graph<T>, computes LCAs with offline_lca(), and takes [l, r) vertex-pair queries plus add, erase and output callbacks in build().",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1984,
+1987,
+1988
+]
+},
+{
+"id": 583,
+"core": "mo-algorithm",
+"names": [
+"mo-algorithm",
+"Mo's algorithm",
+"Mo algorithm",
+"Mos algorithm",
+"Mo's method",
+"generic Mo function"
+],
+"summary": "Solves static range queries in O((n+q) sqrt(n)) by sorting query indices by (l/S, r) with serpentine ordering and sliding add/remove callbacks over the current inclusive [l, r] range. The generic mo() function takes templated query, result, add, remove and get callables, expects queries with l and r fields, and returns results in the original query order.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+570,
+575,
+574,
+581,
+583,
+573,
+578
+]
+},
+{
+"id": 569,
+"core": "mo-algorithm-with-updates",
+"names": [
+"mo-algorithm-with-updates",
+"Mo's algorithm with updates",
+"Mo's algorithm with modifications",
+"Mo with modifications",
+"Mo's algorithm with point updates",
+"Mo with point updates"
+],
+"summary": "Extends Mo's algorithm to range queries interleaved with point updates by sorting get-queries on (l/S, r/S, time) with S equal to the square of the cube root of n and moving both the [l, r] window and the applied-update prefix forward or backward. It exposes mo_with_updates() with add, rem, update(u, val, cur_l, cur_r) and get callbacks, and requires updates to be assignments A(u) = val.",
+"scope": "specialized",
+"specialization": "point assignment updates A(u) = val only; no range updates",
+"also": [],
+"same_as": [
+569
+]
+},
+{
+"id": 1987,
+"core": "mo-algorithm-on-tree",
+"names": [
+"mo-algorithm-on-tree",
+"Mo's algorithm on trees",
+"Mo on tree",
+"Mo tree",
+"tree Mo",
+"Mo's algorithm for trees"
+],
+"summary": "Answers tree path queries in O((n+q) sqrt(n) c) using a Mo-style Euler tour where every vertex is inserted and removed on both visits and the LCA is toggled separately when it lies outside the interval. This solution is hard-wired to counting distinct colors on a path via freq and dif arrays, fixes MAX = 40010 and SQ = 400, roots the tree at 0, and uses an included LCA namespace.",
+"scope": "specialized",
+"specialization": "distinct-color counting on paths only; fixed MAX = 40010 and SQ = 400; root fixed at vertex 0",
+"also": [],
+"same_as": [
+1984,
+1987,
+1988
+]
+},
+{
+"id": 573,
+"core": "mo-algorithm",
+"names": [
+"mo-algorithm",
+"Mo's algorithm",
+"Mo algorithm",
+"Mos algorithm",
+"Mo's method",
+"range query sliding window"
+],
+"summary": "Sorts [l, r) range queries with odd-even sqrt block ordering and slides the current window using supplied callbacks, for O((n+q) sqrt n) total operations. The Mo::run() method takes five callbacks (add_left, add_right, delete_left, delete_right and a per-query rem) and derives the block width from n and q; insert() takes half-open ranges.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+570,
+575,
+574,
+581,
+583,
+573,
+578
+]
+},
+{
+"id": 578,
+"core": "mo-algorithm",
+"names": [
+"mo-algorithm",
+"Mo's algorithm",
+"Mo algorithm",
+"Mos algorithm",
+"Mo's method",
+"static range query solver"
+],
+"summary": "Solves static range queries in O((n+q) sqrt(n)) by odd-even block sorting and moving a window with add and remove callbacks that maintain the statistic sum of value times frequency squared over the range. It is a complete stdin/stdout program hard-wired to that single statistic with fixed arrays N = 1e6+9, B = 440 and 1-based indexing.",
+"scope": "specialized",
+"specialization": "computes only sum of value times frequency squared; fixed N = 1e6+9 and B = 440; 1-based indices",
+"also": [],
+"same_as": [
+570,
+575,
+574,
+581,
+583,
+573,
+578
+]
+},
+{
+"id": 1988,
+"core": "mo-algorithm-on-tree",
+"names": [
+"mo-algorithm-on-tree",
+"Mo's algorithm on trees",
+"Mo on tree",
+"Mo tree",
+"tree Mo",
+"Mo's algorithm for trees"
+],
+"summary": "Answers path queries on a tree in O((n+q) sqrt(n)) by HLD-based Euler flattening, converting u-v paths to intervals plus an LCA and applying serpentine Mo ordering with add and rem callbacks. The TreeMoAlgorithm template takes an adjacency list and root, requires add/rem to treat vertices appearing twice as a no-op, and returns results in original query order via a get callback.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1984,
+1987,
+1988
+]
+}
+]

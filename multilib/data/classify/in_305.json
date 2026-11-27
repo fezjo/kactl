@@ -1,0 +1,62 @@
+[
+{
+"id": 2858,
+"file": "multilib/numerical/fraction/other/indy256__Rational.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 2859,
+"file": "multilib/numerical/fraction/other/indy256__Rational.kt",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 2861,
+"file": "multilib/numerical/fraction/other/kmyk__rational.inc.cpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 3209,
+"file": "multilib/numerical/simplex/other/indy256__Simplex.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 3083,
+"file": "multilib/numerical/ntt/other/indy256__NTT.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 2910,
+"file": "multilib/numerical/karatsuba/other/indy256__KaratsubaMultiply.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 2980,
+"file": "multilib/numerical/linear-system-solver/other/indy256__Gauss.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 3483,
+"file": "multilib/strings/suffix-array/other/indy256__SuffixArray2.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 3737,
+"file": "multilib/various/quicksort/other/indy256__Quicksort.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 3685,
+"file": "multilib/various/longest-increasing-subsequence/other/indy256__Lis.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 3306,
+"file": "multilib/strings/aho-corasick/other/indy256__AhoCorasickSimple.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 3686,
+"file": "multilib/various/longest-increasing-subsequence/other/indy256__LisSlow.java",
+"repo": "indy256/codelibrary"
+}
+]

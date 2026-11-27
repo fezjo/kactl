@@ -1,0 +1,233 @@
+[
+{
+"id": 2257,
+"core": "least-common-multiple",
+"names": [
+"least common multiple",
+"LCM",
+"lcm",
+"least-common-multiple",
+"LCM of array",
+"lcm via prime factorization"
+],
+"summary": "Computes the least common multiple of a list of integers by prime-factorizing each element, keeping the maximum exponent per prime, and multiplying p^e in the target modular type mint; an optional flag uses a precomputed smallest-prime-factor table. This is a small utility rather than a standalone algorithm, returning 1 for an empty input.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2257
+]
+},
+{
+"id": 2402,
+"core": "lcm-convolution",
+"names": [
+"LCM convolution",
+"lcm convolution",
+"lcm-convolution",
+"LCM-convolution",
+"divisor convolution (LCM)",
+"zeta transform LCM convolution"
+],
+"summary": "Computes the LCM convolution of two equal-length arrays in O(n log n) by applying a divisor zeta transform to both, multiplying pointwise, then applying the inverse divisor Mobius transform. The implementation is templated over any element type T and asserts that both arrays have the same length.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2402
+]
+},
+{
+"id": 2323,
+"core": "divisor-enumeration",
+"names": [
+"divisor enumeration",
+"divisors",
+"enumerate divisors",
+"list divisors",
+"divisor list",
+"divisor-enumeration"
+],
+"summary": "Enumerates all divisors of an integer from its prime factorization by repeatedly appending p^k multiples of the divisors found so far, with variants accepting a raw factorization or a precomputed smallest-prime-factor table. The returned divisors are explicitly not sorted.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2323
+]
+},
+{
+"id": 2403,
+"core": "lcm-of-fibonacci-numbers",
+"names": [
+"LCM of Fibonacci numbers",
+"Fibonacci LCM",
+"fibonacci-lcm",
+"lcm-of-fibonacci-numbers",
+"Fibonacci number LCM"
+],
+"summary": "Computes the LCM of Fibonacci numbers F_a_i for given indices modulo 1e9+7, using the identity lcm(lcm(prefix), F_a) = lcm(prefix) * F_a / lcm(gcd(a_i, a)) with memoization on sorted deduplicated index vectors and fast-doubling Fibonacci. This is a full competitive-programming solution restricted to Fibonacci LCMs, with indices <= 2 discarded and a fixed modulus of 1e9+7.",
+"scope": "specialized",
+"specialization": "LCM of Fibonacci numbers at given indices, fixed modulus 1e9+7",
+"also": [],
+"same_as": [
+2403
+]
+},
+{
+"id": 2417,
+"core": "linear-sieve",
+"names": [
+"linear sieve",
+"Euler sieve",
+"Euler's sieve",
+"linear-sieve",
+"sieve of Euler",
+"linear sieve for smallest prime factor"
+],
+"summary": "Computes the smallest prime factor of every integer up to N and the list of primes using a linear (Euler) sieve in O(N), with the classic primes[j] <= spf[i] loop bound. The limit N and arrays are hard-coded globals and the main prints the largest generated prime.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2417,
+2416
+]
+},
+{
+"id": 2617,
+"core": "sieve-of-eratosthenes",
+"names": [
+"sieve of Eratosthenes",
+"Eratosthenes sieve",
+"sieve-of-eratosthenes",
+"prime sieve",
+"Sieve",
+"SPF sieve"
+],
+"summary": "Contains two sieve-of-Eratosthenes variants up to a fixed N: sieve_v0 marks primality with a boolean array, and sieve computes the smallest prime factor, both collecting primes into a global vector in O(N log log N). Both versions use the hard-coded size N=1e6+9 and the main prints the prime count for each.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2617
+]
+},
+{
+"id": 2416,
+"core": "linear-sieve",
+"names": [
+"linear sieve",
+"Euler sieve",
+"linear-sieve",
+"linear sieve for multiplicative functions",
+"multiplicative function sieve",
+"Euler sieve for multiplicative functions"
+],
+"summary": "Computes a multiplicative function f with f(p^k)=k, i.e. the number of prime factors counted with multiplicity (Omega), for all integers up to N using a linear sieve and the multiplicative-function recurrence f(i*p)=f(i)/cnt(i)*(cnt(i)+1) when p divides i. It is hard-wired to this single function and a static limit N=1e7+9, tracking cnt[i], the exponent of spf[i] in i.",
+"scope": "specialized",
+"specialization": "multiplicative function with f(p^k)=k (Omega, number of prime factors with multiplicity)",
+"also": [],
+"same_as": [
+2416,
+2417
+]
+},
+{
+"id": 2428,
+"core": "miller-rabin",
+"names": [
+"Miller-Rabin",
+"Miller-Rabin primality test",
+"Miller Rabin",
+"miller-rabin",
+"MR primality test",
+"probabilistic primality test"
+],
+"summary": "Implements a Miller-Rabin primality test for 64-bit integers using __int128 modular multiplication and fast modular exponentiation, with deterministic bases given by the small primes below 32 and a precomputed spf table answering all n < 1e6. It is a complete stdin/stdout solution with its own init() linear sieve that builds the prime and spf tables.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2428
+]
+},
+{
+"id": 3181,
+"core": "reeds-sloane",
+"names": [
+"Reeds-Sloane",
+"reeds-sloane",
+"Reeds Sloane",
+"Reeds-Sloane algorithm",
+"rational generating function reconstruction",
+"shortest linear recurrence"
+],
+"summary": "Reconstructs the minimal rational generating function P(x)/Q(x) = S(x) mod x^N (equivalently the shortest linear recurrence) of a sequence over Z/modZ using the Reeds-Sloane algorithm, decomposing the modulus into prime powers and CRT-combining the per-prime-power results. It provides a separate EVEN-specialized routine for p=2 and otherwise works with a Dynamic_Modint whose modulus is set to each prime power.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3181
+]
+},
+{
+"id": 2575,
+"core": "prime-factorization",
+"names": [
+"prime factorization",
+"trial division",
+"trial-division-factorization",
+"prime factor",
+"factorization by trial division",
+"prime-factorization"
+],
+"summary": "Factorizes a 64-bit integer into a map from prime to exponent by trial division over i with i*i <= n, then recording any remaining factor greater than 1. This is a simple standalone utility requiring no sieve or preprocessing.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2575
+]
+},
+{
+"id": 2386,
+"core": "gaussian-integer",
+"names": [
+"Gaussian integers",
+"Gaussian integer",
+"gaussian-integer",
+"Z[i]",
+"Gaussian integer arithmetic",
+"complex integers"
+],
+"summary": "Defines a templated Gaussian_Integer class with arithmetic, norm, conjugate, rounded Euclidean division, gcd and extended gcd over Z[i], and adds routines that solve the norm equation a^2+b^2=n from a prime factorization (sum of two squares). The solver requires an i128 type and finds a square root of -1 for primes p=2 or p=1 mod 4 via modular exponentiation, returning no solution when a 3 mod 4 prime has odd exponent.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"sum-of-two-squares"
+],
+"same_as": [
+2386
+]
+},
+{
+"id": 2603,
+"core": "interval-factorization",
+"names": [
+"interval factorization",
+"segmented sieve",
+"factor interval",
+"range factorization",
+"interval-factorization",
+"segmented sieve factorization"
+],
+"summary": "Factors every integer in the half-open interval [L,R) by sieving primes up to sqrt(R) with prime_table, dividing each entry by successive prime powers and reporting any leftover cofactor greater than 1. It reports each factor through a user-supplied callback f(n,p) rather than returning a factorization container.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2603
+]
+}
+]

@@ -1,0 +1,232 @@
+[
+{
+"id": 1633,
+"core": "k-shortest-paths",
+"names": [
+"k shortest paths",
+"k-shortest-paths",
+"Eppstein's algorithm",
+"k shortest walks",
+"Eppstein k shortest paths",
+"k shortest path problem"
+],
+"summary": "Computes the lengths of the k shortest walks from s to t in a directed graph, with -1 for missing ones, in O(n + m log m + k log k) using a shortest-path tree and a persistent heap. Distinctively it assumes nonnegative weights (Dijkstra on the reversed graph, with Bellman-Ford suggested for negative edges) and depends on an external persistent heap.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1633
+]
+},
+{
+"id": 1699,
+"core": "functional-graph",
+"names": [
+"functional graph",
+"functional-graph",
+"functional digraph",
+"rho graph",
+"functional graph iteration",
+"one-out-edge graph"
+],
+"summary": "Builds a functional graph from f (default cost val = f) and supports f_k(i, k), the endpoint after k steps, and path(i, k), the aggregate cost over k steps, both in O(log(min(n, k))). Distinctively it splits each component into a cycle plus trees, using binary lifting for the trees and a segment tree over concatenated cycles, with an easily changed associative operation (default sum).",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1699
+]
+},
+{
+"id": 1683,
+"core": "floyd-warshall",
+"names": [
+"Floyd-Warshall",
+"floyd-warshall",
+"Floyd Warshall",
+"FW",
+"all-pairs shortest path",
+"Warshall-Floyd"
+],
+"summary": "Computes all-pairs shortest paths in O(n^3) and returns whether a negative cycle exists. Distinctively it works in place on a global distance matrix d (requiring d[i][i] = 0 initially) and detects negative cycles by checking d[i][i] < 0.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1683
+]
+},
+{
+"id": 1978,
+"core": "minimum-vertex-cover",
+"names": [
+"minimum vertex cover",
+"minimum-vertex-cover",
+"min vertex cover",
+"MVC",
+"vertex cover",
+"exact vertex cover"
+],
+"summary": "Computes the size of a minimum vertex cover of an undirected graph by branching on a high-degree vertex, handling path/cycle components directly, in O(n * 1.38^n). Distinctively it uses bitsets and adjacency lists with a hard-coded 96-vertex limit and returns only the cover size, not the vertices.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1978
+]
+},
+{
+"id": 1811,
+"core": "line-tree",
+"names": [
+"line tree",
+"line-tree",
+"line tree RMQ",
+"bottleneck path query",
+"maximum spanning tree path minimum",
+"Kruskal-style tree flattening"
+],
+"summary": "Builds a maximum spanning forest and answers minimum-edge-on-path (bottleneck) queries between vertices in O(log n) after O(n log n) preprocessing by flattening components into arrays backed by a segment tree. Distinctively it returns 0 when the two vertices are in different components and uses the maximum spanning tree rather than the original graph.",
+"scope": "specialized",
+"specialization": "minimum edge weight on paths of the maximum spanning forest only; returns 0 for disconnected vertices",
+"also": [],
+"same_as": [
+1811
+]
+},
+{
+"id": 2129,
+"core": "top-tree",
+"names": [
+"top tree",
+"top-tree",
+"TopTree",
+"link-cut tree",
+"LCT",
+"dynamic tree with subtree aggregates"
+],
+"summary": "Implements a dynamic rooted forest with link/cut, evert, LCA, path queries/updates and subtree queries/updates in O(log n) amortized, using configurable lazy tags and aggregates. Distinctively the templated lct struct keeps four children and fake nodes per node to maintain both path and subtree aggregates, and uses O(n) memory at all times.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2129
+]
+},
+{
+"id": 1756,
+"core": "heavy-light-decomposition",
+"names": [
+"heavy-light decomposition",
+"heavy-light-decomposition",
+"HLD",
+"heavy light decomposition",
+"heavy-path decomposition",
+"HLD with segment tree"
+],
+"summary": "Decomposes a tree into heavy paths so that path and subtree sum queries/updates on edge weights take O(log^2 n) and O(log n), using an external segment tree. Distinctively it is hard-wired to edge weights and sum queries with range updates, and additionally provides HLD-based LCA.",
+"scope": "specialized",
+"specialization": "edge weights only; sum query and range-add update via external lazy segment tree",
+"also": [],
+"same_as": [
+1756,
+1879
+]
+},
+{
+"id": 2156,
+"core": "tree-center",
+"names": [
+"tree center",
+"tree-center",
+"center of tree",
+"tree diameter and center",
+"two-DFS diameter",
+"diameter midpoint"
+],
+"summary": "Finds the diameter length and the one or two centers of an unweighted tree in O(n) with two depth-first searches. Distinctively it returns both values as a pair, collecting all vertices at distance floor(d/2) or ceil(d/2) from the farthest endpoint.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2156
+]
+},
+{
+"id": 1879,
+"core": "heavy-light-decomposition",
+"names": [
+"heavy-light decomposition",
+"heavy-light-decomposition",
+"HLD",
+"heavy light decomposition",
+"heavy-path decomposition",
+"HLD-based LCA"
+],
+"summary": "Builds a heavy-light decomposition that answers LCA queries in O(log n) and ancestor tests in O(1) in O(n) preprocessing. Distinctively it answers LCA by climbing heavy paths (with a vertex considered its own ancestor), takes the root via build(root), and has no segment tree or path aggregates.",
+"scope": "specialized",
+"specialization": "LCA and ancestor queries only; no path/subtree aggregates",
+"also": [],
+"same_as": [
+1756,
+1879
+]
+},
+{
+"id": 2658,
+"core": "addition-chain",
+"names": [
+"addition chain",
+"addition-chain",
+"shortest addition chain",
+"minimal addition chain",
+"addition chain DP",
+"addition-chain problem"
+],
+"summary": "Computes the minimum number of additions to build each value from 1 up to 300 by dynamic programming, plus a parent tree whose path from 1 gives the values needed to generate x. Distinctively it is hardcoded to MAX = 301 with special-case fixes (p[9] = 8, decremented dp[149] and dp[233]) and the parent tree is only correct up to 148.",
+"scope": "specialized",
+"specialization": "fixed bound of 300; hard-coded corrections; parent tree only valid up to 148",
+"also": [],
+"same_as": [
+2658
+]
+},
+{
+"id": 2242,
+"core": "virtual-tree",
+"names": [
+"virtual tree",
+"virtual-tree",
+"compressed tree",
+"auxiliary tree",
+"virtual tree construction",
+"LCA-closed compressed tree"
+],
+"summary": "Builds a virtual tree compressing a set of k vertices into a minimal LCA-closed tree with fewer than 2k vertices and edge weights equal to distances, in O(k log k). Distinctively it sorts vertices by an external lca::pos DFS order, inserts LCAs of adjacent vertices and requires an external LCA/dist implementation to be built first.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2242
+]
+},
+{
+"id": 2046,
+"core": "dijkstra",
+"names": [
+"dijkstra",
+"Dijkstra",
+"Dijkstra's algorithm",
+"shortest path DAG",
+"alternative shortest path avoiding an edge",
+"bidirectional Dijkstra"
+],
+"summary": "Computes the length of the shortest path from 1 to n that avoids each edge of a chosen shortest path, in O(m log n), using two Dijkstra runs, the shortest-path DAG and a sweep over events with a multiset. Distinctively it is a single-purpose main program for an undirected weighted graph that finds one shortest path, then uses l/r path-position bounds of non-path edges to generate replacement events.",
+"scope": "specialized",
+"specialization": "undirected graph with nonnegative weights; hardcoded source 1 and target n; one alternative path per edge of a chosen shortest path",
+"also": [],
+"same_as": [
+2046
+]
+}
+]

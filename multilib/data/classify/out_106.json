@@ -1,0 +1,238 @@
+[
+{
+"id": 442,
+"core": "interval-map",
+"names": [
+"interval map",
+"disjoint interval map",
+"interval set",
+"range assignment map",
+"Chtholly tree",
+"ODT"
+],
+"summary": "A data structure that stores a partition of a coordinate range into disjoint half-open intervals, each holding a value, and supports range assignment, point lookup of the containing interval, enumeration, and O(log n) split/merge operations while tracking the count and total length of non-default intervals. It provides a std::map-based version for an arbitrary coordinate type X and a FastSet-based version (Intervals_Fast) restricted to integer coordinates in [0,N).",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+442,
+445
+]
+},
+{
+"id": 3747,
+"core": "remove-contained-intervals",
+"names": [
+"remove contained intervals",
+"reduce intervals",
+"interval containment filter",
+"remove redundant intervals",
+"minimal interval subset",
+"interval pruning"
+],
+"summary": "Given parallel arrays of interval endpoints L and R, it returns indices of a subset in which no interval contains (or is contained in) another, sorted by start (or end) with ties broken oppositely. This standalone O(n log n) utility function chooses the containment direction with a flag and keeps only one representative among exactly duplicate intervals.",
+"scope": "specialized",
+"specialization": "filters a static set of intervals given as endpoint arrays; returns an index subset; chooses one containment direction (remove contained or remove containing)",
+"also": [],
+"same_as": [
+3747
+]
+},
+{
+"id": 3587,
+"core": "constant-intervals",
+"names": [
+"constant intervals",
+"constantIntervals",
+"monotone run-length encoding",
+"equal-value interval decomposition",
+"run-length encoding of monotone array",
+"division intervals"
+],
+"summary": "Splits a monotone function on a half-open integer range into a minimal set of intervals on which it is constant, invoking a callback with (lo, hi, value) for each interval in O(k log(n/k)) time for k output intervals. This compact KACTL divide-and-conquer implementation requires only a monotone, equality-comparable value type and probes the function at O(k log(n/k)) points.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3587,
+3588,
+3589
+]
+},
+{
+"id": 3589,
+"core": "constant-intervals",
+"names": [
+"constant intervals",
+"constantIntervals",
+"monotone run-length encoding",
+"equal-value interval decomposition",
+"run-length encoding of monotone array",
+"division intervals"
+],
+"summary": "Splits a monotone function on a half-open integer range into a minimal set of intervals on which it is constant, invoking a callback with (lo, hi, value) for each interval in O(k log(n/k)) time for k output intervals. This compact KACTL divide-and-conquer implementation requires only a monotone, equality-comparable value type and probes the function at O(k log(n/k)) points.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3587,
+3588,
+3589
+]
+},
+{
+"id": 445,
+"core": "interval-map",
+"names": [
+"interval map",
+"disjoint interval map",
+"interval tree",
+"range assignment map",
+"Chtholly tree",
+"ODT"
+],
+"summary": "A map keyed by right endpoints that divides the line into disjoint half-open intervals [l,r) with associated values, supporting O(log q) range assignment, point value/interval lookup, removal of an interval, and O(k log q) listing of intervals intersecting a range. This implementation returns results via std::optional and requires the value type to be equality-comparable for merging adjacent equal intervals.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+442,
+445
+]
+},
+{
+"id": 1664,
+"core": "hierholzer-algorithm",
+"names": [
+"Hierholzer's algorithm",
+"Euler path",
+"Eulerian path",
+"Euler tour",
+"Euler circuit",
+"Hierholzer"
+],
+"summary": "Finds an Eulerian path or circuit in an undirected graph using Hierholzer's algorithm implemented as a recursive DFS that deletes each edge after traversal, returning success and the vertex sequence or failure. This implementation uses adjacency lists with reverse-edge iterators for O(1) edge deletion, restricts inputs to undirected graphs, and treats an edgeless graph as trivially having an empty path.",
+"scope": "specialized",
+"specialization": "undirected graphs only; edge set only (isolated vertices ignored)",
+"also": [],
+"same_as": [
+1664
+]
+},
+{
+"id": 809,
+"core": "assign-monoid",
+"names": [
+"assign monoid",
+"assignment monoid",
+"set monoid",
+"last-write-wins monoid",
+"overwrite monoid",
+"assignment lazy monoid"
+],
+"summary": "A monoid definition for the assignment operation, where op(x,y) returns y unless y equals none_val (the maximum value of the type), in which case it returns x, with none_val serving as the identity. This is a small utility struct restricted to int and ll value types, intended for use as the update monoid in lazy segment trees that implement range assignment.",
+"scope": "specialized",
+"specialization": "assignment monoid with none_val = numeric max; only int and ll value types allowed",
+"also": [],
+"same_as": [
+809
+]
+},
+{
+"id": 908,
+"core": "sqrt-decomposition",
+"names": [
+"sqrt decomposition",
+"square root decomposition",
+"block decomposition",
+"sqrt-decomposed range query",
+"point update range query sqrt",
+"sqrt array"
+],
+"summary": "A sqrt-decomposition array over an abelian group supporting point set/add/multiply updates in O(1) and range product queries in O(sqrt N), with an option to query the total product. This implementation keeps per-block aggregates and a global total and decides whether to sum blocks directly or subtract unwanted blocks from the total based on block position.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+908
+]
+},
+{
+"id": 3611,
+"core": "dyadic-interval-decomposition",
+"names": [
+"dyadic intervals",
+"dyadic interval decomposition",
+"aligned power-of-two blocks",
+"binary interval decomposition",
+"dyadic decomposition",
+"canonical intervals"
+],
+"summary": "Decomposes a half-open integer interval [L,R) into aligned dyadic (power-of-two) subintervals, invoking a callback f(l,r) for each piece in unspecified order from both ends. This tiny standalone helper iterates over 64 bit levels and is typically used to aggregate range queries over data structures built on power-of-two blocks.",
+"scope": "specialized",
+"specialization": "fixed helper: decomposes [L,R) into aligned power-of-two blocks over 64 bit levels; callback order unspecified",
+"also": [],
+"same_as": [
+3611
+]
+},
+{
+"id": 3588,
+"core": "constant-intervals",
+"names": [
+"constant intervals",
+"constantIntervals",
+"monotone run-length encoding",
+"equal-value interval decomposition",
+"run-length encoding of monotone array",
+"division intervals"
+],
+"summary": "Splits a monotone function on a half-open integer range into a minimal set of intervals on which it is constant, invoking a callback with (lo, hi, value) for each interval in O(k log(n/k)) time for k output intervals. This compact KACTL divide-and-conquer implementation requires only a monotone, equality-comparable value type and probes the function at O(k log(n/k)) points.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3587,
+3588,
+3589
+]
+},
+{
+"id": 724,
+"core": "range-assignment-segment-tree",
+"names": [
+"range assignment segment tree",
+"range assignment segtree",
+"range set segment tree",
+"assignment segment tree",
+"chtholly segtree",
+"segment tree with range assign"
+],
+"summary": "A segment tree over a monoid that supports range assignment of a constant value x to [l,r) and range product queries in O(log n), where the product over a constant run is computed as monoid_pow(value, length). This implementation maintains run boundaries with a FastSet and a value per run, uses set_many_sorted to batch-update the segment tree on assignment, and is parameterized over any monoid that provides exponentiation.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+724
+]
+},
+{
+"id": 3180,
+"core": "redundant-binary-number",
+"names": [
+"redundant binary number",
+"signed-digit binary",
+"signed binary representation",
+"redundant signed-digit number",
+"signed-bit big integer",
+"sgn digit representation"
+],
+"summary": "A big-integer representation that stores digits in {-1,0,1} (signed/redundant binary) and supports adding or subtracting 2^k (or 2^k times a small integer), querying the sign and the effective k-th bit, and printing the digit string. This file provides a map-based version for arbitrary digit-index type and a FastSet-based version restricted to a fixed-size array, with slots becoming 0 when the digit cancels.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3180
+]
+}
+]

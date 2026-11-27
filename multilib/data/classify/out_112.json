@@ -1,0 +1,228 @@
+[
+{
+"id": 468,
+"core": "lazy-segment-tree",
+"names": [
+"lazy-segment-tree",
+"lazy segtree",
+"lazy segment tree",
+"segment tree with lazy propagation",
+"range weighted add range sum segtree"
+],
+"summary": "Lazy segment tree supporting range weighted add (adding x to each element in proportion to its stored weight) and range or point sum queries in O(log n) time. Distinctive: each node stores a pair (sum, weight) and the update is hard-wired to this weighted-add/sum combination rather than a generic monoid.",
+"scope": "specialized",
+"specialization": "range weighted add and range sum only",
+"also": [],
+"same_as": [
+468,
+504
+]
+},
+{
+"id": 504,
+"core": "lazy-segment-tree",
+"names": [
+"lazy-segment-tree",
+"lazy segtree",
+"lazy segment tree",
+"range add range sum segment tree",
+"LazySegAlt"
+],
+"summary": "Lazy segment tree for range increment and range sum or minimum query in O(log n) time. Distinctive: uses a compact F/T struct design with operator*= composition of lazy tags and hard-wires the increment-and-sum operation.",
+"scope": "specialized",
+"specialization": "range increment and range sum/min query only",
+"also": [],
+"same_as": [
+468,
+504
+]
+},
+{
+"id": 670,
+"core": "persistent-segment-tree",
+"names": [
+"persistent-segment-tree",
+"persistent segtree",
+"fully persistent segment tree",
+"functional segment tree",
+"node-copying segment tree"
+],
+"summary": "Fully persistent segment tree over an arbitrary monoid where set_val returns a new root, so range queries take O(log n) on any retained version. Distinctive: node-cloning implementation with explicit left/right/data nodes and a user-supplied combine function and identity.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+670
+]
+},
+{
+"id": 524,
+"core": "li-chao-tree",
+"names": [
+"li-chao-tree",
+"Li Chao tree",
+"Li Chao segment tree",
+"dynamic convex hull trick",
+"line envelope tree"
+],
+"summary": "Li Chao tree over a sorted coordinate array supporting adding a line globally or on a half-open segment and point evaluation in O(log n) or O(log^2 n), with optional range-min argument retrieval when lines are monotone. Distinctive: generic over the Line type and MINIMIZE/RANGE_GET flags, storing lines in a flat segment array plus an evaluation-point cache.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+524
+]
+},
+{
+"id": 529,
+"core": "extended-li-chao-tree",
+"names": [
+"extended-li-chao-tree",
+"extended Li Chao tree",
+"extended Li Chao Tree 1",
+"Li Chao tree with range add",
+"range add Li Chao tree"
+],
+"summary": "Extended Li Chao tree supporting chmin or chmax by a line globally or on a segment, adding ax+b globally or on a segment, and point queries in O(log n) to O(log^2 n) per operation. Distinctive: this is version 1, which uses linear-function lazy tags and answers point queries only, with a template flag selecting min or max mode.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+529,
+530
+]
+},
+{
+"id": 530,
+"core": "extended-li-chao-tree",
+"names": [
+"extended-li-chao-tree",
+"extended Li Chao tree",
+"extended Li Chao Tree 2",
+"Li Chao tree with range min",
+"range add range min Li Chao tree"
+],
+"summary": "Extended Li Chao tree supporting chmin or chmax by a line, constant adds globally or on a segment, and range-min queries over sorted discrete x-coordinates in O(log n) to O(log^2 n) per operation. Distinctive: version 2 keeps a scalar lazy tag plus a cached per-node minimum array to answer range queries, unlike the point-query version 1.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+529,
+530
+]
+},
+{
+"id": 1836,
+"core": "link-cut-tree",
+"names": [
+"link-cut-tree",
+"link cut tree",
+"LCT",
+"dynamic tree",
+"splay-based dynamic tree",
+"link-cut tree with path aggregates"
+],
+"summary": "Link-cut tree supporting link, cut, connectivity and LCA plus path aggregate query, update and value set in amortized O(log n) time using splay-based expose. Distinctive: a generic base class from an included header is combined with a Path mixin parameterised by monoid and lazy operator functions, including evert and reversal handling.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1836
+]
+},
+{
+"id": 471,
+"core": "lazy-red-black-tree",
+"names": [
+"lazy-red-black-tree",
+"lazy red black tree",
+"lazy RB tree",
+"red-black tree with lazy propagation",
+"lazy balanced BST",
+"LRB tree"
+],
+"summary": "Lazy-propagating red-black tree maintaining a sequence with monoid aggregates and range application of operator-monoid updates in logarithmic time. Distinctive: uses level and colour based rebalancing with vector-pool allocation and a virtual clone hook that allows a persistent subclass.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+471
+]
+},
+{
+"id": 2058,
+"core": "segment-tree-graph",
+"names": [
+"segment-tree-graph",
+"segment tree graph",
+"range edges",
+"range-to-range edge gadget",
+"segment tree decomposition edges"
+],
+"summary": "Graph-construction helper that decomposes a range-to-range edge set into O(log n) edges per query using a segment-tree-like vertex hierarchy, with an optional weighted variant. Distinctive: it emits edges through an add_edge callback and requires the caller to pre-allocate the graph vertex count.",
+"scope": "specialized",
+"specialization": "1D range-to-range edge gadget; caller must set graph size",
+"also": [],
+"same_as": [
+2058
+]
+},
+{
+"id": 497,
+"core": "acted-monoid",
+"names": [
+"acted-monoid",
+"acted monoid",
+"monoid action",
+"sum-assign monoid",
+"range assign range sum monoid",
+"assignment acted monoid"
+],
+"summary": "Acted-monoid trait stating that applying an assign-to-a action to a sum value over a segment of size s yields a*s, the sum after every element becomes a. Distinctive: a tiny stateless utility restricted to int or long long element types, used as the action component of a generic lazy segment tree framework.",
+"scope": "specialized",
+"specialization": "sum monoid under assignment action; E limited to int/ll",
+"also": [],
+"same_as": [
+495,
+497
+]
+},
+{
+"id": 495,
+"core": "acted-monoid",
+"names": [
+"acted-monoid",
+"acted monoid",
+"monoid action",
+"sum-add monoid",
+"range add range sum monoid",
+"lazy action monoid"
+],
+"summary": "Acted-monoid trait stating that applying an additive action a to a sum value x over a segment of size s yields x + a*s. Distinctive: a tiny stateless utility with no storage of its own, intended as the action component of a generic lazy segment tree framework.",
+"scope": "specialized",
+"specialization": "sum monoid under additive action",
+"also": [],
+"same_as": [
+495,
+497
+]
+},
+{
+"id": 541,
+"core": "linear-weighted-sum",
+"names": [
+"linear-weighted-sum",
+"linear weighted sum",
+"weighted prefix sum",
+"linear weighted range sum",
+"prefix sum of i times a_i"
+],
+"summary": "Prefix-sum structure computing sum of (i-l)*a_i over i in [l,r) and the reversed sum of (r-i)*a_i in O(1) after O(n) preprocessing, plus a monoid for the same weighted sum. Distinctive: hard-wired to linear weights and integer arrays, with the bundled monoid allowing the same quantity to be maintained in a segment tree.",
+"scope": "specialized",
+"specialization": "computes only linear weighted sums over integer arrays",
+"also": [],
+"same_as": [
+541
+]
+}
+]

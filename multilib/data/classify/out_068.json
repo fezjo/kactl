@@ -1,0 +1,238 @@
+[
+{
+"id": 236,
+"core": "compressed-sparse-row",
+"names": [
+"compressed-sparse-row",
+"CSR",
+"Compressed Sparse Row",
+"compressed row storage",
+"CRS",
+"CSR format"
+],
+"summary": "Compressed sparse row container that accepts (row index, value) pairs in arbitrary order and builds a CSR layout with prefix-sum offsets in O(n + m), exposing each row as a contiguous random-access range. It is a generic storage utility for sparse matrices or adjacency lists and provides no query algorithm beyond direct row iteration.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+236
+]
+},
+{
+"id": 873,
+"core": "sparse-table",
+"names": [
+"sparse-table",
+"Sparse Table",
+"sparse table",
+"ST",
+"RMQ sparse table",
+"sparse table (idempotent monoid)"
+],
+"summary": "Builds a sparse table over an arbitrary idempotent monoid in O(n log n) and answers static range product queries in O(1), with max_right and min_left searches in O(log n). The Monoid supplies value_type, op and id, and products use two overlapping power-of-two blocks selected by topbit.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+873,
+869,
+875
+]
+},
+{
+"id": 282,
+"core": "disjoint-sparse-table",
+"names": [
+"disjoint-sparse-table",
+"Disjoint Sparse Table",
+"disjoint sparse table",
+"DST",
+"disjoint sparse table RMQ",
+"non-idempotent sparse table"
+],
+"summary": "Disjoint sparse table that answers static range products on a general monoid in O(1) after an O(n log n) build, and also provides max_right and min_left searches. It does not require idempotence, instead joining disjoint prefix and suffix blocks at the highest differing bit of L xor R.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+282
+]
+},
+{
+"id": 285,
+"core": "xor-disjoint-sparse-table",
+"names": [
+"xor-disjoint-sparse-table",
+"Xor Disjoint Sparse Table",
+"xor sparse table",
+"xor disjoint sparse table",
+"XOR-indexed sparse table",
+"hypercube sparse table"
+],
+"summary": "Sparse table over a power-of-two sized array that computes products over XOR-permuted index sets, answering prod_{l<=i<r} A[x xor i] in O(log N) via precomputed hypercube blocks dat[k][i xor 2^k]. It is restricted to sizes n equal to a power of two and exposes only the three-argument prod with an xor_val parameter.",
+"scope": "specialized",
+"specialization": "power-of-two array size only; XOR-indexed range products only",
+"also": [],
+"same_as": [
+285
+]
+},
+{
+"id": 866,
+"core": "2d-sparse-table",
+"names": [
+"2d-sparse-table",
+"2D Sparse Table",
+"Sparse Table on SegTree",
+"segment tree of sparse tables",
+"2D RMQ sparse table",
+"sparse table on segment tree"
+],
+"summary": "Two-dimensional static range-product structure implemented as a segment tree over rows whose nodes each hold a sparse table over columns, answering rectangle queries prod(xl,xr,yl,yr) in O(log H). It is templated on the sparse-table type and monoid, asserts MX::commute, and builds in O(H W log W).",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+866
+]
+},
+{
+"id": 3221,
+"core": "formal-power-series-exponential",
+"names": [
+"formal-power-series-exponential",
+"FPS exp",
+"polynomial exponential",
+"power series exp",
+"exp of formal power series",
+"sparse exp of div"
+],
+"summary": "Computes the first N coefficients of exp(f/g) for formal power series f and g with f[0]=0 and g[0]=1, using the logarithmic derivative identity exp(h)' = h' exp(h) with h' = (f'g - fg')/g^2. The inputs are kept as sparse (index, coefficient) lists, from which a = f'g - fg' and b = g^2 are formed and passed to from_log_differentiation.",
+"scope": "specialized",
+"specialization": "computes exp(f/g) only, with sparse f and g satisfying f[0]=0 and g[0]=1",
+"also": [],
+"same_as": [
+3221
+]
+},
+{
+"id": 1439,
+"core": "cactus-cycle-extraction",
+"names": [
+"cactus-cycle-extraction",
+"cactus cycles",
+"find cycles in cactus graph",
+"cactus cycle decomposition",
+"cactus biconnected component cycles",
+"cactus cycle listing"
+],
+"summary": "Extracts and returns the vertex sequences of all cycles of a cactus graph, grouped by block index in a CSR<int>, together with a block-cut tree and a rooted spanning tree. It assigns each original edge to a block via tree.jump(a,b,1) and reconstructs each cycle by walking an SM sum map, so it only works on cactus graphs.",
+"scope": "specialized",
+"specialization": "cactus graphs only; requires a block-cut tree and a rooted tree supporting jump",
+"also": [],
+"same_as": [
+1439
+]
+},
+{
+"id": 875,
+"core": "sparse-table",
+"names": [
+"sparse-table",
+"Sparse_Table",
+"Sparse Table",
+"sparse table",
+"ST",
+"RMQ sparse table"
+],
+"summary": "Competitive-programming solution with a sparse table that answers static range minimum queries on 1-indexed input in O(1) after O(n log n) preprocessing. The table is hard-wired to int values, an array size of 1e5+9 and 18 levels, with min as the only combine operation.",
+"scope": "specialized",
+"specialization": "range minimum only, int values, fixed size N=1e5+9 with 18 levels",
+"also": [],
+"same_as": [
+873,
+869,
+875
+]
+},
+{
+"id": 586,
+"core": "monotonic-stack",
+"names": [
+"monotonic-stack",
+"monotone stack",
+"monotonically increasing stack",
+"monotonically decreasing stack",
+"stack-based range extremum",
+"sliding boundary range min/max"
+],
+"summary": "Maintains the range minimum over [i,p) and [p,i) for all i as a pivot p advances, reporting every interval whose answer changes through callbacks. It uses a monotonic stack for right changes and precomputed events for left changes with amortized O(1) work per step, and is hard-wired to minimum with infty<T> for empty intervals.",
+"scope": "specialized",
+"specialization": "range minimum only",
+"also": [],
+"same_as": [
+585,
+586
+]
+},
+{
+"id": 869,
+"core": "sparse-table",
+"names": [
+"sparse-table",
+"SparseTable",
+"Sparse Table",
+"sparse table",
+"ST",
+"RMQ sparse table"
+],
+"summary": "Sparse table answering static range minimum queries on half-open intervals [l,r) in O(1) after O(N log N) preprocessing from a vector of T. The combine function is hard-wired to min and the identity for empty queries is numeric_limits<T>::max()/2.",
+"scope": "specialized",
+"specialization": "range minimum only; identity is numeric_limits<T>::max()/2",
+"also": [],
+"same_as": [
+873,
+869,
+875
+]
+},
+{
+"id": 585,
+"core": "monotonic-stack",
+"names": [
+"monotonic-stack",
+"monotone stack",
+"monotonically increasing stack",
+"monotonically decreasing stack",
+"stack-based range extremum",
+"sliding boundary range min/max"
+],
+"summary": "Maintains the range maximum over [i,p) and [p,i) for all i as a pivot p advances, reporting every interval whose answer changes through callbacks. It uses a monotonic stack for right changes and precomputed events for left changes with amortized O(1) work per step, and is hard-wired to maximum with -infty<T> for empty intervals.",
+"scope": "specialized",
+"specialization": "range maximum only",
+"also": [],
+"same_as": [
+585,
+586
+]
+},
+{
+"id": 363,
+"core": "2d-fenwick-tree",
+"names": [
+"2d-fenwick-tree",
+"2D Binary Indexed Tree",
+"2D BIT",
+"2D Fenwick tree",
+"compressed 2D BIT",
+"abstract 2D binary indexed tree"
+],
+"summary": "Compressed two-dimensional Fenwick tree supporting point apply and prefix product queries prod(r1,r2), where the second dimension is compressed through hs, in O(log^2 n). It is generic over value type T, operation F and identity e, and builds its per-node one-dimensional BITs from an included abstract Fenwick tree.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+363
+]
+}
+]

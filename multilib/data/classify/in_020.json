@@ -1,0 +1,62 @@
+[
+{
+"id": 56,
+"file": "multilib/combinatorial/gray-code/GrayCode.h",
+"repo": "kth/kactl"
+},
+{
+"id": 57,
+"file": "multilib/combinatorial/gray-code/NyaanNyaan__gray-code.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 58,
+"file": "multilib/combinatorial/gray-code/other/ShahjalalShohag__Gray_Code.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 105,
+"file": "multilib/combinatorial/nim-product/NimProduct.h",
+"repo": "kth/kactl"
+},
+{
+"id": 136,
+"file": "multilib/combinatorial/permutation-rank/other/bqi343__IntPerm.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 1467,
+"file": "multilib/graph/chromatic-number/other/ShahjalalShohag__Chromatic_Number.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3283,
+"file": "multilib/numerical/xor-basis/other/potatoesandfrenchfries__XorBasis.h",
+"repo": "potatoesandfrenchfries/kactl"
+},
+{
+"id": 2377,
+"file": "multilib/number-theory/floor-sum/other/bicsi__ModSum.h",
+"repo": "bicsi/kactl"
+},
+{
+"id": 2514,
+"file": "multilib/number-theory/modular-inverse/maspypy__mod_inv_u64.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3547,
+"file": "multilib/various/alpha-beta-pruning/other/potatoesandfrenchfries__AlphaBeta.h",
+"repo": "potatoesandfrenchfries/kactl"
+},
+{
+"id": 109,
+"file": "multilib/combinatorial/nim-product/other/bqi343__NimProduct.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 2517,
+"file": "multilib/number-theory/modular-multiplication/ModMulLL.h",
+"repo": "kth/kactl"
+}
+]

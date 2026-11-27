@@ -1,0 +1,233 @@
+[
+{
+"id": 975,
+"core": "wavelet-tree",
+"names": [
+"wavelet tree",
+"WaveletTree",
+"wavelet-tree",
+"WVT",
+"wavelet tree over alphabet"
+],
+"summary": "Builds a wavelet tree over an integer array supporting range count of values in [x,y], k-th smallest, range sum in [x,y], and sum of the k smallest in O(log sigma) each after an O(n log sigma) build. The implementation uses array-indexed nodes with prefix-count and prefix-sum vectors plus stable_partition over a fixed value range [MINN,MAXN], and build() mutates and sorts v while queries use half-open ranges [i,j).",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+975
+]
+},
+{
+"id": 2319,
+"core": "divisor-summatory-function",
+"names": [
+"divisor summatory function",
+"sigma_0 sum",
+"summatory divisor function",
+"Dirichlet divisor problem",
+"A006218",
+"sum of number of divisors"
+],
+"summary": "Computes sum_{n<=N} sigma_0(n), equivalently sum_{i<=N} floor(N/i), using an O(sqrt N) divisor loop for small N and delegating to convex_floor_sum for large N. It is templated on the result type with u64 as default and switches methods at N >= 1e14, and it depends on the external nt/convex_floor_sum.hpp header.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2319
+]
+},
+{
+"id": 1704,
+"core": "stable-marriage",
+"names": [
+"stable marriage",
+"stable marriage problem",
+"Gale-Shapley",
+"deferred acceptance",
+"StableMatching",
+"stable-marriage"
+],
+"summary": "Implements Gale-Shapley stable marriage, returning for each man in A his matched woman in B in O(|A|*|B|) with complete preference lists. It keeps a queue of free men, precomputes inverse preference ranks for women, requires |A| <= |B|, and uses A as the proposing side.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1704
+]
+},
+{
+"id": 3303,
+"core": "aho-corasick",
+"names": [
+"Aho-Corasick",
+"Aho Corasick",
+"aho-corasick",
+"AC automaton",
+"failure-link trie",
+"multi-pattern matching automaton"
+],
+"summary": "Builds an Aho-Corasick automaton over multiple patterns with failure links and terminal counts, and query() returns the total number of pattern occurrences in a text in O(|text|). Transitions use std::map<char,int> nodes, an explicit build() must be called after inserts, and matches are accumulated through the sobe/exit links.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3303
+]
+},
+{
+"id": 2636,
+"core": "sum-of-divisors",
+"names": [
+"sum of divisors",
+"sum-of-divisors function",
+"sigma function",
+"divisor sum",
+"sigma(n)",
+"divisor-sum"
+],
+"summary": "Computes the sum-of-divisors function sigma(n), for a single n by trial division in O(sqrt n) and for all n in [lo,hi) via a segmented sieve in O((hi-lo) log log hi). It includes a reusable segmented prime sieve primes(lo,hi) and computes the range values by sieving multiples of primes up to sqrt(hi).",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2636
+]
+},
+{
+"id": 2398,
+"core": "prime-counting",
+"names": [
+"prime counting",
+"prime-counting function",
+"pi(x)",
+"Lehmer prime counting",
+"Legendre prime counting",
+"count primes up to n"
+],
+"summary": "Implements Legendre and Lehmer prime counting together with a Legendre phi routine and a backtracking search counting numbers <= n that have exactly k divisors. It bundles a sieve up to 1e7 with precomputed phi tables, and Lehmer's method handles n around 1e12 in under 0.5s.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"lehmer-prime-counting",
+"legendre-prime-counting",
+"count-numbers-with-exactly-k-divisors"
+],
+"same_as": [
+2398
+]
+},
+{
+"id": 3414,
+"core": "palindrome-range-counting",
+"names": [
+"palindrome range counting",
+"number of palindromes in range",
+"palindrome range query",
+"range palindrome count",
+"count palindromic substrings in range",
+"palindrome-range-counting"
+],
+"summary": "Counts palindromic substrings inside a query range by combining Manacher's odd and even radius arrays with wavelet trees that answer range sum and less-than-or-equal queries on those radii. The file is a full solution defining manachers(), a custom wavelet_tree with kth/LTE/count/sum, and odd()/even() helpers, with an offset used to allow negative array values.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"manacher",
+"wavelet-tree"
+],
+"same_as": [
+3414
+]
+},
+{
+"id": 3535,
+"core": "z-algorithm",
+"names": [
+"Z algorithm",
+"Z-function",
+"z-algorithm",
+"Z array",
+"lcp-of-suffixes array",
+"z-function algorithm"
+],
+"summary": "Computes the Z-array where z[i] is the longest common prefix of s and the suffix s[i..], in O(|s|) using the standard Z-box with a maintained left/right window. It exposes a single function get_z(string) returning vector<int>, with no matching wrapper built on top of the Z values.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3535
+]
+},
+{
+"id": 2288,
+"core": "coprime-basis",
+"names": [
+"coprime basis",
+"coprime-basis",
+"coprime factorization basis",
+"factor basis",
+"coprime factor basis"
+],
+"summary": "Maintains a basis of pairwise coprime factors such that every inserted integer can be reconstructed as a product of basis elements raised to integer exponents, via repeated gcd extraction. It is generic over an integer type T with expected O(n*(n log log MAX + log^2 MAX)) insertion behavior, removes unit factors, and factor() returns the exponent vector.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2288
+]
+},
+{
+"id": 3354,
+"core": "knuth-morris-pratt",
+"names": [
+"KMP",
+"Knuth-Morris-Pratt",
+"prefix function",
+"failure function",
+"kmp",
+"prefix-function algorithm"
+],
+"summary": "Implements KMP string matching: pi() builds the prefix function, matching() returns occurrence indices in O(|pattern|+|text|), and KMPaut builds a DFA automaton in O(26*n). The pi and matching routines are templated over the string or container type, while the automaton is hard-wired to lowercase letters a through z.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3354
+]
+},
+{
+"id": 1758,
+"core": "heavy-light-decomposition",
+"names": [
+"heavy-light decomposition",
+"HLD",
+"heavy light decomposition",
+"heavy-light",
+"HLD vertex version"
+],
+"summary": "Decomposes a tree by heavy-light decomposition to support vertex path and subtree sum queries and updates in O(log^2 n) and O(log n) respectively, along with LCA queries. It assigns positions via DFS and uses head pointers h[], but is hard-wired to vertex weights and a range-sum segment tree in namespace seg.",
+"scope": "specialized",
+"specialization": "vertex weights only, with a range-sum segment tree and no edge or arbitrary-monoid support",
+"also": [],
+"same_as": [
+1758
+]
+},
+{
+"id": 3314,
+"core": "prefix-substring-lcs",
+"names": [
+"prefix-substring LCS",
+"LCS range query",
+"LCS query data structure",
+"wavelet matrix LCS",
+"prefix substring LCS"
+],
+"summary": "Builds a structure that answers LCS(S[0:n], T[L:R]) queries in logarithmic time by indexing per-prefix DP rows with wavelet matrices. It constructs horizontal and vertical DP tables in O(N*M) time and memory, stores each row dph[i] in a Wavelet_Matrix<int,false>, and answers a query by counting values in [0, L+1).",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3314
+]
+}
+]

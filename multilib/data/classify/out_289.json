@@ -1,0 +1,249 @@
+[
+{
+"id": 2508,
+"core": "modular-inverse",
+"names": [
+"modular inverse",
+"mod inverse",
+"inverse modulo prime",
+"multiplicative inverse mod p",
+"O(1) modular inverse",
+"Bostan-Gaudry-Schost inverse"
+],
+"summary": "Computes modular inverses modulo a prime in O(1) per query after O(MOD) preprocessing using precomputed tables of small inverses and Bezout-type representatives. The modulus is a compile-time template parameter, and each query uses a rational-approximation table to reduce the argument to a small precomputed inverse before a single correction multiplication.",
+"scope": "specialized",
+"specialization": "prime modulus given as a template parameter; O(1) queries after O(MOD) preprocessing",
+"also": [],
+"same_as": [
+2508
+]
+},
+{
+"id": 2924,
+"core": "lagrange-interpolation",
+"names": [
+"Lagrange interpolation",
+"Lagrange polynomial",
+"polynomial interpolation",
+"Newton interpolation",
+"interpolating polynomial",
+"fast evaluation on arithmetic progression"
+],
+"summary": "Evaluates the Lagrange-interpolation polynomial through k+1 equally spaced points y[0..k] at m consecutive arguments T..T+m-1 in O((k+m) log(k+m)) using a caller-supplied convolution routine. It recursively handles modular wraparound and out-of-range T, and returns the vector of consecutive values rather than the polynomial coefficients.",
+"scope": "specialized",
+"specialization": "points fixed to consecutive integers 0..k; output limited to m consecutive values at T..T+m-1; requires a convolution callback",
+"also": [],
+"same_as": [
+2924,
+2923,
+2932
+]
+},
+{
+"id": 3005,
+"core": "matrix-inverse",
+"names": [
+"matrix inverse",
+"matrix inversion",
+"inverse matrix",
+"Gauss-Jordan elimination",
+"Gaussian elimination inverse",
+"matInv"
+],
+"summary": "Computes the inverse of a square matrix over a field by appending the identity and performing Gauss-Jordan elimination, returning the inverse or an empty matrix when the input is singular. The scalar type is templated (e.g. a modint) and the elimination, which also yields rank and determinant, is delegated to an included GaussElimination routine.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3005,
+3011,
+3004
+]
+},
+{
+"id": 2923,
+"core": "lagrange-interpolation",
+"names": [
+"Lagrange interpolation",
+"Lagrange polynomial",
+"polynomial interpolation",
+"interpolating polynomial",
+"Newton interpolation",
+"lagrange_polynomial"
+],
+"summary": "Computes the coefficient vector of the degree-k polynomial passing through arbitrary points (x[i], y[i]) by Lagrange interpolation in O(k^2). It builds prod_j (X - x[j]) once, divides by each denominator product x[i]-x[j], and extracts coefficients by synthetic division, with a special case for x[i] == 0.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2924,
+2923,
+2932
+]
+},
+{
+"id": 2870,
+"core": "fast-walsh-hadamard-transform",
+"names": [
+"fast Walsh-Hadamard transform",
+"FWHT",
+"Walsh-Hadamard transform",
+"Hadamard transform",
+"Walsh transform",
+"fast Hadamard transform"
+],
+"summary": "Applies the in-place fast Walsh-Hadamard transform to a power-of-two-sized vector of generic type T in O(n log n), using the XOR butterfly (s+t, s-t). Passing inv=true divides the result by n to obtain the inverse transform, so T must support division by n; the function modifies the vector in place and returns nothing.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2870
+]
+},
+{
+"id": 3492,
+"core": "suffix-array",
+"names": [
+"suffix array",
+"SA",
+"Manber-Myers suffix array",
+"suffix array doubling",
+"suffix sorting",
+"sarray"
+],
+"summary": "Builds the suffix array of a C string with Manber-Myers doubling, sorting ranks with std::sort in O(n log^2 n). The struct exposes operator[] for the sorted suffix starting positions and a main() reads a string from stdin and prints its suffix array.",
+"scope": "specialized",
+"specialization": "C-string (char) input; O(n log^2 n) doubling with std::sort; no LCP or RMQ",
+"also": [],
+"same_as": [
+3492,
+3473
+]
+},
+{
+"id": 3473,
+"core": "suffix-array",
+"names": [
+"suffix array",
+"SA",
+"suffix array with LCP",
+"doubling suffix array",
+"isomorphic suffix array",
+"suffix array RMQ"
+],
+"summary": "Builds an O(n log n) doubling suffix array with counting sort for a positive-integer alphabet, a Kasai LCP array, and a sparse-table RMQ answering LCP queries in O(1), plus an IsomorphicSuffixArray that orders suffixes of a lowercase string under character-isomorphism comparison. Arrays are statically sized (N = 1e5+9, LG = 18), and the API exposes get_lcp(i,j) and range-min LCP queries.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"lcp-array",
+"sparse-table"
+],
+"same_as": [
+3492,
+3473
+]
+},
+{
+"id": 3011,
+"core": "matrix-inverse",
+"names": [
+"matrix inverse",
+"matrix inversion",
+"inverse matrix",
+"Gauss-Jordan elimination",
+"Gaussian elimination with partial pivoting",
+"matInv"
+],
+"summary": "Inverts an n x n matrix over a generic numeric type using Gauss-Jordan elimination with partial pivoting and row/column swaps, returning the rank and leaving the inverse in A on success. It is templated on T but uses abs for pivot selection and a hard-coded 1e-12 tolerance, and tracks column permutations to restore the inverse's ordering at the end.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3005,
+3011,
+3004
+]
+},
+{
+"id": 2932,
+"core": "lagrange-interpolation",
+"names": [
+"Lagrange interpolation",
+"polynomial interpolation",
+"Newton interpolation",
+"divided differences",
+"interpolating polynomial",
+"polyInterp"
+],
+"summary": "Provides polynomial interpolation on a generic field type T: polyExtend evaluates the polynomial through points (i, vec[i]) at a given x in O(n), while polyInterp computes coefficients of the degree n-1 polynomial through n arbitrary (x, f(x)) points in O(n^2) via divided differences in Newton form. The header contains only these two free functions and uses KACTL-style helper macros such as rep and sz.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2924,
+2923,
+2932
+]
+},
+{
+"id": 2840,
+"core": "polynomial-inverse",
+"names": [
+"polynomial inverse",
+"formal power series inverse",
+"FPS inverse",
+"power series reciprocal",
+"Newton iteration inverse",
+"poly inverse"
+],
+"summary": "Computes the formal inverse of a polynomial power series A by Newton iteration, doubling the number of correct coefficients each step until reaching the input length. It builds on the FFT-based polynomial class and convolution from PolyBase.h, and truncates each iterate with modK.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2840,
+2835
+]
+},
+{
+"id": 2835,
+"core": "polynomial-inverse",
+"names": [
+"polynomial inverse",
+"formal power series inverse",
+"FPS inverse",
+"power series reciprocal",
+"GF(2) inverse",
+"fps_inv"
+],
+"summary": "Computes the inverse of a formal power series over GF(2) by recursive doubling, lifting 1/F mod x^(m+1) to mod x^(2m+1) using the GF(2) convolution. It is restricted to Bit_Array inputs with F[0] = 1 and uses the mod-2 convolution header.",
+"scope": "specialized",
+"specialization": "GF(2) / mod 2 bit arrays only; requires constant term F[0] = 1",
+"also": [],
+"same_as": [
+2840,
+2835
+]
+},
+{
+"id": 3004,
+"core": "matrix-inverse",
+"names": [
+"matrix inverse",
+"matrix inversion",
+"inverse matrix",
+"Gauss-Jordan elimination",
+"Gaussian elimination with partial pivoting",
+"matInv"
+],
+"summary": "Inverts an n x n double matrix by Gauss-Jordan elimination with partial pivoting, returning the rank and overwriting A with the inverse when it is nonsingular. It is hard-wired to double precision with a 1e-12 pivot tolerance and tracks row and column swaps to restore the inverse's column ordering.",
+"scope": "specialized",
+"specialization": "double precision only, with fixed 1e-12 singularity tolerance",
+"also": [],
+"same_as": [
+3005,
+3011,
+3004
+]
+}
+]

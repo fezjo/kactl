@@ -1,0 +1,246 @@
+[
+{
+"id": 1363,
+"core": "binary-lifting",
+"names": [
+"binary-lifting",
+"Binary Lifting",
+"binary jumping",
+"doubling",
+"power-of-two jumps",
+"ancestor jump table"
+],
+"summary": "Builds a table of 2^i-th ancestors from a parent array and answers upward jumps of any step count and lowest-common-ancestor queries in O(log n) after O(n log n) preprocessing. This KACTL implementation stores only ancestor indices, assumes the root is its own parent, and requires a separate depth array for the LCA routine.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1363,
+1874,
+1878
+]
+},
+{
+"id": 1366,
+"core": "skew-binary-lifting",
+"names": [
+"skew-binary-lifting",
+"skew binary lifting",
+"level ancestor",
+"level-ancestor queries",
+"skew-binary links",
+"O(n)-memory binary lifting"
+],
+"summary": "Maintains skew-binary links alongside parent and depth to answer k-th ancestor and LCA queries in O(log n) using only O(n) memory. Nodes must be inserted online in parent-before-child order via Add(), the root is signalled by par = -1, and jumps above the root return -1.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1366,
+1862
+]
+},
+{
+"id": 1365,
+"core": "doubling",
+"names": [
+"doubling",
+"binary lifting",
+"Binary Lifting",
+"monoid doubling",
+"functional graph doubling",
+"doubling with monoid"
+],
+"summary": "Implements doubling over a functional graph whose edges carry Monoid values, supporting calc(i, step) that returns the destination and accumulated sum and max_step(check, i) for the furthest valid prefix of steps. Transitions are supplied with add() before a single build() call, missing edges are encoded as -1, and LOG is a compile-time template parameter.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1364,
+1365
+]
+},
+{
+"id": 1878,
+"core": "binary-lifting",
+"names": [
+"binary-lifting",
+"Binary Lifting",
+"binary jumping",
+"LCA with binary lifting",
+"doubling",
+"power-of-two jumps"
+],
+"summary": "Builds an O(n log n)-memory binary-lifting ancestor table with Euler in/out times to answer LCA in O(log n), and includes a second implementation using O(n)-memory skew-binary links that supports online leaf insertions, k-th ancestor, LCA and distance. The first version uses fixed MAX/MAX2 arrays and an ancestor-interval test, while the alternative recomputes jump links from depths during DFS and runs in O(n) construction time.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"skew-binary-lifting"
+],
+"same_as": [
+1363,
+1874,
+1878
+]
+},
+{
+"id": 1364,
+"core": "doubling",
+"names": [
+"doubling",
+"binary lifting",
+"Binary Lifting",
+"functional graph doubling",
+"monoid doubling",
+"binary lifting with accumulation"
+],
+"summary": "Stores (next position, accumulated T value) pairs for every 2^k-step jump on a functional graph, allowing query(i, t) to return both the endpoint and the accumulated sum, plus DAG-based binary_search helpers. The type T must support operator+ as the accumulation, LOG is derived from a step limit, and set_next()/build() must be called before queries.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1364,
+1365
+]
+},
+{
+"id": 1862,
+"core": "skew-binary-lifting",
+"names": [
+"skew-binary-lifting",
+"skew binary lifting",
+"level ancestor",
+"level-ancestor queries",
+"skew binary jump links",
+"O(n)-memory LCA"
+],
+"summary": "Provides O(1) isAncestor checks via pre/post intervals and O(log n) LCA, k-th vertex on a path, and distance queries over a tree using O(n) memory. Jump links are derived from depths during DFS with the skew-binary condition depth[v] + depth[k] == 2*depth[j], avoiding any logarithmic table.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1366,
+1862
+]
+},
+{
+"id": 1874,
+"core": "binary-lifting",
+"names": [
+"binary-lifting",
+"Binary Lifting",
+"binary jumping",
+"doubling",
+"power-of-two ancestor jumps",
+"LCA binary lifting"
+],
+"summary": "Builds a logarithmic ancestor table from an adjacency list and recursive DFS to answer LCA, upward jumps, and path length queries in O(log n). The table is filled during the DFS for a chosen root, the node range is 0..N-1, and memory is O(N log N) with levels derived from MAX2.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1363,
+1874,
+1878
+]
+},
+{
+"id": 2897,
+"core": "hill-climbing",
+"names": [
+"hill-climbing",
+"hill climbing",
+"hillclimb",
+"local search",
+"unimodal function optimization",
+"derivative-free minimization"
+],
+"summary": "Runs a derivative-free hill-climbing search on a two-dimensional unimodal function, returning the best value and the point found. Step sizes start at 1e9 and are halved down to 1e-20 with 100 tries over a 3x3 neighborhood at each scale, and the point type is fixed to array<double, 2>.",
+"scope": "specialized",
+"specialization": "2D unimodal functions over doubles, fixed 3x3 neighborhood and step schedule from 1e9 to 1e-20",
+"also": [],
+"same_as": [
+2897,
+2898
+]
+},
+{
+"id": 2898,
+"core": "hill-climbing",
+"names": [
+"hill-climbing",
+"hill climbing",
+"hillclimb",
+"local search",
+"unimodal function optimization",
+"derivative-free minimization"
+],
+"summary": "Runs a derivative-free hill-climbing search on a two-dimensional unimodal function, returning the best value and the point found. Step sizes start at 1e9 and are halved down to 1e-20 with 100 tries over a 3x3 neighborhood at each scale, and the point type is fixed to array<double, 2>.",
+"scope": "specialized",
+"specialization": "2D unimodal functions over doubles, fixed 3x3 neighborhood and step schedule from 1e9 to 1e-20",
+"also": [],
+"same_as": [
+2897,
+2898
+]
+},
+{
+"id": 2965,
+"core": "gaussian-elimination",
+"names": [
+"gaussian-elimination",
+"Gaussian elimination",
+"GF(2) Gaussian elimination",
+"binary Gaussian elimination",
+"bitset Gaussian elimination",
+"linear system solver over F2"
+],
+"summary": "Solves a linear system A x = b over F_2 by bitset-based Gaussian elimination, returning the rank (or -1 if inconsistent) and writing one solution when rank < m. The elimination performs column swaps to bring pivots forward, destroys A and b, and is hard-wired to bitset<1000> rows.",
+"scope": "specialized",
+"specialization": "linear systems over F_2 (binary field), bitset<1000> rows, up to 1000 columns; destroys A and b",
+"also": [],
+"same_as": [
+2961,
+2965
+]
+},
+{
+"id": 2961,
+"core": "gaussian-elimination",
+"names": [
+"gaussian-elimination",
+"Gaussian elimination",
+"GF(2) Gaussian elimination",
+"binary Gaussian elimination",
+"bitset Gaussian elimination",
+"linear system solver over F2"
+],
+"summary": "Solves a linear system A x = b over F_2 by bitset-based Gaussian elimination, returning the rank (or -1 if inconsistent) and writing one solution when rank < m. The elimination performs column swaps to bring pivots forward, destroys A and b, and is hard-wired to bitset<1000> rows.",
+"scope": "specialized",
+"specialization": "linear systems over F_2 (binary field), bitset<1000> rows, up to 1000 columns; destroys A and b",
+"also": [],
+"same_as": [
+2961,
+2965
+]
+},
+{
+"id": 1888,
+"core": "lca-via-rmq",
+"names": [
+"lca-via-rmq",
+"LCA via RMQ",
+"RMQ-based LCA",
+"Euler tour RMQ LCA",
+"range minimum query LCA",
+"Euler tour minimum LCA"
+],
+"summary": "Computes lowest common ancestors by recording an Euler tour of pairs (depth, vertex) and answering minimum-depth range-minimum queries over first-occurrence indices. This implementation delegates the range minimum to an external RMQ class using std::min on pairs and explicitly cannot answer path-minimum edge queries.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1888
+]
+}
+]

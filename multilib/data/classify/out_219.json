@@ -1,0 +1,238 @@
+[
+{
+"id": 1476,
+"core": "complement-shortest-path",
+"names": [
+"Complement Shortest Path",
+"complement graph shortest path",
+"shortest path in complement graph",
+"complement BFS",
+"\u88dc\u30b0\u30e9\u30d5\u6700\u77ed\u8def",
+"complement-shortest-path"
+],
+"summary": "Answers point-to-point shortest-path distance queries in the complement graph of an unweighted graph, using sorted adjacency lists for most queries and precomputed BFS tables for high-degree vertices. Only vertices with degree at least N/2-1 get a full distance vector; other pairs are answered by checking whether they are non-adjacent (distance 1) or share a common non-neighbor (distance 2).",
+"scope": "specialized",
+"specialization": "shortest paths in the complement graph with unit edge weights",
+"also": [],
+"same_as": [
+1476,
+1478
+]
+},
+{
+"id": 1478,
+"core": "complement-shortest-path",
+"names": [
+"Complement Graph Distance",
+"complement graph shortest path",
+"shortest path in complement graph",
+"complement BFS",
+"all-pairs complement distances",
+"complement-shortest-path"
+],
+"summary": "Enumerates all pairs of vertices at distance at least 2 in the complement graph as (u, v, distance) triples. It picks the minimum-degree vertex, reuses a complement-graph BFS routine, and avoids constructing the complement graph explicitly.",
+"scope": "specialized",
+"specialization": "shortest paths in the complement graph with unit edge weights",
+"also": [],
+"same_as": [
+1476,
+1478
+]
+},
+{
+"id": 1523,
+"core": "dijkstra",
+"names": [
+"Dijkstra",
+"Dijkstra's algorithm",
+"single-source shortest path",
+"priority queue shortest path",
+"Dijkstra\u6cd5",
+"dijkstra"
+],
+"summary": "Computes single-source shortest distances together with predecessor vertex and edge ids using a binary heap in O((V+E) log V) time. It returns a ShortestPath struct and relies on numeric_limits<T>::max() as infinity, so edge costs must be non-negative.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1523
+]
+},
+{
+"id": 2068,
+"core": "spfa",
+"names": [
+"SPFA",
+"Shortest Path Faster Algorithm",
+"queue-based Bellman-Ford",
+"Bellman-Ford-Moore",
+"SPFA\u6700\u77ed\u8def",
+"spfa"
+],
+"summary": "Finds single-source shortest paths with a queue-based Bellman-Ford relaxation (SPFA), supporting negative edges and returning an empty vector if a negative cycle is detected. It counts how many times each vertex enters the queue and aborts when a vertex is relaxed V times.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2068
+]
+},
+{
+"id": 1549,
+"core": "dinic",
+"names": [
+"Dinic",
+"Dinic's algorithm",
+"Dinitz algorithm",
+"max flow with level graph",
+"Dinic\u6700\u5927\u6d41",
+"dinic"
+],
+"summary": "Computes maximum s-t flow with Dinic's level-graph and blocking-flow method and can return the source-side set of a minimum cut. It stores forward/reverse edge pairs with optional original indices and includes a helper that prints each edge's flow.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1549,
+1900,
+1546
+]
+},
+{
+"id": 1511,
+"core": "dial",
+"names": [
+"Dial",
+"Dial's algorithm",
+"bucket queue shortest path",
+"Dial's bucket algorithm",
+"integer-weight shortest path",
+"dial"
+],
+"summary": "Computes single-source shortest distances for non-negative integer edge weights with Dial's bucket queue in O(NW + M) time, where W is the maximum edge cost. It returns distances and parent pointers, marks unreachable vertices by -1, and is flagged as unverified in the source.",
+"scope": "specialized",
+"specialization": "non-negative integer edge weights",
+"also": [],
+"same_as": [
+1511
+]
+},
+{
+"id": 1900,
+"core": "dinic",
+"names": [
+"Dinic",
+"mf_graph",
+"AtCoder maxflow",
+"Dinic's algorithm",
+"maximum flow",
+"dinic"
+],
+"summary": "Implements AtCoder's mf_graph, a Dinic maximum-flow solver with BFS level graphs, recursive blocking-flow DFS, a flow limit, and minimum-cut extraction. It exposes add_edge/get_edge/edges/change_edge so capacities and flows can be inspected or updated, using a custom simple_queue.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1549,
+1900,
+1546
+]
+},
+{
+"id": 1680,
+"core": "floyd-warshall",
+"names": [
+"Floyd-Warshall",
+"Warshall-Floyd",
+"Floyd's algorithm",
+"all-pairs shortest path",
+"APSP",
+"floyd-warshall"
+],
+"summary": "Computes all-pairs shortest distances with the Floyd-Warshall triple loop in O(V^3) time, allowing negative edges when no negative cycle exists. Unreachable entries keep the infinity sentinel and negative cycles are detectable via dist[v][v] < 0.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1680
+]
+},
+{
+"id": 1546,
+"core": "dinic",
+"names": [
+"Dinic",
+"mf_graph",
+"AtCoder maxflow",
+"Dinic's algorithm",
+"maximum flow",
+"dinic"
+],
+"summary": "A copy of AtCoder's mf_graph implementing Dinic maximum flow with BFS level graphs, recursive blocking-flow DFS, flow limits, edge inspection/mutation, and minimum-cut extraction. The only local differences are that add_edge is virtual and a private internal_queue header is used instead of the namespaced one.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1549,
+1900,
+1546
+]
+},
+{
+"id": 1989,
+"core": "unicyclic-graph-decomposition",
+"names": [
+"Namori graph",
+"unicyclic graph",
+"unicyclic graph decomposition",
+"cycle with attached trees",
+"\u4e00\u6b21\u30b0\u30e9\u30d5 (namori)",
+"unicyclic-graph-decomposition"
+],
+"summary": "Decomposes a connected unicyclic (Namori) graph into its unique cycle and the rooted trees hanging off each cycle vertex, with mappings between original and local indices. It leaf-prunes to locate the cycle, then builds a forest of Graph objects and records the cycle edges separately.",
+"scope": "specialized",
+"specialization": "connected unicyclic (Namori) graphs",
+"also": [],
+"same_as": [
+1989
+]
+},
+{
+"id": 2130,
+"core": "top2-dijkstra",
+"names": [
+"top2 dijkstra",
+"top-2 shortest path",
+"two shortest paths",
+"k shortest paths (k=2)",
+"\u4e8c\u756a\u76ee\u306b\u77ed\u3044\u7d4c\u8def",
+"top2-dijkstra"
+],
+"summary": "Computes the two smallest (distance, source-color) values for every vertex via Dijkstra-style relaxation with a Min2 monoid, in O((V+E) log V) time. It returns only distance/color data with no path reconstruction and accepts multiple seeded initial distances.",
+"scope": "specialized",
+"specialization": "top-2 distances only, no path reconstruction",
+"also": [],
+"same_as": [
+2130
+]
+},
+{
+"id": 1665,
+"core": "euler-path",
+"names": [
+"Euler path",
+"Eulerian path",
+"Euler trail",
+"directed Euler path",
+"\u30aa\u30a4\u30e9\u30fc\u8def",
+"euler-path"
+],
+"summary": "Finds an Eulerian path or circuit in a directed graph using Hierholzer's algorithm, checking degree conditions and connectivity of all vertices with incident edges. It returns a bool together with the vertex sequence and reports failure when the graph is not Eulerian.",
+"scope": "specialized",
+"specialization": "directed graphs only",
+"also": [],
+"same_as": [
+1665
+]
+}
+]

@@ -1,0 +1,62 @@
+[
+{
+"id": 279,
+"file": "multilib/data-structures/deque-with-rollback/other/ahsoltan__DequeRollback.h",
+"repo": "ahsoltan/kactl2"
+},
+{
+"id": 292,
+"file": "multilib/data-structures/dsu-rollback/UnionFindRollback.h",
+"repo": "kth/kactl"
+},
+{
+"id": 293,
+"file": "multilib/data-structures/dsu-rollback/ei1333__union-find-undo.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 291,
+"file": "multilib/data-structures/dsu-rollback/NyaanNyaan__rollback-union-find.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 299,
+"file": "multilib/data-structures/dsu-rollback/other/ngthanhtrung23__DSU_rollback.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 295,
+"file": "multilib/data-structures/dsu-rollback/maspypy__rollback_unionfind.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 296,
+"file": "multilib/data-structures/dsu-rollback/other/ShahjalalShohag__DSU_with_Rollbacks.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 565,
+"file": "multilib/data-structures/mo-algorithm-rollback/other/ngthanhtrung23__MoAlgorithmWithUndo.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 300,
+"file": "multilib/data-structures/dsu-rollback/other/spaghetti-source__union_find_undo.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 750,
+"file": "multilib/data-structures/rollback-lazy-segment-tree/maspypy__rollback_lazy_segtree.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 587,
+"file": "multilib/data-structures/monotonic-queue/other/SathvikKuthuru__MonotonicQueue.h",
+"repo": "SathvikKuthuru/CatalanHackpack"
+},
+{
+"id": 564,
+"file": "multilib/data-structures/mo-algorithm-rollback/other/kmyk__rollback-square-decomposition.inc.cpp",
+"repo": "kmyk/competitive-programming-library"
+}
+]

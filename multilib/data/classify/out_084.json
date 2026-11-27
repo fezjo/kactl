@@ -1,0 +1,236 @@
+[
+{
+"id": 305,
+"core": "weighted-union-find",
+"names": [
+"weighted-union-find",
+"weighted union find",
+"weighted DSU",
+"potentialized union find",
+"union find with potentials",
+"DSU with potentials"
+],
+"summary": "Parameterized by an arbitrary Group, this union-find maintains potential values so it can test connectivity, retrieve a node's potential relative to its root, get the value along a path between two nodes, and merge components with the constraint P[to] = P[frm] * x. It uses union by size with path compression and inverse operations, and when an assertion is already satisfied merge is a no-op returning false.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+305,
+306,
+307
+]
+},
+{
+"id": 730,
+"core": "parallel-union-find",
+"names": [
+"parallel-union-find",
+"parallel union find",
+"parallel unionfind",
+"parallel DSU",
+"doubling union find",
+"range parallel union find"
+],
+"summary": "Maintains a family of union-find structures, one for each power-of-two block length, so that ufs[i][a] == ufs[i][b] exactly when the length-2^i substrings starting at a and b are equal, supporting range merges of equal-length intervals with an optional callback on newly merged components. It is tailored to substring/range equality (the author notes arbitrary same(L1,R1,L2,R2) queries are not directly supported without rolling hash) and uses union by size plus path compression in the underlying plain UnionFind.",
+"scope": "specialized",
+"specialization": "range/substring equality comparisons on sequences via doubling over equal-length intervals; merges with a callback",
+"also": [],
+"same_as": [
+730
+]
+},
+{
+"id": 307,
+"core": "weighted-union-find",
+"names": [
+"weighted-union-find",
+"weighted union find",
+"weighted DSU",
+"potentialized union find",
+"DSU with potentials",
+"weighted disjoint set union"
+],
+"summary": "Maintains disjoint sets with weights relative to each node's parent, supporting weight(u) queries (potential with respect to the root) and merge(s,t,diff) which enforces weight(t) = weight(s) + diff and returns false when the constraint contradicts existing information. It is templated on a weight type S requiring addition and negation, uses union by size and recursive path compression that accumulates weights along the path.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+305,
+306,
+307
+]
+},
+{
+"id": 1995,
+"core": "nonzero-group-product-shortest-path",
+"names": [
+"nonzero-group-product-shortest-path",
+"nonzero group product shortest path",
+"non-zero group product shortest path",
+"group-labeled shortest path",
+"group product shortest path",
+"shortest path with nonidentity group product"
+],
+"summary": "Given a group-labeled undirected graph and a source, it returns for every vertex the length of the shortest simple path whose group product is nonzero (identity excluded), as studied in arXiv 1906.04062. It first runs Dijkstra to build a shortest-path tree with potentials phi, then uses a DSU-based second phase over inconsistent edges to compute the final answer, and it explicitly assumes an undirected graph because the directed case is NP-hard.",
+"scope": "specialized",
+"specialization": "undirected group-labeled graphs only; simple paths (not walks); directed case NP-hard",
+"also": [],
+"same_as": [
+1995
+]
+},
+{
+"id": 646,
+"core": "partially-persistent-union-find",
+"names": [
+"partially-persistent-union-find",
+"partially persistent union find",
+"partially persistent DSU",
+"persistent union find",
+"persistent DSU",
+"partially persistent disjoint set union"
+],
+"summary": "Implements a partially persistent DSU where each node stores a history of (parent, time) pairs, allowing union and queries of connectivity and component size at any past time t via root(u,t), same(u,v,t), and size(u,t). The file also includes a main driver that binary-searches over persisted versions to answer the first time two vertices become connected (Codeforces Gym 100814 C).",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+646
+]
+},
+{
+"id": 924,
+"core": "suffix-min",
+"names": [
+"suffix-min",
+"suffix min",
+"suffix minimum",
+"suffix min query",
+"monotonic stack suffix min",
+"online suffix minimum"
+],
+"summary": "Provides an append-only suffix-minimum structure: set(i,x) may only be called at the current end position p, and query(i) returns the minimum of a[i..p) after chmin-style updates. It combines a monotonic stack with a UnionFind that merges dominated positions into representative roots, and supports reset() for reuse.",
+"scope": "specialized",
+"specialization": "append-only sequential positions (set(i,x) requires i == current p); chmin updates; range minimum over [i, p)",
+"also": [],
+"same_as": [
+924
+]
+},
+{
+"id": 1612,
+"core": "two-edge-connected-components",
+"names": [
+"two-edge-connected-components",
+"two edge connected components",
+"2-edge-connected components",
+"bridge-connected components",
+"edge-biconnected components",
+"2ECC"
+],
+"summary": "Computes the 2-edge-connected components of an undirected graph on top of LowLink (Tarjan bridge-finding), and optionally builds the bridge tree together with a group listing of the vertices in each component. It assigns component ids via DFS so that vertices separated only by bridges share an id, and exposes operator[] for the component of a vertex.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1612
+]
+},
+{
+"id": 306,
+"core": "weighted-union-find",
+"names": [
+"weighted-union-find",
+"weighted union find",
+"weighted DSU",
+"augmented DSU",
+"DSU with potentials",
+"potentialized union find"
+],
+"summary": "Maintains integer potentials pot[x] over a DSU so that for variables in the same component pot[y] - pot[x] gives y - x, supporting merge(a,b,d) that asserts a - b = d and counting contradictory assertions in the global flaw variable. It is hard-wired to int potentials and difference constraints of the form y - x = d, uses SPOJ CHAIN-style prec/pot arrays with a fixed global capacity N=10000 and 1-based indexing in its main driver.",
+"scope": "specialized",
+"specialization": "integer potentials; difference constraints y - x = d only; fixed global capacity N = 10000",
+"also": [],
+"same_as": [
+305,
+306,
+307
+]
+},
+{
+"id": 1859,
+"core": "longest-shortest-path",
+"names": [
+"longest-shortest-path",
+"longest shortest path",
+"maximum shortest path length",
+"min-cost flow longest shortest path",
+"shortest path lengthening",
+"path length augmentation"
+],
+"summary": "Solves the problem of, given edges with a length and a cost, finding the minimum cost to raise the s-t shortest path length to at least a target L (or the maximum achievable length for a given cost) by exploiting min-cost-flow potentials and Dijkstra on the residual graph. It exposes add, init_dist, solve_by_target_length, get_potentials and get_edges, includes an optional DAG specialization flag, and leaves solve_by_cost as an empty stub.",
+"scope": "specialized",
+"specialization": "per-edge length and cost; s-t shortest path lengthening; min-cost-flow based; optional DAG restriction; solve_by_cost unimplemented",
+"also": [],
+"same_as": [
+1859
+]
+},
+{
+"id": 3343,
+"core": "inverse-manacher",
+"names": [
+"inverse-manacher",
+"inverse manacher",
+"manacher inverse",
+"reconstruct string from palindrome radii",
+"palindrome radii to string",
+"inverse palindromic radii"
+],
+"summary": "Reconstructs, from the odd-length maximal palindrome radii produced by Manacher's algorithm, a lexicographically smallest string consistent with those radii, or an empty vector if the radii are inconsistent. It validates the radii using a UnionFind over symmetric positions and a mex-based assignment over the resulting equivalence classes.",
+"scope": "specialized",
+"specialization": "odd-length Manacher radii only; lexicographically smallest string; empty vector on inconsistency",
+"also": [],
+"same_as": [
+3343
+]
+},
+{
+"id": 1654,
+"core": "euler-walk",
+"names": [
+"euler-walk",
+"euler walk",
+"Eulerian path",
+"Eulerian trail",
+"euler path",
+"eulerian walk"
+],
+"summary": "Finds an Euler walk (Eulerian path/trail) in a directed or undirected graph, returning the vertex and edge sequences, or empty sequences if no such walk exists; it also provides has_euler_walk for a quick decision. It chooses a valid start vertex from degree parity when none is given, uses an iterative Hierholzer-style traversal with edge-used flags, and checks connectivity with a UnionFind in the decision helper.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1654
+]
+},
+{
+"id": 1972,
+"core": "minimum-path-cover",
+"names": [
+"minimum-path-cover",
+"minimum path cover",
+"DAG path cover",
+"minimum path cover in DAG",
+"path cover",
+"minimum path decomposition"
+],
+"summary": "Computes a minimum path cover of a DAG, returning for each vertex a color such that vertices of the same color lie on a single path. It builds a bipartite-style max-flow network with source/sink edges and vertex-splitting edges, decomposes the resulting flow into paths, and uses a UnionFind to assign the same color to all vertices belonging to one path.",
+"scope": "specialized",
+"specialization": "DAGs only (edges require e.frm < e.to); returns a coloring whose color classes are paths",
+"also": [],
+"same_as": [
+1972
+]
+}
+]

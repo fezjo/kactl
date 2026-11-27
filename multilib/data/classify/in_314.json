@@ -1,0 +1,62 @@
+[
+{
+"id": 3262,
+"file": "multilib/numerical/thomas-algorithm/other/indy256__tridiagonal.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 3357,
+"file": "multilib/strings/kmp/other/indy256__kmp.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 3754,
+"file": "multilib/various/seidel-lp/other/dacin21__lp_clarkson.hpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 3748,
+"file": "multilib/various/roc-auc/other/spaghetti-source__roc-auc.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 3755,
+"file": "multilib/various/seidel-lp/other/dacin21__lp_clarkson_barrierless.hpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 3766,
+"file": "multilib/various/smawk/other/bqi343__SMAWK.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 3307,
+"file": "multilib/strings/aho-corasick/other/indy256__aho-corasick.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 3328,
+"file": "multilib/strings/dfa-minimization/other/spaghetti-source__dfa_minimization.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 3655,
+"file": "multilib/various/knapsack/ei1333__knapsack-01-2.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 3569,
+"file": "multilib/various/bounded-knapsack/other/ShahjalalShohag__Bounded_Knapsack.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3390,
+"file": "multilib/strings/manacher/other/dacin21__manacher.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 3384,
+"file": "multilib/strings/manacher/ei1333__manacher.hpp",
+"repo": "ei1333/library"
+}
+]

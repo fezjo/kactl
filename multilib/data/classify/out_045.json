@@ -1,0 +1,234 @@
+[
+{
+"id": 148,
+"core": "schroder-equation",
+"names": [
+"schroder-equation",
+"Schr\u00f6der's equation",
+"Schroder equation",
+"iterated composition",
+"functional iteration",
+"iterated function composition"
+],
+"summary": "Given a formal power series F with F(0)=0, it constructs the conjugating series H and its compositional inverse G satisfying G(F(x)) = a*G(x) and F(H(x)) = H(a*x), then provides iterated_composition(K) to compute the K-fold iterate of F. The construction is specific to the Schroder-equation setting with a = F[1] and requires a^i != a for 2 <= i < N, and it is templated over an NTT-friendly mint.",
+"scope": "specialized",
+"specialization": "iterated composition of a FPS with F[0]=0, a=F[1], requiring a^i != a for 2 <= i < N",
+"also": [],
+"same_as": [
+148
+]
+},
+{
+"id": 2726,
+"core": "compositional-inverse",
+"names": [
+"compositional-inverse",
+"compositional inverse",
+"inverse of formal power series",
+"series reversion",
+"reversion of series",
+"FPS composition inverse"
+],
+"summary": "Computes the compositional inverse G of a formal power series F (F(0)=0, F'(0)!=0) such that F(G(x)) = x mod x^N, using Newton iteration in O(N^2). This is a simple doubling implementation built on naive composition and fps_div, intended as a short reference version rather than the fast NTT-based method.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2726,
+2724,
+2723
+]
+},
+{
+"id": 2722,
+"core": "compositional-inverse-2d",
+"names": [
+"compositional-inverse-2d",
+"bivariate compositional inverse",
+"2D compositional inverse",
+"compositional inverse of bivariate FPS",
+"multivariate series reversion"
+],
+"summary": "Computes the compositional inverse of a bivariate formal power series F(x,y) = sum_k F_k(y) x^k with F_1 = 1 and deg F_k <= k by applying the 1D compositional inverse coefficient-wise after an NTT along y. It asserts equal x- and y-degrees (square series) and takes about O((H+W)^2 log(H+W)) time, so it only works for square truncations.",
+"scope": "specialized",
+"specialization": "bivariate FPS with equal x/y degrees, F_1=1 deg F_k<=k, square truncations only",
+"also": [],
+"same_as": [
+2722
+]
+},
+{
+"id": 3129,
+"core": "composition-f-exp",
+"names": [
+"composition-f-exp",
+"f(exp x)",
+"exponential composition",
+"composition with e^x",
+"exp substitution",
+"composition_f_ex"
+],
+"summary": "Computes f(e^x) up to degree N for an input polynomial f in O(N log^2 N) by reducing it to a sum of exponentials e^{k x} via sum_of_exp_bx. It warns that f must be resized to degree N+1 when f is longer but only coefficients [0,N] are wanted, otherwise the result changes.",
+"scope": "specialized",
+"specialization": "composition only with the exponential function e^x",
+"also": [],
+"same_as": [
+3129
+]
+},
+{
+"id": 3128,
+"core": "composition-f-linear-fractional",
+"names": [
+"composition-f-linear-fractional",
+"Mobius composition",
+"linear fractional composition",
+"f((a+bx)/(c+dx))",
+"fractional linear substitution",
+"composition_f_a_plus_bx_div_c_plus_dx"
+],
+"summary": "Computes the linear-fractional (Mobius) composition f((a+bx)/(c+dx)) up to degree N, with a bool template parameter to return only the numerator (c+dx)^N f((a+bx)/(c+dx)). It rewrites the result as sums of f(a+bx)-type terms and multiplies by (1+dx)^{-N} via fps_pow_1_sparse when the full series is requested.",
+"scope": "specialized",
+"specialization": "composition only with a linear fractional function (a+bx)/(c+dx)",
+"also": [],
+"same_as": [
+3128
+]
+},
+{
+"id": 2846,
+"core": "formal-power-series-division",
+"names": [
+"formal-power-series-division",
+"FPS division",
+"power series division",
+"fps_div",
+"formal power series quotient",
+"series division"
+],
+"summary": "Computes the quotient f/g of two formal power series truncated to len(f), assuming g(0) != 0. It switches between an O(len(f)*nnz(g)) sparse division and an O(N log N) method using fps_inv plus convolution, choosing the sparse path when g has fewer than 200 nonzero terms or SPARSE=true.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2846
+]
+},
+{
+"id": 3127,
+"core": "composition-f-affine",
+"names": [
+"composition-f-affine",
+"f(a+bx)",
+"affine composition",
+"linear polynomial composition",
+"Taylor shift and scale",
+"composition_f_a_plus_bx"
+],
+"summary": "Computes the affine composition f(a+b*x) of a polynomial f by Taylor-shifting f by a and then scaling coefficient i by b^i. It reduces entirely to poly_taylor_shift plus a linear coefficient-scaling pass, running in O(N log N) for an NTT-friendly mint.",
+"scope": "specialized",
+"specialization": "composition only with an affine function a+b*x",
+"also": [],
+"same_as": [
+3127
+]
+},
+{
+"id": 3126,
+"core": "composition-f-one-minus-exp",
+"names": [
+"composition-f-one-minus-exp",
+"f(1-e^x)",
+"composition with 1 minus exp",
+"composition_1_minus_ex",
+"one minus exp substitution"
+],
+"summary": "Computes f(1-e^x) up to degree N by shifting f by 1, negating the odd-degree coefficients, and then applying the f(e^x) composition. It is a thin specialization built on poly_taylor_shift and composition_f_ex, inheriting their O(N log^2 N) cost and NTT-friendly modulus requirement.",
+"scope": "specialized",
+"specialization": "composition only with 1 - e^x",
+"also": [],
+"same_as": [
+3126
+]
+},
+{
+"id": 2724,
+"core": "compositional-inverse",
+"names": [
+"compositional-inverse",
+"compositional inverse",
+"inverse of formal power series",
+"series reversion",
+"reversion of series",
+"FPS composition inverse"
+],
+"summary": "Returns g(x) with f(g(x)) = x mod x^deg for f(0)=0 and f'(0)!=0, using Lagrange inversion through enumerate_coefficients_of_powers plus log/exp in O(deg log^2 deg). It requires an NTT-friendly modulus and operates on the ei1333 FormalPowerSeriesFriendlyNTT<Mint> type.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2726,
+2724,
+2723
+]
+},
+{
+"id": 3131,
+"core": "composition-f-x-plus-inv-x",
+"names": [
+"composition-f-x-plus-inv-x",
+"x^n f(x+1/x)",
+"composition with x plus 1/x",
+"Laurent substitution",
+"composition_f_x_plus_1x",
+"reciprocal composition"
+],
+"summary": "Computes x^n f(x+1/x) for a degree-n polynomial f, returning a degree-2n polynomial in O(N log N) using only Taylor shifts and reversals. The identity is implemented entirely with poly_taylor_shift at 2, -1/4, 1/2 and -1 plus index manipulation, avoiding any general composition routine.",
+"scope": "specialized",
+"specialization": "composition only with x + 1/x, multiplied by x^n",
+"also": [],
+"same_as": [
+3131
+]
+},
+{
+"id": 2723,
+"core": "compositional-inverse",
+"names": [
+"compositional-inverse",
+"compositional inverse",
+"inverse of formal power series",
+"series reversion",
+"reversion of series",
+"FPS composition inverse"
+],
+"summary": "Provides two routines for the compositional inverse g of a formal power series f with f(g(x)) = x mod x^deg: a Lagrange-inversion version using pow_enumerate in O(N log^2 N) and a Newton-iteration version driven by a calc_f callback. The NyaanNyaan FormalPowerSeries<mint> implementation supports both direct series input and the callback interface.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2726,
+2724,
+2723
+]
+},
+{
+"id": 3130,
+"core": "composition-f-log",
+"names": [
+"composition-f-log",
+"f(log(1-x))",
+"logarithmic composition",
+"log substitution",
+"composition_f_log_1_minus_x",
+"composition with log(1-x)"
+],
+"summary": "Computes f(log(1-x)) up to degree N using signed Stirling numbers of the first kind together with a partial-fraction decomposition. It multiplies f by factorials, convolves with reversed Stirling numbers, applies partial_frac_decomposition_1 at A_i = i, then negates odd-degree coefficients and Taylor-shifts by -1.",
+"scope": "specialized",
+"specialization": "composition only with log(1-x)",
+"also": [],
+"same_as": [
+3130
+]
+}
+]

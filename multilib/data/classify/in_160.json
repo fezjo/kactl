@@ -1,0 +1,62 @@
+[
+{
+"id": 991,
+"file": "multilib/data-structures/zdd/other/spaghetti-source__ZDD.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 3162,
+"file": "multilib/numerical/polynomial/other/spaghetti-source__polynomial_int.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 2381,
+"file": "multilib/number-theory/floor-sum/other/ngthanhtrung23__SumDiv_SumMod.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 2168,
+"file": "multilib/graph/tree-decomposition-width-2/other/spaghetti-source__tree_decomposition.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 2316,
+"file": "multilib/number-theory/discrete-root/other/ShahjalalShohag__Discrete_Root_Faster.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1650,
+"file": "multilib/graph/euler-tour/other/spaghetti-source__euler_tour_tree.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 2697,
+"file": "multilib/numerical/binary-matrix/other/spaghetti-source__matrix_bool.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 2692,
+"file": "multilib/numerical/big-integer/other/potatoesandfrenchfries__BigInt.h",
+"repo": "potatoesandfrenchfries/kactl"
+},
+{
+"id": 1461,
+"file": "multilib/graph/chordal-graph-recognition/other/spaghetti-source__is_chordal.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 1070,
+"file": "multilib/geometry/convex-hull/other/spaghetti-source__convex_hull.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 3613,
+"file": "multilib/various/exact-cover/other/spaghetti-source__exact_cover.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 2819,
+"file": "multilib/numerical/formal-power-series/beet-aizu__div.cpp",
+"repo": "beet-aizu/library"
+}
+]

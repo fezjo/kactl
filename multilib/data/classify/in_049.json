@@ -1,0 +1,62 @@
+[
+{
+"id": 179,
+"file": "multilib/combinatorial/tree-by-root-degree-counting/maspypy__count_tree_by_root_degree.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2290,
+"file": "multilib/number-theory/count-by-factor-type/maspypy__count_by_factor_type.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1507,
+"file": "multilib/graph/degree-sequence/maspypy__degree_sequence.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2149,
+"file": "multilib/graph/tournament-scc-by-indegrees/maspypy__scc_tournament_by_indegrees.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1484,
+"file": "multilib/graph/connected-subgraph-counting/maspypy__count_connected_subgraph.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1490,
+"file": "multilib/graph/cycle-counting/maspypy__count_cycle.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2567,
+"file": "multilib/number-theory/prime-counting/ei1333__prime-count.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 2195,
+"file": "multilib/graph/tree-matching-counting/maspypy__count_matching_on_tree.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3645,
+"file": "multilib/various/inversion-count/NyaanNyaan__inversion-counting.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 1489,
+"file": "multilib/graph/cycle-counting-4/maspypy__count_K4.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1483,
+"file": "multilib/graph/connected-intervals-counting/maspypy__count_connected_intervals.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2202,
+"file": "multilib/graph/tree-subgraph-counting/maspypy__count_tree_subgraph.hpp",
+"repo": "maspypy/library"
+}
+]

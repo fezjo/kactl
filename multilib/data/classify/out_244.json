@@ -1,0 +1,250 @@
+[
+{
+"id": 1711,
+"core": "general-matching",
+"names": [
+"general-matching",
+"general matching",
+"maximum matching",
+"maximum matching in general graphs",
+"randomized matching",
+"Mucha-Sankowski matching"
+],
+"summary": "Computes a maximum matching in a general undirected graph using a randomized algebraic method that inverts a skew-symmetric random matrix modulo a prime, running in O(N^3) time. Distinctive in reducing matching to matrix rank, padding to an even rank with fresh random edges, and returning matched vertex pairs with failure probability N/mod.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1711
+]
+},
+{
+"id": 3003,
+"core": "matrix-inverse",
+"names": [
+"matrix-inverse",
+"matrix inverse",
+"matrix inversion",
+"matInv",
+"Gauss-Jordan inversion",
+"inverse matrix modulo prime"
+],
+"summary": "Inverts a square matrix modulo a prime by Gauss-Jordan elimination, returning the rank and storing the inverse in A when full rank, in O(n^3) time. Distinctive in its in-place interface matInv(A), which uses simultaneous row and column pivoting and Fermat inverses via modpow(A[i][i], mod-2).",
+"scope": "specialized",
+"specialization": "square matrices over a prime field given by the global mod; singular matrices return rank without an inverse",
+"also": [],
+"same_as": [
+3003,
+3014,
+3008,
+3010
+]
+},
+{
+"id": 3014,
+"core": "matrix-inverse",
+"names": [
+"matrix-inverse",
+"matrix inverse",
+"matrix inversion",
+"matInv",
+"Gauss-Jordan inversion",
+"inverse matrix modulo prime"
+],
+"summary": "Inverts a square matrix modulo a prime by Gauss-Jordan elimination, returning rank and overwriting A with the inverse when full rank, in O(n^3) time. Distinctive as a verbatim copy of the KACTL routine, exposing the same matInv(A) interface with row and column pivoting and Fermat-based inverses.",
+"scope": "specialized",
+"specialization": "square matrices over a prime field given by the global mod; singular matrices return rank without an inverse",
+"also": [],
+"same_as": [
+3003,
+3014,
+3008,
+3010
+]
+},
+{
+"id": 2991,
+"core": "matrix-exponentiation",
+"names": [
+"matrix-exponentiation",
+"matrix exponentiation",
+"matrix power",
+"binary matrix exponentiation",
+"Mat pow",
+"matrix multiplication and power"
+],
+"summary": "Supports 2D matrix construction, identity, multiplication and binary exponentiation pow over a fixed ModInt type mi, with multiplication in O(n^3). Distinctive in being free functions over Mat = V<V<T>> aliases where addition, subtraction and vector multiplication are left commented out.",
+"scope": "specialized",
+"specialization": "entries fixed to the ModInt type mi; multiplication and power only",
+"also": [],
+"same_as": [
+2991,
+2992,
+3002
+]
+},
+{
+"id": 1719,
+"core": "stoer-wagner",
+"names": [
+"stoer-wagner",
+"Stoer-Wagner algorithm",
+"global minimum cut",
+"global min cut",
+"minimum cut of an undirected graph",
+"Stoer Wagner"
+],
+"summary": "Finds a global minimum cut of an undirected weighted graph with the Stoer-Wagner algorithm in O(V^3), returning the cut value and the vertex set of one side. Distinctive in taking a capacity adjacency matrix by value and running repeated maximum-weight ordering phases that merge the last two vertices.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1719,
+1723
+]
+},
+{
+"id": 1723,
+"core": "stoer-wagner",
+"names": [
+"stoer-wagner",
+"Stoer-Wagner algorithm",
+"global minimum cut",
+"global min cut",
+"minimum cut of an undirected graph",
+"Stoer Wagner"
+],
+"summary": "Finds a global minimum cut in an undirected weighted graph via Stoer-Wagner in O(V^3), returning the cut value and one side's vertices. Distinctive as a copy of the KACTL implementation that takes an adjacency matrix by value and merges vertices across n-1 ordering phases.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1719,
+1723
+]
+},
+{
+"id": 3008,
+"core": "matrix-inverse",
+"names": [
+"matrix-inverse",
+"matrix inverse over GF(2)",
+"GF(2) matrix inversion",
+"XOR Gaussian elimination",
+"bitwise matrix inverse",
+"mat_inv"
+],
+"summary": "Inverts a square matrix over GF(2) by Gauss-Jordan elimination in O(N^3) machine-word operations, using XOR of packed row bitmasks. Distinctive in representing each row as one unsigned integer with bit j for column j, swapping rows alongside the accumulating inverse, and asserting full rank.",
+"scope": "specialized",
+"specialization": "GF(2) only, rows bit-packed into UINT; requires an invertible matrix",
+"also": [],
+"same_as": [
+3003,
+3014,
+3008,
+3010
+]
+},
+{
+"id": 2992,
+"core": "matrix-exponentiation",
+"names": [
+"matrix-exponentiation",
+"matrix exponentiation",
+"matrix power",
+"binary matrix exponentiation",
+"Mat pow",
+"templated matrix operations"
+],
+"summary": "Defines a templated Mat<T> struct with addition, subtraction, multiplication and binary exponentiation pow, with multiplication in O(n^3). Distinctive in being generic over element type T, noting that a fixed array may be preferable under tight time limits, and in providing pow as a friend function with dimension assertions.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2991,
+2992,
+3002
+]
+},
+{
+"id": 3010,
+"core": "matrix-inverse",
+"names": [
+"matrix-inverse",
+"matrix inverse modulo 2",
+"GF(2) matrix inversion",
+"bitset Gaussian elimination",
+"inverse matrix over F2",
+"matInv mod 2"
+],
+"summary": "Inverts a square matrix modulo 2 with bitset Gaussian elimination in roughly O(N^3/64), then for each input edge (a,b) prints NO when inv[b][a] is set and YES otherwise. Distinctive as a complete Codeforces 736D solution using vector<bitset<2005>> with forward and backward elimination under a fixed N=2005 bound.",
+"scope": "specialized",
+"specialization": "mod 2 with bitset<2005> rows; full program for Codeforces 736D",
+"also": [],
+"same_as": [
+3003,
+3014,
+3008,
+3010
+]
+},
+{
+"id": 3002,
+"core": "matrix-exponentiation",
+"names": [
+"matrix-exponentiation",
+"matrix exponentiation",
+"matrix power",
+"binary matrix exponentiation",
+"pow of matrix",
+"matrix exponentiation modulo 998244353"
+],
+"summary": "Implements matrix addition, subtraction, multiplication and binary exponentiation pow for integer matrices modulo 998244353, with pow in O(n^3 log k). Distinctive as a full program for the YOSUPO pow_of_matrix problem, using a Mat struct hard-wired to mod 998244353 and a main that reads n, k and the matrix.",
+"scope": "specialized",
+"specialization": "integer entries modulo fixed 998244353; complete program reading and printing the matrix power",
+"also": [],
+"same_as": [
+2991,
+2992,
+3002
+]
+},
+{
+"id": 3525,
+"core": "wildcard-matching",
+"names": [
+"wildcard-matching",
+"wildcard matching",
+"pattern matching with wildcards",
+"FFT wildcard matching",
+"wildcard pattern matching",
+"convolution-based wildcard matching"
+],
+"summary": "Finds all positions where pattern T matches text S with wildcard characters using randomized encoding and FFT/NTT convolutions in O(|S| log |S|). Distinctive in mapping each non-wildcard character to char plus a random field element and combining three convolutions f1*g3, f2*g2 and f3*g1 so their signed sum vanishes exactly at matches.",
+"scope": "specialized",
+"specialization": "single wildcard character '*' by default, randomized Monte Carlo, requires |T| <= |S|",
+"also": [],
+"same_as": [
+3525
+]
+},
+{
+"id": 1780,
+"core": "hungarian-algorithm",
+"names": [
+"hungarian-algorithm",
+"Hungarian algorithm",
+"Kuhn-Munkres algorithm",
+"assignment problem",
+"minimum cost bipartite matching",
+"min-cost perfect matching"
+],
+"summary": "Computes a minimum-cost perfect matching in a bipartite graph with the Hungarian algorithm using Dijkstra-style potentials in O(N^2 M), returning the cost and a match array. Distinctive in requiring N <= M, adding a dummy worker with one Dijkstra phase per left node, and obtaining maximum cost by negating the input costs.",
+"scope": "specialized",
+"specialization": "minimum-cost bipartite matching with N <= M (left nodes no more than right nodes)",
+"also": [],
+"same_as": [
+1780
+]
+}
+]

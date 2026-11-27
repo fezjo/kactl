@@ -1,0 +1,62 @@
+[
+{
+"id": 34,
+"file": "multilib/combinatorial/complete-graph-decomposition/maspypy__decompose_complete.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 39,
+"file": "multilib/combinatorial/cycle-decomposition/other/ShahjalalShohag__Permutation_Cycles.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2005,
+"file": "multilib/graph/path-cycle-decomposition/maspypy__path_cycle_decomposition.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3375,
+"file": "multilib/strings/lyndon-factorization/other/indy256__LyndonDecomposition.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 133,
+"file": "multilib/combinatorial/permutation-kth-root/other/ShahjalalShohag__K-th_Root_of_a_Permutation.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1455,
+"file": "multilib/graph/centroid-decomposition/other/indy256__centroid_decomposition.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 2200,
+"file": "multilib/graph/tree-paths-by-length/other/ShahjalalShohag__Number_of_Paths_of_Each_Length_in_a_Tree.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1449,
+"file": "multilib/graph/centroid-decomposition/other/ShahjalalShohag__Centroid_Decomposition.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1454,
+"file": "multilib/graph/centroid-decomposition/other/indy256__CentroidDecomposition.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 1450,
+"file": "multilib/graph/centroid-decomposition/other/ShahjalalShohag__Centroid_Decomposition_Persistent.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1390,
+"file": "multilib/graph/bipartite-matching/other/dacin21__maxmatching_paths.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 2103,
+"file": "multilib/graph/strongly-connected-components/other/kmyk__strongly_connected_components.hpp",
+"repo": "kmyk/competitive-programming-library"
+}
+]

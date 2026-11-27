@@ -1,0 +1,62 @@
+[
+{
+"id": 40,
+"file": "multilib/combinatorial/de-bruijn-sequence/DeBruijn.h",
+"repo": "kth/kactl"
+},
+{
+"id": 43,
+"file": "multilib/combinatorial/de-bruijn-sequence/other/bqi343__DeBruijnSeq.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 42,
+"file": "multilib/combinatorial/de-bruijn-sequence/other/ShahjalalShohag__De_Bruijn_Sequence.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 41,
+"file": "multilib/combinatorial/de-bruijn-sequence/maspypy__de_bruijn.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 44,
+"file": "multilib/combinatorial/de-bruijn-sequence/other/brunomaletta__deBrujin.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 130,
+"file": "multilib/combinatorial/permutation-group/other/bqi343__PermGroup.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 128,
+"file": "multilib/combinatorial/permutation-group/PermGroup.h",
+"repo": "kth/kactl"
+},
+{
+"id": 3677,
+"file": "multilib/various/longest-increasing-subsequence/NyaanNyaan__longest-increasing-sequence.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3372,
+"file": "multilib/strings/lyndon-factorization/Lyndon.h",
+"repo": "kth/kactl"
+},
+{
+"id": 3376,
+"file": "multilib/strings/lyndon-factorization/other/ngthanhtrung23__lyndon.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 87,
+"file": "multilib/combinatorial/misc-combinatorics/other/indy256__CombinatorialEnumerations.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 134,
+"file": "multilib/combinatorial/permutation-rank/IntPerm.h",
+"repo": "kth/kactl"
+}
+]

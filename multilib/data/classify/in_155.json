@@ -1,0 +1,62 @@
+[
+{
+"id": 913,
+"file": "multilib/data-structures/sqrt-tree/maspypy__sqrt_tree.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 914,
+"file": "multilib/data-structures/sqrt-tree/other/ShahjalalShohag__SQRT_Tree.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3506,
+"file": "multilib/strings/suffix-automaton/other/indy256__suffix-automaton.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 3515,
+"file": "multilib/strings/suffix-tree/other/bqi343__suffixTree_kactl.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 3505,
+"file": "multilib/strings/suffix-automaton/other/indy256__SuffixAutomaton.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 3512,
+"file": "multilib/strings/suffix-tree/SuffixTree.h",
+"repo": "kth/kactl"
+},
+{
+"id": 3516,
+"file": "multilib/strings/suffix-tree/other/hockyy__SuffixTree.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 3347,
+"file": "multilib/strings/kmp/Pref.h",
+"repo": "kth/kactl"
+},
+{
+"id": 2055,
+"file": "multilib/graph/rerooting-dp/other/dacin21__all_directions_dp.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 2235,
+"file": "multilib/graph/vertex-edge-matching/maspypy__maximum_matching_between_vertex_edge.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3565,
+"file": "multilib/various/bit-matrix-transpose/maspypy__transpose.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2568,
+"file": "multilib/number-theory/prime-counting/other/ShahjalalShohag__Prime_Counting_Function.cpp",
+"repo": "ShahjalalShohag/code-library"
+}
+]

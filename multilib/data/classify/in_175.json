@@ -1,0 +1,62 @@
+[
+{
+"id": 1071,
+"file": "multilib/geometry/convex-polygon-check/ei1333__is_convex_polygon.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 1129,
+"file": "multilib/geometry/hull-diameter/ei1333__convex_polygon_diameter.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 1216,
+"file": "multilib/geometry/point-in-polygon/ei1333__contains.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 1221,
+"file": "multilib/geometry/point-in-polygon/other/indy256__point_in_polygon.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 1251,
+"file": "multilib/geometry/polygon-cut/other/sharaelong__PolygonCut.h",
+"repo": "sharaelong/kactl"
+},
+{
+"id": 1219,
+"file": "multilib/geometry/point-in-polygon/other/bqi343__InPolygon.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 1302,
+"file": "multilib/geometry/side-of-line/ei1333__ccw.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 1304,
+"file": "multilib/geometry/simple-polygon-check/other/ngthanhtrung23__simple_polygon_check.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 1253,
+"file": "multilib/geometry/polygon-geometry/NyaanNyaan__polygon.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 1222,
+"file": "multilib/geometry/point-in-polygon/other/sharaelong__InsidePolygon.h",
+"repo": "sharaelong/kactl"
+},
+{
+"id": 1215,
+"file": "multilib/geometry/point-in-polygon/InsidePolygon.h",
+"repo": "kth/kactl"
+},
+{
+"id": 1214,
+"file": "multilib/geometry/point-in-convex-polygon/other/sharaelong__PointInsideHull.h",
+"repo": "sharaelong/kactl"
+}
+]

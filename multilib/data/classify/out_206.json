@@ -1,0 +1,268 @@
+[
+{
+"id": 1404,
+"core": "biconnected-components",
+"names": [
+"biconnected components",
+"BCC",
+"biconnected components decomposition",
+"blocks",
+"vertex-biconnected components",
+"Tarjan biconnected components"
+],
+"summary": "Computes all vertex-biconnected components (blocks) of an undirected graph in O(V+E) using a DFS low-link and an edge stack. The implementation returns vertices per component in `bl` and edges per component in `edgs`, records articulation points, and requires callers to supply unique edge ids when building the adjacency lists.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1404,
+1405,
+1406,
+1412,
+1415,
+1416
+]
+},
+{
+"id": 1405,
+"core": "biconnected-components",
+"names": [
+"biconnected components",
+"BCC",
+"biconnected components decomposition",
+"blocks",
+"vertex-biconnected components",
+"Tarjan biconnected components"
+],
+"summary": "Computes all vertex-biconnected components of an undirected graph in O(V+E) using a DFS low-link and an edge stack. The implementation stores vertex sets in `bls` and fills `bl[v]` with the largest component id containing v, and it relies on unique edge ids to skip the parent edge.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1404,
+1405,
+1406,
+1412,
+1415,
+1416
+]
+},
+{
+"id": 1415,
+"core": "biconnected-components",
+"names": [
+"biconnected components",
+"BCC",
+"biconnected components decomposition",
+"blocks",
+"vertex-biconnected components",
+"Tarjan biconnected components"
+],
+"summary": "Runs a callback on the edge list of each biconnected component of an undirected graph in O(V+E) using Tarjan low-link DFS with an edge-id stack. The implementation offers a templated `bicomps(F)` interface over global `(neighbour, edge id)` adjacency and skips bridges entirely rather than calling back on them.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1404,
+1405,
+1406,
+1412,
+1415,
+1416
+]
+},
+{
+"id": 1406,
+"core": "biconnected-components",
+"names": [
+"biconnected components",
+"BCC",
+"biconnected components decomposition",
+"blocks",
+"vertex-biconnected components",
+"Tarjan biconnected components"
+],
+"summary": "Runs a callback on the edge list of each biconnected component of an undirected graph in O(V+E) using low-link DFS and an edge stack. The implementation uses C++17 structured bindings and exposes the same global `bicomps(F)` interface as the canonical KACTL version.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1404,
+1405,
+1406,
+1412,
+1415,
+1416
+]
+},
+{
+"id": 1412,
+"core": "biconnected-components",
+"names": [
+"biconnected components",
+"BCC",
+"biconnected components decomposition",
+"blocks",
+"vertex-biconnected components",
+"Tarjan biconnected components"
+],
+"summary": "Finds biconnected components of an undirected multigraph in O(V+E) and invokes a callback with the edge tuples of each component. The implementation handles parallel edges through unique edge indices and deliberately emits bridges as single-edge components, so articulation points are vertices belonging to more than one component.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1404,
+1405,
+1406,
+1412,
+1415,
+1416
+]
+},
+{
+"id": 1416,
+"core": "biconnected-components",
+"names": [
+"biconnected components",
+"BCC",
+"biconnected components decomposition",
+"blocks",
+"vertex-biconnected components",
+"Tarjan biconnected components"
+],
+"summary": "Finds vertex-biconnected components of an undirected graph in O(V+E) by low-link DFS with a vertex stack, storing the vertices of each component in `bcc[color]`. The implementation is hard-wired to 1-based indexing and `MAX_N = 5e5+1`, uses a global stack and dummy parent 0, and outputs vertex lists rather than edge ids.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1404,
+1405,
+1406,
+1412,
+1415,
+1416
+]
+},
+{
+"id": 1410,
+"core": "block-cut-tree",
+"names": [
+"block-cut tree",
+"BCT",
+"block cut tree",
+"block-cut graph",
+"biconnected component tree",
+"articulation tree"
+],
+"summary": "Builds a block-cut tree of an undirected graph in O(V+E), assigning every edge to a biconnected component and flagging articulation vertices. The implementation supports disconnected graphs and self-loops, numbers block nodes after the original vertices, and provides `edge_to_block` and `is_art` queries besides the BCT itself.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1409,
+1410,
+1411
+]
+},
+{
+"id": 1409,
+"core": "block-cut-tree",
+"names": [
+"block-cut tree",
+"BCT",
+"block cut tree",
+"block-cut graph",
+"biconnected component tree",
+"articulation tree"
+],
+"summary": "Builds a block-cut tree of an undirected graph by decomposing it into biconnected components and joining articulation vertices to block nodes. The implementation is a `BlockCutTree` class derived from `BiConnectedComponents`, exposes `tree`, `rev`, and `group`, and overloads `operator[]` to map original vertices onto tree nodes.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1409,
+1410,
+1411
+]
+},
+{
+"id": 1411,
+"core": "block-cut-tree",
+"names": [
+"block-cut tree",
+"BCT",
+"block cut tree",
+"block-cut graph",
+"biconnected component tree",
+"articulation tree"
+],
+"summary": "Builds a block-cut tree of an undirected graph and answers the number of articulation points on the path between two vertices using binary-lifting LCA in O(log N) per query. The implementation is a complete program with hard-wired limits `N = 4e5+9` and 20 ancestors, and computes answers as BCT distances with the endpoints subtracted.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1409,
+1410,
+1411
+]
+},
+{
+"id": 1611,
+"core": "two-edge-connected-components",
+"names": [
+"two-edge-connected components",
+"2-edge-connected components",
+"2ECC",
+"bridge-connected components",
+"edge-biconnected components",
+"2-edge-connected components decomposition"
+],
+"summary": "Decomposes an undirected multigraph into 2-edge-connected components in O(V+E) using low-link DFS and bridge detection. The implementation is a `TwoEdgeConnectedComponents` class with `add_edge`, `is_bridge`, `build`, and `forest()`, skips self-loops and uses a `dup` counter so a single parent edge is tolerated.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1611,
+1616
+]
+},
+{
+"id": 1616,
+"core": "two-edge-connected-components",
+"names": [
+"two-edge-connected components",
+"2-edge-connected components",
+"2ECC",
+"bridge-connected components",
+"edge-biconnected components",
+"2-edge-connected components decomposition"
+],
+"summary": "Decomposes a simple undirected graph into 2-edge-connected components in O(V+E) using an `imos` value that identifies bridge edges. The implementation is a standalone function returning the number of components and a `component_of` array, and it assumes no parallel edges because it skips the parent by vertex.",
+"scope": "specialized",
+"specialization": "simple undirected graphs only (no parallel edges or self-loops)",
+"also": [],
+"same_as": [
+1611,
+1616
+]
+},
+{
+"id": 2094,
+"core": "strongly-connected-components",
+"names": [
+"strongly connected components",
+"SCC",
+"Tarjan SCC",
+"Tarjan's algorithm",
+"strong components",
+"strongly-connected-components"
+],
+"summary": "Finds strongly connected components of a directed graph in O(V+E) using Tarjan low-link DFS. The implementation is a templated callback function `SCC(graph, cb)` that visits components in reverse topological order and uses `-1` as the sentinel for already-assigned vertices.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2094
+]
+}
+]

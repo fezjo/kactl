@@ -1,0 +1,62 @@
+[
+{
+"id": 3308,
+"file": "multilib/strings/aho-corasick/other/kmyk__aho-corasick.inc.cpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 3358,
+"file": "multilib/strings/kmp/other/kmyk__knuth-morris-pratt.inc.cpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 3687,
+"file": "multilib/various/longest-increasing-subsequence/other/kmyk__longest-increasing-subsequence.inc.cpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 3760,
+"file": "multilib/various/simulated-annealing/other/ahsoltan__SA.py",
+"repo": "ahsoltan/kactl2"
+},
+{
+"id": 3355,
+"file": "multilib/strings/kmp/other/hockyy__KMP.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 3432,
+"file": "multilib/strings/run-length-encoding/maspypy__run_length.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3396,
+"file": "multilib/strings/manacher/other/sharaelong__Manacher.h",
+"repo": "sharaelong/kactl"
+},
+{
+"id": 3407,
+"file": "multilib/strings/minimum-rotation/other/ngthanhtrung23__minmove.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 3546,
+"file": "multilib/various/alpha-beta-pruning/other/bicsi__AlphaBeta.h",
+"repo": "bicsi/kactl"
+},
+{
+"id": 3313,
+"file": "multilib/strings/all-substring-lcs/AllSubstringLCS.h",
+"repo": "kth/kactl"
+},
+{
+"id": 3401,
+"file": "multilib/strings/minimum-rotation/other/bicsi__MinRotation.h",
+"repo": "bicsi/kactl"
+},
+{
+"id": 3325,
+"file": "multilib/strings/count-distinct-subsequences/other/ngthanhtrung23__cnt_distinct_subseq.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+}
+]

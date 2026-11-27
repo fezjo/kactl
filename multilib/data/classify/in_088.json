@@ -1,0 +1,62 @@
+[
+{
+"id": 341,
+"file": "multilib/data-structures/dynamic-point-add-rectangle-sum/ei1333__dynamic-point-add-rectangle-sum.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 343,
+"file": "multilib/data-structures/dynamic-rectangle-add-point-get/ei1333__dynamic-rectangle-add-point-get.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 916,
+"file": "multilib/data-structures/static-point-add-rectangle-sum/ei1333__static-point-add-rectangle-sum.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 919,
+"file": "multilib/data-structures/static-rectangle-add-point-get/ei1333__static-rectangle-add-point-get.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 920,
+"file": "multilib/data-structures/static-rectangle-add-rectangle-sum/ei1333__static-rectangle-add-rectangle-sum.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 738,
+"file": "multilib/data-structures/rectangle-add-point-sum/maspypy__rectangle_add_point_sum.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1274,
+"file": "multilib/geometry/rectangle-union/ei1333__union-rectangle.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 687,
+"file": "multilib/data-structures/point-add-rectangle-sum/maspypy__point_add_rectangle_sum.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 739,
+"file": "multilib/data-structures/rectangle-add-rectangle-sum/NyaanNyaan__rectangle-add-rectangle-sum.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 741,
+"file": "multilib/data-structures/rectangle-sum/NyaanNyaan__rectangle-sum.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 1273,
+"file": "multilib/geometry/rectangle-union/ei1333__area-of-union-of-rectangles.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 454,
+"file": "multilib/data-structures/largest-rectangle-in-histogram/ei1333__largest-rectangle.hpp",
+"repo": "ei1333/library"
+}
+]

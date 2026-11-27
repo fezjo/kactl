@@ -1,0 +1,236 @@
+[
+{
+"id": 1486,
+"core": "rooted-tree",
+"names": [
+"rooted-tree",
+"rooted tree",
+"root a tree",
+"convert rooted tree",
+"tree rooting",
+"BFS tree"
+],
+"summary": "Builds a rooted tree from an undirected graph by BFS from a given root, orienting each discovered edge from parent to child. Distinctive: templated on the graph edge type, returns a new Graph containing only the BFS-tree edges, and defaults the root to vertex 0.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1486,
+2201
+]
+},
+{
+"id": 2201,
+"core": "rooted-tree",
+"names": [
+"rooted-tree",
+"rooted tree",
+"root a tree",
+"convert rooted tree",
+"tree rooting",
+"BFS tree"
+],
+"summary": "Provides tree conversions: inverse_tree reverses every edge of a tree, and rooted_tree orients a tree outward from a chosen root via BFS. Distinctive: a has_cost SFINAE trait lets inverse_tree handle both plain int edges and weighted edges with a .cost field, while rooted_tree defaults the root to 0.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"inverse-tree"
+],
+"same_as": [
+1486,
+2201
+]
+},
+{
+"id": 3577,
+"core": "connectivity-dp",
+"names": [
+"connectivity-dp",
+"connectivity DP",
+"connected DP",
+"plug DP",
+"profile DP",
+"connectivity state compression DP"
+],
+"summary": "Implements connectivity (plug/profile) DP over grid columns: next_states uses DSU-style parent arrays to enumerate connectivity-component states, and connected_dp_graph / polygon_dp_graph build the state-transition graph for connected regions or simple polygons. Distinctive: states are hashed with hash_vector into a HashMap, components are labeled by integers with -1 meaning unselected, and an optional merge_reverse flag canonicalizes a state with its reversal.",
+"scope": "specialized",
+"specialization": "grid/column-by-column connectivity-profile DP for connected components and simple polygons",
+"also": [],
+"same_as": [
+3577
+]
+},
+{
+"id": 3085,
+"core": "number-theoretic-transform",
+"names": [
+"number-theoretic-transform",
+"NTT",
+"number theoretic transform",
+"fast polynomial multiplication",
+"FFT over finite field",
+"modular FFT"
+],
+"summary": "Computes forward and inverse number-theoretic transforms and multiplies two polynomials in O(n log n) with a templated ModInt type. Distinctive: uses NTT-friendly primes 998244353/167772161/469762049, falls back to three-prime NTT plus CRT for other moduli, optimizes squaring when a == b, and switches to naive O(n^2) multiplication for sizes up to 16.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3085
+]
+},
+{
+"id": 2194,
+"core": "tree-isomorphism",
+"names": [
+"tree-isomorphism",
+"tree isomorphism",
+"AHU algorithm",
+"Aho-Hopcroft-Ullmann",
+"rooted tree isomorphism",
+"tree canonical labeling"
+],
+"summary": "Tests rooted and unrooted tree isomorphism with the Aho-Hopcroft-Ullmann bottom-up canonical labeling of levels in O(n log n), handling unrooted trees by trying both centers. Distinctive: operates on a hand-written tree struct with adjacency lists, uses std::map to assign per-level integer ids, and includes a main that reads two trees and prints YES/NO.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2194
+]
+},
+{
+"id": 2053,
+"core": "rerooting-dp",
+"names": [
+"rerooting-dp",
+"rerooting DP",
+"re-rooting DP",
+"all-root tree DP",
+"tree rerooting",
+"rerooting dynamic programming"
+],
+"summary": "Computes a DP value for every possible root of a tree with a downward pass followed by an upward pass, using user-supplied edge-edge, edge-vertex and vertex-edge transfer functions plus an identity element. Distinctive: get(v, root) returns the value at v when the tree is rooted at root in O(log n) using tree jumps, and the class exposes dp, dp_subtree and dp_parent arrays.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2053
+]
+},
+{
+"id": 2076,
+"core": "steiner-tree",
+"names": [
+"steiner-tree",
+"Steiner tree",
+"minimum Steiner tree",
+"Dreyfus-Wagner algorithm",
+"subset DP Steiner tree",
+"terminal Steiner tree"
+],
+"summary": "Finds a minimum Steiner tree in a weighted undirected graph with subset DP over terminals combined with Dijkstra relaxation in O(2^k (n+m) log n) and restores the edge set. Distinctive: stores predecessor pairs to reconstruct the tree, defines the cost as dp[(1<<k)-1][terminal[0]], and uses the ei1333 Graph/Edges<T> interface.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2076,
+2077
+]
+},
+{
+"id": 2077,
+"core": "steiner-tree",
+"names": [
+"steiner-tree",
+"Steiner tree",
+"minimum Steiner tree",
+"Dreyfus-Wagner algorithm",
+"subset DP Steiner tree",
+"terminal Steiner tree"
+],
+"summary": "Finds a minimum Steiner tree on an undirected graph via Dreyfus-Wagner-style subset DP plus multi-source Dijkstra, additionally supporting vertex weights and returning the chosen vertices and edges. Distinctive: records reconstruction choices in par[][] as 2*t or 2*eid+1, picks the root as the minimum-cost vertex, and asserts the reconstructed cost equals DP.back()[root].",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2076,
+2077
+]
+},
+{
+"id": 1644,
+"core": "euler-tour-tree",
+"names": [
+"euler-tour-tree",
+"Euler tour tree",
+"ETT",
+"rooted Euler tour tree",
+"dynamic forest",
+"treap-based dynamic tree"
+],
+"summary": "Maintains a dynamic rooted forest as an Euler tour tree built from randomized implicit treaps with lazy propagation, supporting link/cut, get_root, vertex/subtree queries and updates, ancestor tests, condense and erase in expected O(log n). Distinctive: each vertex uses two treap nodes (a tagged 'first' and an 'last'), get_root may not be used after condense/erase, and copying is explicitly forbidden.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1644
+]
+},
+{
+"id": 2063,
+"core": "girth",
+"names": [
+"girth",
+"graph girth",
+"minimum cycle length",
+"shortest cycle",
+"shortest cycle length",
+"girth of a graph"
+],
+"summary": "Computes the girth (shortest cycle length) of an undirected unweighted graph by BFS from every vertex with parent tracking and early cutoff, returning -1 if the graph is a forest. Distinctive: the file also contains a Codeforces 580B main that builds the graph from pairwise bitwise-AND of sorted integers and prints the girth.",
+"scope": "specialized",
+"specialization": "undirected unweighted graphs only; returns the shortest cycle length or -1 if acyclic",
+"also": [],
+"same_as": [
+2063
+]
+},
+{
+"id": 1668,
+"core": "extreme-vertex-set",
+"names": [
+"extreme-vertex-set",
+"extreme vertex set",
+"EVS",
+"extreme vertices",
+"extreme vertex decomposition",
+"hierarchical extreme vertex set"
+],
+"summary": "Constructs an extreme vertex set: a directed hierarchy with 2n-1 nodes built by repeatedly locating two extreme current components via a weighted two-sweep over incident edge costs and merging them into a new node. Distinctive: accepts an edge list with non-negative costs, asserts valid endpoints and no self-loops, and returns a Graph whose internal nodes point to the two merged children with their corresponding costs.",
+"scope": "specialized",
+"specialization": "undirected graphs with non-negative edge costs; builds a 2n-1-node rooted merge hierarchy",
+"also": [],
+"same_as": [
+1668
+]
+},
+{
+"id": 1652,
+"core": "eulerian-trail",
+"names": [
+"eulerian-trail",
+"Eulerian trail",
+"Eulerian path",
+"Euler trail",
+"Euler path",
+"Eulerian circuit"
+],
+"summary": "Decides whether a directed graph admits an Eulerian trail/circuit (the multiple-Eulerian-trail test) using in/out-degree conditions plus two BFS reachability checks from the start and end candidates. Distinctive: assumes no parallel edges, handles self-loops with a loop flag, returns true immediately when a degree reaches 3 or the graph is balanced, and walks the end vertex backward via pre[] before the reachability test.",
+"scope": "specialized",
+"specialization": "directed graphs without parallel edges; existence of an Eulerian trail or circuit only",
+"also": [],
+"same_as": [
+1652
+]
+}
+]

@@ -1,0 +1,62 @@
+[
+{
+"id": 522,
+"file": "multilib/data-structures/li-chao-tree/LiChao.h",
+"repo": "kth/kactl"
+},
+{
+"id": 3732,
+"file": "multilib/various/persistent-li-chao-tree/other/ShahjalalShohag__Persistent_Li_Chao_Tree.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 536,
+"file": "multilib/data-structures/li-chao-tree/other/indy256__li_chao_tree.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 533,
+"file": "multilib/data-structures/li-chao-tree/other/bqi343__LichaoSeg.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 538,
+"file": "multilib/data-structures/li-chao-tree/other/ngthanhtrung23__LiChaoSegTree.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 525,
+"file": "multilib/data-structures/li-chao-tree/NyaanNyaan__li-chao-tree.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 531,
+"file": "multilib/data-structures/li-chao-tree/maspypy__lichao.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 528,
+"file": "multilib/data-structures/li-chao-tree/maspypy__dynamic_lichao.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 537,
+"file": "multilib/data-structures/li-chao-tree/other/kmyk__li_chao_tree.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 768,
+"file": "multilib/data-structures/segment-tree-arithmetic-progression/other/SathvikKuthuru__ArithTree.h",
+"repo": "SathvikKuthuru/CatalanHackpack"
+},
+{
+"id": 1159,
+"file": "multilib/geometry/line-circle-intersection/other/bicsi__LineCircInter.h",
+"repo": "bicsi/kactl"
+},
+{
+"id": 794,
+"file": "multilib/data-structures/segment-tree-merging/other/ShahjalalShohag__Segment_Tree_Merging.cpp",
+"repo": "ShahjalalShohag/code-library"
+}
+]

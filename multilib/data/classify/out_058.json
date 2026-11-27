@@ -1,0 +1,248 @@
+[
+{
+"id": 207,
+"core": "binary-trie",
+"names": [
+"binary-trie",
+"binary trie",
+"xor trie",
+"XOR trie",
+"bintrie",
+"bit trie"
+],
+"summary": "Computes and maintains a multiset of integers in a binary trie, supporting add, delete, membership count, min, max and k-th smallest in O(MAX_LOG) time with a global XOR toggled lazily over all keys. Distinctive: a fixed-size preallocated node pool (default 16777216 nodes) with no runtime allocation, optional id lists stored at leaves, and XOR applied via a single lazy value shifted at each bit during descent.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+207,
+209,
+214
+]
+},
+{
+"id": 209,
+"core": "binary-trie",
+"names": [
+"binary-trie",
+"binary trie",
+"xor trie",
+"XOR trie",
+"bintrie",
+"bit trie"
+],
+"summary": "Binary trie supporting weighted add/erase, count, min_element, max_element, kth_element and count_less, all with an optional per-operation xor_val in O(MAX_LOG) time. Distinctive: a templated counter type D, a virtual clone() hook that lets subclasses such as PersistentBinaryTrie make updates persistent, and accept-index lists at terminal nodes.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+207,
+209,
+214
+]
+},
+{
+"id": 668,
+"core": "persistent-segment-tree",
+"names": [
+"persistent-segment-tree",
+"persistent segment tree",
+"PST",
+"versioned segment tree",
+"fully persistent segment tree",
+"node-copying segment tree"
+],
+"summary": "Persistent segment tree over an arbitrary monoid F with identity ID, supporting point update, point add and range query in O(log N) while keeping every historical version. Distinctive: a fixed node pool (default 20000000 nodes), a vector of roots with overloads selecting versions by index or by explicit node pointer, and a new_tree() helper.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+668
+]
+},
+{
+"id": 946,
+"core": "trie",
+"names": [
+"trie",
+"Trie",
+"prefix tree",
+"digital tree",
+"string trie",
+"retrieval tree"
+],
+"summary": "Prefix tree over a fixed alphabet supporting insertion of strings with integer ids and querying all ids of strings that share a queried prefix, in time proportional to the string length. Distinctive: template char_size and a margin character offset, nodes keep both an exist count and an accept id list, and query results are delivered through a callback.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+944,
+945,
+946,
+948
+]
+},
+{
+"id": 641,
+"core": "persistent-binary-trie",
+"names": [
+"persistent-binary-trie",
+"persistent binary trie",
+"persistent xor trie",
+"persistent bintrie",
+"versioned binary trie",
+"persistent trie"
+],
+"summary": "Persistent binary trie that inherits the base BinaryTrie and overrides clone() to deep-copy nodes on each modification, giving persistent add/erase and new versions in O(MAX_LOG). Distinctive: it adds no new operations of its own, relying entirely on the base trie interface and a per-node copy-on-write clone.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+641
+]
+},
+{
+"id": 214,
+"core": "binary-trie",
+"names": [
+"binary-trie",
+"binary trie",
+"xor trie",
+"XOR trie",
+"bintrie",
+"bit trie"
+],
+"summary": "Binary XOR trie supporting insert/remove with multiplicities, min, max, k-th smallest, frequency count and count_less_than under an optional xor_val, each in O(B) time. Distinctive: nodes are held in a vector with children allocated on demand through get_child, value/count/bit-width are template parameters, and the source warns of high memory usage.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+207,
+209,
+214
+]
+},
+{
+"id": 1568,
+"core": "directed-mst",
+"names": [
+"directed-mst",
+"directed MST",
+"minimum arborescence",
+"Chu-Liu-Edmonds",
+"Edmonds algorithm",
+"directed minimum spanning tree"
+],
+"summary": "Computes a minimum-cost spanning arborescence rooted at a given vertex of a directed graph, the Chu-Liu/Edmonds directed MST algorithm, returning the total cost and the chosen edge ids. Distinctive: it uses an internal meldable leftist heap with lazy cost shifts to select cheapest incoming edges and union-find to contract detected cycles.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1568
+]
+},
+{
+"id": 944,
+"core": "trie",
+"names": [
+"trie",
+"Trie",
+"prefix tree",
+"digital tree",
+"string trie",
+"retrieval tree"
+],
+"summary": "String trie with fixed alphabet size X and a margin character, supporting add(s, id), find(s), move(pos, c), size and retrieval of a node's terminal idx or idxs. Distinctive: array-based child links, each node stores both a single idx and a vector idxs for duplicate words, and operations use explicit node positions for incremental traversal.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+944,
+945,
+946,
+948
+]
+},
+{
+"id": 616,
+"core": "treap",
+"names": [
+"treap",
+"randomized binary search tree",
+"RBST",
+"randomized BST",
+"keyed treap",
+"ordered map treap"
+],
+"summary": "Randomized binary search tree or treap keyed by Key storing Val with a maintained monoid sum, supporting keyed insertion/assignment, merge and split by key, lower/upper bound and count-based navigation. Distinctive: nodes are indices into a static VectorPool with a static fold function, priorities come from an xorshift RNG, and the provided file is a truncated fragment of a keyed rather than implicit treap.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+616
+]
+},
+{
+"id": 948,
+"core": "trie",
+"names": [
+"trie",
+"Trie",
+"prefix tree",
+"digital tree",
+"string trie",
+"retrieval tree"
+],
+"summary": "Trie that inserts strings using std::map transitions and records parent links, BFS order, a failure-link array and terminal word ids. Distinctive: map-based transitions keep memory low for sparse large alphabets, and fields for Aho-Corasick-style processing are preallocated but this file only implements insertion and node creation, not suffix-link computation.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+944,
+945,
+946,
+948
+]
+},
+{
+"id": 945,
+"core": "trie",
+"names": [
+"trie",
+"Trie",
+"prefix tree",
+"digital tree",
+"string trie",
+"retrieval tree"
+],
+"summary": "String trie with template alphabet size X and a character-conversion functor conv, supporting add(s, id), find(s), move, size, idx and idxs. Distinctive: the conv functor allows custom character mapping through a convenience constructor from a start character, transitions are array-based, and the code is a standalone snippet with an empty main stub.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+944,
+945,
+946,
+948
+]
+},
+{
+"id": 947,
+"core": "aho-corasick",
+"names": [
+"aho-corasick",
+"Aho-Corasick",
+"AC automaton",
+"failure-link trie",
+"multi-pattern matching automaton",
+"Aho-Corasick automaton"
+],
+"summary": "Trie augmented with failure and suffix links plus a completed goto transition table, building BFS order and occurrence counts for inserted words as an Aho-Corasick-style multi-pattern matcher. Distinctive: a templated small sigma with array transitions, add() takes a character offset, and calc_count() propagates terminal counts along suffix links in linear time.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+947
+]
+}
+]

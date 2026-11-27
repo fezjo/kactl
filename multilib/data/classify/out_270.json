@@ -1,0 +1,282 @@
+[
+{
+"id": 2271,
+"core": "garner-algorithm",
+"names": [
+"garner-algorithm",
+"Garner's algorithm",
+"Garner CRT",
+"Garner reconstruction",
+"multi-prime NTT convolution",
+"arbitrary-modulus convolution"
+],
+"summary": "Multiplies two polynomials modulo an arbitrary target modulus in O(n log n) by computing three NTTs and reconstructing each coefficient with Garner's CRT method. The Garner struct exposes multiply(as, bs, MOD) for raw int vectors and a templated multiply(vector<T>, vector<T>) for Mint-like types, using the three fixed primes in static NTT<0>, NTT<1>, NTT<2>.",
+"scope": "specialized",
+"specialization": "exactly three fixed NTT primes; reconstructs coefficients modulo an arbitrary runtime MOD",
+"also": [],
+"same_as": [
+2271,
+2732
+]
+},
+{
+"id": 2282,
+"core": "chinese-remainder-theorem",
+"names": [
+"chinese-remainder-theorem",
+"Chinese Remainder Theorem",
+"CRT",
+"generalized CRT",
+"simultaneous congruences",
+"linear congruences solver"
+],
+"summary": "Solves a system of general linear congruences a[i] * x = b[i] (mod m[i]) with possibly non-coprime moduli, in O(n log V) extended-Euclid steps, returning a solution x and the combined modulus M. The templated linearCongruences(a, b, m, x, M) function works for arbitrary integer-like T and reports inconsistency by returning false.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2282,
+2279,
+2277,
+2281,
+2275,
+2272,
+2273
+]
+},
+{
+"id": 2279,
+"core": "chinese-remainder-theorem",
+"names": [
+"chinese-remainder-theorem",
+"Chinese Remainder Theorem",
+"CRT",
+"Chinese remaindering",
+"simultaneous congruences",
+"CRT combiner"
+],
+"summary": "Computes the least nonnegative x satisfying x = y_i (mod n_i) for a list of congruences, including non-coprime moduli, using gcd/lcm and modular inverses. It provides chinese_remainder_theorem(eqn) over gmpy2 integers and a two-congruence helper crt(eqn1, eqn2) that returns both the solution and the combined modulus.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2282,
+2279,
+2277,
+2281,
+2275,
+2272,
+2273
+]
+},
+{
+"id": 3075,
+"core": "number-theoretic-transform",
+"names": [
+"number-theoretic-transform",
+"NTT",
+"Number Theoretic Transform",
+"NTT convolution",
+"modular convolution",
+"fast NTT"
+],
+"summary": "Computes polynomial convolution modulo an NTT-friendly prime via an iterative radix-2 number-theoretic transform in O(n log n). The NTT<X> template selects one of five hardcoded moduli and primitive roots, lazily caches forward and inverse root tables, and offers multiply for both Mint vectors and raw int vectors.",
+"scope": "specialized",
+"specialization": "one of five hardcoded NTT-friendly moduli/roots selected by template index X",
+"also": [],
+"same_as": [
+3075,
+3086,
+2737
+]
+},
+{
+"id": 2732,
+"core": "garner-algorithm",
+"names": [
+"garner-algorithm",
+"Garner's algorithm",
+"Garner CRT reconstruction",
+"multi-prime NTT convolution",
+"arbitrary-modulus convolution",
+"CRT-based polynomial multiplication"
+],
+"summary": "Multiplies polynomials modulo an arbitrary modulus, or exactly as 128-bit integers, by running three NTTs under fixed primes and applying Garner CRT reconstruction in O(n log n). The ArbitraryNTT namespace provides multiply(..., mod), a Mint-typed multiply with an O(nm) naive path for sizes below 128, and multiply_u128 for exact convolution.",
+"scope": "specialized",
+"specialization": "three fixed NTT primes (167772161, 469762049, 754974721); output modulo an arbitrary int or exact u128",
+"also": [],
+"same_as": [
+2271,
+2732
+]
+},
+{
+"id": 2277,
+"core": "chinese-remainder-theorem",
+"names": [
+"chinese-remainder-theorem",
+"Chinese Remainder Theorem",
+"CRT",
+"two-congruence CRT",
+"simultaneous congruences",
+"modular equation merger"
+],
+"summary": "Combines two congruences a.f mod a.s and b.f mod b.s into one modulo lcm(a.s, b.s), using extended Euclid to detect inconsistency and returning {-1,-1} when no solution exists. The pl CRT(pl a, pl b) function requires 0 <= f < s and orders the moduli so a.s >= b.s, assuming products stay below 2^62 to avoid overflow.",
+"scope": "specialized",
+"specialization": "exactly two congruences with 0 <= f < s and products below 2^62",
+"also": [],
+"same_as": [
+2282,
+2279,
+2277,
+2281,
+2275,
+2272,
+2273
+]
+},
+{
+"id": 2737,
+"core": "number-theoretic-transform",
+"names": [
+"number-theoretic-transform",
+"NTT",
+"Number Theoretic Transform",
+"NTT convolution",
+"modular FFT",
+"FFT convolution"
+],
+"summary": "Implements an iterative in-place modular NTT over NTT-friendly moduli for O(n log n) polynomial convolution, plus a three-prime CRT path supporting arbitrary moduli below 2^31. The header provides fft(A, invert), conv(A, B), mulMod and conv_general, with a note that XOR convolution is obtained by ignoring m inside fft.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"chinese-remainder-theorem"
+],
+"same_as": [
+3075,
+3086,
+2737
+]
+},
+{
+"id": 3086,
+"core": "number-theoretic-transform",
+"names": [
+"number-theoretic-transform",
+"NTT",
+"Number Theoretic Transform",
+"NTT convolution",
+"modular convolution",
+"root-of-unity DFT"
+],
+"summary": "Computes polynomial convolution modulo a fixed NTT-friendly prime with an iterative Cooley-Tukey transform in O(n log n), using precomputed bit-reversal and root/inverse tables. The NTT<mod, maxf> template parameterizes the modulus and a compile-time power-of-two maxf, discovers a primitive root at construction, and relies on static work arrays.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3075,
+3086,
+2737
+]
+},
+{
+"id": 2281,
+"core": "chinese-remainder-theorem",
+"names": [
+"chinese-remainder-theorem",
+"Chinese Remainder Theorem",
+"CRT",
+"incremental CRT",
+"CRT combiner",
+"simultaneous congruences"
+],
+"summary": "Incrementally builds a solution of constraints x = r (mod p) through a CRT struct whose add(p, r) method merges each new congruence using extended Euclid in logarithmic time. It maintains the running residue res and product of moduli, and uses a long-double-assisted mul for modular multiplication, assuming pairwise-coprime moduli.",
+"scope": "specialized",
+"specialization": "pairwise-coprime moduli only; incremental add(p, r) interface",
+"also": [],
+"same_as": [
+2282,
+2279,
+2277,
+2281,
+2275,
+2272,
+2273
+]
+},
+{
+"id": 2275,
+"core": "chinese-remainder-theorem",
+"names": [
+"chinese-remainder-theorem",
+"Chinese Remainder Theorem",
+"CRT",
+"simultaneous congruences",
+"AP intersection",
+"congruence intersection"
+],
+"summary": "Computes the intersection of two arithmetic progressions by solving the corresponding pair of congruences with extended Euclid and CRT (non-coprime moduli allowed), returning the first term and common difference. The file supplies extended_euclid, a CRT(a1, m1, a2, m2) helper returning (x, lcm) or m = -1 on failure, and an intersect(a1, d1, a2, d2) driver using __int128.",
+"scope": "specialized",
+"specialization": "two congruences / intersection of exactly two arithmetic progressions",
+"also": [],
+"same_as": [
+2282,
+2279,
+2277,
+2281,
+2275,
+2272,
+2273
+]
+},
+{
+"id": 2272,
+"core": "chinese-remainder-theorem",
+"names": [
+"chinese-remainder-theorem",
+"Chinese Remainder Theorem",
+"CRT",
+"Garner CRT",
+"general CRT solver",
+"simultaneous congruences"
+],
+"summary": "Solves a general CRT system vals[i] mod mods[i] with non-coprime moduli by reducing them via prime-power factorization and applying Garner-style coefficient reconstruction, optionally returning the answer modulo new_mod. The templated CRT(vals, mods, new_mod, coprime) function picks a reduction strategy by system size, uses Barrett or __int128 arithmetic, and returns -1 on inconsistency.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2282,
+2279,
+2277,
+2281,
+2275,
+2272,
+2273
+]
+},
+{
+"id": 2273,
+"core": "chinese-remainder-theorem",
+"names": [
+"chinese-remainder-theorem",
+"Chinese Remainder Theorem",
+"CRT",
+"CRT2/CRT3/CRT4/CRT5",
+"fixed-prime CRT",
+"Garner CRT for small k"
+],
+"summary": "Reconstructs an integer from 2 to 5 residues modulo fixed coprime primes (CRT2 through CRT5) using compile-time precomputed modular inverses. The template functions CRT2<T,p0,p1> up to CRT5<T,p0,p1,p2,p3,p4> return T with u64/u128 intermediates and static_asserts that the primes are increasing.",
+"scope": "specialized",
+"specialization": "exactly 2-5 fixed, increasing, pairwise-coprime prime moduli given as template parameters",
+"also": [],
+"same_as": [
+2282,
+2279,
+2277,
+2281,
+2275,
+2272,
+2273
+]
+}
+]

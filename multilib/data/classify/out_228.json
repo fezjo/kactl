@@ -1,0 +1,232 @@
+[
+{
+"id": 1544,
+"core": "grid-bfs",
+"names": [
+"grid BFS",
+"grid-bfs",
+"breadth-first search on grid",
+"multidimensional grid BFS",
+"dimension-expanded graph BFS",
+"grid shortest path"
+],
+"summary": "Implements BFS over a DIM-dimensional grid graph, mapping coordinate arrays to flattened node ids and computing distances from a source with optional extra 'add' nodes. Distinctive: grid sizes are static and configured via set(), the grid is read as characters from a stream, and bfs accepts a user-supplied neighbor predicate.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1544
+]
+},
+{
+"id": 3040,
+"core": "multidimensional-fft",
+"names": [
+"multidimensional FFT",
+"multi-dimensional NTT",
+"MD-FFT",
+"multidimensional DFT",
+"tensor-product FFT",
+"N-dimensional Fourier transform"
+],
+"summary": "Computes the multidimensional discrete Fourier transform of an array by applying a supplied 1D DFT/FFT along each dimension, in forward order for the transform and reverse order for the inverse. Distinctive: it is templated on coefficient type T and receives the 1D transform as a std::function callback, so it is independent of the actual NTT/FFT implementation.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3040
+]
+},
+{
+"id": 3734,
+"core": "proof-number-search",
+"names": [
+"proof number search",
+"PNS",
+"proof-number search",
+"PN search",
+"best-first proof search",
+"AND/OR proof number search"
+],
+"summary": "Implements proof number search, a best-first AND/OR search for two-player endgames that expands the most provable node, together with a naive memoized minimax (cached_search) for comparison. Distinctive: the bundled game state is a fixed 4x4 board requiring user-provided eval/next/equality/hash, and the program reports the number of opened nodes.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3734
+]
+},
+{
+"id": 3585,
+"core": "plug-dp",
+"names": [
+"plug DP",
+"plug-dp",
+"connectivity plug DP",
+"connected grid states",
+"plug dynamic programming",
+"connectivity state DP"
+],
+"summary": "Precomputes all reachable plug-DP connectivity states for a grid of a given width, tracking connected-component labels under wall and ground cell placement with canonical relabeling. Distinctive: states are generated lazily by BFS and exposed through set_wall/set_ground transition tables plus operator[] access, handling component merges, splits and disconnection.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3585
+]
+},
+{
+"id": 3277,
+"core": "xor-basis",
+"names": [
+"XOR basis",
+"xor-basis",
+"XOR linear basis",
+"GF(2) basis",
+"binary linear basis",
+"linear basis over GF(2)"
+],
+"summary": "Maintains a linear basis of XOR-vectors over GF(2) of dimension at most 128, supporting solve(x) to test representability and solve_or_add(x) which inserts x when it is independent. Distinctive: it also stores a reduced row-echelon basis and, for each pivot, the bitmask ('way') of original basis vectors that reconstructs it, so an explicit representation is returned.",
+"scope": "specialized",
+"specialization": "XOR (GF(2)) vector space only, dimension at most 128",
+"also": [],
+"same_as": [
+3277
+]
+},
+{
+"id": 2815,
+"core": "formal-power-series",
+"names": [
+"formal power series",
+"formal-power-series",
+"FPS",
+"power series",
+"rational FPS",
+"generating function series"
+],
+"summary": "Implements a formal power series over exact rational numbers with addition, subtraction, multiplication, division, modulo, truncation, shifts, diff, integral and evaluation. Distinctive: coefficients are Rational so all operations are exact using O(n^2) multiplication and long division with no NTT, and it relies on included rational/rational-binomial headers.",
+"scope": "specialized",
+"specialization": "exact rational (Rational) coefficients only; O(n^2) arithmetic, no NTT",
+"also": [],
+"same_as": [
+2815,
+2812
+]
+},
+{
+"id": 2812,
+"core": "formal-power-series",
+"names": [
+"formal power series",
+"formal-power-series",
+"FPS",
+"power series",
+"modular FPS",
+"generating function series"
+],
+"summary": "Implements a formal power series over a modular integer type mint with arithmetic, truncation, shifts, diff/integral, evaluation, inverse and logarithm. Distinctive: division uses O(n^2) long division for small divisors but an NTT-based reversal/inversion formula for larger ones, and integral depends on mint::get_mod().",
+"scope": "specialized",
+"specialization": "modular integer (mint) coefficients only; division uses NTT inversion for large divisors",
+"also": [],
+"same_as": [
+2815,
+2812
+]
+},
+{
+"id": 3022,
+"core": "maximum-weighted-basis",
+"names": [
+"maximum weighted basis",
+"maximum-weighted-basis",
+"weighted linear basis",
+"maximum weight basis",
+"matroid greedy basis",
+"weighted basis"
+],
+"summary": "Maintains a row-echelon linear basis over a generic field T where each inserted vector has a weight WT, greedily keeping a maximum-weight independent set and tracking the total weight. Distinctive: add() returns the index of the discarded vector when a new heavier vector replaces a pivot, and all basis vectors are normalized so basis[k][k] = 1.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3022
+]
+},
+{
+"id": 2705,
+"core": "bostan-mori",
+"names": [
+"Bostan-Mori",
+"bostan-mori",
+"Bostan-Mori algorithm",
+"k-th term of rational series",
+"coefficient of rational function",
+"rational series nth term"
+],
+"summary": "Computes the coefficient [x^k] of the rational power series P/Q using the Bostan-Mori divide-and-conquer algorithm, requiring only O(log k) polynomial multiplications after reducing P/Q by polynomial division. Distinctive: it is templated on an FPS type and Mint, repeatedly splits even and odd coefficients, and returns the k-th term without expanding the series.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2705
+]
+},
+{
+"id": 2805,
+"core": "floor-division-grouping",
+"names": [
+"floor division grouping",
+"floor-division-grouping",
+"floor decomposition",
+"floor divide trick",
+"floor sum trick",
+"quotient range enumeration"
+],
+"summary": "Enumerates via callback the maximal ranges [l,r) on which floor(N/x) equals a constant quotient q, visiting the O(sqrt N) blocks in ascending or descending quotient order and optionally including q = 0. Distinctive: the callback receives an early-termination flag (end) and the function supports both quotient-ascending and left-endpoint-ascending iteration orders.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2805
+]
+},
+{
+"id": 2318,
+"core": "modular-kth-root",
+"names": [
+"modular k-th root",
+"modular-kth-root",
+"k-th root modulo prime",
+"discrete k-th root",
+"kth root mod p",
+"solve x^k = a mod p"
+],
+"summary": "Finds all integers x with x^k = a (mod p) for prime p by taking discrete logarithms with a primitive root and solving the resulting congruence in exponent space via a baby-step giant-step table. Distinctive: it is hard-wired to a prime modulus (generator() factors p-1) and enumerates all roots using delta = (p-1)/gcd(k,p-1).",
+"scope": "specialized",
+"specialization": "prime modulus only; requires primitive root and factorization of p-1",
+"also": [],
+"same_as": [
+2318
+]
+},
+{
+"id": 2491,
+"core": "modint",
+"names": [
+"modint",
+"modular integer",
+"ModInt",
+"modular arithmetic type",
+"static_modint",
+"modular number class"
+],
+"summary": "Defines a constexpr modular integer type ModInt<MD> with addition, subtraction, multiplication, division, negation, power and inverse via the extended Euclidean algorithm with precomputed inverses for small values. Distinctive: the modulus is a compile-time template parameter and the class additionally provides factorial/inverse-factorial precomputation, C(n,k) and primitive-root search, which assume a prime modulus.",
+"scope": "specialized",
+"specialization": "compile-time modulus MD; factorial/C and primitive-root helpers require prime MD",
+"also": [],
+"same_as": [
+2491
+]
+}
+]

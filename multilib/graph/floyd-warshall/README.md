@@ -1,0 +1,23 @@
+# floyd-warshall
+
+graph · 4 at the top level (kactl / tier 1) · 9 in `other/` (tier 2)
+
+Computes all-pairs shortest paths in a weighted directed graph by repeatedly relaxing every edge through each intermediate vertex, in O(V^3) time and O(V^2) space. It handles negative edges, can flag entries corrupted by negative cycles, and a boolean variant computes transitive closure.
+
+Also called: APSP, all pairs shortest paths, Floyd Warshall, shortest path matrix, transitive closure, negative cycle detection
+
+| file | source | scope | notes | original |
+|---|---|---|---|---|
+| [FloydWarshall.h](FloydWarshall.h) | kth/kactl | general |  | [content/graph/FloydWarshall.h](../../../content/graph/FloydWarshall.h) |
+| [NyaanNyaan__warshall-floyd.hpp](NyaanNyaan__warshall-floyd.hpp) | NyaanNyaan/library | general |  | [shortest-path/warshall-floyd.hpp](https://github.com/NyaanNyaan/library/blob/b3981adc80a800b2584980b01821324ea6c77183/shortest-path/warshall-floyd.hpp) |
+| [ei1333__warshall-floyd.hpp](ei1333__warshall-floyd.hpp) | ei1333/library | general |  | [graph/shortest-path/warshall-floyd.hpp](https://github.com/ei1333/library/blob/5b877b0d84925a027fafa142d3550f3b74efc0ea/graph/shortest-path/warshall-floyd.hpp) |
+| [maspypy__warshall_floyd.hpp](maspypy__warshall_floyd.hpp) | maspypy/library | general |  | [graph/shortest_path/warshall_floyd.hpp](https://github.com/maspypy/library/blob/107abac23c1bf6037ce592f882b79fbb564a1c2a/graph/shortest_path/warshall_floyd.hpp) |
+| [other/ShahjalalShohag__Aho_Corasick_All_Pair_Occurrence_Relation.cpp](other/ShahjalalShohag__Aho_Corasick_All_Pair_Occurrence_Relation.cpp) | ShahjalalShohag/code-library | multi | tested: ok with limits; speed: 1.34x kactl time (aho-corasick_0); simplicity vs kactl (two model judgements): more complicated/same; multi-purpose file, main folder: aho-corasick; contest problem solution | [Strings/Aho Corasick All Pair Occurrence Relation.cpp](https://github.com/ShahjalalShohag/code-library/blob/0884be6ab81fce26b8bba76d6013b3fcaadd92fd/Strings/Aho%20Corasick%20All%20Pair%20Occurrence%20Relation.cpp) |
+| [other/ShahjalalShohag__Chinese_Postman_Problem.cpp](other/ShahjalalShohag__Chinese_Postman_Problem.cpp) | ShahjalalShohag/code-library | multi | multi-purpose file, main folder: maximum-weight-matching | [Graph Theory/Chinese Postman Problem.cpp](https://github.com/ShahjalalShohag/code-library/blob/0884be6ab81fce26b8bba76d6013b3fcaadd92fd/Graph%20Theory/Chinese%20Postman%20Problem.cpp) |
+| [other/ShahjalalShohag__Floyd_Warshall.cpp](other/ShahjalalShohag__Floyd_Warshall.cpp) | ShahjalalShohag/code-library | specialized: fixed-size 105x105 int matrix in a hardcoded main() with n=10; no input parsing or reusable function interface |  | [Graph Theory/Floyd Warshall.cpp](https://github.com/ShahjalalShohag/code-library/blob/0884be6ab81fce26b8bba76d6013b3fcaadd92fd/Graph%20Theory/Floyd%20Warshall.cpp) |
+| [other/bqi343__FloydWarshall__7.3_.h](other/bqi343__FloydWarshall__7.3_.h) | bqi343/cp-notebook | general |  | [Implementations/content/graphs (12)/Basics/FloydWarshall (7.3).h](https://github.com/bqi343/cp-notebook/blob/292c614b7b83c355b188234966b3b336bc009f16/Implementations/content/graphs%20(12)/Basics/FloydWarshall%20(7.3).h) |
+| [other/brunomaletta__floydWarshall.cpp](other/brunomaletta__floydWarshall.cpp) | brunomaletta/Biblioteca | general |  | [Codigo/Grafos/floydWarshall.cpp](https://github.com/brunomaletta/Biblioteca/blob/967190dc9973782e9feb3328691ead3168b47f87/Codigo/Grafos/floydWarshall.cpp) |
+| [other/hockyy__FloydWarshall.h](other/hockyy__FloydWarshall.h) | hockyy/kactl (small change to the kactl file) | general |  | [content/graph/FloydWarshall.h](https://github.com/hockyy/kactl/blob/79cb98d6b986692300778dbb82d0e4239ccbfbc5/content/graph/FloydWarshall.h) |
+| [other/indy256__FloydWarshall.java](other/indy256__FloydWarshall.java) | indy256/codelibrary | general |  | [java/graphs/shortestpaths/FloydWarshall.java](https://github.com/indy256/codelibrary/blob/3f9b810e4043260aab8127465fc392c0a81c21b4/java/graphs/shortestpaths/FloydWarshall.java) |
+| [other/kmyk__warshall-floyd.inc.cpp](other/kmyk__warshall-floyd.inc.cpp) | kmyk/competitive-programming-library | general |  | [old/warshall-floyd.inc.cpp](https://github.com/kmyk/competitive-programming-library/blob/77efa23a69f06202bb43f4dc6b0550e4cdb48e0b/old/warshall-floyd.inc.cpp) |
+| [other/ngthanhtrung23__floyd.h](other/ngthanhtrung23__floyd.h) | ngthanhtrung23/ACM_Notebook_new | general |  | [Graph/floyd.h](https://github.com/ngthanhtrung23/ACM_Notebook_new/blob/4bd4c2e20d4504a5465c400c90861aed369f2c1c/Graph/floyd.h) |

@@ -1,0 +1,62 @@
+[
+{
+"id": 688,
+"file": "multilib/data-structures/prefix-add-append-get-max/maspypy__prefix_add_append_get_max.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3714,
+"file": "multilib/various/monotone-minima/NyaanNyaan__monotone-minima.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3717,
+"file": "multilib/various/monotone-minima/maspypy__monotone_minima.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3716,
+"file": "multilib/various/monotone-minima/ei1333__monotone-minima.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 692,
+"file": "multilib/data-structures/prefix-sums/other/ShahjalalShohag__Prefix_Sum.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3746,
+"file": "multilib/various/range-weighted-longest-increasing-subsequence/ei1333__range-weighted-longest-increasing-subsequence.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 3367,
+"file": "multilib/strings/lex-max-suffix-for-all-prefix/maspypy__lex_max_suffix_for_all_prefix.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1178,
+"file": "multilib/geometry/manhattan-mst/maspypy__manhattan_mst.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3430,
+"file": "multilib/strings/prefix-automaton/other/ShahjalalShohag__Prefix_Automaton.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3368,
+"file": "multilib/strings/lex-min-suffix-for-all-prefix/maspypy__lex_min_suffix_for_all_prefix.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3168,
+"file": "multilib/numerical/prefix-product-of-polynomial/maspypy__prefix_product_of_poly.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3398,
+"file": "multilib/strings/matrix-dp-automaton/maspypy__ecottea_matrix_dp.hpp",
+"repo": "maspypy/library"
+}
+]

@@ -1,0 +1,62 @@
+[
+{
+"id": 91,
+"file": "multilib/combinatorial/modular-combinatorics/other/ShahjalalShohag__Combinatorics_Basics.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2420,
+"file": "multilib/number-theory/lucas-theorem/other/ShahjalalShohag__Lucas_Theorem.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3153,
+"file": "multilib/numerical/polynomial-sum/other/ShahjalalShohag__Polynomial_Sum.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2929,
+"file": "multilib/numerical/lagrange-interpolation/other/ShahjalalShohag__Lagrange_Interpolation.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2800,
+"file": "multilib/numerical/fibonacci/other/ShahjalalShohag__Phi_Field.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 769,
+"file": "multilib/data-structures/segment-tree-arithmetic-progression/other/ShahjalalShohag__Segment_Tree_with_Arithmetic_Progression.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3798,
+"file": "multilib/various/x2-plus-1-trick/other/ShahjalalShohag__x2_+1_trick.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2930,
+"file": "multilib/numerical/lagrange-interpolation/other/ShahjalalShohag__Lagrange_Interpolation_Brute.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 663,
+"file": "multilib/data-structures/persistent-segment-tree-lazy/other/ShahjalalShohag__Segment_Tree_Persistent_Lazy.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2774,
+"file": "multilib/numerical/faulhaber-sums/other/ShahjalalShohag__Generalized_Floor_Sum_of_Arithmetic_Progressions.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2775,
+"file": "multilib/numerical/faulhaber-sums/other/ShahjalalShohag__Sum_of_Arithmetic_Progression_Powers_Divided.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3268,
+"file": "multilib/numerical/vandermonde-matrix/other/ShahjalalShohag__Vandermonde_Matrix.cpp",
+"repo": "ShahjalalShohag/code-library"
+}
+]

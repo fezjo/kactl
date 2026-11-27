@@ -1,0 +1,62 @@
+[
+{
+"id": 2366,
+"file": "multilib/number-theory/floor-sum/ModSum.h",
+"repo": "kth/kactl"
+},
+{
+"id": 2380,
+"file": "multilib/number-theory/floor-sum/other/hockyy__ModSum.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 2379,
+"file": "multilib/number-theory/floor-sum/other/dacin21__floor_sums.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 2423,
+"file": "multilib/number-theory/miller-rabin/MillerRabin.h",
+"repo": "kth/kactl"
+},
+{
+"id": 2432,
+"file": "multilib/number-theory/miller-rabin/other/hockyy__MillerRabin.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 2429,
+"file": "multilib/number-theory/miller-rabin/other/bicsi__MillerRabin.h",
+"repo": "bicsi/kactl"
+},
+{
+"id": 2527,
+"file": "multilib/number-theory/multiplicative-function-prefix-sum/other/bqi343__MultiplicativePrefixSums.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 2649,
+"file": "multilib/number-theory/tonelli-shanks/other/ahsoltan__ModSqrt.h",
+"repo": "ahsoltan/kactl2"
+},
+{
+"id": 2440,
+"file": "multilib/number-theory/min-25-sieve/other/bqi343__PrimeCntMin25.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 2540,
+"file": "multilib/number-theory/pollard-rho/Factor.h",
+"repo": "kth/kactl"
+},
+{
+"id": 3135,
+"file": "multilib/numerical/polynomial-division/other/hockyy__PolyMod.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 2600,
+"file": "multilib/number-theory/range-frequency-of-linear/maspypy__range_freq_of_linear.hpp",
+"repo": "maspypy/library"
+}
+]

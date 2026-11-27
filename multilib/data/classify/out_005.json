@@ -1,0 +1,235 @@
+[
+{
+"id": 24,
+"core": "polynomial-exponentiation",
+"names": [
+"polynomial exponentiation",
+"polynomial-exponentiation",
+"binary exponentiation of polynomials",
+"fast polynomial power",
+"exponentiation by squaring on polynomials",
+"polynomial power"
+],
+"summary": "Computes the sums of binomial coefficients binom(n,k) over each residue class k modulo m by exponentiating the polynomial (1+x) with NTT multiplication in Z[x]/(x^m-1) modulo 998244353, then evaluating the m coefficients at a given x in O(m log m log n). The distinctive fix() step folds coefficients with indices at least m back by index modulo m after every multiplication, keeping the representation at exactly m terms, and the program is a self-contained driver with hardwired modulus and root 3.",
+"scope": "specialized",
+"specialization": "binomial sums of (1+x)^n only, modulo fixed prime 998244353, folded modulo x^m-1",
+"also": [],
+"same_as": [
+24
+]
+},
+{
+"id": 3079,
+"core": "ntt",
+"names": [
+"NTT",
+"ntt",
+"Number Theoretic Transform",
+"number-theoretic-transform",
+"FFT over a finite field",
+"convolution mod 998244353"
+],
+"summary": "Implements the iterative radix-2 number theoretic transform modulo the fixed prime 998244353 with primitive root 3, bit-reversal precomputation and an in-place inverse transform, and exposes multiply() for O(n log n) polynomial convolution. It is a standalone convolution driver: precompute() rebuilds the twiddle and bit-reversal tables on every call, the inverse uses reverse(a.begin()+1, ...) plus scaling by inv_lim, and polynomials are plain vector<int> values read from stdin.",
+"scope": "specialized",
+"specialization": "1D convolution modulo fixed prime 998244353 with primitive root 3",
+"also": [],
+"same_as": [
+3079
+]
+},
+{
+"id": 165,
+"core": "stirling-numbers-of-the-first-kind",
+"names": [
+"Stirling numbers of the first kind",
+"stirling-numbers-of-the-first-kind",
+"unsigned Stirling numbers of the first kind",
+"Stirling1st",
+"c(n,k) Stirling numbers",
+"Stirling numbers first kind"
+],
+"summary": "Computes unsigned Stirling numbers of the first kind c(i,k) for all i < n at a fixed k in O(n log^2 n) by raising the polynomial sum_{i>=1} x^i/i to the k-th power with NTT convolution modulo 998244353 and rescaling coefficients by i! and 1/k!. The implementation truncates every product to n coefficients via power(a,k,n), builds on the shared multiply() routine, and the demo hardcodes k = 3 and n = 10 instead of reading input.",
+"scope": "specialized",
+"specialization": "fixed k (c(i,k) for all i < n), signed/unsigned first kind only, modulus 998244353",
+"also": [],
+"same_as": [
+165,
+166
+]
+},
+{
+"id": 166,
+"core": "stirling-numbers-of-the-first-kind",
+"names": [
+"Stirling numbers of the first kind",
+"stirling-numbers-of-the-first-kind",
+"signed Stirling numbers of the first kind",
+"Stirling1st",
+"rising factorial expansion",
+"Stirling numbers first kind"
+],
+"summary": "Computes Stirling numbers of the first kind c(n,i) for all i <= n at a fixed n by constructing the rising factorial (x+1)(x+2)...(x+n) with a recursive divide-and-conquer product tree and Taylor shifts, in O(n log n) for the NTT-friendly modulus 998244353. Its distinctive pieces are shift(f,c), which computes f(x+c) by convolving reversed factorial-scaled coefficients with c^i/i!, and the odd/even range_mul recursion using precomputed factorial arrays of size 1<<18.",
+"scope": "specialized",
+"specialization": "fixed n (c(n,i) for all i <= n), first kind only, modulus 998244353, NTT-friendly prime required",
+"also": [],
+"same_as": [
+165,
+166
+]
+},
+{
+"id": 168,
+"core": "stirling-numbers-of-the-second-kind",
+"names": [
+"Stirling numbers of the second kind",
+"stirling-numbers-of-the-second-kind",
+"Stirling2nd",
+"S(n,k) Stirling numbers",
+"Stirling partition numbers",
+"Stirling numbers second kind"
+],
+"summary": "Computes all Stirling numbers of the second kind S(n,i) for a fixed n in O(n log n) by convolving the arrays (-1)^i/i! and i^n/i! modulo 998244353 and reading the product coefficients. The code wraps factorial inverses in a templated modint<MOD> type while reusing the standard NTT multiply(), reads n from stdin, and prints the whole coefficient row.",
+"scope": "specialized",
+"specialization": "fixed n (S(n,i) for all i <= n), second kind only, modulus 998244353",
+"also": [],
+"same_as": [
+168
+]
+},
+{
+"id": 3095,
+"core": "online-convolution",
+"names": [
+"online convolution",
+"online-convolution",
+"online polynomial multiplication",
+"online NTT convolution",
+"incremental convolution",
+"sequential convolution"
+],
+"summary": "Provides an OnlineConvolution structure that accepts coefficient pairs (x_i, y_i) one at a time through extend(i,x,y) and returns the i-th coefficient of the product polynomial online, using successive power-of-two block convolutions via NTT modulo 998244353. The method asserts i equals the current counter, accumulates block contributions into c while swapping the roles of a and b at each step, and the demo applies it to an AtCoder ABC315 H recurrence.",
+"scope": "specialized",
+"specialization": "sequential online coefficient arrival, fixed modulus 998244353, power-of-two block convolution",
+"also": [],
+"same_as": [
+3095
+]
+},
+{
+"id": 2405,
+"core": "linear-congruence-equation",
+"names": [
+"linear congruence equation",
+"linear-congruence-equation",
+"ax = b (mod m)",
+"modular linear equation",
+"extended Euclidean algorithm",
+"extgcd"
+],
+"summary": "Solves the linear congruence a*x = b (mod m) by cancelling gcd(a,m), inverting the reduced coefficient with the extended Euclidean algorithm, and returning all g = gcd(a,m) incongruent solutions in [0,m). The function congruence_equation() returns a vector of every solution rather than only the minimal one, and the demo calls it with (4, 0, 12).",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2405
+]
+},
+{
+"id": 3080,
+"core": "2d-ntt",
+"names": [
+"2D NTT",
+"2d-ntt",
+"two-dimensional number theoretic transform",
+"2D convolution via NTT",
+"matrix convolution mod 998244353",
+"2D FFT over a finite field"
+],
+"summary": "Implements two-dimensional convolution of square integer matrices modulo 998244353 by applying the NTT to every row and then every column of both matrices, multiplying pointwise, and applying inverse NTTs, in O(s^2 log s) after padding to size s. The file also includes a multiply_brute() reference and a main() that generates random 30x30 and 119x119 matrices, prints both results and asserts that the fast and brute outputs agree.",
+"scope": "specialized",
+"specialization": "2D convolution of square matrices only, modulo fixed prime 998244353",
+"also": [],
+"same_as": [
+3080
+]
+},
+{
+"id": 2406,
+"core": "multivariate-linear-congruence",
+"names": [
+"multivariate linear congruence",
+"multivariate-linear-congruence",
+"linear congruence equation in n variables",
+"system of linear congruences",
+"linear Diophantine congruence",
+"extgcd"
+],
+"summary": "Solves the multivariate linear congruence a1*x1 + ... + an*xn = b (mod m) using prefix gcds of the coefficients and m, extended Euclid back-substitution for one solution vector, and reduction of each x_i modulo m. The routine appends m to the coefficient list, tests solvability with b % g[n], and signals failure by returning false with an empty result vector.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2406
+]
+},
+{
+"id": 3141,
+"core": "matrix-exponentiation",
+"names": [
+"matrix exponentiation",
+"matrix-exponentiation",
+"binary matrix power",
+"matrix power",
+"fast exponentiation of matrices",
+"exponentiation by squaring"
+],
+"summary": "Defines a Mat class whose entries are polynomial vectors and implements addition, subtraction, multiplication and binary exponentiation pow(k,z), where every polynomial product uses NTT convolution modulo 998244353 and results are truncated modulo x^z. The distinctive reduce(z) truncation is applied after each multiply and square so M^k is computed in the quotient ring Z[x]/(x^z); the provided source ends at operator+= with no main(), so it is a fragment.",
+"scope": "specialized",
+"specialization": "matrix entries are polynomials truncated modulo x^z, modulus 998244353; file is a fragment ending at operator+=",
+"also": [],
+"same_as": [
+3141
+]
+},
+{
+"id": 143,
+"core": "q-binomial-coefficient",
+"names": [
+"q-binomial coefficient",
+"q-binomial-coefficient",
+"Gaussian binomial coefficient",
+"Gaussian coefficient",
+"q-binomial",
+"q-analog of the binomial coefficient"
+],
+"summary": "Implements q-binomial (Gaussian binomial) coefficients with q fixed to 2 modulo 998244353, plus q-permutations and helpers for counting subspaces and xor-basis sequences, after O(N) precomputation of powers and q-factorials. Despite carrying the same NTT multiply() boilerplate as its sibling files, the shown formulas are closed-form products of precomputed q-factorials and the source is truncated partway through a counting function.",
+"scope": "specialized",
+"specialization": "q = 2 fixed, modulus 998244353, closed-form count helpers only",
+"also": [],
+"same_as": [
+143
+]
+},
+{
+"id": 2596,
+"core": "pollard-rho",
+"names": [
+"Pollard's rho algorithm",
+"pollard-rho",
+"Pollard rho factorization",
+"rho algorithm",
+"integer factorization",
+"Pollard-Rho"
+],
+"summary": "Counts the integers x with 0 <= x < n satisfying x^2 = 1 (mod n) by factoring n with Pollard's rho and multiplying the per-prime-power solution counts implied by CRT (1 for 2^1, 2 for 2^2, 4 for higher powers of 2, and 2 for odd primes). The file bundles an SPF sieve, a deterministic Miller-Rabin test with small prime bases, and a recursive factorizer under the PollardRho namespace, and reads the number of test cases from stdin.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"miller-rabin-primality-test",
+"sieve-of-eratosthenes"
+],
+"same_as": [
+2596
+]
+}
+]

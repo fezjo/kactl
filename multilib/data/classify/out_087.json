@@ -1,0 +1,230 @@
+[
+{
+"id": 339,
+"core": "reporting-segment-tree",
+"names": [
+"reporting segment tree",
+"ReportingSegmentTree",
+"dual segment tree",
+"Bentley's segment tree",
+"segment tree of segments",
+"enumeration segment tree"
+],
+"summary": "Stores keys on the canonical nodes of a complete binary segment tree, supporting add_segment(l,r,key) in O(log n), listing all keys covering a point in O(log n+k), and a full DFS traverse_segments in O(n+k). Distinctive: it is a reporting (dual) segment tree parameterized by an arbitrary Key type with keys required to be unique, and it exposes callbacks rather than a monoidal aggregate query.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+339
+]
+},
+{
+"id": 604,
+"core": "offline-dynamic-connectivity",
+"names": [
+"offline dynamic connectivity",
+"dynamic connectivity offline",
+"rollback DSU dynamic connectivity",
+"segment tree on time dynamic connectivity",
+"divide and conquer dynamic connectivity",
+"offline dynamic connectivity with undoable union-find"
+],
+"summary": "Answers component aggregate queries under link/cut edge updates and point set/multiply vertex value updates in an offline setting, collecting all queries and answering them in O(Q log Q) with a rollback union-find driven by a segment tree on the time axis. Distinctive: it is parameterized by an arbitrary commutative monoid, requires the full query sequence up front, and builds on reporting_segment_tree plus an undoable foldable union-find.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+604
+]
+},
+{
+"id": 1597,
+"core": "dsu-on-tree",
+"names": [
+"DSU on tree",
+"dsu-on-tree",
+"sack",
+"small-to-large on tree",
+"tree sack",
+"DSU on tree (sack)"
+],
+"summary": "Runs a DFS over a rooted tree where add(x), sub(x) and callback(x) are user callbacks, keeping the heavy child's data and re-adding light subtrees so each vertex is added/subtracted O(log n) times, for O(n log n) with O(1) callbacks. Distinctive: the routine is a generic parameterized driver that embeds no particular statistic, and it uses an iterative stack for applying a function to a whole subtree.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1597
+]
+},
+{
+"id": 1289,
+"core": "line-segment",
+"names": [
+"line segment",
+"Segment",
+"segment geometry primitive",
+"2D line segment",
+"Segments",
+"geometric segment"
+],
+"summary": "Defines a Segment geometry type as a trivial subclass of Line with inherited constructors, plus a Segments alias for vector<Segment>. Distinctive: this is a plain geometry primitive/fragment rather than an algorithm, so all ordering and intersection behaviour is inherited from Line and nothing else is implemented here.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1289
+]
+},
+{
+"id": 981,
+"core": "wavelet-matrix",
+"names": [
+"wavelet matrix",
+"WaveletMatrix",
+"wavelet tree",
+"bitvector wavelet tree",
+"static wavelet matrix",
+"rank/select wavelet matrix"
+],
+"summary": "Builds a static wavelet matrix over values in [0,2^BITS) in O(N*BITS) and supports rank, select, access, quantile and range_frequency, each in O(BITS). Distinctive: it is implemented as an array of fully_indexable_dictionary bitvectors with zero_count offsets, with BITS as a compile-time parameter and construction via bit-inversed radix sort.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+981
+]
+},
+{
+"id": 1014,
+"core": "bentley-ottmann",
+"names": [
+"Bentley-Ottmann",
+"Bentley-Ottmann algorithm",
+"Shamos-Hoey",
+"sweep line segment intersection",
+"plane sweep intersection",
+"segment intersection sweep"
+],
+"summary": "Detects whether any two integer line segments intersect by sweeping events sorted by x through a balanced BST ordered by y, checking neighbouring segments on insertion and deletion, and returns their ids or {-1,-1}. Distinctive: it uses int coordinates and int cross products, normalizes endpoints, and reports only one intersecting pair instead of enumerating all intersections.",
+"scope": "specialized",
+"specialization": "integer coordinates only; reports a single intersecting pair rather than all intersections",
+"also": [],
+"same_as": [
+1014
+]
+},
+{
+"id": 671,
+"core": "persistent-segment-tree",
+"names": [
+"persistent segment tree",
+"PersistentSegmentTree",
+"fully persistent segment tree",
+"functional segment tree",
+"versioned segment tree",
+"node-copying persistent segment tree"
+],
+"summary": "Implements a persistent segment tree over a Monoid with node-copying build, point set, point apply, range prod, get and all_prod, each in O(log n) per version. Distinctive: every update returns a new root pointer while old versions stay immutable, and nodes are allocated individually with new Node rather than from a flat pool.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+671
+]
+},
+{
+"id": 1093,
+"core": "planar-dual-graph",
+"names": [
+"dual graph",
+"planar dual graph",
+"dual_graph",
+"face traversal",
+"planar graph dual construction",
+"face identification"
+],
+"summary": "Given a planar straight-line embedded graph, it sorts incident edges by angle around every vertex, merges faces with DSU, and returns a compressed face index for each side of each edge plus the outer-face index in O(n log n). Distinctive: angular order uses a quadrant_id lookup table and cross products, and the outer face is taken from the lexicographically largest point's last incident edge.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1093
+]
+},
+{
+"id": 1598,
+"core": "min-cost-flow",
+"names": [
+"min-cost flow",
+"minimum cost flow",
+"min cost circulation",
+"min-cost b-flow",
+"dual min-cost flow",
+"successive shortest augmentation"
+],
+"summary": "Solves the dual LP minimizing sum b[v]p[v] plus sum c[uv]max(0,-p[u]+p[v]-w[uv]) by reducing it to a min-cost b-flow, returning the optimal value and potentials p or infinity if infeasible. Distinctive: it is a thin wrapper over Min_Cost_B_Flow exposing add_b, add_c and add_constraint and reading potentials via get_potential, restricted to c >= 0 and sum b = 0.",
+"scope": "specialized",
+"specialization": "dual LP form only: balance terms b[v]p[v] and difference constraints -p[u]+p[v] <= w with costs c >= 0 and sum b = 0",
+"also": [],
+"same_as": [
+1598
+]
+},
+{
+"id": 3791,
+"core": "tree-dp",
+"names": [
+"tree DP",
+"tree dynamic programming",
+"rerooting DP",
+"fold rooted tree",
+"reroot tree DP",
+"all-root tree DP"
+],
+"summary": "Provides iterative routines to fold a rooted tree bottom-up with a user-supplied TreeOperation in O(N op) time and O(N) space, and to reroot the folded values into all-root orientations using add/subtract operations. Distinctive: it is a generic DP driver parameterized by TreeOperation with example height and heights operations, and the comments flag the interface as rough and some parts as unverified.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3791
+]
+},
+{
+"id": 2767,
+"core": "automatic-differentiation",
+"names": [
+"automatic differentiation",
+"dual numbers",
+"forward-mode automatic differentiation",
+"AD",
+"dual number",
+"infinitesimal differentiation"
+],
+"summary": "Implements first-order automatic differentiation with dual numbers a + epsilon*b where epsilon^2 = 0, overloading arithmetic and pow, sqrt, exp, sin, cos, tan and log so that evaluating f at x+epsilon yields the derivative. Distinctive: it is hard-wired to Real = double, obtains derivatives by setting the infinitesimal part to 1, and is a single file with a demonstration main.",
+"scope": "specialized",
+"specialization": "first-order derivatives of double-valued functions; fixed set of elementary functions only",
+"also": [],
+"same_as": [
+2767
+]
+},
+{
+"id": 364,
+"core": "2d-fenwick-tree",
+"names": [
+"2D Fenwick tree",
+"two-dimensional binary indexed tree",
+"2D BIT",
+"dual 2D Fenwick tree",
+"2D range-add point-query BIT",
+"2D Fenwick tree with coordinate compression"
+],
+"summary": "Implements a 2D Fenwick tree over compressed coordinates supporting rectangle range apply and point get in roughly O(log^2 n) per operation over a commutative monoid with inverse. Distinctive: it stores a sparse CSR-like layout (indptr, keyY, dat) per x index instead of a dense grid, needs G::inverse for reversed updates, and has a SMALL_X fast path for dense integer x coordinates.",
+"scope": "specialized",
+"specialization": "range apply / point get only; requires an invertible commutative monoid; Y coordinates compressed",
+"also": [],
+"same_as": [
+364
+]
+}
+]

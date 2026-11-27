@@ -1,0 +1,251 @@
+[
+{
+"id": 100,
+"core": "generalized-lucas-theorem",
+"names": [
+"generalized Lucas theorem",
+"exLucas",
+"extended Lucas theorem",
+"Lucas theorem for prime powers",
+"binomial coefficient modulo any mod",
+"nCr modulo arbitrary modulus"
+],
+"summary": "Computes binomial coefficients C(n,k) modulo an arbitrary modulus by factoring it into prime powers, applying a Lucas-style digit-wise computation modulo each prime power and combining residues with CRT. Distinctive: uses precomputed factorial and inverse tables that skip multiples of p, tracks a delta factor for prime powers including the 2^k special case, and uses Barrett reduction for fast modular arithmetic.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+100,
+101,
+102,
+103,
+2534
+]
+},
+{
+"id": 2460,
+"core": "modint",
+"names": [
+"modint",
+"arbitrary modint",
+"modular integer",
+"modular arithmetic type",
+"dynamic modulus modint",
+"static modint"
+],
+"summary": "Provides an ArbitraryModInt modular-integer utility class with a runtime-settable modulus below 2^30 supporting addition, subtraction, multiplication, division, inverse, pow and stream I/O. Distinctive: multiplication is accelerated by a Barrett reduction object rebuilt in set_mod, and this is a utility class rather than a standalone algorithm.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2460,
+2471
+]
+},
+{
+"id": 101,
+"core": "generalized-lucas-theorem",
+"names": [
+"generalized Lucas theorem",
+"exLucas",
+"extended Lucas theorem",
+"Lucas theorem for prime powers",
+"binomial coefficient modulo any mod",
+"nCr modulo arbitrary modulus"
+],
+"summary": "Computes C(n,k) modulo an arbitrary possibly composite modulus by factorizing it into prime powers, evaluating the coefficient modulo each p^k with a generalized Lucas and factorial method, and combining residues with a CRT that tolerates non-coprime moduli. Distinctive: includes a linear sieve for smallest prime factors and a main routine that solves the CodeChef SANDWICH counting problem using this routine.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+100,
+101,
+102,
+103,
+2534
+]
+},
+{
+"id": 103,
+"core": "generalized-lucas-theorem",
+"names": [
+"generalized Lucas theorem",
+"exLucas",
+"extended Lucas theorem",
+"Lucas theorem for prime powers",
+"binomial coefficient modulo any mod",
+"nCr modulo arbitrary modulus"
+],
+"summary": "Computes binomial coefficients modulo an arbitrary modulus using the generalized Lucas theorem, factorizing the modulus into prime powers, computing C modulo each prime power via Legendre's formula and a factorial-mod-prime-power helper, and combining with CRT. Distinctive: exposes a Lucas class that depends on external Euclid, CRT, prime-list and exponentiation utilities and precomputes factorialModPE tables for every prime-power factor.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+100,
+101,
+102,
+103,
+2534
+]
+},
+{
+"id": 2260,
+"core": "barrett-reduction",
+"names": [
+"Barrett reduction",
+"Barrett modular reduction",
+"fast modular reduction",
+"Barrett modulus",
+"Barrett's reduction method"
+],
+"summary": "Provides a Barrett reduction utility for fast quotient, remainder and modular power of 64-bit values under a 32-bit modulus fixed at construction. Distinctive: it exposes quo, rem, quorem and pow built on __uint128_t multiplication with a precomputed reciprocal, and is a utility fragment rather than a standalone algorithm.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2260,
+2261
+]
+},
+{
+"id": 2534,
+"core": "generalized-lucas-theorem",
+"names": [
+"generalized Lucas theorem",
+"exLucas",
+"extended Lucas theorem",
+"Lucas theorem for prime powers",
+"binomial coefficient modulo any mod",
+"nCr modulo arbitrary modulus"
+],
+"summary": "Computes C(n,k) modulo an arbitrary modulus by factoring it into prime powers and combining the per-prime-power results through CRT coefficients. Distinctive: each prime-power binomial is computed with discrete logarithms using primitive-root exp and log tables with special sign handling for p=2, instead of factorial tables.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+100,
+101,
+102,
+103,
+2534
+]
+},
+{
+"id": 3545,
+"core": "alpha-beta-pruning",
+"names": [
+"alpha-beta pruning",
+"alpha-beta",
+"alphabeta",
+"minimax with alpha-beta pruning",
+"alpha-beta search",
+"game tree pruning"
+],
+"summary": "Implements alpha-beta pruning over a two-player minimax game tree, applied here to a binary take-or-skip game whose leaf evaluation is the absolute difference between a combinatorial count and a target modulo 1e9+7. Distinctive: the search function yo hard-codes the specific game with two moves per item and relies on factorials precomputed up to 3e7+9 for the evaluation.",
+"scope": "specialized",
+"specialization": "two-player binary take-or-skip game with combinatorial nCr evaluation",
+"also": [],
+"same_as": [
+3545
+]
+},
+{
+"id": 102,
+"core": "generalized-lucas-theorem",
+"names": [
+"generalized Lucas theorem",
+"exLucas",
+"extended Lucas theorem",
+"Lucas theorem for prime powers",
+"binomial coefficient modulo any mod",
+"nCr modulo arbitrary modulus"
+],
+"summary": "Computes C(n,k) modulo an arbitrary modulus in O(m + log m log n) by factoring m into prime powers, evaluating C modulo each p^k through a recursive p-free factorial computation, and combining with CRT. Distinctive: it uses a custom CRT struct based on extended gcd and a divide_show helper that recursively splits blocks of size p^k to obtain both the p-free factorial part and the p-adic exponent.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+100,
+101,
+102,
+103,
+2534
+]
+},
+{
+"id": 2471,
+"core": "modint",
+"names": [
+"modint",
+"arbitrary modint",
+"modular integer",
+"modular arithmetic type",
+"dynamic modulus modint",
+"static modint"
+],
+"summary": "Provides an ArbitraryModInt modular-integer utility class with a runtime-settable modulus supporting addition, subtraction, multiplication, division, inverse via extended Euclid, pow and stream I/O. Distinctive: modular multiplication uses an inline x86 divl assembly instruction and set_mod performs no range validation on the modulus.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2460,
+2471
+]
+},
+{
+"id": 2261,
+"core": "barrett-reduction",
+"names": [
+"Barrett reduction",
+"Barrett modular reduction",
+"fast modular reduction",
+"Barrett modulus",
+"Barrett's reduction method"
+],
+"summary": "Provides Barrett reduction utilities, a 32-bit Barrett for quotient, remainder and multiplication modulo a 32-bit constant and a Barrett_64 for 64-bit moduli using 128-bit arithmetic. Distinctive: the 32-bit class exposes modulo, floor, divmod and mul while Barrett_64 uses a 128-bit reciprocal split into high and low parts, and both are utility fragments rather than standalone algorithms.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2260,
+2261
+]
+},
+{
+"id": 2813,
+"core": "polynomial-modular-exponentiation",
+"names": [
+"polynomial modular exponentiation",
+"polynomial power modulo polynomial",
+"fps mod pow",
+"f(x)^k mod g(x)",
+"formal power series power mod polynomial"
+],
+"summary": "Computes base^k modulo a polynomial d over a formal power series ring using binary exponentiation with polynomial remainder obtained via series reversal and inverse. Distinctive: the function is templated on the coefficient type mint and delegates rev, inv, pre, multiplication and shrink operations to an external FormalPowerSeries class.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2813
+]
+},
+{
+"id": 2644,
+"core": "tonelli-shanks",
+"names": [
+"Tonelli-Shanks",
+"Tonelli-Shanks algorithm",
+"modular square root",
+"sqrt modulo prime",
+"quadratic residue square root",
+"mod sqrt"
+],
+"summary": "Computes a modular square root of a modulo a prime p using the Tonelli-Shanks algorithm, returning -1 when a is a quadratic non-residue. Distinctive: it carries out the modular arithmetic with a fixed ArbitraryLazyMontgomeryModInt whose modulus is set at call time, finds a non-residue by trial, and requires p to be prime.",
+"scope": "specialized",
+"specialization": "prime modulus only",
+"also": [],
+"same_as": [
+2644
+]
+}
+]

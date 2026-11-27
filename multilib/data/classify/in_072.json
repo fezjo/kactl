@@ -1,0 +1,62 @@
+[
+{
+"id": 248,
+"file": "multilib/data-structures/convex-hull-trick/maspypy__lower_convex_hull_segtree.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1096,
+"file": "multilib/geometry/dynamic-convex-hull/maspypy__dynamic_upper_hull.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1057,
+"file": "multilib/geometry/convex-hull/maspypy__convex_hull.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1263,
+"file": "multilib/geometry/polygon-union-area/maspypy__convex_polygon_union_area.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1069,
+"file": "multilib/geometry/convex-hull/other/sharaelong__ConvexHull.h",
+"repo": "sharaelong/kactl"
+},
+{
+"id": 1054,
+"file": "multilib/geometry/convex-hull-online/maspypy__incremental_convex_hull.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1160,
+"file": "multilib/geometry/line-envelope/maspypy__line_min_function.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1102,
+"file": "multilib/geometry/geometry-primitives/NyaanNyaan__integer-geometry.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 1068,
+"file": "multilib/geometry/convex-hull/other/kmyk__convex-hull.inc.cpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 1217,
+"file": "multilib/geometry/point-in-polygon/maspypy__inside_polygon.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1063,
+"file": "multilib/geometry/convex-hull/other/indy256__ConvexHull.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 828,
+"file": "multilib/data-structures/segment-tree/maspypy__segtree.hpp",
+"repo": "maspypy/library"
+}
+]

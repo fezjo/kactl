@@ -1,0 +1,239 @@
+[
+{
+"id": 745,
+"core": "partially-retroactive-priority-queue",
+"names": [
+"partially retroactive priority queue",
+"partially-retroactive-priority-queue",
+"partially retroactive heap",
+"retroactive priority queue",
+"PRPQ",
+"partially retroactive PQ"
+],
+"summary": "Maintains a priority queue over a timeline of push/pop operations that supports changing any past operation (partial retroactivity), using a lazy segment tree over prefix sums to find bridges plus a candidate segment tree for the minimum live key. It is generic in value type and comparator, and inserts a batch of low-priority dummy values before the timeline so that pops on an empty real queue are always valid.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+745
+]
+},
+{
+"id": 746,
+"core": "retroactive-queue",
+"names": [
+"retroactive queue",
+"fully retroactive queue",
+"retroactive-queue",
+"fully-retroactive-queue",
+"retroactive FIFO queue",
+"retroactive queue with splay tree"
+],
+"summary": "Implements a fully retroactive queue in which push/pop actions can be inserted or deleted at any position of the timeline and the front can be queried, in O(log n) per update using a splay tree with range-add and range-min bookkeeping. Each node stores active-push, deleted-push and pop counts, and the minimum remaining count is used to validate the timeline before answering a front query.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+746
+]
+},
+{
+"id": 3529,
+"core": "z-algorithm",
+"names": [
+"Z algorithm",
+"z-algorithm",
+"Z function",
+"Z-array",
+"Z-box",
+"online Z algorithm"
+],
+"summary": "Computes the Z-array of a string incrementally, supporting add(c) to append one symbol and get(k)/operator[] to read the current value z[k], with amortized O(1) work per append. It keeps a queue of active candidates together with per-length deletion history so that previously computed Z-values are revised when new characters arrive.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3529
+]
+},
+{
+"id": 1802,
+"core": "k-shortest-path",
+"names": [
+"k shortest paths",
+"k-shortest-path",
+"Yen's algorithm",
+"k shortest loopless paths",
+"KSP",
+"k-shortest-paths"
+],
+"summary": "Returns the k shortest loopless paths from s to t together with their costs, using Yen's algorithm with a Dijkstra-like shortest-path search per spawned path and a timestamp-based edge ban list. It works on the generic weighted graph template, requires s != t, and discards duplicate paths with a std::set.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1802
+]
+},
+{
+"id": 1378,
+"core": "bipartite-matching",
+"names": [
+"bipartite matching",
+"bipartite-matching",
+"maximum bipartite matching",
+"Kuhn's algorithm",
+"augmenting path algorithm",
+"maximum matching in bipartite graph"
+],
+"summary": "Computes a maximum matching in a bipartite graph by DFS augmenting paths (Kuhn's algorithm) in O(VE) time, and additionally supports dynamic add_vertex and erase_vertex. The graph is stored as a single undirected adjacency list with an alive[] mask and timestamp-based visited marks, and output() prints the matched pairs.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1377,
+1378
+]
+},
+{
+"id": 1377,
+"core": "bipartite-matching",
+"names": [
+"bipartite matching",
+"bipartite-matching",
+"maximum bipartite matching",
+"bipartite flow",
+"Hopcroft-Karp",
+"maximum matching in bipartite graph"
+],
+"summary": "Computes a maximum bipartite matching with layered BFS/DFS augmenting paths and, using residual-graph reachability, additionally derives a minimum vertex cover and a maximum independent set plus lexicographic variants. It supports dynamic edge deletion and a lexicographically maximum matching via an auxiliary graph with dummy right vertices.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"minimum-vertex-cover",
+"lexicographically-minimum-vertex-cover",
+"maximum-independent-set",
+"lexicographically-maximum-matching"
+],
+"same_as": [
+1377,
+1378
+]
+},
+{
+"id": 2251,
+"core": "maximum-weight-matching",
+"names": [
+"maximum weight matching",
+"maximum-weight-matching",
+"weighted matching",
+"maximum weight matching in general graphs",
+"blossom algorithm",
+"Gabow's weighted matching"
+],
+"summary": "Computes a maximum-weight matching in a general (non-bipartite) graph in O(nm log n) time and O(n+m) space using Gabow's weighted blossom algorithm with a custom indexed binary heap and pairing heaps. Vertices are 1-indexed, the cost type is fixed to int here, and the code is a direct port of min-25's reference gist.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2251,
+2253
+]
+},
+{
+"id": 3397,
+"core": "suffix-array",
+"names": [
+"suffix array",
+"suffix-array",
+"SA",
+"suffix array LCP",
+"multi-string LCP comparison",
+"string comparison with suffix array"
+],
+"summary": "Builds one suffix array over the concatenation of n strings and answers LCP and three-way lexicographic comparisons between arbitrary substrings, including substrings of different strings, in O(1) after suffix-array preprocessing. It also compares concatenations of substring lists and supports the special (S+T) versus (T+S) comparison, with SEG_TYPE choosing the LCP RMQ backend (segment tree, sparse table or static range product).",
+"scope": "specialized",
+"specialization": "LCP and lexicographic comparison of substrings of multiple concatenated strings using a shared suffix array",
+"also": [],
+"same_as": [
+3397
+]
+},
+{
+"id": 791,
+"core": "segment-tree-beats",
+"names": [
+"segment tree beats",
+"segment-tree-beats",
+"segbeats",
+"seg tree beats",
+"Ji Driver segment tree",
+"range chmin segment tree"
+],
+"summary": "A segment tree beats implementation supporting range chmin, range add, range sum and range max in amortized O(log n) per operation (O(log^2 n) with range add) by storing the maximum, strict second maximum and count of maxima at each node. Chmax and range minimum are obtained by negating the array, and the lazy tag updates the maxima and the other elements separately.",
+"scope": "specialized",
+"specialization": "range chmin, range add, range sum and range max on 64-bit integers",
+"also": [],
+"same_as": [
+791
+]
+},
+{
+"id": 1697,
+"core": "functional-graph",
+"names": [
+"functional graph",
+"functional-graph",
+"functional digraph",
+"rho graph",
+"iteration graph",
+"functional graph decomposition"
+],
+"summary": "Decomposes a functional graph, where every vertex has outdegree one, into its directed cycles and the trees attached to them, exposing get_loops() and get_loops_with_weight(). It accepts either an explicit successor array with optional edge weights or an undirected tree representation, and provides a represent[] map from each vertex to its cycle representative.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1697
+]
+},
+{
+"id": 934,
+"core": "implicit-treap",
+"names": [
+"implicit treap",
+"implicit-treap",
+"treap",
+"implicit treap with lazy flip",
+"rope treap",
+"randomized sequence tree"
+],
+"summary": "An array-based randomized implicit treap that acts as a sequence container with expected O(log N) split, join and kth operations, plus a lazy flip flag for range reversal. It also provides split-by-key, and the documentation notes that copying nodes in split/join would make it persistent, although persistence is not implemented in the code as given.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+934
+]
+},
+{
+"id": 2253,
+"core": "maximum-weight-matching",
+"names": [
+"maximum weight matching",
+"maximum-weight-matching",
+"weighted matching",
+"maximum weight matching in general graphs",
+"blossom algorithm",
+"Gabow's weighted matching"
+],
+"summary": "Computes a maximum-weight matching in a general graph in O(nm log n) time and O(n+m) space using Gabow's weighted blossom algorithm with indexed binary heaps and pairing heaps. It is the C++ templated counterpart of the Java implementation in the same library, with 1-indexed vertices and configurable cost and total-cost types.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2251,
+2253
+]
+}
+]

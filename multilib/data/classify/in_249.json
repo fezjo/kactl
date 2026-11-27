@@ -1,0 +1,62 @@
+[
+{
+"id": 1790,
+"file": "multilib/graph/inclusion-tree/NyaanNyaan__inclusion-tree.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3117,
+"file": "multilib/numerical/permanent/other/spaghetti-source__permanent.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 3253,
+"file": "multilib/numerical/sum-over-subsets/other/kmyk__fast-mobius-transformation.inc.cpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 2385,
+"file": "multilib/number-theory/gaussian-integers/NyaanNyaan__gaussian-integer.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3574,
+"file": "multilib/various/branch-and-bound/NyaanNyaan__branch-and-bound.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2296,
+"file": "multilib/number-theory/dirichlet-prefix-sum/NyaanNyaan__divisor-multiple-transform.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2573,
+"file": "multilib/number-theory/prime-factorization/NyaanNyaan__osak.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2721,
+"file": "multilib/numerical/composite-exp/NyaanNyaan__composite-exp.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2048,
+"file": "multilib/graph/rerooting-dp/NyaanNyaan__rerooting.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2851,
+"file": "multilib/numerical/fraction/NyaanNyaan__bigint-rational.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3654,
+"file": "multilib/various/knapsack/NyaanNyaan__knapsack01.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 1876,
+"file": "multilib/graph/lowest-common-ancestor/other/bqi343__lcajump_old.h",
+"repo": "bqi343/cp-notebook"
+}
+]

@@ -1,0 +1,62 @@
+[
+{
+"id": 961,
+"file": "multilib/data-structures/wavelet-tree/NyaanNyaan__dynamic-wavelet-matrix.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 982,
+"file": "multilib/data-structures/wavelet-tree/other/ngthanhtrung23__WaveletMatrix.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 976,
+"file": "multilib/data-structures/wavelet-tree/other/dacin21__wavelet_matrix.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 977,
+"file": "multilib/data-structures/wavelet-tree/other/dacin21__wavelet_matrix_updates.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 3433,
+"file": "multilib/strings/runs/NyaanNyaan__develop__run-enumerate.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 980,
+"file": "multilib/data-structures/wavelet-tree/other/indy256__wavelet_tree.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 1750,
+"file": "multilib/graph/heavy-light-decomposition/NyaanNyaan__hld-base.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2985,
+"file": "multilib/numerical/matrix-arithmetic/NyaanNyaan__matrix.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 973,
+"file": "multilib/data-structures/wavelet-tree/other/ShahjalalShohag__Wavelet_Tree.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1894,
+"file": "multilib/graph/matrix-tree-theorem/NyaanNyaan__matrix-tree.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 1441,
+"file": "multilib/graph/cactus-cycles/other/ngthanhtrung23__cactus.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 3191,
+"file": "multilib/numerical/schoenhage-strassen/NyaanNyaan__schoenhage_strassen_radix3.hpp",
+"repo": "NyaanNyaan/library"
+}
+]

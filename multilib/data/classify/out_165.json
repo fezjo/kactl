@@ -1,0 +1,246 @@
+[
+{
+"id": 1008,
+"core": "angular-sweep",
+"names": [
+"angular sweep",
+"angle sweep",
+"rotating calipers",
+"half-plane angular window",
+"two-pointer angle scan",
+"sort by angle + two pointers"
+],
+"summary": "Sorts points around a centre by an exact cross-product angle order and uses a circular two-pointer window to find the maximum number of points in a closed 180-degree half-plane whose boundary passes through the centre, in O(n log n). Distinctive: it uses integer coordinates with a half-plane/cross comparator valid up to 1e9 and is hard-wired to a 180-degree window rather than a general angular width.",
+"scope": "specialized",
+"specialization": "maximum points in a closed 180-degree half-plane through the centre; integer coordinates only",
+"also": [],
+"same_as": [
+1008
+]
+},
+{
+"id": 1122,
+"core": "dynamic-half-plane-intersection",
+"names": [
+"dynamic half-plane intersection",
+"online half-plane intersection",
+"incremental half-plane intersection",
+"half-plane set",
+"HPI (dynamic)",
+"multimap half-plane intersection"
+],
+"summary": "Maintains the intersection of half-planes incrementally in a multimap ordered by boundary direction, supporting cut (add one half-plane) in amortized O(log n), maximum-dot-product queries and area computation. Distinctive: it is a fully online half-plane set seeded with four bounding half-planes and using long double coordinates scaled by D=1e6 for precision, instead of the offline sort-and-deque method.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1122
+]
+},
+{
+"id": 2879,
+"core": "linear-basis",
+"names": [
+"linear basis",
+"xor basis",
+"linear basis with restoration",
+"Gaussian elimination over GF(2)",
+"basis vectors",
+"xor-linear-basis"
+],
+"summary": "Builds a XOR (GF(2)) linear basis incrementally from values paired with integer ids and can restore which original ids XOR together to a given target, in O(n * bits) time. Distinctive: each basis element carries an unordered_set of indices that is symmetric-differenced on every XOR reduction, so a membership query returns the reconstructing subset of ids.",
+"scope": "specialized",
+"specialization": "XOR/GF(2) only; stores and restores the subset of original integer ids for each basis vector",
+"also": [],
+"same_as": [
+2879,
+3275
+]
+},
+{
+"id": 1123,
+"core": "half-plane-intersection",
+"names": [
+"half-plane intersection",
+"HPI",
+"halfplane intersection",
+"intersection of half-planes",
+"convex polygon from half-planes",
+"angle-sorted deque HPI"
+],
+"summary": "Sorts half-planes given as rays (point plus direction, keeping the left side) by angle and uses a deque-based reduction to return the vertices of their bounded intersection in O(n log n). Distinctive: it accepts Ray objects directly, can append a large bounding rectangle with add_bounds, removes parallel rays keeping the tighter one, and asserts that the result has nonzero area.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1120,
+1121,
+1123,
+1124
+]
+},
+{
+"id": 1121,
+"core": "half-plane-intersection",
+"names": [
+"half-plane intersection",
+"HPI",
+"halfplane intersection",
+"intersection of half-planes",
+"convex polygon from half-planes",
+"sort-and-deque HPI"
+],
+"summary": "Sorts directed half-planes (left of a->b) by angle and uses a deque with an orientation check to compute the bounded convex polygon of their intersection in O(n log n). Distinctive: it includes a main that reads a polygon, intersects the half-planes of its consecutive edges and prints the area divided by 8e14, all in long double with an eps tolerance.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1120,
+1121,
+1123,
+1124
+]
+},
+{
+"id": 1174,
+"core": "manhattan-mst",
+"names": [
+"Manhattan MST",
+"Manhattan minimum spanning tree",
+"rectilinear MST",
+"L1 MST",
+"taxicab MST",
+"Manhattan MST candidate edges"
+],
+"summary": "For N integer points it performs four rotated/reflected sweeps (sort by x-y, map keyed by -y) and emits at most 4N edges guaranteed to contain a minimum spanning tree under Manhattan distance |dx|+|dy|, in O(N log N). Distinctive: it returns only candidate edges as (distance, src, dst) triples and requires a separate standard MST algorithm to obtain the actual tree.",
+"scope": "specialized",
+"specialization": "integer-coordinate points; returns up to 4N candidate edges (not the MST itself) for L1/Manhattan weights",
+"also": [],
+"same_as": [
+1174,
+1177
+]
+},
+{
+"id": 1177,
+"core": "manhattan-mst",
+"names": [
+"Manhattan MST",
+"Manhattan minimum spanning tree",
+"rectilinear MST",
+"L1 MST",
+"taxicab MST",
+"Manhattan MST candidate edges"
+],
+"summary": "For N integer points it performs four rotated/reflected sweeps (sort by x-y, map keyed by -y) and emits at most 4N edges guaranteed to contain a minimum spanning tree under Manhattan distance |dx|+|dy|, in O(N log N). Distinctive: it returns only candidate edges as (distance, src, dst) triples and requires a separate standard MST algorithm to obtain the actual tree; this copy is identical to the other ManhattanMST file in the batch.",
+"scope": "specialized",
+"specialization": "integer-coordinate points; returns up to 4N candidate edges (not the MST itself) for L1/Manhattan weights",
+"also": [],
+"same_as": [
+1174,
+1177
+]
+},
+{
+"id": 1209,
+"core": "rotating-plane",
+"names": [
+"rotating plane",
+"rotate plane",
+"radial sweep",
+"rotating line sweep",
+"circular sweep",
+"plane rotation event sweep"
+],
+"summary": "Generates all O(n^2) pairwise swap events, sorts them by the rotation angle of the line through each pair, and maintains the points' y-order permutation (plus its inverse) as the plane rotates through a full turn, in O(n^2 log n). Distinctive: it processes simultaneous events in batches using a mark array and reverses whole swept blocks in the permutation, noting that with no three collinear points the logic reduces to a simple swap.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1209
+]
+},
+{
+"id": 1120,
+"core": "half-plane-intersection",
+"names": [
+"half-plane intersection",
+"HPI",
+"halfplane intersection",
+"intersection of half-planes",
+"convex polygon from half-planes",
+"angle-sorted deque HPI"
+],
+"summary": "Sorts lines (represented as point pairs) by direction angle and uses a deque with a determinant-based bad test to compute the vertices of their intersection in O(n log n). Distinctive: it explicitly handles parallel lines, returning empty for opposite directions and keeping the tighter line otherwise, and relies on sgn/det/intersect helpers plus angle_cmp.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1120,
+1121,
+1123,
+1124
+]
+},
+{
+"id": 1124,
+"core": "half-plane-intersection",
+"names": [
+"half-plane intersection",
+"HPI",
+"half-plane intersection area",
+"duality-based HPI",
+"half-plane intersection by lower/upper hull",
+"dual envelope sweep"
+],
+"summary": "Computes the area of a bounded half-plane intersection in O(n log n) by splitting the constraints into lower and upper envelopes via duality, constructing them like convex hulls, and sweeping a vertical line to integrate the vertical gap. Distinctive: it returns only the area in the template arithmetic type T rather than polygon vertices, imposes a fixed +/-1e9 bounding box, and is the older dual-based implementation.",
+"scope": "specialized",
+"specialization": "area only (no vertices); duality-based lower/upper-envelope sweep; bounded intersection, template integer type T",
+"also": [],
+"same_as": [
+1120,
+1121,
+1123,
+1124
+]
+},
+{
+"id": 3275,
+"core": "linear-basis",
+"names": [
+"linear basis",
+"xor basis",
+"basis vectors",
+"Gaussian elimination over GF(2)",
+"xor-linear-basis",
+"linear basis with maximum XOR"
+],
+"summary": "Maintains a linear basis over GF(2) on MAX-bit integers with highest-bit-indexed pivots, supporting add, merge, membership test, maximum XOR, normalization and orthogonal complement. Distinctive: it uses a fixed-size std::array with __builtin_clzll to find the leading bit, rather than tracking reconstruction sets, and offers basis normalization and orthogonal-complement queries.",
+"scope": "specialized",
+"specialization": "fixed-width integer keys with compile-time MAX bits; XOR/GF(2) basis indexed by highest set bit",
+"also": [],
+"same_as": [
+2879,
+3275
+]
+},
+{
+"id": 1860,
+"core": "lovasz-toggle",
+"names": [
+"Lovasz toggle",
+"Lov\u00e1sz toggle",
+"local search max cut",
+"max-cut 1/2 approximation",
+"vertex flipping max-cut",
+"Lovasz local search"
+],
+"summary": "Implements the Lovasz toggle local-search 1/2-approximation for max-cut: repeatedly flip any vertex having more than half of its neighbours on its own side until none remains, cutting at least m/2 edges in at most m flips. Distinctive: it is hard-wired to an unweighted adjacency-list graph without self-loops (parallel edges count with multiplicity) and returns the 0/1 side of each vertex rather than the cut value.",
+"scope": "specialized",
+"specialization": "unweighted adjacency-list graph without self-loops (parallel edges allowed); 1/2-approximation, not exact max-cut",
+"also": [],
+"same_as": [
+1860
+]
+}
+]

@@ -1,0 +1,62 @@
+[
+{
+"id": 1730,
+"file": "multilib/graph/gomory-hu-tree/other/ShahjalalShohag__Gomory_Hu_Tree_of_Planar_Graph.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2012,
+"file": "multilib/graph/planarity-testing/PlanarityCheck.h",
+"repo": "kth/kactl"
+},
+{
+"id": 2608,
+"file": "multilib/number-theory/segmented-sieve/other/spaghetti-source__primes.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 1999,
+"file": "multilib/graph/offline-dynamic-mst/other/ShahjalalShohag__Dynamic_MST_Offline.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2494,
+"file": "multilib/number-theory/modular-exponentiation/ModPow.h",
+"repo": "kth/kactl"
+},
+{
+"id": 2501,
+"file": "multilib/number-theory/modular-exponentiation/other/hockyy__ModPow.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 1942,
+"file": "multilib/graph/min-cost-max-flow/other/ShahjalalShohag__Min_Cost_Max_Flow_with_Negative_Cycles.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3056,
+"file": "multilib/numerical/negative-base-conversion/other/ShahjalalShohag__Negative_Base__Binary_.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3281,
+"file": "multilib/numerical/xor-basis/other/ShahjalalShohag__Basis_Vector_Reduced_Row_Echelon_Form.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3118,
+"file": "multilib/numerical/permutant-matrix-determinant/other/ShahjalalShohag__Determinant_of_Permutant_Matrix.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2315,
+"file": "multilib/number-theory/discrete-root/other/ShahjalalShohag__Discrete_Root.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2328,
+"file": "multilib/number-theory/euclidean-like/other/bqi343__ModArith.h",
+"repo": "bqi343/cp-notebook"
+}
+]

@@ -1,0 +1,62 @@
+[
+{
+"id": 225,
+"file": "multilib/data-structures/cartesian-tree/NyaanNyaan__cartesian-tree.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 227,
+"file": "multilib/data-structures/cartesian-tree/ei1333__cartesian-tree.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 231,
+"file": "multilib/data-structures/cartesian-tree/other/kmyk__cartesian_tree.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 228,
+"file": "multilib/data-structures/cartesian-tree/maspypy__cartesian_tree.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 229,
+"file": "multilib/data-structures/cartesian-tree/other/ShahjalalShohag__Cartesian_Tree.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 230,
+"file": "multilib/data-structures/cartesian-tree/other/dacin21__cartesian_ancestors.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 3513,
+"file": "multilib/strings/suffix-tree/maspypy__suffix_tree.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2067,
+"file": "multilib/graph/spfa/SPFA.h",
+"repo": "kth/kactl"
+},
+{
+"id": 3409,
+"file": "multilib/strings/misc-string/maspypy__basic_substring_structure.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2158,
+"file": "multilib/graph/tree-center/other/kmyk__centers.inc.cpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 1718,
+"file": "multilib/graph/general-matching-randomized/other/sharaelong__GeneralMatching.h",
+"repo": "sharaelong/kactl"
+},
+{
+"id": 928,
+"file": "multilib/data-structures/treap/NyaanNyaan__treap.hpp",
+"repo": "NyaanNyaan/library"
+}
+]

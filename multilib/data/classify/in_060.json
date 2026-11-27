@@ -1,0 +1,62 @@
+[
+{
+"id": 215,
+"file": "multilib/data-structures/bitset/NyaanNyaan__bitset-find-prev.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 216,
+"file": "multilib/data-structures/bitset/NyaanNyaan__dynamic-bitset.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 1354,
+"file": "multilib/graph/bfs/maspypy__bfs_bitset.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2091,
+"file": "multilib/graph/strongly-connected-components/maspypy__scc_bitset.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3642,
+"file": "multilib/various/interval-union/NyaanNyaan__interval-union.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 221,
+"file": "multilib/data-structures/bitset/other/ShahjalalShohag__Bitset_Custom.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2754,
+"file": "multilib/numerical/determinant/maspypy__det.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2960,
+"file": "multilib/numerical/linear-system-gf2/NyaanNyaan__f2.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3001,
+"file": "multilib/numerical/matrix-exponentiation/maspypy__matrix_pow.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 439,
+"file": "multilib/data-structures/int-set/other/ahsoltan__IntSet.h",
+"repo": "ahsoltan/kactl2"
+},
+{
+"id": 2695,
+"file": "multilib/numerical/binary-matrix/maspypy__matrix_mul_and_or.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2696,
+"file": "multilib/numerical/binary-matrix/maspypy__matrix_mul_mod_2.hpp",
+"repo": "maspypy/library"
+}
+]

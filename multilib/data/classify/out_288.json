@@ -1,0 +1,234 @@
+[
+{
+"id": 2470,
+"core": "modint",
+"names": [
+"modint",
+"modular integer",
+"modular arithmetic",
+"Zmod",
+"static modint",
+"Rint"
+],
+"summary": "A templated modular integer type with a class-wide static modulus that supports addition, subtraction, multiplication, division via Fermat inverse, modular exponentiation, and comparison. The inverse relies on pow(mod-2) so division assumes a prime modulus, and the modulus is configured through set_mod().",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2470
+]
+},
+{
+"id": 2922,
+"core": "lagrange-interpolation",
+"names": [
+"Lagrange interpolation",
+"Lagrange interpolation polynomial",
+"polynomial interpolation",
+"Lagrange",
+"interpolate at a point",
+"lagrange-interpolation"
+],
+"summary": "Evaluates at a point t the degree-n polynomial passing through (i, y[i]) for i=0..n in O(n) using prefix/suffix products and factorials with modular inverses. It assumes the value type M is a field-like modular type exposing .v and supporting division, and short-circuits to y[t.v] when t equals one of the sample points.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2922
+]
+},
+{
+"id": 2989,
+"core": "square-matrix",
+"names": [
+"square matrix",
+"matrix",
+"SquareMatrix",
+"fixed-size matrix",
+"matrix exponentiation",
+"square-matrix"
+],
+"summary": "A fixed-dimension N x N matrix over a template type T supporting addition, subtraction, multiplication, exponentiation by squaring, and additive and multiplicative identities. The dimension is a compile-time template parameter and the implementation is a plain cubic-time dense matrix with no linear-algebra decompositions.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2989
+]
+},
+{
+"id": 3715,
+"core": "divide-and-conquer-optimization",
+"names": [
+"divide and conquer optimization",
+"D&C optimization",
+"monotone minima",
+"divide-and-conquer DP optimization",
+"D&C DP",
+"monotone argmin"
+],
+"summary": "Computes for every row index the minimizing column of a cost function dist(row, col) over a candidate range, assuming the argmin is monotone in the row index, via recursive divide and conquer. It is templated over the cost type T and callable F and narrows the candidate interval and recursion range at each level.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3715
+]
+},
+{
+"id": 2733,
+"core": "arbitrary-mod-convolution",
+"names": [
+"arbitrary mod convolution",
+"arbitrary modulus convolution",
+"FFT convolution modulo arbitrary modulus",
+"polynomial multiplication mod arbitrary modulus",
+"mod convolution via FFT",
+"arbitrary-mod-convolution"
+],
+"summary": "Multiplies polynomials whose coefficients are modular integers under an arbitrary modulus by splitting each coefficient into 15-bit halves and packing them into complex FFTs, then reconstructing results modulo T. It reuses a separate FFT implementation and rounds with llround, so correctness is bounded by floating-point precision.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2733
+]
+},
+{
+"id": 3446,
+"core": "polynomial-hash",
+"names": [
+"polynomial hash",
+"rolling hash",
+"polynomial rolling hash",
+"Rabin-Karp hash",
+"triple modular hash",
+"polynomial-hash"
+],
+"summary": "A polynomial rolling hash that maps an integer sequence to sum of v[i]*BASE^i under three simultaneously applied moduli, with build() and a term() helper for constructing hashes. The triple-modulus value type supports the full ring of arithmetic operations and comparison, and the fixed base is 1777771.",
+"scope": "specialized",
+"specialization": "triple modular hash with fixed base 1777771",
+"also": [],
+"same_as": [
+3446
+]
+},
+{
+"id": 2669,
+"core": "berlekamp-massey",
+"names": [
+"Berlekamp-Massey",
+"Berlekamp Massey",
+"BM algorithm",
+"minimal linear recurrence",
+"characteristic polynomial",
+"berlekamp-massey"
+],
+"summary": "Recovers the minimal characteristic polynomial of a linear recurrence from its first n terms in O(n^2) field operations using the standard Berlekamp-Massey connection update. The returned polynomial is normalized to be monic by dividing through by its leading coefficient and the code is templated over a field-like type T.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2669
+]
+},
+{
+"id": 2781,
+"core": "fast-fourier-transform",
+"names": [
+"FFT",
+"fast Fourier transform",
+"FFT convolution",
+"Cooley-Tukey FFT",
+"radix-2 FFT",
+"fast-fourier-transform"
+],
+"summary": "Implements an iterative radix-2 FFT over complex doubles with cached bit-reversal permutations and precomputed roots of unity, plus a multiply() helper that packs two integer polynomials into a single transform and returns long long coefficients. The transform requires power-of-two sizes and uses double precision, which bounds the coefficient magnitudes that can be recovered exactly.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2781
+]
+},
+{
+"id": 2998,
+"core": "matrix",
+"names": [
+"matrix",
+"Matrix",
+"dynamic matrix",
+"linear algebra",
+"matrix operations",
+"matrix class"
+],
+"summary": "A dynamic rectangular matrix class storing elements in a flat vector, supporting multiplication, exponentiation by squaring, transpose, Gaussian elimination to reduced form, determinant, and inverse. It accepts both floating-point and exact types, with pivot selection specialized so that floats use partial pivoting by absolute value while exact types take the first nonzero pivot.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"gaussian-elimination",
+"determinant",
+"matrix-inverse"
+],
+"same_as": [
+2998
+]
+},
+{
+"id": 3348,
+"core": "kmp",
+"names": [
+"KMP",
+"Knuth-Morris-Pratt",
+"prefix function",
+"failure function",
+"knuth_morris_pratt",
+"pattern matching"
+],
+"summary": "Builds the KMP prefix or failure table in linear time using the variant that collapses a transition when the next characters already match, and pattern_match() returns every starting position of a pattern in a text. The table carries a leading -1 sentinel and the matcher advances by j - kmp[j] on a mismatch.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3348
+]
+},
+{
+"id": 2834,
+"core": "fps-square-root",
+"names": [
+"FPS sqrt",
+"formal power series square root",
+"polynomial square root",
+"fps_sqrt",
+"Newton iteration",
+"fps-square-root"
+],
+"summary": "Computes the square root of a formal power series, using Newton iteration with fps_inv and convolution for dense inputs and fps_pow_1_sparse for sparse ones, choosing between them by counting nonzero terms. fps_sqrt_any extends this to series with a nonzero lowest-degree term via modular square root extraction and shifting, while the dense and sparse variants require f[0] = 1.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2834
+]
+},
+{
+"id": 3349,
+"core": "morris-pratt",
+"names": [
+"Morris-Pratt",
+"Morris Pratt algorithm",
+"prefix function",
+"failure function",
+"border array",
+"minimum period"
+],
+"summary": "Computes the Morris-Pratt longest-prefix-suffix border array in linear time without the KMP collapse optimization, and minimum_period() converts it into the smallest period of every prefix. Because it keeps the raw border array rather than the collapsed KMP table, it is geared toward period queries rather than pattern matching.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3349
+]
+}
+]

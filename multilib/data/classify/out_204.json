@@ -1,0 +1,254 @@
+[
+{
+"id": 1389,
+"core": "push-relabel-matching",
+"names": [
+"push-relabel matching",
+"push relabel matching",
+"push-relabel-matching",
+"maximum bipartite matching",
+"max cardinality bipartite matching",
+"bipartite matching"
+],
+"summary": "Computes a maximum cardinality matching in a bipartite graph in O(sqrt(V)E) using a push-relabel style algorithm with vertex heights, excess and periodic global relabeling. This implementation is restricted to bipartite graphs (left side 0..N-1, right side N..N+M-1), uses fixed-size static arrays, and returns the matching size while leaving mates in match[].",
+"scope": "specialized",
+"specialization": "bipartite graphs only; fixed static-array capacities",
+"also": [],
+"same_as": [
+1389,
+1391,
+1392
+]
+},
+{
+"id": 1392,
+"core": "push-relabel-matching",
+"names": [
+"push-relabel matching",
+"push relabel matching",
+"push-relabel-matching",
+"maximum bipartite matching",
+"max cardinality bipartite matching",
+"bipartite matching"
+],
+"summary": "Computes a maximum cardinality matching in a bipartite graph in O(sqrt(V)E) using push-relabel with heights, excess and periodic global relabeling. This version uses fixed static arrays (maxn=20015, maxm=1050005), numbers left vertices 0..N-1 and right vertices N..N+M-1, and provides init(lSize,rSize) and reset() to set up multiple test cases.",
+"scope": "specialized",
+"specialization": "bipartite graphs only; fixed static-array capacities",
+"also": [],
+"same_as": [
+1389,
+1391,
+1392
+]
+},
+{
+"id": 1391,
+"core": "push-relabel-matching",
+"names": [
+"push-relabel matching",
+"push relabel matching",
+"push-relabel-matching",
+"maximum bipartite matching",
+"max cardinality bipartite matching",
+"bipartite matching"
+],
+"summary": "Computes a maximum cardinality matching in a bipartite graph in O(V^0.5 E) with a templated, vector-based push-relabel algorithm using height buckets and global relabeling. It is a complete stand-alone program with custom fast integer input that reads N, M, E from stdin, builds the graph via add_edge(), and prints the matching size.",
+"scope": "specialized",
+"specialization": "bipartite graphs only",
+"also": [],
+"same_as": [
+1389,
+1391,
+1392
+]
+},
+{
+"id": 2036,
+"core": "push-relabel-max-flow",
+"names": [
+"push-relabel max flow",
+"push relabel maximum flow",
+"push-relabel-max-flow",
+"HLPP",
+"highest-label push-relabel",
+"highest label push relabel"
+],
+"summary": "Computes maximum flow with the highest-label push-relabel algorithm (HLPP), using global relabeling, gap relabeling and active-vertex buckets in roughly O(V^2 sqrt(E)). It is templated on a compile-time MAXN and flow type, saturates all source edges up front so the individual flow cannot be recovered, and offers an optional undirected-edge flag and heuristic threshold.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2031,
+2032,
+2036,
+2037
+]
+},
+{
+"id": 2037,
+"core": "push-relabel-max-flow",
+"names": [
+"push-relabel max flow",
+"LMH max flow",
+"push relabel maximum flow",
+"push-relabel-max-flow",
+"highest-label push-relabel",
+"global labeling max flow"
+],
+"summary": "Computes maximum flow with a push-relabel (LMH) algorithm that uses global labeling and a two-queue discharge scheme in roughly O(V^2 sqrt(E)). This implementation supports only undirected edges via addEdgeUndirected(), is zero-indexed, warns that directed edges can loop forever, and returns the final flow value.",
+"scope": "specialized",
+"specialization": "undirected graphs only",
+"also": [],
+"same_as": [
+2031,
+2032,
+2036,
+2037
+]
+},
+{
+"id": 2032,
+"core": "push-relabel-max-flow",
+"names": [
+"push-relabel max flow",
+"push relabel maximum flow",
+"push-relabel-max-flow",
+"highest-label push-relabel",
+"HLPP",
+"global-relabel push-relabel"
+],
+"summary": "Computes maximum flow using a highest-label push-relabel algorithm in O(V^2 sqrt(E)) with global relabeling, gap relabeling and optional edge shuffling. It is a class templated on capacity/excess types and boolean flags for global relabeling, min-cut-only mode and edge shuffling, and stores edges in a flat pool compiled into CSR-like adjacency.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2031,
+2032,
+2036,
+2037
+]
+},
+{
+"id": 1428,
+"core": "edmonds-blossom",
+"names": [
+"Edmonds blossom",
+"blossom algorithm",
+"Edmonds' blossom algorithm",
+"maximum matching in general graphs",
+"general graph maximum matching",
+"edmonds-blossom"
+],
+"summary": "Computes a maximum cardinality matching in a general graph with Edmonds' blossom algorithm, using BFS, LCA and flower contraction in O(V^3). It is a one-based, fixed-size (MAXN=505) stand-alone program that reads an undirected graph, prints the matching size and then prints each vertex's mate.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1428
+]
+},
+{
+"id": 1947,
+"core": "min-cost-flow",
+"names": [
+"min cost flow",
+"min-cost flow",
+"minimum cost flow",
+"MCMF",
+"min-cost-flow",
+"cost-scaling min cost flow"
+],
+"summary": "Computes a minimum-cost flow with a cost-scaling push-relabel algorithm in O(flow * log(V * C)), first saturating the network with an internal Dinic max-flow routine. It operates on integer costs (multiplied by the vertex count to stay integral), exposes add_edge(), calc_max_flow() and minCostFlow(), and returns both flow and cost.",
+"scope": "specialized",
+"specialization": "integer costs and capacities only",
+"also": [],
+"same_as": [
+1947
+]
+},
+{
+"id": 1429,
+"core": "gabow-blossom",
+"names": [
+"Gabow blossom",
+"Gabow's maximum matching",
+"maximum cardinality matching in general graphs",
+"blossom algorithm",
+"gabow-blossom",
+"near-linear general matching"
+],
+"summary": "Computes maximum cardinality matching in a general graph in O(sqrt(n) m log_{max(2,1+m/n)} n) using Gabow's weighted-matching/blossom approach with DSU contraction and potential-based searches. It is a C++ class taking a one-indexed vertex count and edge list, exposing maximum_matching() and get_mate().",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1429,
+1430,
+1432
+]
+},
+{
+"id": 1430,
+"core": "gabow-blossom",
+"names": [
+"Gabow blossom",
+"Gabow's maximum matching",
+"maximum cardinality matching in general graphs",
+"blossom algorithm",
+"gabow-blossom",
+"near-linear general matching"
+],
+"summary": "Computes maximum cardinality matching in a general graph in O(sqrt(n) m log_{max(2,1+m/n)} n) using Gabow's blossom/weighted-matching approach with DSU and potentials. It is the Java port of the same min-25 Gabow implementation, using one-indexed vertices and the class name MaxGeneralMatchingEsqrtV.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1429,
+1430,
+1432
+]
+},
+{
+"id": 1432,
+"core": "gabow-blossom",
+"names": [
+"Gabow blossom",
+"Gabow's maximum matching",
+"maximum cardinality matching in general graphs",
+"blossom algorithm",
+"gabow-blossom",
+"near-linear general matching"
+],
+"summary": "Computes maximum cardinality matching in a general graph in O(sqrt(n) m log_{max(2,1+m/n)} n) using Gabow's blossom algorithm with DSU and potential-based searches. It is the C++ class MaximumMatching from the min-25 gist, taking a one-indexed vertex count and vector of edges and providing maximum_matching() and get_mate().",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1429,
+1430,
+1432
+]
+},
+{
+"id": 2031,
+"core": "push-relabel-max-flow",
+"names": [
+"HLPP",
+"push-relabel max flow",
+"push relabel maximum flow",
+"highest-label push-relabel",
+"highest label push relabel",
+"push-relabel-max-flow"
+],
+"summary": "Computes maximum flow via highest-label push-relabel (HLPP) with global relabeling and gap heuristics in roughly O(V^2 sqrt(E)). It is a compact fixed-size (SZ) implementation copied from the same HLPP gist, uses long long flows, initializes the source with infinite excess, and does not allow flow recovery.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2031,
+2032,
+2036,
+2037
+]
+}
+]

@@ -1,0 +1,62 @@
+[
+{
+"id": 25,
+"file": "multilib/combinatorial/binomial-prefix-sum/ei1333__binomial-prefix-sum-query.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 27,
+"file": "multilib/combinatorial/binomial-prefix-sum/maspypy__prefix_sum_of_binom.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 26,
+"file": "multilib/combinatorial/binomial-prefix-sum/ei1333__binomial-prefix-sum.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 3144,
+"file": "multilib/numerical/polynomial-prefix-sum/maspypy__prefix_sum_of_polynomial.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 122,
+"file": "multilib/combinatorial/pascal-matrix/NyaanNyaan__pascal-matrix.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 89,
+"file": "multilib/combinatorial/modular-combinatorics/ei1333__enumeration.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 28,
+"file": "multilib/combinatorial/binomial-prefix-sum/other/ShahjalalShohag__Prefix_Sum_Queries_of_nCi.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2700,
+"file": "multilib/numerical/binomial-weighted-sum/maspypy__sum_of_C_negative.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 156,
+"file": "multilib/combinatorial/stirling-matrix/NyaanNyaan__stirling-matrix.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2472,
+"file": "multilib/number-theory/modint/ei1333__modint-2-61m1.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 2881,
+"file": "multilib/numerical/geometric-series-sum/ei1333__sum-of-geometric-sequence.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 86,
+"file": "multilib/combinatorial/misc-combinatorics/NyaanNyaan__fps-famous-series.hpp",
+"repo": "NyaanNyaan/library"
+}
+]

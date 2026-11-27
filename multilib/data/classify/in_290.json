@@ -1,0 +1,62 @@
+[
+{
+"id": 2535,
+"file": "multilib/number-theory/pell-equation/Pell.h",
+"repo": "kth/kactl"
+},
+{
+"id": 2536,
+"file": "multilib/number-theory/pell-equation/maspypy__pell_equation.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2538,
+"file": "multilib/number-theory/pell-equation/other/ngthanhtrung23__pell_equation.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 2763,
+"file": "multilib/numerical/differential-equation/NyaanNyaan__differential-equation.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2969,
+"file": "multilib/numerical/linear-system-solver/NyaanNyaan__linear-equation-hashmap.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2598,
+"file": "multilib/number-theory/quadratic-equation/other/spaghetti-source__quadratic_equation.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 3089,
+"file": "multilib/numerical/numerical-integration/other/dacin21__integration.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 3261,
+"file": "multilib/numerical/thomas-algorithm/other/hockyy__Tridiagonal.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 3259,
+"file": "multilib/numerical/thomas-algorithm/Tridiagonal.h",
+"repo": "kth/kactl"
+},
+{
+"id": 2836,
+"file": "multilib/numerical/formal-power-series/other/bicsi__PolyInv.h",
+"repo": "bicsi/kactl"
+},
+{
+"id": 3782,
+"file": "multilib/various/ternary-search/other/bicsi__TernarySearch.h",
+"repo": "bicsi/kactl"
+},
+{
+"id": 3216,
+"file": "multilib/numerical/simpson-rule/other/bicsi__Integrate.h",
+"repo": "bicsi/kactl"
+}
+]

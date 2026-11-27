@@ -1,0 +1,62 @@
+[
+{
+"id": 35,
+"file": "multilib/combinatorial/count-bounded-increasing-sequences/ei1333__count-bounded-increasing-sequences.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 3172,
+"file": "multilib/numerical/product-of-scaled-polynomials/maspypy__product_of_f_rk_x.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2358,
+"file": "multilib/number-theory/factorial-modulo/ei1333__factorial.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 3024,
+"file": "multilib/numerical/middle-product/NyaanNyaan__middle-product.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2988,
+"file": "multilib/numerical/matrix-arithmetic/ei1333__matrix.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 2814,
+"file": "multilib/numerical/formal-power-series/NyaanNyaan__ntt-friendly-fps.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 94,
+"file": "multilib/combinatorial/modular-combinatorics/other/kmyk__factorial.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 3063,
+"file": "multilib/numerical/ntt/NumberTheoreticTransform.h",
+"repo": "kth/kactl"
+},
+{
+"id": 55,
+"file": "multilib/combinatorial/generate-parentheses/other/indy256__BracketSequences.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 3025,
+"file": "multilib/numerical/middle-product/maspypy__middle_product.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2357,
+"file": "multilib/number-theory/factorial-modulo/beet-aizu__factorial.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2927,
+"file": "multilib/numerical/lagrange-interpolation/ei1333__sample-point-shift.hpp",
+"repo": "ei1333/library"
+}
+]

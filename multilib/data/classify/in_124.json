@@ -1,0 +1,62 @@
+[
+{
+"id": 588,
+"file": "multilib/data-structures/monotonic-queue/other/ShahjalalShohag__Monotonous_Queue.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 593,
+"file": "multilib/data-structures/monotonic-queue/other/potatoesandfrenchfries__MonotoneQueue.h",
+"repo": "potatoesandfrenchfries/kactl"
+},
+{
+"id": 862,
+"file": "multilib/data-structures/slope-trick/other/indy256__MonotonicApproximation.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 595,
+"file": "multilib/data-structures/monotonic-stack/other/ngthanhtrung23__left_nearest_smaller.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 703,
+"file": "multilib/data-structures/queue-with-undo/other/ShahjalalShohag__Queue_Undo_Trick.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 958,
+"file": "multilib/data-structures/venice-set/other/ShahjalalShohag__Venice_Technique.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1871,
+"file": "multilib/graph/lowest-common-ancestor/other/ShahjalalShohag__LCA.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 933,
+"file": "multilib/data-structures/treap/other/ahsoltan__Treap.h",
+"repo": "ahsoltan/kactl2"
+},
+{
+"id": 833,
+"file": "multilib/data-structures/segment-tree/other/ShahjalalShohag__Segment_Tree_NonRecursive.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 744,
+"file": "multilib/data-structures/removable-queue/maspypy__removable_queue.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1525,
+"file": "multilib/graph/dijkstra/other/ShahjalalShohag__Dijkstra.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 594,
+"file": "multilib/data-structures/monotonic-stack/other/indy256__AllNearestSmallerValues.java",
+"repo": "indy256/codelibrary"
+}
+]

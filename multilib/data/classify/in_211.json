@@ -1,0 +1,62 @@
+[
+{
+"id": 1436,
+"file": "multilib/graph/bridgeless-subgraph-counting/maspypy__count_bridgeless_subgraph.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1473,
+"file": "multilib/graph/clique-counting/maspypy__count_clique.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2210,
+"file": "multilib/graph/tutte-polynomial/maspypy__tutte_polynomial.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1794,
+"file": "multilib/graph/independent-set-counting/maspypy__count_independent_set.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2108,
+"file": "multilib/graph/subgraph-counting/Shapes.h",
+"repo": "kth/kactl"
+},
+{
+"id": 1919,
+"file": "multilib/graph/maximum-density-subgraph/other/ShahjalalShohag__Maximum_Density_Subgraph.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2109,
+"file": "multilib/graph/subgraph-counting/SubgraphsCounting.h",
+"repo": "kth/kactl"
+},
+{
+"id": 2891,
+"file": "multilib/numerical/hafnian/maspypy__hafnian.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1927,
+"file": "multilib/graph/maximum-weight-independent-set/maspypy__maximum_independent_set_weighted.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3287,
+"file": "multilib/numerical/xor-convolution/maspypy__division_free_xor_convolution.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3195,
+"file": "multilib/numerical/set-power-series-exp/NyaanNyaan__exp-of-set-power-series.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3177,
+"file": "multilib/numerical/ranked-zeta-transform/maspypy__ranked_zeta.hpp",
+"repo": "maspypy/library"
+}
+]

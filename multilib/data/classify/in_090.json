@@ -1,0 +1,62 @@
+[
+{
+"id": 344,
+"file": "multilib/data-structures/dynamic-segment-tree/NyaanNyaan__dynamic-segment-tree.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 846,
+"file": "multilib/data-structures/skew-heap/NyaanNyaan__skew-heap.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 429,
+"file": "multilib/data-structures/implicit-treap/NyaanNyaan__rbst-segment-tree.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 459,
+"file": "multilib/data-structures/lazy-segment-tree/NyaanNyaan__lazy-segment-tree-utility.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 747,
+"file": "multilib/data-structures/reversible-bbst/NyaanNyaan__lazy-reversible-bbst-base.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 543,
+"file": "multilib/data-structures/maximum-subarray/NyaanNyaan__segment-tree-max-of-interval.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 1889,
+"file": "multilib/graph/lowest-common-ancestor/other/ngthanhtrung23__LCA_RMQ.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 516,
+"file": "multilib/data-structures/lazy-weight-balanced-tree/ei1333__lazy-weight-balanced-tree.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 759,
+"file": "multilib/data-structures/segment-tree-2d/other/ShahjalalShohag__Segment_Tree_2D_Dynamic.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 713,
+"file": "multilib/data-structures/randomized-bst/beet-aizu__lazy.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 428,
+"file": "multilib/data-structures/implicit-treap/NyaanNyaan__lazy-reversible-rbst.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 472,
+"file": "multilib/data-structures/lazy-segment-tree/ei1333__lazy-segment-tree.hpp",
+"repo": "ei1333/library"
+}
+]

@@ -1,0 +1,62 @@
+[
+{
+"id": 2245,
+"file": "multilib/graph/walk-generating-function/maspypy__annulus_walk_generating_function.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3265,
+"file": "multilib/numerical/tree-walk-generating-function/maspypy__tree_walk_generating_function.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3550,
+"file": "multilib/various/annulus-scheduling/maspypy__anulus_scheduling.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3257,
+"file": "multilib/numerical/taylor-shift/NyaanNyaan__taylor-shift.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3193,
+"file": "multilib/numerical/set-power-series-composition/NyaanNyaan__polynomial-composite-set-power-series.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2706,
+"file": "multilib/numerical/bostan-mori/maspypy__coef_of_rational_fps.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3125,
+"file": "multilib/numerical/polynomial-composition/maspypy__composition.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3110,
+"file": "multilib/numerical/partial-fraction-decomposition/NyaanNyaan__partial-fraction-decomposition.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2750,
+"file": "multilib/numerical/determinant-of-a-plus-xb/maspypy__det_A_plus_xB.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2833,
+"file": "multilib/numerical/formal-power-series/maspypy__fps_pow.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3189,
+"file": "multilib/numerical/sample-point-shift/NyaanNyaan__sample-point-shift.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3157,
+"file": "multilib/numerical/polynomial/other/ahsoltan__FFTPoly.h",
+"repo": "ahsoltan/kactl2"
+}
+]

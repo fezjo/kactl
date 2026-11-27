@@ -1,0 +1,62 @@
+[
+{
+"id": 1513,
+"file": "multilib/graph/difference-constraints/other/ShahjalalShohag__System_Of_Difference_Constraints.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3204,
+"file": "multilib/numerical/simplex/other/ShahjalalShohag__Simplex_Algorithm.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2648,
+"file": "multilib/number-theory/tonelli-shanks/other/ShahjalalShohag__Tonelli_Shanks_Algorithm.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2516,
+"file": "multilib/number-theory/modular-linear-inequality/other/ShahjalalShohag__Smallest_Nonnegative_Integer_x_s.t._l____ax___p____r.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2227,
+"file": "multilib/graph/two-sat/other/ngthanhtrung23__2sat.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 2522,
+"file": "multilib/number-theory/modular-progression-sum/other/ShahjalalShohag__Sqrt_Decomposition_of_Mod_of_Arithmetic_Progression.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2011,
+"file": "multilib/graph/planar-min-cut/other/ShahjalalShohag__Min_Cut_in_a_Planar_Graph.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1675,
+"file": "multilib/graph/flow-with-lower-bounds/other/ShahjalalShohag__L_R_Flow_with_MCMF.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2983,
+"file": "multilib/numerical/linear-system-solver/other/ngthanhtrung23__Gaussian.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 1941,
+"file": "multilib/graph/min-cost-max-flow/other/ShahjalalShohag__Min_Cost_Max_Flow.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3540,
+"file": "multilib/various/1d1d-dp-optimization/other/ShahjalalShohag__1D1D_DP.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2411,
+"file": "multilib/number-theory/linear-diophantine/other/ShahjalalShohag__Linear_Diophantine_With_N_Unknowns_and_Two_Equations.cpp",
+"repo": "ShahjalalShohag/code-library"
+}
+]

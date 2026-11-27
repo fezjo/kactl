@@ -1,0 +1,239 @@
+[
+{
+"id": 550,
+"core": "mex",
+"names": [
+"mex",
+"MEX",
+"minimum excluded value",
+"minimum excluded",
+"least non-negative integer not in array",
+"smallest missing non-negative integer"
+],
+"summary": "Computes the MEX (smallest non-negative integer not present) of an integer array using a boolean presence array of size n+1 in O(n) time and O(n) space. This is a standalone dependency-free utility function that ignores input elements greater than or equal to n when marking presence.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+550,
+552
+]
+},
+{
+"id": 729,
+"core": "mex-of-all-subarrays",
+"names": [
+"mex-of-all-subarrays",
+"mex of all subarrays",
+"range MEX",
+"MEX of subarrays",
+"range mex change",
+"subarray MEX"
+],
+"summary": "Reports how the MEX of suffixes changes as array elements are appended one at a time, invoking a callback for each range of starting positions whose MEX changes. It maintains last-occurrence positions in a min-monoid segment tree, requires indices to be added strictly in order, and spends logarithmic time per reported change.",
+"scope": "specialized",
+"specialization": "requires elements added in increasing index order; reports MEX changes for suffixes ending at the current index",
+"also": [],
+"same_as": [
+549,
+729
+]
+},
+{
+"id": 552,
+"core": "mex",
+"names": [
+"mex",
+"MEX",
+"minimum excluded value",
+"bitmask mex",
+"mex calculator",
+"least missing non-negative integer"
+],
+"summary": "Computes the MEX of a dynamically maintained set of small integers using a 64-bit bitmask with put, get, and clear methods in O(1) time. The implementation is restricted to values from 0 to 62 and obtains the result with __builtin_ctzll on the inverted mask.",
+"scope": "specialized",
+"specialization": "values must be integers in [0, 62] held in a single uint64_t bitmask",
+"also": [],
+"same_as": [
+550,
+552
+]
+},
+{
+"id": 549,
+"core": "mex-of-all-subarrays",
+"names": [
+"mex-of-all-subarrays",
+"mex of all subarrays",
+"MEX of all Subarrays",
+"range MEX",
+"subarray mex",
+"all subarray mex values"
+],
+"summary": "Enumerates the MEX values of all subarrays by scanning right endpoints and using a min segment tree over last-occurrence positions to find maximal ranges of starting positions with equal MEX. An ordered set of already recorded ranges removes duplicates, and the program solves Codeforces 1436E with one-based input values decremented on read.",
+"scope": "specialized",
+"specialization": "computes the MEX values of all subarrays of a single integer array",
+"also": [],
+"same_as": [
+549,
+729
+]
+},
+{
+"id": 2873,
+"core": "fast-walsh-hadamard-transform",
+"names": [
+"fast-walsh-hadamard-transform",
+"FWHT",
+"fast Walsh-Hadamard transform",
+"Walsh-Hadamard transform",
+"generalized FWHT",
+"FWHT in any base"
+],
+"summary": "Implements the generalized fast Walsh-Hadamard transform over an arbitrary base k, with helpers for convolution and pointwise exponentiation of transformed arrays. It constructs the transform matrix from a primitive root and is hard-wired to modulus 330301441 with bases dividing mod minus one.",
+"scope": "specialized",
+"specialization": "fixed modulus 330301441; base k must divide mod-1 and k is at most 10",
+"also": [],
+"same_as": [
+2873
+]
+},
+{
+"id": 909,
+"core": "mo-algorithm",
+"names": [
+"mo-algorithm",
+"Mo's algorithm",
+"MO's algorithm",
+"Mo algorithm",
+"online Mo's algorithm",
+"Mo's algorithm with modifications"
+],
+"summary": "Answers range MEX queries with point updates by precomputing a MEX structure for every block pair and recomputing only the two ragged ends of each query on the fly. It uses an online variant of Mo's algorithm with square-root block decomposition, frequency-of-frequency counting for MEX, and map-based coordinate compression.",
+"scope": "specialized",
+"specialization": "range MEX queries with point updates over a static-length array",
+"also": [],
+"same_as": [
+909
+]
+},
+{
+"id": 1459,
+"core": "chordal-graph",
+"names": [
+"chordal-graph",
+"chordal graph",
+"chordal graph recognition",
+"perfect elimination ordering",
+"PEO",
+"maximum cardinality search"
+],
+"summary": "Finds a perfect elimination ordering of an undirected graph with maximum cardinality search, then tests chordality, computes a maximum clique, and greedily colors vertices. It is a multi-function toolkit where MCS runs in O(n+m) time using buckets and coloring assigns the smallest color unused by neighbors earlier in the ordering.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"perfect-elimination-ordering",
+"maximum-cardinality-search",
+"maximum-clique",
+"greedy-vertex-coloring"
+],
+"same_as": [
+1459
+]
+},
+{
+"id": 3345,
+"core": "inverse-z-algorithm",
+"names": [
+"inverse-z-algorithm",
+"inverse Z algorithm",
+"inverse Z-function",
+"inverse z-function",
+"Z-array reconstruction",
+"lexicographically smallest string from Z-array"
+],
+"summary": "Reconstructs the lexicographically smallest string whose Z-function matches a given Z-array, or an empty vector if no such string exists. It validates the Z-array, groups equal positions with union-find, records inequality constraints, and assigns each class the smallest color absent from its constrained neighbors using mex.",
+"scope": "specialized",
+"specialization": "reconstructs only the lexicographically smallest consistent string, or reports impossibility",
+"also": [],
+"same_as": [
+3345
+]
+},
+{
+"id": 3703,
+"core": "merge-sort",
+"names": [
+"merge-sort",
+"merge sort",
+"mergesort",
+"stable merge sort",
+"recursive merge sort",
+"top-down merge sort"
+],
+"summary": "Sorts an array in place with a stable recursive merge sort parameterized by a comparator and a reusable auxiliary buffer. It is generic over the element type and guarantees at most floor(n log2 n) comparator calls.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3703
+]
+},
+{
+"id": 2862,
+"core": "rational-number",
+"names": [
+"rational-number",
+"rational number",
+"Fraction",
+"fraction",
+"rational",
+"reduced fraction"
+],
+"summary": "Implements rational-number arithmetic with addition, subtraction, multiplication, division, comparison operators, and stream I/O, normalizing each result by the gcd of numerator and denominator. It stores both components as plain int values, keeps the sign in the numerator, and can overflow on multiplication.",
+"scope": "specialized",
+"specialization": "numerator and denominator are plain 32-bit int values with no arbitrary precision",
+"also": [],
+"same_as": [
+2862
+]
+},
+{
+"id": 3614,
+"core": "exponential-search",
+"names": [
+"exponential-search",
+"exponential search",
+"doubling search",
+"galloping search",
+"exponential binary search",
+"doubling search with binary search"
+],
+"summary": "Finds the largest value satisfying a monotone predicate by exponentially doubling a step until the predicate fails and then binary searching the resulting bracket. It is a small templated long-long helper that assumes the initial ok value already satisfies the predicate.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3614
+]
+},
+{
+"id": 3544,
+"core": "prefix-suffix-products",
+"names": [
+"prefix-suffix-products",
+"all but one products",
+"prefix and suffix products",
+"product of all except self",
+"product except self",
+"excluding-self product"
+],
+"summary": "Returns the monoid product of all elements except the one at each position, computed in O(n) time by combining prefix and suffix products. It is generic over any Monoid providing op and id and requires neither inverses nor commutativity.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3544
+]
+}
+]

@@ -1,0 +1,256 @@
+[
+{
+"id": 417,
+"core": "hash-map",
+"names": [
+"hash-map",
+"hash map",
+"hash table",
+"hash-table",
+"unordered-map",
+"dictionary"
+],
+"summary": "Provides the open-addressed hash-table storage layer: linear-probing lookup and insertion, randomized splitmix-style hashing for integral keys, pairs and sequences, automatic rehashing, and bidirectional iterators that skip deleted slots. It is an abstract base-class fragment with no operator[] or emplace of its own, tracking occupancy and deletion flags for derived classes such as HashMap to use.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+417,
+418,
+419,
+420,
+421
+]
+},
+{
+"id": 418,
+"core": "hash-map",
+"names": [
+"hash-map",
+"hash map",
+"hash table",
+"separate chaining hash map",
+"chained hash table",
+"unordered-map"
+],
+"summary": "Implements a hash map using separate chaining with a preallocated node pool and a randomized multiplicative hash, supporting operator[] lookup and insertion. The bucket count N is a compile-time constant (default 1<<20) and there is no deletion or rehashing, so it trades memory for predictable allocation.",
+"scope": "specialized",
+"specialization": "separate chaining with a fixed compile-time bucket count (default 1<<20), no deletion or resizing",
+"also": [],
+"same_as": [
+417,
+418,
+419,
+420,
+421
+]
+},
+{
+"id": 419,
+"core": "hash-map",
+"names": [
+"hash-map",
+"hash map",
+"hash table",
+"open addressing hash map",
+"linear probing hash table",
+"unordered-map"
+],
+"summary": "Implements an open-addressed hash map with linear probing, returning a default value for newly inserted keys via operator[]. The bucket array size is a compile-time power-of-two constant (default 1<<20), keys are hashed with a random multiplicative seed, and there is no erase or resizing.",
+"scope": "specialized",
+"specialization": "fixed power-of-two bucket array (default 1<<20), no deletion or resizing",
+"also": [],
+"same_as": [
+417,
+418,
+419,
+420,
+421
+]
+},
+{
+"id": 420,
+"core": "hash-map",
+"names": [
+"hash-map",
+"hash map",
+"hash table",
+"unordered-map",
+"open addressing hash map",
+"unerasable hashmap"
+],
+"summary": "Implements an open-addressed hash map with linear probing, a configurable default value, enumerate/count/contain/reset operations, and optional doubling rehash when the load factor grows. Deletion is deliberately unsupported so tombstones are unnecessary, and a template flag can freeze the bucket count at a fixed size with a caller-supplied hash function.",
+"scope": "specialized",
+"specialization": "no deletion, optional fixed bucket size, caller-supplied hash function",
+"also": [],
+"same_as": [
+417,
+418,
+419,
+420,
+421
+]
+},
+{
+"id": 421,
+"core": "hash-map",
+"names": [
+"hash-map",
+"hash map",
+"hash table",
+"unordered-map",
+"dictionary",
+"hashmap"
+],
+"summary": "Provides a complete hash map on top of HashMapBase, adding operator[] and emplace for Key/Val pairs with linear-probing insertion that reuses slots marked deleted. It relies on the base class for hashing, storage and iterators, so its distinguishing feature is the clean derived interface rather than new storage machinery.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+417,
+418,
+419,
+420,
+421
+]
+},
+{
+"id": 423,
+"core": "hash-set",
+"names": [
+"hash-set",
+"hash set",
+"hashset",
+"unordered-set",
+"unordered set",
+"hash table set"
+],
+"summary": "Implements an open-addressed set of integer keys with splitmix64-style hashing and a fixed random seed, supporting insert, membership via operator[], size, clear and enumerate_all with automatic doubling rehash. It is restricted to u32/u64 keys, offers no deletion, and tracks occupancy separately from a capacity counter used to decide rehashing.",
+"scope": "specialized",
+"specialization": "u32/u64 integer keys only, open addressing, no deletion",
+"also": [],
+"same_as": [
+423
+]
+},
+{
+"id": 710,
+"core": "randomized-binary-search-tree",
+"names": [
+"randomized binary search tree",
+"randomized-binary-search-tree",
+"RBST",
+"implicit treap",
+"treap",
+"randomized treap"
+],
+"summary": "Defines an abstract base class for a randomized balanced binary tree (implicit treap) providing merge, split by position, build, insert and erase in expected O(log n) time. Node management, priority generation and the push/update hooks are left to derived classes through virtual functions, so this file is a reusable fragment rather than a standalone container.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+710,
+714,
+927
+]
+},
+{
+"id": 714,
+"core": "randomized-binary-search-tree",
+"names": [
+"randomized binary search tree",
+"randomized-binary-search-tree",
+"RBST",
+"implicit treap",
+"treap",
+"randomized treap"
+],
+"summary": "Implements a full randomized binary search tree / implicit treap with a static memory pool, parent pointers, merge, split, insert, erase, find_by_order, order_of_key, set_val/get_val and range updates in expected O(log n). Lazy-propagation hooks such as touch and toggle let derived Impl classes support reversible range operations, and the template parameter LIM bounds the preallocated node pool.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+710,
+714,
+927
+]
+},
+{
+"id": 926,
+"core": "top-k",
+"names": [
+"top-k",
+"top K",
+"k smallest elements",
+"nth element selection",
+"partial selection",
+"top-k selection"
+],
+"summary": "Maintains the K cheapest distinct Data items by probing a fixed-size unerasable hash map keyed by a user hash and keeping only the smallest K with nth_element, using amortized expected O(1) insert and O(K) normalization. Hash collisions are treated as duplicates and the smaller item wins, so correctness depends on the supplied hash distinguishing distinct items.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+926
+]
+},
+{
+"id": 927,
+"core": "randomized-binary-search-tree",
+"names": [
+"randomized binary search tree",
+"randomized-binary-search-tree",
+"RBST",
+"implicit treap",
+"treap",
+"randomized treap"
+],
+"summary": "Implements a self-contained randomized binary search tree / implicit treap that stores a monoid aggregate sum and a subtree count at each node, with merge, split, build, insert, erase and range query in expected O(log n). The aggregate function and its identity are supplied by the caller through template parameters, and nodes are drawn from a fixed-size pool whose capacity is set at construction.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+710,
+714,
+927
+]
+},
+{
+"id": 959,
+"core": "w-ary-tree",
+"names": [
+"w-ary tree",
+"w-ary-tree",
+"64-ary tree",
+"bitset trie",
+"word-parallel trie",
+"van Emde Boas tree"
+],
+"summary": "Implements a fixed 64-way tree over integer keys using per-node 64-bit occupancy bitmaps and ctz/clz, supporting insert, erase, contain, min/max and successor/predecessor queries in O(LOG) time. The branching width is hard-wired to 64 bits per level and the keys are integers, so it is a specialized bit-parallel ordered set rather than a general balanced tree.",
+"scope": "specialized",
+"specialization": "64-way branching, integer keys only, min/max/successor/predecessor operations",
+"also": [],
+"same_as": [
+959
+]
+},
+{
+"id": 2481,
+"core": "modular-arithmetic",
+"names": [
+"modular arithmetic",
+"modular-arithmetic",
+"ModInt",
+"modint",
+"modular integers",
+"Zmod"
+],
+"summary": "Implements a static-modulus Modular class with normalization, addition, subtraction, multiplication, negation, division through a modular inverse computed by the extended Euclidean algorithm, and comparison/streaming operators. Multiplication uses __int128 for long long moduli and a division trick for 32-bit values on Windows, so the modulus is supplied as a compile-time constant type rather than at runtime.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2481
+]
+}
+]

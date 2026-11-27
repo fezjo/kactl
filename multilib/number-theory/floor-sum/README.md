@@ -1,0 +1,27 @@
+# floor-sum
+
+number-theory · 9 at the top level (kactl / tier 1) · 8 in `other/` (tier 2)
+
+Computes generalized floor sums of the form sum_{L<=x<R} x^i * floor((a*x+b)/m)^j for all powers i<=K1, j<=K2, extending the classic Euclidean floor-sum problem. Uses divide-and-conquer with a floor monoid product, running in O(K1*K2*log m) time.
+
+Also called: floor-linear-sum, sum-of-floors, floor-sum-of-linear-polynomial, generalized-floor-sum, euclidean-floor-sum, floor-monoid-product, sum-of-floor-of-linear, floor_sum
+
+| file | source | scope | notes | original |
+|---|---|---|---|---|
+| [FloorSum.h](FloorSum.h) | kth/kactl | specialized: 64-bit inputs with 0 <= a,b < c and 1 <= c,n <= 10^9 |  | [content/number-theory/FloorSum.h](../../../content/number-theory/FloorSum.h) |
+| [ModSum.h](ModSum.h) | kth/kactl | general |  | [content/number-theory/ModSum.h](../../../content/number-theory/ModSum.h) |
+| [NyaanNyaan__floor-sum.hpp](NyaanNyaan__floor-sum.hpp) | NyaanNyaan/library | general |  | [math/floor-sum.hpp](https://github.com/NyaanNyaan/library/blob/b3981adc80a800b2584980b01821324ea6c77183/math/floor-sum.hpp) |
+| [NyaanNyaan__math.hpp](NyaanNyaan__math.hpp) | NyaanNyaan/library | multi | multi-purpose file, main folder: chinese-remainder-theorem | [atcoder/math.hpp](https://github.com/NyaanNyaan/library/blob/b3981adc80a800b2584980b01821324ea6c77183/atcoder/math.hpp) |
+| [atcoder__math.hpp](atcoder__math.hpp) | atcoder/ac-library | multi | multi-purpose file, main folder: chinese-remainder-theorem | [atcoder/math.hpp](https://github.com/atcoder/ac-library/blob/864245a00b00dd008d1abfdc239618fdb7d139da/atcoder/math.hpp) |
+| [beet-aizu__sum_of_floor.cpp](beet-aizu__sum_of_floor.cpp) | beet-aizu/library | general |  | [math/sum_of_floor.cpp](https://github.com/beet-aizu/library/blob/4f26a088ff995dd9fc2612dbbafef9b56bdb0c61/math/sum_of_floor.cpp) |
+| [ei1333__sum-of-floor-of-linear.hpp](ei1333__sum-of-floor-of-linear.hpp) | ei1333/library | general |  | [math/number-theory/sum-of-floor-of-linear.hpp](https://github.com/ei1333/library/blob/5b877b0d84925a027fafa142d3550f3b74efc0ea/math/number-theory/sum-of-floor-of-linear.hpp) |
+| [maspypy__floor_sum_of_linear.hpp](maspypy__floor_sum_of_linear.hpp) | maspypy/library | specialized: sum of floors of one linear function over a half-open integer range modulo a positive integer |  | [mod/floor_sum_of_linear.hpp](https://github.com/maspypy/library/blob/107abac23c1bf6037ce592f882b79fbb564a1c2a/mod/floor_sum_of_linear.hpp) |
+| [maspypy__floor_sum_of_linear_polynomial.hpp](maspypy__floor_sum_of_linear_polynomial.hpp) | maspypy/library | general |  | [mod/floor_sum_of_linear_polynomial.hpp](https://github.com/maspypy/library/blob/107abac23c1bf6037ce592f882b79fbb564a1c2a/mod/floor_sum_of_linear_polynomial.hpp) |
+| [other/ShahjalalShohag__Floor_Sum_of__Arithmetic_Progressions.cpp](other/ShahjalalShohag__Floor_Sum_of__Arithmetic_Progressions.cpp) | ShahjalalShohag/code-library | specialized: floor sums and residue sums of integer arithmetic progressions modulo m; O(log m) |  | [Number Theory/Floor Sum of  Arithmetic Progressions.cpp](https://github.com/ShahjalalShohag/code-library/blob/0884be6ab81fce26b8bba76d6013b3fcaadd92fd/Number%20Theory/Floor%20Sum%20of%20%20Arithmetic%20Progressions.cpp) |
+| [other/ShahjalalShohag__Sum_of_Arithmetic_Progression_Modular_and_Divided.cpp](other/ShahjalalShohag__Sum_of_Arithmetic_Progression_Modular_and_Divided.cpp) | ShahjalalShohag/code-library | multi | also: modular-arithmetic-progression-sum | [Number Theory/Sum of Arithmetic Progression Modular and Divided.cpp](https://github.com/ShahjalalShohag/code-library/blob/0884be6ab81fce26b8bba76d6013b3fcaadd92fd/Number%20Theory/Sum%20of%20Arithmetic%20Progression%20Modular%20and%20Divided.cpp) |
+| [other/bicsi__ModSum.h](other/bicsi__ModSum.h) | bicsi/kactl (rewrite of the kactl file) | general |  | [content/number-theory/ModSum.h](https://github.com/bicsi/kactl/blob/eed10bfe157207e25ae22d6a2830044dda8d4073/content/number-theory/ModSum.h) |
+| [other/bqi343__ModSum.h](other/bqi343__ModSum.h) | bqi343/cp-notebook | multi | multi-purpose file, main folder: lattice-point-count | [Implementations/content/number-theory (11.1)/Modular Arithmetic/ModSum.h](https://github.com/bqi343/cp-notebook/blob/292c614b7b83c355b188234966b3b336bc009f16/Implementations/content/number-theory%20(11.1)/Modular%20Arithmetic/ModSum.h) |
+| [other/dacin21__floor_sums.cpp](other/dacin21__floor_sums.cpp) | dacin21/dacin21_codebook | multi | also: lattice-point-count-in-triangle | [nt/floor_sums.cpp](https://github.com/dacin21/dacin21_codebook/blob/87ebbeddab3f09fbfe8e52366458ffbc1b342da4/nt/floor_sums.cpp) |
+| [other/hockyy__ModSum.h](other/hockyy__ModSum.h) | hockyy/kactl (modified kactl file) | general |  | [content/number-theory/ModSum.h](https://github.com/hockyy/kactl/blob/79cb98d6b986692300778dbb82d0e4239ccbfbc5/content/number-theory/ModSum.h) |
+| [other/ngthanhtrung23__SumDiv_SumMod.h](other/ngthanhtrung23__SumDiv_SumMod.h) | ngthanhtrung23/ACM_Notebook_new | general |  | [Math/SumDiv_SumMod.h](https://github.com/ngthanhtrung23/ACM_Notebook_new/blob/4bd4c2e20d4504a5465c400c90861aed369f2c1c/Math/SumDiv_SumMod.h) |
+| [other/spaghetti-source__lattice_below_line.cc](other/spaghetti-source__lattice_below_line.cc) | spaghetti-source/algorithm | specialized: long long integers only; requires n, m, a, b >= 0 |  | [math/lattice_below_line.cc](https://github.com/spaghetti-source/algorithm/blob/4fdac8202e26def25c1baf9127aaaed6a2c9f7c7/math/lattice_below_line.cc) |

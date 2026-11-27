@@ -1,0 +1,235 @@
+[
+{
+"id": 1998,
+"core": "offline-dynamic-bridges",
+"names": [
+"offline dynamic bridges",
+"dynamic bridges",
+"offline bridge-finding",
+"divide-and-conquer dynamic bridges",
+"offline dynamic 2-edge-connectivity",
+"bridge-connected components offline"
+],
+"summary": "Maintains an undirected graph under offline edge insertions and deletions and reports the number of bridges after each query in O(N + Q log Q), using divide-and-conquer over the query timeline. The implementation pairs a bridge-finding and component-compression routine (Bicomp) with a recursive solver (Bidynacon) that prunes query intervals whose answers are all zero and re-counts bridges on the compressed component forest.",
+"scope": "specialized",
+"specialization": "offline edge updates only; reports the bridge count rather than the list of bridges",
+"also": [],
+"same_as": [
+1998
+]
+},
+{
+"id": 2191,
+"core": "tree-isomorphism",
+"names": [
+"tree isomorphism",
+"AHU algorithm",
+"tree canonical labeling",
+"center-based tree hashing",
+"tree signature sorting",
+"unweighted tree isomorphism"
+],
+"summary": "Assigns canonical labels to a collection of unweighted trees so that two trees receive the same label exactly when they are isomorphic, computed in O(N log N). It roots each tree at its center, sorts signatures level by level from the leaves upward, and for two-center trees takes the minimum signature of the two center orientations.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2191
+]
+},
+{
+"id": 2223,
+"core": "2-sat",
+"names": [
+"2-SAT",
+"2-satisfiability",
+"two-satisfiability",
+"2sat",
+"implication graph 2-SAT",
+"2-CNF satisfiability"
+],
+"summary": "Decides satisfiability of a 2-CNF formula and produces a satisfying assignment by propagating implications with BFS over the implication graph instead of SCC condensation, in linear time. The class uses ~x for negation and offers add_or, add_not_both, add_implication, add_true/add_false and an at-most-one encoding that adds only linearly many clauses.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2223
+]
+},
+{
+"id": 2299,
+"core": "du-jiao-sieve",
+"names": [
+"Du Jiao sieve",
+"Du Jiao sieve (\u675c\u6559\u7b5b)",
+"Dirichlet convolution summation",
+"summatory multiplicative function sieve",
+"sublinear multiplicative prefix sum",
+"Dirichlet hyperbola prefix sum"
+],
+"summary": "Computes the prefix sum of a multiplicative function f in O(n^(2/3)) by convolving it with an auxiliary function g whose summatory function is known, caching recursive values in a hash map. The file also contains a linear sieve that builds prefix sums of a multiplicative function from a callback f(p^k, p, k) in O(n log n), with both structures taking summatory functions as function pointers.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"linear-sieve"
+],
+"same_as": [
+2299
+]
+},
+{
+"id": 3702,
+"core": "merge-insertion-sort",
+"names": [
+"merge-insertion sort",
+"Ford-Johnson algorithm",
+"Ford-Johnson merge-insertion sort",
+"merge insertion sort",
+"comparison-optimal sorting",
+"FJ sort"
+],
+"summary": "Sorts with a near-optimal number of comparisons (about n lg n - 1.415n) in O(n^2) time via the Ford-Johnson merge-insertion scheme, returning both the sorted vector and the permutation that was applied. It is aimed at comparison-limited interactive problems and exposes a comparator functor plus an apply_permutation helper that realizes the recorded swaps on external arrays.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3702
+]
+},
+{
+"id": 3299,
+"core": "aho-corasick",
+"names": [
+"Aho-Corasick",
+"Aho Corasick automaton",
+"AC automaton",
+"multi-pattern string matching",
+"Aho-Corasick failure links",
+"dynamic Aho-Corasick"
+],
+"summary": "Supports online insertion of patterns and answers, for a given text, the total number of occurrences of all currently inserted patterns using Aho-Corasick automata with failure links and propagated terminal counts. The dynamic wrapper keeps up to 20 automata and rebuilds by merging smaller ones into a new automaton on insertion, using std::map-based transitions and failure-link traversal in get_count.",
+"scope": "specialized",
+"specialization": "online pattern insertion only; query returns the total occurrence count over all patterns; std::map character transitions",
+"also": [],
+"same_as": [
+3299
+]
+},
+{
+"id": 3624,
+"core": "shunting-yard",
+"names": [
+"shunting yard",
+"shunting-yard algorithm",
+"operator precedence parser",
+"expression parser",
+"Dijkstra shunting yard",
+"infix expression evaluation"
+],
+"summary": "Evaluates an arithmetic expression with parentheses and the operators +, -, *, / using the shunting-yard algorithm with separate value and operator stacks and precedence from a priority function. It treats operands as single-digit integers, wraps the input in parentheses, and is a compact standalone demo with eval() and three example calls.",
+"scope": "specialized",
+"specialization": "single-digit integer operands and operators + - * / with int arithmetic",
+"also": [],
+"same_as": [
+3624
+]
+},
+{
+"id": 2789,
+"core": "fft",
+"names": [
+"FFT",
+"fast Fourier transform",
+"Cooley-Tukey FFT",
+"FFT polynomial multiplication",
+"complex-number FFT convolution",
+"FFT with split coefficients"
+],
+"summary": "Multiplies two polynomials modulo a compile-time modulus in O(n log n) using a double-precision Cooley-Tukey FFT that packs 15-bit coefficient halves into the real and imaginary parts to cope with large moduli. The file also supplies modular arithmetic helpers including a recursive modular inverse and a templated polynomial class with normalization, substr, reversal and arithmetic operators.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"modular-inverse",
+"polynomial-arithmetic"
+],
+"same_as": [
+2789
+]
+},
+{
+"id": 2052,
+"core": "dynamic-rerooting",
+"names": [
+"dynamic rerooting",
+"dynamic rerooting tree DP",
+"top-tree rerooting",
+"all-root tree DP dynamic",
+"dynamic all-direction tree DP",
+"static top tree DP"
+],
+"summary": "Maintains a rerooting (all-root) tree DP on a fixed tree under updates to vertex-parent edge DP values and answers prod_all(v), the aggregate over all directions at a vertex, in logarithmic time. It is built on a static top tree with rake and compress nodes and requires the caller to provide a TREE_DP type with virtual/real value types and rake/compress operations, which it checks with assertions.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2052
+]
+},
+{
+"id": 3631,
+"core": "genetic-algorithm",
+"names": [
+"genetic algorithm",
+"GA",
+"evolutionary algorithm",
+"genetic TSP solver",
+"population-based optimization",
+"genetic search"
+],
+"summary": "Searches for a short Hamiltonian cycle on random 2D points (TSP) with a genetic algorithm that evolves permutations via selection, segment crossover and 2-opt reversal mutation over 10000 generations. It is a self-contained Java Swing demo with a fixed random seed, hard-coded population size and mutation rate, and a repaint of the best tour each generation.",
+"scope": "specialized",
+"specialization": "TSP on 2D points with permutation chromosomes, segment crossover and 2-opt reversal mutation; fixed population 100, mutation rate 0.3, 10000 generations",
+"also": [],
+"same_as": [
+3631
+]
+},
+{
+"id": 3472,
+"core": "suffix-array",
+"names": [
+"suffix array",
+"SA",
+"SA-IS",
+"induced sorting suffix array",
+"suffix array with LCP",
+"suffix array with RMQ"
+],
+"summary": "Builds a suffix array in linear time with SA-IS induced sorting and adds ranks, a Kasai LCP array and a sparse-table RMQ so that get_lcp(i, j) answers longest-common-prefix queries in O(1). It exposes standalone suffix_array()/SA_IS() functions plus a SuffixArray class with lower_bound, using fixed limits N = 3e5+9 and LG = 18.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3472
+]
+},
+{
+"id": 3609,
+"core": "convex-polygon-dp",
+"names": [
+"DP on convex hulls",
+"convex polygon DP",
+"parametric search on convex polygons",
+"maximum area-minus-perimeter convex cycle",
+"profitable home DP",
+"convex cycle DP"
+],
+"summary": "Finds the largest parameter x for which some convex polygon on the given points has total (area minus x times squared edge length) at least zero, by binary searching x and testing feasibility with a DP over directed point pairs sorted by polar angle. The implementation uses fixed-size arrays for at most 200 integer points, cross products and squared distances, and 70 real-valued binary-search iterations.",
+"scope": "specialized",
+"specialization": "integer points in the plane with N at most 200; binary-searched real parameter x",
+"also": [],
+"same_as": [
+3609
+]
+}
+]

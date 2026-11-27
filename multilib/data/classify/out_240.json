@@ -1,0 +1,262 @@
+[
+{
+"id": 1678,
+"core": "floyd-warshall",
+"names": [
+"Floyd-Warshall",
+"Warshall-Floyd",
+"Floyd Warshall",
+"Floyd-Warshall algorithm",
+"all-pairs shortest path",
+"APSP"
+],
+"summary": "Computes all-pairs shortest paths in O(n^3) with the standard triple-loop relaxation, updating a square matrix in place. Distinctive: templated on matrix and value type, it sets the diagonal to zero and has no INF checks or negative-cycle handling (the comment only notes that a negative diagonal signals a negative cycle).",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1678,
+1679,
+1681,
+1682,
+1686,
+1687
+]
+},
+{
+"id": 1679,
+"core": "floyd-warshall",
+"names": [
+"Floyd-Warshall",
+"Warshall-Floyd",
+"Floyd Warshall",
+"Floyd-Warshall algorithm",
+"all-pairs shortest path",
+"APSP"
+],
+"summary": "Computes all-pairs shortest paths on a matrix with the O(n^3) Floyd-Warshall triple loop, skipping relaxations through infinite entries. Distinctive: templated on both matrix and value type with an explicit INF sentinel passed as an argument, and it never modifies the diagonal.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1678,
+1679,
+1681,
+1682,
+1686,
+1687
+]
+},
+{
+"id": 1681,
+"core": "floyd-warshall",
+"names": [
+"Floyd-Warshall",
+"Warshall-Floyd",
+"Floyd Warshall",
+"Floyd-Warshall algorithm",
+"all-pairs shortest path",
+"APSP"
+],
+"summary": "Computes all-pairs shortest paths with the standard O(n^3) Floyd-Warshall triple loop on a static 105x105 integer distance matrix using 1e9 as infinity. Distinctive: a self-contained main() fragment with hardcoded n=10 and a fixed-size global array, with no adjacency input, reusable interface, or negative-cycle handling.",
+"scope": "specialized",
+"specialization": "fixed-size 105x105 int matrix in a hardcoded main() with n=10; no input parsing or reusable function interface",
+"also": [],
+"same_as": [
+1678,
+1679,
+1681,
+1682,
+1686,
+1687
+]
+},
+{
+"id": 1682,
+"core": "floyd-warshall",
+"names": [
+"Floyd-Warshall",
+"Warshall-Floyd",
+"Floyd Warshall",
+"Floyd-Warshall algorithm",
+"all-pairs shortest path",
+"APSP"
+],
+"summary": "Computes all-pairs shortest paths on a vector-of-vectors matrix in O(n^3) with Floyd-Warshall and then marks every entry affected by a negative cycle as -BIG. Distinctive: uses global BIG/-BIG sentinels, clamps the diagonal with ckmin, and adds an explicit negative-cycle propagation pass, adapted from KACTL.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1678,
+1679,
+1681,
+1682,
+1686,
+1687
+]
+},
+{
+"id": 1687,
+"core": "floyd-warshall",
+"names": [
+"Floyd-Warshall",
+"Warshall-Floyd",
+"Floyd Warshall",
+"Floyd-Warshall algorithm",
+"all-pairs shortest path",
+"APSP"
+],
+"summary": "Computes all-pairs shortest paths in O(n^3) with the Floyd-Warshall triple loop while maintaining a trace matrix for path reconstruction. Distinctive: a reusable Floyd struct holding both distance and predecessor matrices, with get_path(s,t) returning the distance and reconstructed path or {-1,{}} when unreachable, using long long weights and INF=4e18.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1678,
+1679,
+1681,
+1682,
+1686,
+1687
+]
+},
+{
+"id": 1686,
+"core": "floyd-warshall",
+"names": [
+"Floyd-Warshall",
+"Warshall-Floyd",
+"Floyd Warshall",
+"Floyd-Warshall algorithm",
+"all-pairs shortest path",
+"APSP"
+],
+"summary": "Computes all-pairs shortest paths from an adjacency list in O(n^3) with Floyd-Warshall and also supplies a boolean overload that computes transitive closure. Distinctive: returns a newly built matrix instead of modifying the input, initializes the diagonal to zero and edges from the adjacency list, and uses LLONG_MAX as the unreachable sentinel for the weighted version.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1678,
+1679,
+1681,
+1682,
+1686,
+1687
+]
+},
+{
+"id": 3713,
+"core": "alien-trick",
+"names": [
+"Alien Trick",
+"alien-trick",
+"Lagrangian relaxation",
+"parametric search",
+"Aliens trick",
+"penalty method"
+],
+"summary": "Finds the minimum-cost path with exactly d edges in a DAG with Monge edge costs by adding a per-edge penalty and applying the alien trick with an external Monge shortest-path solver. Distinctive: returns both the optimal value and the deduced penalty, and delegates the actual optimization to external alien_trick and Monge_Shortest_Path components rather than implementing them here.",
+"scope": "specialized",
+"specialization": "Monge edge costs; exactly d edges; a fixed penalty is added to every edge; depends on pre-existing alien_trick and Monge shortest-path solvers",
+"also": [],
+"same_as": [
+3713
+]
+},
+{
+"id": 3707,
+"core": "monotone-minima",
+"names": [
+"monotone-minima",
+"Monotone Minima",
+"SMAWK",
+"totally monotone matrix",
+"D&C DP optimization",
+"Monge DP"
+],
+"summary": "Enumerates for every d=1..N the minimum-cost path with exactly d edges in a DAG with Monge edge costs, computing each DP layer via monotone-minima in roughly O(N^2 log N) total. Distinctive: loops over d while recomputing monotone_minima on an (N+1)x(N+1) matrix, uses __int128 arithmetic internally, restricts transitions to i<j, and stores long long answers with an unreached sentinel.",
+"scope": "specialized",
+"specialization": "Monge edge costs; DAG with edges only from smaller to larger indices; enumerates exactly-d-edge answers for all d; relies on a monotone_minima helper",
+"also": [],
+"same_as": [
+3707
+]
+},
+{
+"id": 3789,
+"core": "held-karp",
+"names": [
+"Held-Karp",
+"Held-Karp algorithm",
+"bitmask DP",
+"subset DP",
+"TSP DP",
+"dynamic programming over subsets"
+],
+"summary": "Computes the shortest Hamiltonian path in a weighted complete graph using Held-Karp subset DP over dp[mask][last] in O(2^n n^2) time and memory. Distinctive: also reconstructs the optimal vertex order by scanning masks backward, uses Integer.MAX_VALUE/2 as infinity, and includes a Java main with a three-node example.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3788,
+3789
+]
+},
+{
+"id": 3788,
+"core": "held-karp",
+"names": [
+"Held-Karp",
+"Held-Karp algorithm",
+"bitmask DP",
+"subset DP",
+"TSP DP",
+"dynamic programming over subsets"
+],
+"summary": "Computes the shortest Hamiltonian cycle with Held-Karp subset DP, fixing vertex 0 as both start and end and closing the tour with dist[i][0] in O(2^n n^2). Distinctive: iterates only over masks containing vertex 0, reconstructs the order by backward selection over the mask, and prints it from a Java main with a five-node example.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3788,
+3789
+]
+},
+{
+"id": 3439,
+"core": "shortest-border",
+"names": [
+"shortest-border",
+"Shortest Border",
+"substring shortest border",
+"border query",
+"prefix-suffix match",
+"suffix-array border query"
+],
+"summary": "Finds the length of the shortest border of a substring S[L..R), or R-L if none exists, in O(sqrt N) using LCP queries on a suffix array. Distinctive: requires a prebuilt Suffix_Array<true> with ISA and LCP arrays, checks candidate lengths up to sqrt(N)/2 directly, then scans neighboring suffixes while the running LCP stays above that threshold.",
+"scope": "specialized",
+"specialization": "requires a prebuilt suffix array with ISA and LCP arrays; answers only substring shortest-border queries in O(sqrt N)",
+"also": [],
+"same_as": [
+3439
+]
+},
+{
+"id": 2007,
+"core": "bitmask-bfs",
+"names": [
+"bitmask-bfs",
+"Bitmask BFS",
+"BFS over subsets",
+"subset BFS",
+"shortest path visiting specified vertices",
+"state-compressed BFS"
+],
+"summary": "Finds the minimum length of an s-t path that visits every required vertex in an undirected graph, together with the first step, in O(2^K (N+M) L) where L is the path length. Distinctive: performs layered DP over (subset, edge/vertex) states with random GF(2^64) edge weights for probabilistic reachability handling, and enforces undirected graphs with a static_assert.",
+"scope": "specialized",
+"specialization": "undirected graphs only; required vertices encoded as a K-bit mask; randomized GF(2^64) weights; returns path length and first vertex",
+"also": [],
+"same_as": [
+2007
+]
+}
+]

@@ -1,0 +1,236 @@
+[
+{
+"id": 572,
+"core": "mos-algorithm",
+"names": [
+"Mo's algorithm",
+"Mo algorithm",
+"mos-algorithm",
+"mo-algorithm",
+"sqrt-decomposition range queries",
+"Fast Mo"
+],
+"summary": "The Fast_Mo struct answers offline range queries on an array by maintaining a current [l,r) window and moving its endpoints with user-supplied add/delete callbacks plus a per-query callback, in O((N+Q)sqrt(N)) pointer moves. Distinctive: queries are ordered by counting-sort on the right endpoint then left-endpoint block with odd-even reversal, followed by a 'climb' local-optimization pass that shortens the overall traversal order.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+572
+]
+},
+{
+"id": 560,
+"core": "mo-with-rollback",
+"names": [
+"Mo's algorithm with rollback",
+"Mo rollback",
+"mo-with-rollback",
+"rollback Mo",
+"non-invertible Mo",
+"Mo's algorithm with undo"
+],
+"summary": "MoRollBack processes offline range queries whose aggregator is not invertible, using reset/snapshot/rollback callbacks instead of removal, with short queries answered by brute force and long ones extended from a block boundary in O((N+Q)sqrt(N)). Distinctive: run() takes five std::function callbacks (add, remove, reset, snapshot, rollback) and sorts queries by left-endpoint block then right endpoint, resetting state at each new block.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+560
+]
+},
+{
+"id": 1985,
+"core": "mos-algorithm-on-tree",
+"names": [
+"Mo's algorithm on tree",
+"Mo on tree",
+"mos-algorithm-on-tree",
+"tree Mo",
+"Mo's algorithm for tree paths",
+"Euler-tour Mo"
+],
+"summary": "Mo_on_Tree adapts Mo's algorithm to path queries on a tree by mapping each u-v path to an interval in the Euler-tour entry/exit numbering and toggling vertices or edges as the interval endpoints move, giving O(N sqrt(N)) work. Distinctive: templated on the tree type and an ORIENTED flag, it exposes calc_vertex/calc_edge with callbacks for initializing the root path, adding/removing at either end, and answering each query.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1985,
+1983,
+1986
+]
+},
+{
+"id": 1983,
+"core": "mos-algorithm-on-tree",
+"names": [
+"Mo's algorithm on tree",
+"Mo on tree",
+"mos-algorithm-on-tree",
+"tree Mo",
+"Mo's algorithm for tree paths",
+"Euler-tour Mo"
+],
+"summary": "MoOnTree applies Mo's algorithm to tree path queries by building an Euler tour over edges, reducing each path to a [min,max) interval of edge positions and toggling edges via expand/shrink callbacks. Distinctive: it is a standalone struct holding a Mo pointer with a caller-supplied block width and expand/shrink functions, and it numbers edges by the child vertex obtained from the edge Euler-tour structure.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1985,
+1983,
+1986
+]
+},
+{
+"id": 2984,
+"core": "matrix",
+"names": [
+"Matrix",
+"matrix",
+"matrix library",
+"matrix arithmetic",
+"fixed-size matrix",
+"std::array matrix"
+],
+"summary": "The Matrix<T,H,W> class supports addition, subtraction, multiplication, exponentiation by squaring and determinant via Gaussian elimination, with cubic-time multiplication and inversion-based elimination. Distinctive: dimensions are compile-time template parameters backed by std::array, and determinant requires a field-like type because it divides by each pivot and swaps rows for pivoting.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2984
+]
+},
+{
+"id": 1986,
+"core": "mos-algorithm-on-tree",
+"names": [
+"Mo's algorithm on tree",
+"Mo on tree",
+"mos-algorithm-on-tree",
+"tree Mo",
+"Mo's algorithm for tree paths",
+"Euler-tour Mo"
+],
+"summary": "This program counts the number of distinct values on u-v tree paths: it Euler-tours the tree into entry/exit positions, orders path queries with Mo's block sorting, and toggles vertices with a vis array while handling the LCA separately. Distinctive: a monolithic main() hard-coded for N=3e5, block size B=320 and 20 binary-lifting levels (SPOJ COT2), including coordinate compression of the colors.",
+"scope": "specialized",
+"specialization": "counting distinct colors on tree paths only; fixed limits N=3e5, B=320, 20 lifting levels",
+"also": [],
+"same_as": [
+1985,
+1983,
+1986
+]
+},
+{
+"id": 592,
+"core": "sliding-window-minimum",
+"names": [
+"Sliding Window Minimum",
+"sliding-window-minimum",
+"minimum of each K-length subarray",
+"monotonic-deque minimum",
+"mink",
+"moving minimum"
+],
+"summary": "The mink() function returns, for an array a and window length k, the vector of minima of all consecutive length-k subarrays, computed in O(n) with a monotonic deque of candidate indices. Distinctive: it is templated over the element type but uses a global static buffer sized by the compile-time constant MN instead of std::deque, and 2D use requires applying it separately to rows and then columns.",
+"scope": "specialized",
+"specialization": "minimum of fixed-length windows only; static buffer with compile-time size MN",
+"also": [],
+"same_as": [
+592
+]
+},
+{
+"id": 1911,
+"core": "maximum-clique",
+"names": [
+"Maximum Clique",
+"maximum-clique",
+"max clique",
+"maximum clique problem",
+"Tomita's algorithm",
+"bitset branch-and-bound clique"
+],
+"summary": "MaximumClique finds a maximum clique of an undirected graph by branch-and-bound with bitset adjacency and greedy-coloring upper bounds, with candidates ordered by degree, in O(2^(n/2)) worst case. Distinctive: the vertex count V is a compile-time template parameter used for std::bitset, and solve() returns the vertex list of the best clique found.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1911
+]
+},
+{
+"id": 567,
+"core": "mo-with-updates",
+"names": [
+"Mo's algorithm with modifications",
+"Mo's algorithm with updates",
+"mo-with-updates",
+"Mo with updates",
+"3D Mo's algorithm",
+"Mo's algorithm with time dimension"
+],
+"summary": "This program answers offline range queries under point updates by treating each query as a triple (l, r, time), sorting by blocks of l, r and time, and moving l, r and the update pointer while maintaining a histogram of value-frequencies to output the smallest frequency that no value has. Distinctive: a single main() hard-coded for N=2e5, B=2500 and Codeforces 940F, with coordinate compression applied to the initial array and to update values.",
+"scope": "specialized",
+"specialization": "queries ask for the smallest absent value-frequency only; fixed N=2e5, B=2500",
+"also": [],
+"same_as": [
+567
+]
+},
+{
+"id": 3041,
+"core": "multipoint-evaluation",
+"names": [
+"Multipoint Evaluation",
+"multipoint-evaluation",
+"fast multipoint evaluation",
+"multi-point evaluation",
+"FastMultiEval",
+"remainder-tree evaluation"
+],
+"summary": "FastMultiEval evaluates a polynomial f at all points in xs in O(M(n) log n) by building a product tree of (x - x_i) factors and descending a remainder tree with NTT-based multiplication and inversion. Distinctive: it is templated on an NTT-friendly mint providing ntt/intt/ntt_doubling/inv, pads the point set to the next power of two, and uses a recursive calc() that multiplies the reduced polynomial by each child product to split the evaluation set.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3041
+]
+},
+{
+"id": 2797,
+"core": "fast-fourier-transform",
+"names": [
+"Fast Fourier Transform",
+"fast-fourier-transform",
+"FFT",
+"Cooley-Tukey FFT",
+"radix-2 FFT",
+"complex DFT"
+],
+"summary": "This file implements the radix-2 Cooley-Tukey fast Fourier transform over std::complex<double>, computing the DFT (or the inverse with sign=-1) of a power-of-two-sized sequence in O(n log n). Distinctive: fft() uses an in-place bit-reversal permutation and iterative butterfly stages, while main() demonstrates big-integer multiplication by splitting decimal strings into base-10^5 limbs, transforming, multiplying pointwise and inverse-transforming.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2797
+]
+},
+{
+"id": 3134,
+"core": "polynomial-division",
+"names": [
+"Polynomial Division",
+"polynomial-division",
+"poly div",
+"polynomial remainder",
+"poly divmod",
+"fast polynomial division"
+],
+"summary": "The Div/Rem functions compute the quotient and remainder of polynomial division over ModInt in O(N log N) by reversing the polynomials, truncating to the required length, and using Mul together with Inv of the reversed divisor. Distinctive: the implementation relies on the library's Mul and Inv helpers (which use NTT) and operates on concrete vector<ModInt> values rather than a template parameter.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3134
+]
+}
+]

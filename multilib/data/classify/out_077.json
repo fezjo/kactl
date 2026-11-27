@@ -1,0 +1,270 @@
+[
+{
+"id": 279,
+"core": "rollback-deque",
+"names": [
+"rollback-deque",
+"rollback deque",
+"undoable deque",
+"deque with rollback",
+"DequeUndo",
+"rollbacks deque"
+],
+"summary": "Maintains a double-ended queue of objects mirrored inside a generic rollback-able data structure, supporting push/pop on either side and rolling the underlying DS back to a saved version in amortized O(log n) time. Distinctively it is parameterized only by a DS exposing insert/time/rollback, rebalances by rebuilding from one side when the other empties, and requires time() to be 0 for an empty DS.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+279
+]
+},
+{
+"id": 292,
+"core": "rollback-union-find",
+"names": [
+"rollback-union-find",
+"rollback union find",
+"undoable union find",
+"rollback DSU",
+"DSU with rollback",
+"RollbackUF",
+"disjoint set union with undo"
+],
+"summary": "Disjoint-set with union by size (no path compression), find, size, and time()/rollback(t) snapshots, all in O(log n) worst case. Distinctively it stores (node, old parent) records on a stack and undoes back to an explicit saved time, and is the variant used as part of DirectedMST.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+292,
+293,
+291,
+299,
+295,
+300
+]
+},
+{
+"id": 293,
+"core": "rollback-union-find",
+"names": [
+"rollback-union-find",
+"undoable union find",
+"UnionFindUndo",
+"undoable DSU",
+"union find with undo",
+"DSU rollback"
+],
+"summary": "Undoable disjoint-set with union by size, find, size, and history-based undo(), snapshot() and rollback() operations. Distinctively it logs two (index, old data) pairs per unite on a std::stack, and its snapshot()/rollback() clear or undo the entire recorded history rather than targeting an arbitrary saved time.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+292,
+293,
+291,
+299,
+295,
+300
+]
+},
+{
+"id": 291,
+"core": "rollback-union-find",
+"names": [
+"rollback-union-find",
+"rollback union find",
+"RollbackUnionFind",
+"rollback DSU",
+"union find with snapshot",
+"DSU rollback"
+],
+"summary": "Undoable disjoint-set with union by size, find/same/size, and undo(), snapshot()/get_state() and rollback(state) for partial backtracking. Distinctively it records history as pairs on a stack with a stored snapshot measured in unite-counts, and can roll back to an explicitly supplied state as well as to the saved one.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+292,
+293,
+291,
+299,
+295,
+300
+]
+},
+{
+"id": 299,
+"core": "rollback-union-find",
+"names": [
+"rollback-union-find",
+"rollback DSU",
+"rollback union find",
+"undoable union find",
+"DSU with rollback",
+"DSU_rollback",
+"disjoint set union with rollback"
+],
+"summary": "Disjoint-set with iterative find, union by size, same_component and rollback(t), where each parent change records the time it was made. Distinctively it stores (time, node, old parent) records and rolls back every change whose time exceeds t, and is 0-indexed with tested uses in dynamic connectivity and directed MST.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+292,
+293,
+291,
+299,
+295,
+300
+]
+},
+{
+"id": 295,
+"core": "rollback-union-find",
+"names": [
+"rollback-union-find",
+"rollback union find",
+"Rollback_UnionFind",
+"undoable DSU",
+"rollback DSU",
+"union find with rollback",
+"disjoint set union with rollback"
+],
+"summary": "Disjoint-set with union by size, find via operator[], size, time()/rollback(t), and a helper returning all component roots, built on top of a generic Rollback_Array. Distinctively it delegates all undo bookkeeping to Rollback_Array (dat holds parent/size), so rollback(t) reverts arbitrary array writes instead of a hand-rolled union history.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+292,
+293,
+291,
+299,
+295,
+300
+]
+},
+{
+"id": 296,
+"core": "weighted-union-find-with-rollback",
+"names": [
+"weighted-union-find-with-rollback",
+"weighted DSU with rollback",
+"parity DSU with rollback",
+"bipartite DSU with rollback",
+"rollback weighted union find",
+"DSU with potentials and rollback"
+],
+"summary": "A union-find with xor/parity potentials that tracks whether merging an edge keeps the graph bipartite, using union by size and full undo() support plus a rollback queue for sliding-window bipartiteness queries. Distinctively it stores (parent, weight, old flag) operation records and is used here to solve offline dynamic bipartiteness (Codeforces 1386C) with amortized rebuilds of the queue.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"rollback-queue",
+"offline-dynamic-bipartiteness"
+],
+"same_as": [
+296
+]
+},
+{
+"id": 565,
+"core": "rollback-mo-algorithm",
+"names": [
+"rollback-mo-algorithm",
+"Mo's algorithm with rollback",
+"rollback Mo's algorithm",
+"Mo with undo",
+"extended Mo's algorithm",
+"modifiable Mo's algorithm with rollback"
+],
+"summary": "Mo's algorithm with an undo-only data structure: queries are grouped into sqrt(n) blocks sorted by right endpoint, the right end moves monotonically, and left-end additions inside a block are applied then undone. Distinctively it requires only add/undo/get callbacks (no remove operation), handles queries fully inside a block by add-all/get/undo-all, and returns a result for every query.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+564,
+565
+]
+},
+{
+"id": 300,
+"core": "rollback-union-find",
+"names": [
+"rollback-union-find",
+"undoable union find",
+"UndoableUnionFind",
+"undoable DSU",
+"DSU with undo",
+"union find with undo"
+],
+"summary": "Provides an undoable disjoint-set with union by size and per-unite history tuples (including a sentinel record for failed unions) plus undo(), together with an OfflineDynamicConnectivity solver that answers edge-add/erase connectivity queries using a segment tree over time and rollback. Distinctively the DSU has no path compression and exposes find(u,v)/size, while the offline solver inserts each edge over its active interval and un-unions edges on backtracking.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"offline-dynamic-connectivity"
+],
+"same_as": [
+292,
+293,
+291,
+299,
+295,
+300
+]
+},
+{
+"id": 750,
+"core": "rollback-lazy-segment-tree",
+"names": [
+"rollback-lazy-segment-tree",
+"rollback lazy segment tree",
+"rollback lazy segtree",
+"undoable lazy segment tree",
+"Rollback_Lazy_SegTree",
+"segment tree with rollback and lazy propagation"
+],
+"summary": "A lazy segment tree parameterized by an ActedMonoid supporting point set, point multiply, range product, range apply, max_right/min_left and full rollback, with the usual O(log n) bounds. Distinctively it keeps node data and lazy values in Rollback_Array objects so every write is undoable to a saved time, and exposes prod/get_all/prod_all alongside the standard binary-search helpers.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+750
+]
+},
+{
+"id": 587,
+"core": "monotonic-queue",
+"names": [
+"monotonic-queue",
+"monotonic queue",
+"min queue",
+"max queue",
+"monotone queue",
+"sliding window minimum queue"
+],
+"summary": "A std::queue subclass that keeps an auxiliary monotonic deque so push is amortized O(1) while pop and min are worst-case O(1). Distinctively the Compare template selects a min queue (less) or a max queue (greater), and it overrides push/emplace/pop while exposing min() rather than front() for the extremum.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+587
+]
+},
+{
+"id": 564,
+"core": "rollback-mo-algorithm",
+"names": [
+"rollback-mo-algorithm",
+"extended Mo's algorithm",
+"Mo's algorithm with rollback",
+"rollback square decomposition",
+"Mo with undo",
+"rollbackable Mo's algorithm"
+],
+"summary": "Implements the extended (rollback) Mo's algorithm: offline range queries are bucketed by left endpoint, sorted by right endpoint, and processed by extending the right end monotonically while left-end excursions are snapshotted and rolled back. Distinctively it uses a user-supplied interface (reset/extend_left/extend_right/snapshot/rollback/query) and routes short ranges to a separate stupid() routine, yielding O((N+Q)sqrt(N))-style behavior without two-sided removal.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+564,
+565
+]
+}
+]

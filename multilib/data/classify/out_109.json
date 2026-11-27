@@ -1,0 +1,250 @@
+[
+{
+"id": 452,
+"core": "largest-rectangle-in-histogram",
+"names": [
+"largest-rectangle-in-histogram",
+"largest rectangle in histogram",
+"largest rectangle under histogram",
+"maximal rectangle",
+"maximum rectangle in histogram",
+"monotonic stack histogram"
+],
+"summary": "Computes the maximum axis-aligned rectangle area in a histogram in O(n) time with a monotone stack. It appends a zero sentinel, stores (height, index) pairs and takes a vector of long long heights by value.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+452,
+453,
+455,
+456
+]
+},
+{
+"id": 456,
+"core": "largest-rectangle-in-histogram",
+"names": [
+"largest-rectangle-in-histogram",
+"largest rectangle in histogram",
+"largest rectangle under histogram",
+"maximal rectangle",
+"histogram maximum rectangle",
+"monotonic stack histogram"
+],
+"summary": "Computes the largest rectangle area under a histogram in O(n) time using a monotone index stack and a trailing zero sentinel. The header notes it can be applied row by row to find the largest all-1 or all-0 submatrix, but the function itself only accepts a height vector.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+452,
+453,
+455,
+456
+]
+},
+{
+"id": 453,
+"core": "largest-rectangle-in-histogram",
+"names": [
+"largest-rectangle-in-histogram",
+"largest rectangle in histogram",
+"largest rectangle under histogram",
+"maximal rectangle",
+"maximum rectangle in histogram",
+"monotone stack histogram"
+],
+"summary": "Computes the largest rectangle area in a histogram in O(n) time using a monotone stack of (index, height) pairs. It is templated over the height type, seeds the stack with a (-1, zero) sentinel and drains it at the end instead of appending a sentinel.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+452,
+453,
+455,
+456
+]
+},
+{
+"id": 455,
+"core": "largest-rectangle-in-histogram",
+"names": [
+"largest-rectangle-in-histogram",
+"largest rectangle in histogram",
+"largest rectangle under histogram",
+"maximal rectangle",
+"area maxima de histograma",
+"monotone stack histogram"
+],
+"summary": "Computes the largest rectangle area under a histogram in O(n) time with a monotone stack of indices. It brackets the input with -1 sentinels, pops on strictly greater heights and is written for int heights only.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+452,
+453,
+455,
+456
+]
+},
+{
+"id": 1272,
+"core": "rectangle-union-area",
+"names": [
+"rectangle-union-area",
+"rectangle union area",
+"union area of rectangles",
+"area of union of rectangles",
+"rectangle union",
+"sweep line rectangle union"
+],
+"summary": "Computes the area of the union of axis-aligned integer rectangles by plane sweep over x with y-coordinate compression and a coverage segment tree, in O(n log n). Each node keeps a coverage count and covered length, and events are sorted by x with starts before ends at equal x.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1272,
+1276,
+1280
+]
+},
+{
+"id": 1271,
+"core": "rectangle-in-rectangle",
+"names": [
+"rectangle-in-rectangle",
+"rectangle fits in rectangle",
+"rectangle containment test",
+"rectangle inside rectangle",
+"can rectangle fit",
+"rotated rectangle fitting"
+],
+"summary": "Tests whether a rectangle with side lengths x and y fits inside one with sides X and Y, allowing rotation, by binary search over the tilt angle in O(log(1/EPS)). It assumes integer inputs, rejects rectangles that merely touch, and uses numeric bisection rather than an analytic predicate.",
+"scope": "specialized",
+"specialization": "fixed rectangle side-length containment test allowing rotation, integer inputs only, touching cases rejected",
+"also": [],
+"same_as": [
+1271
+]
+},
+{
+"id": 1276,
+"core": "rectangle-union-area",
+"names": [
+"rectangle-union-area",
+"rectangle union area",
+"union area of rectangles",
+"area of union of rectangles",
+"rectangle union",
+"lazy segment tree rectangle union"
+],
+"summary": "Computes the union area of axis-aligned rectangles in O(n log n) by sweeping compressed x coordinates while a lazy segment tree over a min/min-count acted monoid tracks covered y length. It offers add_rect to collect rectangles and a one-shot calc() returning the area, with the coordinate type templated.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1272,
+1276,
+1280
+]
+},
+{
+"id": 1907,
+"core": "bron-kerbosch",
+"names": [
+"bron-kerbosch",
+"Bron-Kerbosch algorithm",
+"Bron Kerbosch",
+"BK algorithm",
+"maximal independent set enumeration",
+"maximal independent set search"
+],
+"summary": "Enumerates all maximal independent sets of an undirected graph in O(3^(N/3)) time by depth-first branching on the closed neighbourhood of a minimum-degree pivot vertex. It requires N < 64, uses u64 bitmasks and reports each set to a callback together with an end flag.",
+"scope": "specialized",
+"specialization": "enumerates maximal independent sets only; graphs with N < 64 using u64 bitmasks",
+"also": [],
+"same_as": [
+1905,
+1907
+]
+},
+{
+"id": 1905,
+"core": "bron-kerbosch",
+"names": [
+"bron-kerbosch",
+"Bron-Kerbosch algorithm",
+"Bron Kerbosch",
+"BK algorithm",
+"maximal clique enumeration",
+"maximal clique search"
+],
+"summary": "Enumerates all maximal cliques of an undirected graph in O(3^(N/3)) time with Bron-Kerbosch pivoting on the sets P and X. It uses bitset<128> adjacency with a fixed N up to 128 and branches on the non-neighbours of the first pivot vertex in P union X.",
+"scope": "specialized",
+"specialization": "enumerates maximal cliques only; up to 128 vertices using bitset<128>",
+"also": [],
+"same_as": [
+1905,
+1907
+]
+},
+{
+"id": 1280,
+"core": "rectangle-union-area",
+"names": [
+"rectangle-union-area",
+"rectangle union area",
+"union area of rectangles",
+"area of union of rectangles",
+"rectangle union",
+"sweep line rectangle union"
+],
+"summary": "Computes the union area of axis-aligned rectangles in O(n log n) with a plane sweep over sorted x events and a coverage segment tree on compressed y coordinates. The Java implementation packs events into longs and includes a randomized main that cross-checks the result against java.awt.geom.Area.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1272,
+1276,
+1280
+]
+},
+{
+"id": 1275,
+"core": "incremental-rectangle-union",
+"names": [
+"incremental-rectangle-union",
+"online rectangle union",
+"dynamic rectangle union area",
+"incremental union area of rectangles",
+"rectangle union with insertions",
+"additively maintained rectangle union"
+],
+"summary": "Supports online insertion of rectangles anchored at the origin, [0,x] by [0,y], and returns the current union area after each add in time proportional to the number of coverage breakpoints removed. It maintains a step function keyed by right endpoint using either a std::map or a FastSet plus array for a bounded coordinate range, and provides reset().",
+"scope": "specialized",
+"specialization": "only origin-anchored rectangles [0,x] by [0,y] can be inserted; online incremental union area with a chosen sparse or bounded-range backend",
+"also": [],
+"same_as": [
+1275
+]
+},
+{
+"id": 1277,
+"core": "rectangle-xor-area",
+"names": [
+"rectangle-xor-area",
+"xor rectangle union area",
+"symmetric difference of rectangles",
+"odd coverage rectangle area",
+"rectangle union xor",
+"parity rectangle area"
+],
+"summary": "Computes the area covered by an odd number of rectangles, i.e. the XOR or symmetric-difference area, by sweeping x and maintaining covered y length in a lazy segment tree with parity toggling, in O(n log n). Both vertical edges of every rectangle are inserted with the same toggle type and the tree flips nodes with XOR so overlaps cancel.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1277
+]
+}
+]

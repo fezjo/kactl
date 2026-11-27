@@ -1,0 +1,62 @@
+[
+{
+"id": 104,
+"file": "multilib/combinatorial/next-combination/other/kmyk__next_combination.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 1362,
+"file": "multilib/graph/bidirectional-bfs/other/potatoesandfrenchfries__BidirectionalBFS.h",
+"repo": "potatoesandfrenchfries/kactl"
+},
+{
+"id": 551,
+"file": "multilib/data-structures/mex/other/kmyk__mex.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 270,
+"file": "multilib/data-structures/coordinate-compression/other/kmyk__coordinate_compression.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 582,
+"file": "multilib/data-structures/mo-algorithm/other/kmyk__mo_algorithm.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 3733,
+"file": "multilib/various/prev-next-occurrence/other/ngthanhtrung23__vec_utils.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 446,
+"file": "multilib/data-structures/interval-set/other/kmyk__interval_set.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 440,
+"file": "multilib/data-structures/interval-set/NyaanNyaan__segment-set.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 517,
+"file": "multilib/data-structures/left-to-right-maxima/other/kmyk__left_to_right_maxima.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 1543,
+"file": "multilib/graph/dijkstra/other/spaghetti-source__dijkstra.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 3564,
+"file": "multilib/various/binary-search/other/kmyk__binary_search_max.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 261,
+"file": "multilib/data-structures/convex-hull-trick/other/kmyk__convex_hull_trick.hpp",
+"repo": "kmyk/competitive-programming-library"
+}
+]

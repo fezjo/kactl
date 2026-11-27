@@ -1,0 +1,242 @@
+[
+{
+"id": 911,
+"core": "sqrt-decomposition",
+"names": [
+"sqrt decomposition",
+"sqrt-decomposition",
+"square root decomposition",
+"block decomposition",
+"sqrt decomp",
+"sqrt-decomp"
+],
+"summary": "Supports range add, range sum and counting elements below x on half-open ranges using blocks of size about sqrt(n), each with a lazy add, a sum and a sorted copy, in O(sqrt n) per operation (countLess O(sqrt n + (n/B) log B)). Distinctive for its generic go(l,r,part,full) dispatcher that applies partial and full-block actions, so other block queries can be plugged in by replacing three per-block lambdas.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+911
+]
+},
+{
+"id": 1452,
+"core": "centroid-decomposition",
+"names": [
+"centroid decomposition",
+"centroid-decomposition",
+"centroid decomp",
+"tree centroid decomposition",
+"centroid separator decomposition",
+"CD"
+],
+"summary": "Builds a centroid decomposition and uses it to count simple paths with exactly k edges in O(n log n). Distinctive for its hard-wired query: at each centroid it matches depths of not-yet-removed subtrees against a temporary count array, with a comment marking where to substitute another computation.",
+"scope": "specialized",
+"specialization": "counts paths with exactly k edges",
+"also": [],
+"same_as": [
+1443,
+1452,
+1453
+]
+},
+{
+"id": 1453,
+"core": "centroid-decomposition",
+"names": [
+"centroid decomposition",
+"centroid-decomposition",
+"centroid decomp",
+"centroid tree",
+"centroid tree construction",
+"CD"
+],
+"summary": "Constructs a centroid tree in O(n log n) time and memory, storing par[i], the parent of i in the centroid tree, and dist[i][k], the distance from i to its k-th centroid ancestor. Distinctive for keeping the full ancestor-distance table, gathered by dfs_dist at each decomposition level and reversed by build.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1443,
+1452,
+1453
+]
+},
+{
+"id": 2165,
+"core": "tree-decomposition",
+"names": [
+"tree decomposition",
+"tree-decomposition",
+"treewidth decomposition",
+"tree decomposition width 2",
+"nice tree decomposition",
+"TD"
+],
+"summary": "Builds a tree decomposition of width 2 for an undirected graph by eliminating vertices of degree at most two and connecting their neighbours, returning an empty result when the treewidth exceeds 2, and includes to_nice for converting to nice form. Distinctive for being restricted to width-2 graphs and for doing the edge-addition and degree-decrement elimination in place on the adjacency sets.",
+"scope": "specialized",
+"specialization": "width-2 decompositions only (treewidth at most 2)",
+"also": [],
+"same_as": [
+2165
+]
+},
+{
+"id": 3640,
+"core": "interval-scheduling",
+"names": [
+"interval scheduling",
+"interval-scheduling",
+"activity selection",
+"interval scheduling maximization",
+"weighted interval scheduling",
+"greedy interval scheduling"
+],
+"summary": "maxDisjoint returns the largest set of pairwise disjoint half-open intervals using earliest-end-first greedy, while weightedSchedule computes the maximum total weight of disjoint intervals using DP with a binary search for the predecessor. Distinctive for offering both the unweighted greedy and the weighted DP variants under the same [l,r) convention, each in O(n log n).",
+"scope": "multi",
+"specialization": "",
+"also": [
+"weighted-interval-scheduling"
+],
+"same_as": [
+3640
+]
+},
+{
+"id": 3255,
+"core": "sos-dp",
+"names": [
+"SOS DP",
+"sos-dp",
+"sum over subsets DP",
+"subset zeta transform",
+"fast zeta transform",
+"Mobius transform"
+],
+"summary": "sosSub and sosSuper compute subset and superset zeta transforms over arrays of size 2^n in O(2^n n), with an inv flag applying the inverse Mobius transform, and subsetConv computes subset convolution in O(2^n n^2). Distinctive for implementing subset convolution by bucketing values by popcount and running an SOS per layer, using ll values and deriving n from the array size with ctz.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"subset-convolution"
+],
+"same_as": [
+3255
+]
+},
+{
+"id": 1858,
+"core": "long-path-decomposition",
+"names": [
+"long path decomposition",
+"long-path-decomposition",
+"longest path decomposition",
+"path decomposition on trees",
+"tree path decomposition",
+"long-path HLD"
+],
+"summary": "Decomposes a weighted tree into paths by always following the child of maximum depth, then answers the maximum total length of the union of k paths through a node using binary lifting and a sorted list of path heads. Distinctive for being a complete solution to Codeforces 526G: it finds a diameter by two DFS passes and combines two decompositions rooted at the diameter endpoints.",
+"scope": "specialized",
+"specialization": "maximum union length of k paths through a node on a weighted tree (Codeforces 526G)",
+"also": [],
+"same_as": [
+1858
+]
+},
+{
+"id": 1443,
+"core": "centroid-decomposition",
+"names": [
+"centroid decomposition",
+"centroid-decomposition",
+"centroid decomp",
+"centroid tree",
+"centroid tree construction",
+"CD"
+],
+"summary": "Computes the centroid tree of a 0-indexed tree in O(n log n) time and memory, exposing child, par, depth and size together with per-centroid subtree lists, distances, neighbours and direction indices. Distinctive for its rich precomputed metadata (ind, subtree, dists, neigh, dir) aimed at path-sum style queries such as Yosupo vertex_add_path_sum.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1443,
+1452,
+1453
+]
+},
+{
+"id": 1981,
+"core": "depth-first-search",
+"names": [
+"depth-first search",
+"depth-first-search",
+"depth first search",
+"DFS",
+"iterative DFS",
+"DFS with tin/tout"
+],
+"summary": "bfs is a multi-source breadth-first search returning distances and parents with -1 for unreached vertices, and Dfs is an iterative forest DFS providing tin/tout, par, preorder, an anc(a,b) ancestry test and cycle detection for directed graphs. Distinctive for the fully iterative DFS that reports back-edge cycles and half-open Euler intervals without recursion depth issues.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"breadth-first-search"
+],
+"same_as": [
+1981
+]
+},
+{
+"id": 3173,
+"core": "qr-decomposition",
+"names": [
+"QR decomposition",
+"qr-decomposition",
+"QR factorization",
+"Givens rotation QR",
+"Givens rotations",
+"qrDecomp"
+],
+"summary": "Computes the QR factorization of an N by M matrix with N at most M using Givens rotations, returning an orthogonal N by N matrix Q and upper triangular R with Q times a equal to R in O(N^2 M), plus qrSolve for square non-singular systems. Distinctive for its in-place rotation loop with an eps zero threshold and a single back-substitution solve ordered by the lifted Q.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3173
+]
+},
+{
+"id": 3598,
+"core": "digit-dp",
+"names": [
+"digit DP",
+"digit-dp",
+"digit dynamic programming",
+"digits DP",
+"tight digit DP",
+"digit sum DP"
+],
+"summary": "Counts integers in [0,N] whose decimal digit sum equals S using memoized recursion over (position, sum, tight) in O(digits times S times 10), with range queries obtained as f(R) minus f(L-1). Distinctive for memoizing only non-tight states and documenting how to add a started flag for properties sensitive to leading zeros.",
+"scope": "specialized",
+"specialization": "counts base-10 numbers with digit sum exactly S",
+"also": [],
+"same_as": [
+3598
+]
+},
+{
+"id": 2412,
+"core": "linear-diophantine-equation",
+"names": [
+"linear Diophantine equation",
+"linear-diophantine-equation",
+"Diophantine equation",
+"extended Euclidean algorithm",
+"extended gcd",
+"Bezout coefficients"
+],
+"summary": "Solves ax+by=c over the integers with arbitrary signs via an extended Euclidean recursion, returning g=gcd(|a|,|b|) and one solution or -1 when g does not divide c, and characterizes the full solution family. Distinctive for cntSols, which intersects the k-intervals to count solutions inside a rectangle, together with floor and ceiling division helpers that handle negative values.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2412
+]
+}
+]

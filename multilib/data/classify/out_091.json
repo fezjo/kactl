@@ -1,0 +1,250 @@
+[
+{
+"id": 346,
+"core": "lazy-segment-tree",
+"names": [
+"lazy segment tree",
+"lazy segtree",
+"segment tree with lazy propagation",
+"dynamic lazy segment tree",
+"sparse lazy segtree",
+"Dynamic_Lazy_SegTree_Sparse"
+],
+"summary": "Maintains an acted monoid over a sparse dynamic coordinate range [L0,R0] with lazy propagation, supporting set, point multiply, range apply, range product, get, and max_right/min_left in logarithmic time. Nodes come from a pool and are cloned only when PERSISTENT is true, with a custom default product supplied for untouched coordinates and a guarantee of at most two new nodes per update in the non-persistent mode.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+346
+]
+},
+{
+"id": 348,
+"core": "segment-tree",
+"names": [
+"dynamic segment tree",
+"sparse segment tree",
+"dynamic segtree",
+"sparse segtree",
+"Dynamic_SegTree_Sparse",
+"implicit segment tree"
+],
+"summary": "A sparse dynamic segment tree over any monoid that allocates a node only for non-identity points and supports set, multiply, prod, prod_all, get, get_all, max_right and min_left in logarithmic time. It keys nodes by coordinate rather than fixed positions, can free subtrees to reclaim memory, and guarantees that N insertions create at most N nodes when PERSISTENT is false.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+348
+]
+},
+{
+"id": 718,
+"core": "implicit-treap",
+"names": [
+"implicit treap",
+"randomized BST",
+"RBST",
+"rope",
+"lazy implicit treap",
+"RBST_ActedSet"
+],
+"summary": "An implicit randomized treap over a sequence in a node pool, supporting merge/split, range reverse, range lazy application of an action, set/get, product and split_max_right in expected logarithmic time. Each node carries both a lazy action and a reverse flag, and children are cloned on push when PERSISTENT is set because a node can have multiple parents.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+718,
+719,
+720
+]
+},
+{
+"id": 984,
+"core": "weight-balanced-tree",
+"names": [
+"weight-balanced tree",
+"WBT",
+"weight balanced tree",
+"implicit weight-balanced tree",
+"WBT_ActedMonoid",
+"BB-alpha tree"
+],
+"summary": "A weight-balanced tree over an implicit sequence with an acted monoid, providing split/merge, reverse, range apply, set/multiply, point get, prod and split_max_right in logarithmic time. Nodes store x, prod, rev_prod, a lazy action and a reverse flag, and persistence is obtained by cloning a node before each mutation.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+984,
+987
+]
+},
+{
+"id": 720,
+"core": "implicit-treap",
+"names": [
+"implicit treap",
+"randomized BST",
+"RBST",
+"rope",
+"treap",
+"RBST_Monoid"
+],
+"summary": "A randomized implicit treap maintaining a general monoid product over a sequence, with merge/split, reverse, set/multiply, get, get_all, prod and split_max_right in expected logarithmic time. It keeps both prod and rev_prod so reversal works for non-commutative monoids, and optionally persists versions by cloning nodes along updated paths.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+718,
+719,
+720
+]
+},
+{
+"id": 719,
+"core": "implicit-treap",
+"names": [
+"implicit treap",
+"randomized BST",
+"RBST",
+"rope",
+"commutative implicit treap",
+"RBST_CommutativeMonoid"
+],
+"summary": "A randomized implicit treap specialized to commutative monoids, offering merge/split, reverse, set/multiply, get, get_all, prod and split_max_right in expected logarithmic time. Since the operation commutes it stores only one product value instead of a reversed product, and reversal just flips child pointers without swapping aggregate values.",
+"scope": "specialized",
+"specialization": "commutative monoid only",
+"also": [],
+"same_as": [
+718,
+719,
+720
+]
+},
+{
+"id": 987,
+"core": "weight-balanced-tree",
+"names": [
+"weight-balanced tree",
+"WBT",
+"weight balanced tree",
+"implicit weight-balanced tree",
+"WBT_Monoid",
+"BB-alpha tree"
+],
+"summary": "A weight-balanced tree maintaining a monoid product over an implicit sequence with split/merge, reverse, set/multiply, get, get_all, prod and split_max_right in logarithmic time. Nodes keep both prod and rev_prod to support non-commutative reversal, can be explicitly freed through free_subtree, and are cloned on write when persistence is enabled.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+984,
+987
+]
+},
+{
+"id": 784,
+"core": "segment-tree-beats",
+"names": [
+"segment tree beats",
+"beats segment tree",
+"seg tree beats",
+"SegTree_Beats",
+"range chmin chmax segment tree",
+"lazy segment tree beats"
+],
+"summary": "A fixed-array lazy segment tree parameterized by an acted monoid whose value type exposes a fail flag, supporting build, set, get, prod, prod_all, get_all and range apply in logarithmic time. When a covered node's fail flag is set after an action it is pushed and recomputed immediately, implementing the beats technique for efficient range chmin/chmax style updates.",
+"scope": "specialized",
+"specialization": "requires a value type with a fail flag; beats-style range chmin/chmax lazy updates",
+"also": [],
+"same_as": [
+784
+]
+},
+{
+"id": 478,
+"core": "acted-monoid",
+"names": [
+"acted monoid",
+"ActedMonoid",
+"monoid with action",
+"action monoid",
+"operator monoid",
+"ActedMonoid_Max_Add"
+],
+"summary": "An acted monoid helper combining the max monoid on E with the additive monoid as action, defining act as x plus a except that the minus-infinity identity is returned unchanged. It is a small utility fragment made of type aliases and one static act method, intended as a building block for lazy range-add max structures rather than a standalone data structure.",
+"scope": "specialized",
+"specialization": "max value monoid with additive action; ignores the action on the minus-infinity identity",
+"also": [],
+"same_as": [
+478,
+480,
+483,
+486
+]
+},
+{
+"id": 483,
+"core": "acted-monoid",
+"names": [
+"acted monoid",
+"ActedMonoid",
+"monoid with action",
+"action monoid",
+"operator monoid",
+"ActedMonoid_Min_Add"
+],
+"summary": "An acted monoid helper pairing the min monoid on E with the additive monoid, with act returning x plus a except that the plus-infinity identity is left unchanged. This fragment only supplies the action law for lazy range-add min structures and implements no data structure beyond type aliases and the static act function.",
+"scope": "specialized",
+"specialization": "min value monoid with additive action; ignores the action on the plus-infinity identity",
+"also": [],
+"same_as": [
+478,
+480,
+483,
+486
+]
+},
+{
+"id": 480,
+"core": "acted-monoid",
+"names": [
+"acted monoid",
+"ActedMonoid",
+"monoid with action",
+"action monoid",
+"operator monoid",
+"ActedMonoid_Max_Max"
+],
+"summary": "An acted monoid helper that uses the max monoid for both values and actions, defining act as the maximum of x and a. It is a utility fragment containing type aliases and a single static act method, meant for lazy structures that apply range chmax updates.",
+"scope": "specialized",
+"specialization": "max monoid acting by max (range chmax only)",
+"also": [],
+"same_as": [
+478,
+480,
+483,
+486
+]
+},
+{
+"id": 486,
+"core": "acted-monoid",
+"names": [
+"acted monoid",
+"ActedMonoid",
+"monoid with action",
+"action monoid",
+"operator monoid",
+"ActedMonoid_Min_Min"
+],
+"summary": "An acted monoid helper that uses the min monoid for both values and actions, with act returning the minimum of x and a. It is a utility fragment consisting of type aliases and one static act method, meant for lazy structures that apply range chmin updates.",
+"scope": "specialized",
+"specialization": "min monoid acting by min (range chmin only)",
+"also": [],
+"same_as": [
+478,
+480,
+483,
+486
+]
+}
+]

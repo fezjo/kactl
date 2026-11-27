@@ -1,0 +1,22 @@
+# fast-walsh-hadamard-transform
+
+numerical · 5 at the top level (kactl / tier 1) · 7 in `other/` (tier 2)
+
+The fast Walsh-Hadamard transform (FWHT) applies the XOR, OR, AND (or generalized base-k) Fourier transform to a bitmask-indexed array of length n = 2^k in O(n log n). Transforming two arrays, multiplying pointwise, and applying the inverse yields bitwise convolution, so use it for XOR/OR/AND convolution, subset convolution and bitwise DP; the related ranked zeta/Mobius variants also run in O(n log n).
+
+Also called: fwht, walsh-hadamard-transform, xor-convolution, bitwise-convolution, zeta-transform, subset-convolution
+
+| file | source | scope | notes | original |
+|---|---|---|---|---|
+| [NyaanNyaan__walsh-hadamard-transform.hpp](NyaanNyaan__walsh-hadamard-transform.hpp) | NyaanNyaan/library | general |  | [set-function/walsh-hadamard-transform.hpp](https://github.com/NyaanNyaan/library/blob/b3981adc80a800b2584980b01821324ea6c77183/set-function/walsh-hadamard-transform.hpp) |
+| [beet-aizu__fwht.cpp](beet-aizu__fwht.cpp) | beet-aizu/library | general |  | [convolution/bitwise/fwht.cpp](https://github.com/beet-aizu/library/blob/4f26a088ff995dd9fc2612dbbafef9b56bdb0c61/convolution/bitwise/fwht.cpp) |
+| [beet-aizu__xor.cpp](beet-aizu__xor.cpp) | beet-aizu/library | specialized: XOR / bitwise XOR transforms only (butterfly over additive types with division by two) |  | [convolution/bitwise/xor.cpp](https://github.com/beet-aizu/library/blob/4f26a088ff995dd9fc2612dbbafef9b56bdb0c61/convolution/bitwise/xor.cpp) |
+| [ei1333__fast-walsh-hadamard-transform.hpp](ei1333__fast-walsh-hadamard-transform.hpp) | ei1333/library | general |  | [math/fft/fast-walsh-hadamard-transform.hpp](https://github.com/ei1333/library/blob/5b877b0d84925a027fafa142d3550f3b74efc0ea/math/fft/fast-walsh-hadamard-transform.hpp) |
+| [maspypy__bitwise_transform.hpp](maspypy__bitwise_transform.hpp) | maspypy/library | multi | multi-purpose file, main folder: sum-over-subsets | [setfunc/bitwise_transform.hpp](https://github.com/maspypy/library/blob/107abac23c1bf6037ce592f882b79fbb564a1c2a/setfunc/bitwise_transform.hpp) |
+| [other/ShahjalalShohag__FWHT.cpp](other/ShahjalalShohag__FWHT.cpp) | ShahjalalShohag/code-library | specialized: fixed modulus 1e9+7 and fixed maximum size 2^20; supports OR/AND/XOR convolution and exponentiation |  | [Math/FWHT.cpp](https://github.com/ShahjalalShohag/code-library/blob/0884be6ab81fce26b8bba76d6013b3fcaadd92fd/Math/FWHT.cpp) |
+| [other/ShahjalalShohag__FWHT_in_Any_Base.cpp](other/ShahjalalShohag__FWHT_in_Any_Base.cpp) | ShahjalalShohag/code-library | specialized: fixed modulus 330301441; base k must divide mod-1 and k is at most 10 |  | [Math/FWHT in Any Base.cpp](https://github.com/ShahjalalShohag/code-library/blob/0884be6ab81fce26b8bba76d6013b3fcaadd92fd/Math/FWHT%20in%20Any%20Base.cpp) |
+| [other/ShahjalalShohag__SOS_convolutions.cpp](other/ShahjalalShohag__SOS_convolutions.cpp) | ShahjalalShohag/code-library | multi | multi-purpose file, main folder: subset-convolution | [Dynamic Programming Optimizations/SOS convolutions.cpp](https://github.com/ShahjalalShohag/code-library/blob/0884be6ab81fce26b8bba76d6013b3fcaadd92fd/Dynamic%20Programming%20Optimizations/SOS%20convolutions.cpp) |
+| [other/bicsi__FST.h](other/bicsi__FST.h) | bicsi/kactl (replaces a kactl file it removed) | specialized: XOR convolution only in active code; power-of-two array length required |  | [content/numerical/FST.h](https://github.com/bicsi/kactl/blob/eed10bfe157207e25ae22d6a2830044dda8d4073/content/numerical/FST.h) |
+| [other/brunomaletta__fwht.cpp](other/brunomaletta__fwht.cpp) | brunomaletta/Biblioteca | general |  | [Codigo/Matematica/fwht.cpp](https://github.com/brunomaletta/Biblioteca/blob/967190dc9973782e9feb3328691ead3168b47f87/Codigo/Matematica/fwht.cpp) |
+| [other/indy256__WalshHadamarTransform.java](other/indy256__WalshHadamarTransform.java) | indy256/codelibrary | general |  | [java/numeric/WalshHadamarTransform.java](https://github.com/indy256/codelibrary/blob/3f9b810e4043260aab8127465fc392c0a81c21b4/java/numeric/WalshHadamarTransform.java) |
+| [other/ngthanhtrung23__xorFFT.h](other/ngthanhtrung23__xorFFT.h) | ngthanhtrung23/ACM_Notebook_new | specialized: power-of-two array lengths; XOR, AND and OR convolution under a caller-supplied modulus |  | [Math/Polynomial/xorFFT.h](https://github.com/ngthanhtrung23/ACM_Notebook_new/blob/4bd4c2e20d4504a5465c400c90861aed369f2c1c/Math/Polynomial/xorFFT.h) |

@@ -1,0 +1,1 @@
+{"gid": "p832", "outliers": [{"id": 760, "what_it_is": "BITseg \u2014 a BIT of sparse segment trees (2D point-add/rectangle-sum structure with segment trees as the inner dimension, i.e. segment-tree-2d), not a Fenwick tree of Fenwick trees"}]}

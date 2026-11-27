@@ -1,0 +1,232 @@
+[
+{
+"id": 2325,
+"core": "erdos-ginzburg-ziv-theorem",
+"names": [
+"EGZ",
+"EGZ theorem",
+"Erdos-Ginzburg-Ziv theorem",
+"Erdos-Ginzburg-Ziv",
+"zero-sum subsequence",
+"EGZ_prime"
+],
+"summary": "Given a sequence of 2N-1 integers, finds indices of a subset of N elements whose sum is 0 mod N, using the prime case plus induction over prime factors with CSR buckets. Distinctive: it returns original indices rather than values and handles composite N by recursively reducing modulo a prime factor and dividing the resulting sums by p.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2325
+]
+},
+{
+"id": 2641,
+"core": "three-square-theorem",
+"names": [
+"three-square theorem",
+"Legendre's three-square theorem",
+"sum of three squares",
+"three_square",
+"Rabin-Shallit algorithm",
+"3-square"
+],
+"summary": "Finds integers (a,b,c) with a^2+b^2+c^2=N, or (-1,-1,-1) when N has the form 4^k(8m+7), by stripping powers of 4 and searching downward for x such that N-x^2 has a suitable prime factor representable as a sum of two squares. Distinctive: it relies on a Rabin-Shallit-style search under ERH, hard-codes many small exceptional values, and uses a Gaussian-integer norm solver for the two-square part.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2641
+]
+},
+{
+"id": 2383,
+"core": "four-square-theorem",
+"names": [
+"four-square theorem",
+"Lagrange's four-square theorem",
+"sum of four squares",
+"four_square",
+"Lagrange theorem",
+"4-square"
+],
+"summary": "Finds four integers (a,b,c,d) with a^2+b^2+c^2+d^2=N by removing factors of 4, then calling the three-square solver on N and, if needed, on N-1. Distinctive: it returns a quadruple whose fourth component is 0 or a power of two after rescaling and delegates all nontrivial work to the included three_square routine.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2383
+]
+},
+{
+"id": 2639,
+"core": "fermats-sum-of-two-squares",
+"names": [
+"sum of two squares",
+"Fermat's theorem on sum of two squares",
+"Fermat two-square theorem",
+"two squares prime",
+"gaussian prime representation",
+"calc"
+],
+"summary": "For an odd prime p congruent to 1 mod 4, finds (a,b) with a^2+b^2=p by drawing random quadratic non-residues to obtain a square root of -1 mod p and then applying the Euclidean algorithm. Distinctive: it is restricted to primes, uses a fixed srand(2311) seed, and includes a demo main() that prints the representation of 613.",
+"scope": "specialized",
+"specialization": "odd primes congruent to 1 mod 4 only",
+"also": [],
+"same_as": [
+2639
+]
+},
+{
+"id": 2421,
+"core": "lucas-theorem",
+"names": [
+"Lucas theorem",
+"Lucas' theorem",
+"binomial coefficient mod prime",
+"chooseModP",
+"Lucas",
+"n choose k mod p"
+],
+"summary": "Computes C(n,m) mod prime p in O(log_p n) by multiplying C(n_i,m_i) over the base-p digits using caller-supplied factorial and inverse-factorial tables. Distinctive: fact and invfact must be precomputed up to p-1 by the caller, and the function returns 0 as soon as any digit m_i exceeds n_i.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2421
+]
+},
+{
+"id": 3575,
+"core": "knapsack-branch-and-bound",
+"names": [
+"branch and bound",
+"branch-and-bound knapsack",
+"0/1 knapsack branch and bound",
+"knapsack_branch_bound",
+"B&B",
+"fractional bound knapsack"
+],
+"summary": "Solves 0/1 knapsack by sorting items by value-to-weight ratio and running DFS with a fractional-relaxation upper bound to prune branches, returning the maximum value fitting in capacity LIM. Distinctive: it is templated on weight and value types, uses long double bounds, and is tuned for yukicoder 626 rather than the general DP formulation.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3575
+]
+},
+{
+"id": 2764,
+"core": "dihedral-group",
+"names": [
+"dihedral group",
+"dihedral group monoid",
+"D_n group",
+"dihedral",
+"rotation and reflection monoid",
+"Dihedral monoid"
+],
+"summary": "Implements the dihedral group of order 2n acting on length-n strings as a monoid with composition, inverse, identity, cyclic-shift constructors, reversal, and an apply method for strings. Distinctive: n is a static parameter set through set_n, elements are pairs (t,k) with t equal to 1 or -1, and the design targets lazy segment tree monoid use.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2764
+]
+},
+{
+"id": 2518,
+"core": "modular-multiplication",
+"names": [
+"modular multiplication",
+"modmul",
+"fast modular multiplication",
+"long double modmul",
+"modular exponentiation",
+"modpow"
+],
+"summary": "Computes a*b mod c in O(1) for 64-bit operands using an 80-bit long double reciprocal estimate, and implements modpow by repeated squaring on top of modmul. Distinctive: it is about twice as fast as the __int128 approach but is only proven correct when long double is x87 80-bit, otherwise being limited to c below 2^52.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2518,
+2520
+]
+},
+{
+"id": 2520,
+"core": "modular-multiplication",
+"names": [
+"modular multiplication",
+"modmul",
+"fast modular multiplication",
+"long double modmul",
+"modular exponentiation",
+"modpow"
+],
+"summary": "Computes a*b mod M in O(1) for 64-bit operands using an 80-bit long double reciprocal estimate, and implements modpow by repeated squaring on top of modmul. Distinctive: it is the same algorithm as the bicsi version with the modulus renamed M, and shares its correctness restriction to x87 80-bit long double or c below 2^52.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2518,
+2520
+]
+},
+{
+"id": 3226,
+"core": "fast-subset-transform",
+"names": [
+"FST",
+"fast subset transform",
+"fast zeta transform",
+"AND convolution",
+"SOS DP",
+"subset transform"
+],
+"summary": "Implements the O(N log N) fast subset (zeta) transform for arrays of power-of-two size plus a conv routine that transforms, multiplies pointwise, and inverts to compute convolutions. Distinctive: the active variant is AND convolution with plain integer arithmetic and no final division, while OR, XOR, and inverse-scaling versions are provided as commented include-line alternatives.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3226
+]
+},
+{
+"id": 2769,
+"core": "egf-convolution",
+"names": [
+"EGF convolution",
+"exponential generating function convolution",
+"binomial convolution",
+"egf_convolution",
+"convolution under composite modulus",
+"factorial convolution"
+],
+"summary": "Computes the exponential-generating-function convolution of two sequences modulo an arbitrary composite modulus up to 2^32 by removing factorial prime parts, convolving under four NTT primes, and recombining with CRT4. Distinctive: it handles non-NTT-friendly and composite moduli through prime-specific factorial scaling and uses u64/u128 arithmetic internally with four fixed primes.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2769
+]
+},
+{
+"id": 2637,
+"core": "gaussian-integer-norm-equation",
+"names": [
+"sum of two squares",
+"norm equation",
+"Gaussian integer norm equation",
+"two_square",
+"solve_norm_equation",
+"x^2+y^2 representation"
+],
+"summary": "Enumerates all representations of a nonnegative integer N as a sum of two squares by factoring N, solving the norm equation in Gaussian integers for each prime power, and combining the results. Distinctive: it returns first-quadrant solutions in lexicographic order, returns an empty list when no representation exists, and uses __int128 Gaussian integers for intermediate arithmetic.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2637
+]
+}
+]

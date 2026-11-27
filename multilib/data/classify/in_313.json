@@ -1,0 +1,62 @@
+[
+{
+"id": 3192,
+"file": "multilib/numerical/semiring/NyaanNyaan__semiring.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3673,
+"file": "multilib/various/longest-common-subsequence/other/ShahjalalShohag__Hirschbergs_Algorithm.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3485,
+"file": "multilib/strings/suffix-array/other/indy256__suffix-array-dc3.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 3431,
+"file": "multilib/strings/run-length-encoding/NyaanNyaan__run-length-encoding.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3552,
+"file": "multilib/various/beam-search/maspypy__beam_search.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3499,
+"file": "multilib/strings/suffix-automaton/other/ahsoltan__SuffixAutomaton.h",
+"repo": "ahsoltan/kactl2"
+},
+{
+"id": 3572,
+"file": "multilib/various/bradley-terry/other/spaghetti-source__bayesian_bradley_terry.py",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 3504,
+"file": "multilib/strings/suffix-automaton/other/hockyy__SuffixAutomaton.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 3501,
+"file": "multilib/strings/suffix-automaton/other/bqi343__SuffixAutomaton.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 3749,
+"file": "multilib/various/rod-cutting/other/spaghetti-source__rod_cutting.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 3379,
+"file": "multilib/strings/main-lorentz/other/indy256__tandem_repeats.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 3380,
+"file": "multilib/strings/main-lorentz/other/ngthanhtrung23__maine_lorentz.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+}
+]

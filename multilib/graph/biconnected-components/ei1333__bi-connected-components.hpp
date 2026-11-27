@@ -1,0 +1,55 @@
+// Source: https://github.com/ei1333/library/blob/5b877b0d84925a027fafa142d3550f3b74efc0ea/graph/connected-components/bi-connected-components.hpp
+#pragma once
+
+#include <vector>
+
+#include "../graph-template.hpp"
+#include "../others/low-link.hpp"
+
+template <typename T = int>
+struct BiConnectedComponents : LowLink<T> {
+ public:
+  using LowLink<T>::LowLink;
+  using LowLink<T>::g;
+  using LowLink<T>::ord;
+  using LowLink<T>::low;
+
+  std::vector<std::vector<Edge<T> > > bc;
+
+  void build() override {
+    LowLink<T>::build();
+    used.assign(g.size(), 0);
+    for (int i = 0; i < (int)used.size(); i++) {
+      if (!used[i]) dfs(i, -1);
+    }
+  }
+
+  explicit BiConnectedComponents(const Graph<T>& g) : Graph<T>(g) {}
+
+ private:
+  std::vector<int> used;
+  std::vector<Edge<T> > tmp;
+
+  void dfs(int idx, int par) {
+    used[idx] = true;
+    bool beet = false;
+    for (auto& to : g[idx]) {
+      if (to == par && !std::exchange(beet, true)) continue;
+      if (!used[to] || ord[to] < ord[idx]) {
+        tmp.emplace_back(to);
+      }
+      if (!used[to]) {
+        dfs(to, idx);
+        if (low[to] >= ord[idx]) {
+          bc.emplace_back();
+          for (;;) {
+            auto e = tmp.back();
+            bc.back().emplace_back(e);
+            tmp.pop_back();
+            if (e.idx == to.idx) break;
+          }
+        }
+      }
+    }
+  }
+};

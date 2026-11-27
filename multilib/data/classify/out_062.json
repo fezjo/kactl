@@ -1,0 +1,238 @@
+[
+{
+"id": 222,
+"core": "dynamic-bitset",
+"names": [
+"bitset",
+"dynamic bitset",
+"bit array",
+"bit vector",
+"bit set",
+"dynamic_bitset"
+],
+"summary": "Implements a variable-size bitset backed by a vector of 64-bit words, supporting get, set, flip, population count, bitwise AND/OR/XOR, cyclic shifts and finding the next set bit in O(1) per word. Distinctive for tracking the logical size separately from the word array by masking the last word, and for requiring equal sizes in all bitwise operations.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+222
+]
+},
+{
+"id": 425,
+"core": "direct-address-table",
+"names": [
+"direct address table",
+"direct-address table",
+"direct addressing",
+"array-backed map",
+"fixed-range map",
+"small hash map"
+],
+"summary": "Provides a fixed-capacity map for keys in [0,SZ) using a direct-addressed value array plus a bitset for constant-time membership checks and clearing. Distinctive for having no hash function, since keys index the array directly, and for clearing by iterating the stored key list in O(number of inserted keys).",
+"scope": "specialized",
+"specialization": "keys restricted to [0,SZ) with compile-time capacity SZ; no hashing, direct array indexing",
+"also": [],
+"same_as": [
+425
+]
+},
+{
+"id": 589,
+"core": "monotonic-deque",
+"names": [
+"monotonic deque",
+"monotonic queue",
+"min deque",
+"minimum deque",
+"sliding window minimum",
+"deque minimum"
+],
+"summary": "Maintains the minimum of a deque under pushing to the back and popping from the front in amortized O(1) time by storing a non-increasing sequence of values with their indices. Distinctive for its minimal interface (push, pop, mn, size) and for relying on a MOD sentinel as the reported minimum of an empty deque.",
+"scope": "specialized",
+"specialization": "minimum queries only; requires a MOD sentinel value usable as T for the empty deque",
+"also": [],
+"same_as": [
+589
+]
+},
+{
+"id": 695,
+"core": "priority-queue",
+"names": [
+"priority queue",
+"heap",
+"PBDS priority queue",
+"modifiable priority queue",
+"mutable priority queue",
+"pairing heap"
+],
+"summary": "Demonstrates GNU PBDS priority_queue with point iterators so stored elements can be modified in place, supporting push, modify, top and pop, which is useful for Dijkstra-style weight updates. It is only an example function (pqExample) rather than a reusable wrapper, and it depends on the non-standard ext/pb_ds/priority_queue.hpp extension.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+695
+]
+},
+{
+"id": 622,
+"core": "order-statistic-tree",
+"names": [
+"order statistic tree",
+"order statistics tree",
+"order-statistic set",
+"ranked tree",
+"PBDS tree",
+"ordered set with ranks"
+],
+"summary": "Wraps the GNU PBDS tree with tree_order_statistics_node_update to provide a set supporting order_of_key (rank) and find_by_order (select) in O(log N). Distinctive for being a set rather than a multiset, for exposing ook/fbo macros and a join method, and for allowing null_type to be changed to obtain a map.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+622
+]
+},
+{
+"id": 424,
+"core": "hash-map",
+"names": [
+"hash-map",
+"hash map",
+"hash table",
+"hashmap",
+"gp_hash_table",
+"custom-hash hash table"
+],
+"summary": "Defines a custom-hash gp_hash_table alias with an unordered_map-like API and a get helper returning 0 for missing keys, using a multiply-and-byte-swap hash with a random seed to resist hacking. Distinctive for its optional power-of-two initial capacity argument and its documented roughly 1.5x memory and 3x speed tradeoff versus unordered_map.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+424,
+426
+]
+},
+{
+"id": 254,
+"core": "convex-hull-trick",
+"names": [
+"convex hull trick",
+"CHT",
+"line container",
+"dynamic convex hull trick",
+"line container new",
+"upper envelope of lines"
+],
+"summary": "Implements the multiset-based online convex hull trick as a C++14-compatible LC struct, inserting lines by slope and maintaining each line's last-optimal x to answer maximum queries in O(log N). Distinctive for using less<> with two operator< overloads (line vs line and line vs x), explicit bet and floored divi helpers, and separate infinity conventions for integers and doubles.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+252,
+253,
+254
+]
+},
+{
+"id": 426,
+"core": "hash-map",
+"names": [
+"hash-map",
+"hash map",
+"hash table",
+"hashmap",
+"gp_hash_table",
+"splitmix64 hash table"
+],
+"summary": "Defines aliases for unordered_map and gp_hash_table using a splitmix64-based custom hash seeded by a clock-derived fixed random value to avoid collision attacks. Distinctive for being the older variant that provides both aliases plus a get helper and needs no capacity argument, only a hash functor.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+424,
+426
+]
+},
+{
+"id": 252,
+"core": "convex-hull-trick",
+"names": [
+"convex hull trick",
+"CHT",
+"line container",
+"dynamic convex hull trick",
+"online CHT",
+"upper envelope of lines"
+],
+"summary": "Implements an online convex hull trick over lines ax+b using a multiset ordered by slope with a mutable breakpoint, supporting line insertion and maximum-y queries at any x in O(log N). Distinctive for its KACTL-style Line with a mutable lst field, a global _Q flag that switches ordering for lower_bound queries, and floored division when computing intersection breakpoints.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+252,
+253,
+254
+]
+},
+{
+"id": 253,
+"core": "convex-hull-trick",
+"names": [
+"convex hull trick",
+"CHT",
+"line container",
+"monotonic convex hull trick",
+"deque CHT",
+"monotonic line container"
+],
+"summary": "Implements an amortized O(1) convex hull trick for lines added in monotone slope order and queried in monotone x order, using a deque of lines with stored breakpoints. Distinctive for its ord flag selecting increasing or decreasing query direction, addFront/addBack helpers, and reuse of the general LineContainer.h Line type and intersection logic.",
+"scope": "specialized",
+"specialization": "monotonic slopes and monotonic queries (amortized O(1)); depends on LineContainer.h's Line type",
+"also": [],
+"same_as": [
+252,
+253,
+254
+]
+},
+{
+"id": 3778,
+"core": "subset-sum",
+"names": [
+"subset sum",
+"subset-sum",
+"bitset subset sum",
+"integer subset sum",
+"0-1 knapsack",
+"sum of subsets"
+],
+"summary": "Solves subset sum for integer weights by bitset dynamic programming, compressing equal weights into binary chunks to reach O(S^1.5/64) time and reconstructing the chosen item ids. Distinctive for choosing the bitset width at compile time from the goal weight, recording provenance in a from array, and returning both feasibility and original item indices.",
+"scope": "specialized",
+"specialization": "non-negative integer weights; std::bitset with compile-time chosen width; O(S^1.5/64); reconstructs item ids",
+"also": [],
+"same_as": [
+3778
+]
+},
+{
+"id": 751,
+"core": "rope",
+"names": [
+"rope",
+"rope data structure",
+"GNU rope",
+"pbds rope",
+"sequence rope",
+"mutable rope"
+],
+"summary": "Demonstrates GNU __gnu_cxx::rope<int> for sequence operations such as insertion, substring extraction, erase and reinsertion via mutable_reference_at, with roughly O(log N) per operation. Distinctive for being a thin example (ropeExample) over the non-standard ext/rope extension and for noting it is at least twice as slow as a handwritten treap.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+751
+]
+}
+]

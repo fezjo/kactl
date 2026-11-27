@@ -1,0 +1,234 @@
+[
+{
+"id": 2876,
+"core": "fast-walsh-hadamard-transform",
+"names": [
+"fast-walsh-hadamard-transform",
+"FWHT",
+"fast Walsh-Hadamard transform",
+"FWT",
+"fast Walsh transform",
+"Walsh-Hadamard transform"
+],
+"summary": "Computes AND, OR, and XOR convolution of two integer arrays in O(n log n) by transforming both arrays, multiplying pointwise, and applying the inverse transform. Distinctively, an Operation enum selects the butterfly, division by n is applied only for the XOR inverse, and the arrays are assumed to have power-of-two length.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2876,
+3232
+]
+},
+{
+"id": 3232,
+"core": "fast-walsh-hadamard-transform",
+"names": [
+"fast-walsh-hadamard-transform",
+"FWHT",
+"FST",
+"fast subset transform",
+"fast Walsh transform",
+"DFT over (Z2)^n"
+],
+"summary": "Performs the in-place O(N log N) fast transform used for convolutions of the form c[x op y] += a[x]*b[y] with op in {AND, OR, XOR} over a power-of-two-sized array. Distinctively, the single DFT function has only the XOR butterfly active (u+v, u-v, with division by n on the inverse), while the AND and OR butterfly variants appear as commented-out lines in the source.",
+"scope": "specialized",
+"specialization": "XOR convolution only in active code; power-of-two array length required",
+"also": [],
+"same_as": [
+2876,
+3232
+]
+},
+{
+"id": 3356,
+"core": "knuth-morris-pratt-algorithm",
+"names": [
+"KMP",
+"Knuth-Morris-Pratt",
+"KMP algorithm",
+"prefix function",
+"failure function",
+"prefix table"
+],
+"summary": "Builds the prefix (failure) function of a pattern in linear time and uses it to locate that pattern in a text in O(n + m), plus a helper that returns the minimum period of a string. Distinctively, it exposes prefixFunction, findSubstring, and minPeriod as static methods on Java String, and the main method runs randomized checks against String.indexOf.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3356
+]
+},
+{
+"id": 3622,
+"core": "shunting-yard-algorithm",
+"names": [
+"shunting-yard algorithm",
+"shunting yard",
+"Dijkstra shunting-yard",
+"infix to postfix",
+"operator precedence parsing",
+"expression parser"
+],
+"summary": "Evaluates an integer arithmetic expression with +, -, *, /, %, and parentheses using the shunting-yard algorithm with an operand stack and an operator stack, in linear time. Distinctively, it hard-wires int operands and precedence levels 1 and 2, skips spaces as delimiters, and compares its result to JavaScript eval in the demo.",
+"scope": "specialized",
+"specialization": "integer arithmetic with +, -, *, /, % and parentheses only",
+"also": [],
+"same_as": [
+3622
+]
+},
+{
+"id": 3484,
+"core": "suffix-array",
+"names": [
+"suffix array",
+"SA",
+"DC3",
+"skew algorithm",
+"DC3 suffix array construction",
+"linear-time suffix array construction"
+],
+"summary": "Builds the suffix array of a string in O(n) time with the DC3/skew algorithm using radix passes, and computes the LCP array in O(n) time with Kasai's method. Distinctively, the public API takes a CharSequence and internally uses a 255-valued alphabet with three zero sentinels, while main benchmarks construction on a five-million-character random string.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3484
+]
+},
+{
+"id": 3620,
+"core": "recursive-descent-parser",
+"names": [
+"recursive descent parser",
+"recursive-descent parsing",
+"top-down parser",
+"LL parser",
+"calculator parser",
+"Stroustrup-style calculator"
+],
+"summary": "Parses and evaluates floating-point arithmetic expressions using a recursive-descent grammar split into expression, term, and primary levels, returning NaN with a stored error message on failure. Distinctively, it uses a hand-written one-character-lookahead lexer, supports parentheses, unary minus, and one hard-wired function sin, and demonstrates evaluation of sin(1).",
+"scope": "specialized",
+"specialization": "double-precision arithmetic with +, -, *, /, parentheses, unary minus, and sin only",
+"also": [],
+"same_as": [
+3620,
+3621
+]
+},
+{
+"id": 3305,
+"core": "aho-corasick-algorithm",
+"names": [
+"Aho-Corasick",
+"Aho-Corasick algorithm",
+"AC automaton",
+"Aho-Corasick automaton",
+"multi-pattern matching automaton",
+"AC algorithm"
+],
+"summary": "Builds an Aho-Corasick automaton over a dictionary in O(total pattern length times alphabet size) time using suffix links and a fully populated transition table, then scans a text reporting matches via escape links. Distinctively, it fixes a 26-letter lowercase alphabet and a 200000-state maximum, marks terminal nodes in escape, and completes missing transitions during breadth-first link construction.",
+"scope": "specialized",
+"specialization": "lowercase a-z alphabet and at most 200000 states",
+"also": [],
+"same_as": [
+3305
+]
+},
+{
+"id": 3336,
+"core": "edit-distance",
+"names": [
+"edit distance",
+"Levenshtein distance",
+"Levenshtein",
+"minimum edit distance",
+"string edit distance",
+"DP edit distance"
+],
+"summary": "Computes the Levenshtein edit distance between two strings in O(n*m) time and O(n*m) space via dynamic programming over substitution, deletion, and insertion. Distinctively, it allocates a full rectangular table padded with leading space sentinels and returns only the final cell, with no space optimization or alignment reconstruction.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3336
+]
+},
+{
+"id": 3761,
+"core": "simulated-annealing",
+"names": [
+"simulated annealing",
+"SA",
+"Metropolis annealing",
+"annealing algorithm",
+"Monte Carlo annealing",
+"simulated annealing optimization"
+],
+"summary": "Applies simulated annealing with geometric cooling and Metropolis acceptance to minimize a Euclidean traveling-salesman tour, using segment-reversal (2-opt) moves with locally computed length deltas. Distinctively, it is a Swing JFrame demo over 250-550 random 2D points that repaints the best tour on improvement and runs the annealing loop in a background thread.",
+"scope": "specialized",
+"specialization": "Euclidean TSP with 2-opt segment-reversal moves over random 2D points",
+"also": [],
+"same_as": [
+3761
+]
+},
+{
+"id": 3621,
+"core": "recursive-descent-parser",
+"names": [
+"recursive descent parser",
+"recursive-descent parsing",
+"top-down parser",
+"expression parser",
+"calculator parser",
+"LL parser"
+],
+"summary": "Parses and evaluates double-precision arithmetic expressions by recursive descent after eliminating left recursion, using expression/term/factor productions over a hand-written tokenizer. Distinctively, it recognizes the operators + - * / (with ^ tokenized but unused), enforces syntax with a skip() helper, and prints results alongside a JavaScript engine comparison in main.",
+"scope": "specialized",
+"specialization": "floating-point arithmetic with +, -, *, / and parentheses; ^ recognized but unused",
+"also": [],
+"same_as": [
+3620,
+3621
+]
+},
+{
+"id": 3669,
+"core": "lin-kernighan-heuristic",
+"names": [
+"Lin-Kernighan heuristic",
+"Lin-Kernighan algorithm",
+"LK heuristic",
+"LK algorithm",
+"Lin-Kernighan TSP heuristic",
+"LK optimization"
+],
+"summary": "Implements the Lin-Kernighan heuristic for the Euclidean traveling-salesman problem, repeatedly searching for improving sequences of segment reversals until no further improvement is possible. Distinctively, it operates on 250-550 random 2D points in a Swing GUI, tracks tour length by incremental deltas, and also contains a separate unused 2-opt local-search helper.",
+"scope": "specialized",
+"specialization": "Euclidean TSP over random 2D points",
+"also": [],
+"same_as": [
+3669
+]
+},
+{
+"id": 2981,
+"core": "gauss-jordan-elimination",
+"names": [
+"Gaussian elimination",
+"Gauss-Jordan elimination",
+"Gauss elimination",
+"row reduction",
+"RREF",
+"linear system solver"
+],
+"summary": "Solves a dense nonsingular square system A*x = b by Gauss-Jordan elimination with partial pivoting, normalizing pivot rows and eliminating both above and below the pivot in O(n^3). Distinctively, it augments A with b, requires a nonzero determinant, returns the solution vector, and includes a randomized self-test verifying the residual A*x - b.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2981
+]
+}
+]

@@ -1,0 +1,244 @@
+[
+{
+"id": 62,
+"core": "indecomposable-permutations",
+"names": [
+"indecomposable-permutations",
+"indecomposable permutations",
+"connected permutations",
+"OEIS A003319",
+"A003319",
+"inverse of factorial series"
+],
+"summary": "Computes the number of indecomposable (connected) permutations of every size up to N by negating the formal power series inverse of the factorial generating function and adding 1 to the constant term, in O(N log N) via NTT. The single templated function works over any modular integer type supporting fps_inv and returns all counts modulo that type, hard-wiring the OEIS A003319 identity.",
+"scope": "specialized",
+"specialization": "counts of indecomposable permutations (OEIS A003319) only, modulo a template mint type",
+"also": [],
+"same_as": [
+62
+]
+},
+{
+"id": 151,
+"core": "simple-permutations",
+"names": [
+"simple-permutations",
+"simple permutations",
+"simple permutation count",
+"OEIS A111111",
+"A111111",
+"reversion of factorial series"
+],
+"summary": "Computes the counts of simple permutations up to N by solving the differential equation for the compositional inverse (reversion) of the factorial generating function with online convolution, then correcting signs and adding parity-dependent terms. The file also exposes revert_transform_of_factorials and find_one_simple, which constructs an explicit simple permutation for n >= 4; all counts are modulo a template mint type.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"formal-power-series-reversion",
+"simple-permutation-construction"
+],
+"same_as": [
+151
+]
+},
+{
+"id": 118,
+"core": "partition-numbers",
+"names": [
+"partition-numbers",
+"partition numbers",
+"partition function p(n)",
+"integer partition count",
+"Euler pentagonal number theorem",
+"A000041"
+],
+"summary": "Computes partition numbers p(n) for n <= N by inverting the Euler-pentagonal generating function with an FPS inverse, and also returns the full 2D table P[n][k] of partitions of n into exactly k parts. The 1D routine is a short function templated on any ring type, while the 2D table uses the recurrence dp[n][k] = dp[n-1][k-1] + dp[n-k][k] and allocates an (N+1) by (K+1) matrix.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"partition-into-k-parts-dp"
+],
+"same_as": [
+118
+]
+},
+{
+"id": 127,
+"core": "permutation-generation",
+"names": [
+"permutation-generation",
+"permutation generation",
+"generate all permutations",
+"backtracking permutations",
+"all n! permutations",
+"recursive permutation generator"
+],
+"summary": "Generates all permutations of a list by recursively filling the first slot still marked -1 with each unused value in turn, yielding them in lexicographic order. It is a minimal Python generator that mutates the input list during recursion and includes a hard-coded test printing all permutations of size 3.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+127
+]
+},
+{
+"id": 126,
+"core": "next-permutation",
+"names": [
+"next-permutation",
+"next permutation",
+"nextPermutation",
+"next_permutation",
+"lexicographic successor permutation",
+"std::next_permutation"
+],
+"summary": "Computes the next lexicographic permutation of an IntArray in place by finding the longest non-increasing suffix, swapping its pivot with the smallest larger element, and reversing the suffix, returning false when no successor exists. The file is a single Kotlin function together with a main() that enumerates all permutations of [0, 1, 2] by repeated application.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+126,
+125
+]
+},
+{
+"id": 98,
+"core": "narayana-numbers",
+"names": [
+"narayana-numbers",
+"Narayana numbers",
+"Narayana number",
+"N(n,k)",
+"generalised Narayana number",
+"lattice paths with k turns"
+],
+"summary": "Computes the generalised Narayana number counting monotone lattice paths from (0,0) to (a,b) with exactly k turns as a difference of two products of binomial coefficients, in O(1). It requires a >= b (returning 0 otherwise), handles b = 0 specially by returning 1 only for k = 0, and is templated on a modular integer type providing binomials.",
+"scope": "specialized",
+"specialization": "lattice paths from (0,0) to (a,b) with a >= b and a specified number k of turns, modulo a template mint type",
+"also": [],
+"same_as": [
+98
+]
+},
+{
+"id": 3184,
+"core": "riemann-zeta-even-values",
+"names": [
+"riemann-zeta-even-values",
+"Riemann zeta at even integers",
+"zeta(2n)",
+"even zeta values",
+"Bernoulli formula for zeta",
+"zeta(2k)/pi^{2k} coefficient"
+],
+"summary": "Computes for every even n up to N the rational c with zeta(n) = c * pi^n, using Bernoulli numbers, factorials and powers of 2, and also offers a single-index version. The sequence routine rewrites the Bernoulli array in place and zeroes odd and n <= 1 entries, while both functions are templated on a modular integer type and the single query asserts n is even.",
+"scope": "specialized",
+"specialization": "even indices only (zeta(2n)), modulo a template mint type; the single query requires n even",
+"also": [],
+"same_as": [
+3184
+]
+},
+{
+"id": 2896,
+"core": "harmonic-numbers",
+"names": [
+"harmonic-numbers",
+"harmonic numbers",
+"H_n",
+"sum_{i=1}^n 1/i",
+"harmonic number approximation",
+"Euler-Maclaurin harmonic expansion"
+],
+"summary": "Computes the n-th harmonic number as a long double, using an exact precomputed table for N < 1000 and an Euler-Maclaurin asymptotic expansion involving the Euler-Mascheroni constant for larger N, with error O(N^-6). It is a single non-templated function hard-wired to long double arithmetic and a static cache of the first 999 values.",
+"scope": "specialized",
+"specialization": "scalar long double approximation only; exact table for N < 1000 and O(N^-6) asymptotic expansion otherwise",
+"also": [],
+"same_as": [
+2896
+]
+},
+{
+"id": 164,
+"core": "stirling-numbers",
+"names": [
+"stirling-numbers",
+"Stirling numbers",
+"Stirling numbers of the first kind",
+"Stirling numbers of the second kind",
+"signed Stirling numbers",
+"S(n,k) mod p"
+],
+"summary": "Supports O(log n) queries of binomial coefficients and Stirling numbers of both kinds modulo a prime p, using Lucas-like congruences with O(p^2) precomputed tables of small values. The constructor asserts p is prime and p <= 2^15 and can skip either Stirling table, and all query results are ints reduced modulo p for 64-bit n and k.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"binomial-coefficients-mod-prime"
+],
+"same_as": [
+164
+]
+},
+{
+"id": 2772,
+"core": "sum-of-powers",
+"names": [
+"sum-of-powers",
+"sum of powers",
+"power sums",
+"Faulhaber's formula",
+"sum_{i=0}^{n-1} i^k",
+"power sum generating function"
+],
+"summary": "Computes power sums sum a^n for n = 0..N over a given list A, over an integer interval [L, R), and with coefficients c*a^n, using formal power series logarithm, division, inversion and convolution. Each function is templated on a ring type and returns a vector of length N+1; the interval and weighted variants build rational generating functions instead of iterating over the elements.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2772
+]
+},
+{
+"id": 2832,
+"core": "formal-power-series-logarithm",
+"names": [
+"formal-power-series-logarithm",
+"formal power series logarithm",
+"fps log",
+"FPS logarithm",
+"log of a power series",
+"power series ln"
+],
+"summary": "Computes log(f(x)) for a formal power series with constant term 1, either by convolving the derivative with fps_inv (dense) or by solving a term-by-term recurrence over nonzero coefficients (sparse). The dispatcher picks the sparse path for at most 200 nonzero terms when the mint supports NTT and 1200 otherwise; only the dense path asserts f[0] = 1.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2832
+]
+},
+{
+"id": 125,
+"core": "next-permutation",
+"names": [
+"next-permutation",
+"next permutation",
+"nextPermutation",
+"next_permutation",
+"lexicographic successor permutation",
+"std::next_permutation"
+],
+"summary": "Provides static Java permutation utilities: in-place next lexicographic permutation, factorial-ranking and unranking, recursive generation of all permutations, a bit-hack successor for long bitmasks, and cycle decomposition. The class includes a main() self-test that cross-checks ranking and unranking while enumerating permutations, and nextPermutation returns false when the array is in descending order.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"permutation-ranking-unranking",
+"permutation-generation",
+"next-combination-bit-hack",
+"cycle-decomposition"
+],
+"same_as": [
+125,
+126
+]
+}
+]

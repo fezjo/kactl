@@ -1,0 +1,23 @@
+# 2d-segment-tree
+
+data-structures · 5 at the top level (kactl / tier 1) · 8 in `other/` (tier 2)
+
+A 2D segment tree nests one segment tree inside each node of another, supporting point updates and axis-aligned rectangle queries under an associative operation in O(log^2 n) time. Use it for dynamic grid or point-set aggregation where both coordinates need range queries; variants use a dense grid, offline coordinate compression, or dynamic treaps.
+
+Also called: segment-tree-of-segment-trees, 2d-range-tree, 2d-segtree, segtree-2d, range-tree-2d, grid-segment-tree, two-dimensional-segment-tree, matrix-segment-tree
+
+| file | source | scope | notes | original |
+|---|---|---|---|---|
+| [NyaanNyaan__2d-segment-tree.hpp](NyaanNyaan__2d-segment-tree.hpp) | NyaanNyaan/library | general |  | [data-structure-2d/2d-segment-tree.hpp](https://github.com/NyaanNyaan/library/blob/b3981adc80a800b2584980b01821324ea6c77183/data-structure-2d/2d-segment-tree.hpp) |
+| [NyaanNyaan__segment-tree-on-range-tree.hpp](NyaanNyaan__segment-tree-on-range-tree.hpp) | NyaanNyaan/library | general |  | [data-structure-2d/segment-tree-on-range-tree.hpp](https://github.com/NyaanNyaan/library/blob/b3981adc80a800b2584980b01821324ea6c77183/data-structure-2d/segment-tree-on-range-tree.hpp) |
+| [beet-aizu__ushi.cpp](beet-aizu__ushi.cpp) | beet-aizu/library | general |  | [segtree/2d/ushi.cpp](https://github.com/beet-aizu/library/blob/4f26a088ff995dd9fc2612dbbafef9b56bdb0c61/segtree/2d/ushi.cpp) |
+| [maspypy__segtree_2d.hpp](maspypy__segtree_2d.hpp) | maspypy/library | general |  | [ds/segtree/segtree_2d.hpp](https://github.com/maspypy/library/blob/107abac23c1bf6037ce592f882b79fbb564a1c2a/ds/segtree/segtree_2d.hpp) |
+| [maspypy__segtree_2d_dense.hpp](maspypy__segtree_2d_dense.hpp) | maspypy/library | general |  | [ds/segtree/segtree_2d_dense.hpp](https://github.com/maspypy/library/blob/107abac23c1bf6037ce592f882b79fbb564a1c2a/ds/segtree/segtree_2d_dense.hpp) |
+| [other/ShahjalalShohag__Segment_Tree_2D_Dynamic.cpp](other/ShahjalalShohag__Segment_Tree_2D_Dynamic.cpp) | ShahjalalShohag/code-library | multi | also: treap | [Data Structures/Segment Tree 2D Dynamic.cpp](https://github.com/ShahjalalShohag/code-library/blob/0884be6ab81fce26b8bba76d6013b3fcaadd92fd/Data%20Structures/Segment%20Tree%202D%20Dynamic.cpp) |
+| [other/bqi343__SegSeg__15.2_.h](other/bqi343__SegSeg__15.2_.h) | bqi343/cp-notebook | specialized: 2D, point add updates and rectangle sum query only, coordinates in [0, SZ) |  | [Implementations/content/data-structures/2D Range Queries (15.2)/SegSeg (15.2).h](https://github.com/bqi343/cp-notebook/blob/292c614b7b83c355b188234966b3b336bc009f16/Implementations/content/data-structures/2D%20Range%20Queries%20(15.2)/SegSeg%20(15.2).h) |
+| [other/brunomaletta__segTreap.cpp](other/brunomaletta__segTreap.cpp) | brunomaletta/Biblioteca | multi | also: treap | [Codigo/Estruturas/Segtree/segTreap.cpp](https://github.com/brunomaletta/Biblioteca/blob/967190dc9973782e9feb3328691ead3168b47f87/Codigo/Estruturas/Segtree/segTreap.cpp) |
+| [other/brunomaletta__segTree2D.cpp](other/brunomaletta__segTree2D.cpp) | brunomaletta/Biblioteca | specialized: rectangle sum queries with point assignment on a square int grid |  | [Codigo/Estruturas/Segtree/segTree2D.cpp](https://github.com/brunomaletta/Biblioteca/blob/967190dc9973782e9feb3328691ead3168b47f87/Codigo/Estruturas/Segtree/segTree2D.cpp) |
+| [other/indy256__Tree2d.java](other/indy256__Tree2d.java) | indy256/codelibrary | specialized: sum aggregation only; 2D grid; point insert and rectangle range-add modify; fixed-size treap array |  | [java/structures/Tree2d.java](https://github.com/indy256/codelibrary/blob/3f9b810e4043260aab8127465fc392c0a81c21b4/java/structures/Tree2d.java) |
+| [other/indy256__tree2d.cpp](other/indy256__tree2d.cpp) | indy256/codelibrary | specialized: sum aggregation only; 2D grid; point insert/remove and rectangle-sum queries |  | [cpp/structures/tree2d.cpp](https://github.com/indy256/codelibrary/blob/3f9b810e4043260aab8127465fc392c0a81c21b4/cpp/structures/tree2d.cpp) |
+| [other/kmyk__segment-tree-2d.inc.cpp](other/kmyk__segment-tree-2d.inc.cpp) | kmyk/competitive-programming-library | general |  | [old/segment-tree-2d.inc.cpp](https://github.com/kmyk/competitive-programming-library/blob/77efa23a69f06202bb43f4dc6b0550e4cdb48e0b/old/segment-tree-2d.inc.cpp) |
+| [other/ngthanhtrung23__SegTree2D.h](other/ngthanhtrung23__SegTree2D.h) | ngthanhtrung23/ACM_Notebook_new | general |  | [DataStructure/SegTree2D.h](https://github.com/ngthanhtrung23/ACM_Notebook_new/blob/4bd4c2e20d4504a5465c400c90861aed369f2c1c/DataStructure/SegTree2D.h) |

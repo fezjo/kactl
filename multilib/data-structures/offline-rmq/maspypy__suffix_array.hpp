@@ -1,0 +1,1 @@
+../../strings/suffix-array/maspypy__suffix_array.hpp

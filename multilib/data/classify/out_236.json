@@ -1,0 +1,232 @@
+[
+{
+"id": 1628,
+"core": "edmonds-karp",
+"names": [
+"edmonds-karp",
+"Edmonds-Karp",
+"Edmonds-Karp algorithm",
+"EK",
+"shortest augmenting path"
+],
+"summary": "Computes maximum flow in a directed graph by repeatedly finding a shortest augmenting path with BFS, running in O(VE^2) time. This implementation stores residual capacities in vector<unordered_map<int,T>> adjacency maps and recovers edge flows by comparing capacities before and after.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1628
+]
+},
+{
+"id": 1768,
+"core": "hopcroft-karp",
+"names": [
+"hopcroft-karp",
+"Hopcroft-Karp",
+"HK",
+"Hopcroft-Karp algorithm",
+"maximum bipartite matching"
+],
+"summary": "Finds a maximum cardinality matching in a bipartite graph in O(E sqrt(V)) using BFS layered graphs and DFS augmenting paths. It hard-codes the vertex count to at most 3e5, shifts right-part IDs by n, and reads a single graph from stdin in its main function.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1768
+]
+},
+{
+"id": 1961,
+"core": "min-cost-max-flow",
+"names": [
+"min-cost-max-flow",
+"MCMF",
+"min cost max flow",
+"minimum cost maximum flow",
+"successive shortest path"
+],
+"summary": "Computes a minimum-cost maximum flow using SPFA followed by Dijkstra with potentials on reduced costs. It fixes MAXN at 800+5, returns (flow, cost) from solve, and does not check for overflow.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1933,
+1961
+]
+},
+{
+"id": 1670,
+"core": "flow-with-demands",
+"names": [
+"flow-with-demands",
+"flow with demands",
+"circulation with demands",
+"feasible circulation",
+"demand flow"
+],
+"summary": "Wraps a max-flow network to solve flows with lower-bound demands by adding a super-source and super-sink and reducing feasibility to a max-flow call. Edges specify dem <= flow <= cap, canFlow(src,dst,f) tests a required s-t flow, and getFlow recovers per-edge flow.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1670
+]
+},
+{
+"id": 1933,
+"core": "min-cost-max-flow",
+"names": [
+"min-cost-max-flow",
+"MCMF",
+"min cost max flow",
+"minimum cost maximum flow",
+"successive shortest path"
+],
+"summary": "Computes minimum-cost maximum flow with Johnson potentials using a GNU pbds priority queue with point iterators for decrease-key, in O(F E log V). Negative edge costs are supported by calling setpi first, and maxflow returns the total flow and cost.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1933,
+1961
+]
+},
+{
+"id": 1965,
+"core": "k-ary-optimization",
+"names": [
+"k-ary-optimization",
+"k-ary optimization",
+"multi-label graph cut",
+"graph cut optimization",
+"Ishikawa construction"
+],
+"summary": "Reduces minimizing a k-ary labeling with unary and pairwise Monge costs to a single min-cut solved by max-flow, returning the optimal value and label vector. It supports maximization through the MINIMIZE flag and asserts submodularity for pairwise terms.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1965
+]
+},
+{
+"id": 1728,
+"core": "gomory-hu-tree",
+"names": [
+"gomory-hu-tree",
+"Gomory-Hu tree",
+"Gomory-Hu",
+"cut tree",
+"all-pairs min cut tree"
+],
+"summary": "Builds a Gomory-Hu tree of an undirected weighted graph using O(V) max-flow calls, so the min cut between any pair equals the minimum edge on their tree path. This template version uses its own MaxFlow<T> cut routine and a parent-rearrangement step.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1727,
+1728,
+1731,
+1735
+]
+},
+{
+"id": 1731,
+"core": "gomory-hu-tree",
+"names": [
+"gomory-hu-tree",
+"Gomory-Hu tree",
+"Gomory-Hu",
+"cut tree",
+"all-pairs min cut tree"
+],
+"summary": "Computes the Gomory-Hu tree of an undirected graph via O(V) Dinic max-flow calls, also filling an all-pairs min-cut matrix and returning the global minimum cut. It resets all edge flows between iterations and relies on Dinic's SideOfCut to identify cut sides.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1727,
+1728,
+1731,
+1735
+]
+},
+{
+"id": 2035,
+"core": "push-relabel",
+"names": [
+"push-relabel",
+"push relabel",
+"highest-label push-relabel",
+"HLPP",
+"preflow-push"
+],
+"summary": "Computes maximum flow with a push-relabel preflow algorithm using the highest-label selection rule and the gap heuristic, in O(V^2 sqrt(E)). It exposes addEdge with optional reverse capacity and leftOfMinCut for min-cut side queries.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2035
+]
+},
+{
+"id": 1727,
+"core": "gomory-hu-tree",
+"names": [
+"gomory-hu-tree",
+"Gomory-Hu tree",
+"Gomory-Hu",
+"cut tree",
+"all-pairs min cut tree"
+],
+"summary": "Constructs the Gomory-Hu tree of an undirected flow graph using Gusfield's simplified O(V)-flow approach with PushRelabel. It takes an edge list of (u, v, cap) and returns tree edges as (vertex, parent, cut value).",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1727,
+1728,
+1731,
+1735
+]
+},
+{
+"id": 1695,
+"core": "ford-fulkerson",
+"names": [
+"ford-fulkerson",
+"Ford-Fulkerson",
+"FF",
+"DFS augmenting path",
+"augmenting path algorithm"
+],
+"summary": "Computes maximum flow by repeatedly finding an augmenting path with DFS, running in O(FE) for integer capacities. It also provides a reduction that finds a perfect bipartite matching by building a unit-capacity flow network from two vertex sets.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1695
+]
+},
+{
+"id": 1735,
+"core": "gomory-hu-tree",
+"names": [
+"gomory-hu-tree",
+"Gomory-Hu tree",
+"Gomory-Hu",
+"cut tree",
+"all-pairs min cut tree"
+],
+"summary": "Builds the Gomory-Hu tree of an undirected graph with O(V) Dinic max-flow calls, returning for each vertex its parent and cut cost. It determines the min-cut side by DFS over residual capacities and uses a fixed MAX_N of 500.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1727,
+1728,
+1731,
+1735
+]
+}
+]

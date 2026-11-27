@@ -1,0 +1,1 @@
+{"gid": "p884", "outliers": [{"id": 2044, "what_it_is": "remove-one-edge-connectivity \u2014 a query data structure (Remove_One_Edge_Connectivity) that answers connectivity, component-count and component-size queries after deleting a single edge; it only uses bridge-finding internally and does not compute 2-edge-connected components"}]}

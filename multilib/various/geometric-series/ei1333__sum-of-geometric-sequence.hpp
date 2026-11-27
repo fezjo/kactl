@@ -1,0 +1,15 @@
+// Source: https://github.com/ei1333/library/blob/5b877b0d84925a027fafa142d3550f3b74efc0ea/math/combinatorics/sum-of-geometric-sequence.hpp
+#pragma once
+
+#include <cassert>
+#include <cstdint>
+
+/**
+ * @brief Sum of Geometric Sequence(等比数列の和)
+ */
+template <typename Mint>
+Mint sum_of_geometric_sequence(const Mint& a, const Mint& r,
+                               const std::int64_t& n) {
+  assert(r != Mint(0));
+  return r == Mint(1) ? a * n : a * (r.pow(n) - 1) / (r - 1);
+}

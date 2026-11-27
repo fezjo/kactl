@@ -1,0 +1,248 @@
+[
+{
+"id": 2086,
+"core": "tarjan-scc",
+"names": [
+"Tarjan's SCC",
+"Tarjan's algorithm",
+"SCC",
+"strongly connected components",
+"Tarjan strongly connected components",
+"strong components"
+],
+"summary": "Finds the strongly connected components of a directed graph in O(V+E) with Tarjan's DFS, assigning component indices in reverse topological order and invoking a callback for each component. This KACTL implementation uses global state (val, comp, z, cont), takes the graph and callback as template parameters, and exposes comp[] and ncomps.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2086
+]
+},
+{
+"id": 2213,
+"core": "two-sat",
+"names": [
+"2-SAT",
+"two-sat",
+"2-satisfiability",
+"two satisfiability",
+"two-sat solver",
+"2SAT"
+],
+"summary": "Decides 2-SAT satisfiability by building an implication graph on 2n literals and testing via SCC that no variable and its negation share a component, then producing an assignment. This implementation uses an internal CSR-based Tarjan SCC graph, encodes negation as ~i, and adds helpers if_then, set_val, at_most_one (with auxiliary variables) and add_var.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2213,
+2214,
+2215,
+2216
+]
+},
+{
+"id": 2214,
+"core": "two-sat",
+"names": [
+"2-SAT",
+"two-sat",
+"2-satisfiability",
+"two satisfiability",
+"two-sat solver",
+"2SAT"
+],
+"summary": "Decides 2-SAT satisfiability in linear time by adding two implication edges per clause to an internal SCC graph and checking whether each variable and its negation are in the same component. This AtCoder-style implementation takes clauses as (i, f, j, g), stores the assignment in a vector<bool>, and matches the upstream ac-library interface.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2213,
+2214,
+2215,
+2216
+]
+},
+{
+"id": 2215,
+"core": "two-sat",
+"names": [
+"2-SAT",
+"two-sat",
+"2-satisfiability",
+"two satisfiability",
+"two-sat solver",
+"2SAT"
+],
+"summary": "Decides 2-SAT satisfiability in linear time via an internal Tarjan SCC on the 2n-literal implication graph, returning an assignment when satisfiable. This is the AtCoder ac-library two_sat class with add_clause(i,f,j,g), satisfiable() and answer(), differing from the NyaanNyaan copy mainly by an explicit constructor.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2213,
+2214,
+2215,
+2216
+]
+},
+{
+"id": 2752,
+"core": "determinant",
+"names": [
+"determinant",
+"matrix determinant",
+"modular determinant",
+"determinant modulo m",
+"integer determinant",
+"gcd elimination determinant"
+],
+"summary": "Computes the determinant of a square integer matrix modulo a fixed modulus in O(n^3) using gcd-style row reduction with swaps and sign tracking. This KACTL implementation hard-codes mod = 12345 (noted as removable for a pure-integer version) and reduces rows with a while(a[j][i]) loop instead of division-based Gaussian elimination.",
+"scope": "specialized",
+"specialization": "fixed modulus 12345 and integer (ll) matrices",
+"also": [],
+"same_as": [
+2752
+]
+},
+{
+"id": 2667,
+"core": "berlekamp-massey",
+"names": [
+"Berlekamp-Massey",
+"Berlekamp Massey",
+"BM algorithm",
+"Berlekamp-Massey algorithm",
+"linear recurrence recovery",
+"minimal recurrence"
+],
+"summary": "Recovers the shortest linear recurrence of order at most n from the first 2n terms of a sequence in O(n^2) over a field. This KACTL version operates on vector<ll> with a global mod, computes the normalizing coefficient via modpow(b, mod-2), and returns recurrence coefficients with the leading 1 erased and signs negated.",
+"scope": "specialized",
+"specialization": "fixed modulus (global mod) with ll arithmetic; field inverse via modpow",
+"also": [],
+"same_as": [
+2667,
+2673
+]
+},
+{
+"id": 2458,
+"core": "mobius-function",
+"names": [
+"M\u00f6bius function",
+"Mobius function",
+"mobius_mu",
+"mu(n)",
+"M\u00f6bius mu",
+"number-theoretic M\u00f6bius function"
+],
+"summary": "Computes the M\u00f6bius function \u03bc(n) by trial division in O(sqrt n) and provides a range variant computing \u03bc for all n in [lo,hi) in O((hi-lo) loglog hi) using a segmented prime sieve. This file also exposes standalone segmented primes(lo,hi) and primes(n) helpers and includes a randomized main() that cross-checks both variants.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"segmented-prime-sieve"
+],
+"same_as": [
+2458
+]
+},
+{
+"id": 2945,
+"core": "linear-recurrence",
+"names": [
+"Kitamasa",
+"linear recurrence nth term",
+"linear recurrence",
+"nth term of linear recurrence",
+"linear recurrence generation",
+"polynomial exponentiation for linear recurrences"
+],
+"summary": "Computes the k-th term of an n-th order linear recurrence in O(n^2 log k) by binary exponentiation of the characteristic polynomial (Kitamasa method) with reduction by tr[]. This KACTL implementation hard-codes mod = 5 (marked exclude-line), takes initial terms S and coefficients tr, and is designed to pair with Berlekamp-Massey.",
+"scope": "specialized",
+"specialization": "fixed modulus 5 and integer (ll) sequences",
+"also": [],
+"same_as": [
+2945
+]
+},
+{
+"id": 2216,
+"core": "two-sat",
+"names": [
+"2-SAT",
+"two-sat",
+"2-satisfiability",
+"two satisfiability",
+"two-sat solver",
+"2SAT"
+],
+"summary": "Decides 2-SAT satisfiability by encoding literals as i and (n+i)%2n, adding implication edges for if/or/nand and set_true/set_false, and checking components with an included SCC solver. This beet-aizu implementation exposes build() returning an assignment vector or an empty vector on unsatisfiability, and ships example verification programs.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2213,
+2214,
+2215,
+2216
+]
+},
+{
+"id": 3735,
+"core": "quickselect",
+"names": [
+"quickselect",
+"nth element",
+"nth_element",
+"selection algorithm",
+"Hoare's selection",
+"fast select"
+],
+"summary": "Selects the n-th smallest element of an int array into position n, partitioning so smaller elements precede it and larger ones follow. This Java utility provides a randomized quickselect (O(n) average, takes a Random) and a deterministic median-of-medians variant (O(n) worst case) over [low,high) ranges, plus a randomized self-test.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"median-of-medians"
+],
+"same_as": [
+3735
+]
+},
+{
+"id": 2673,
+"core": "berlekamp-massey",
+"names": [
+"Berlekamp-Massey",
+"Berlekamp Massey",
+"BM algorithm",
+"Berlekamp-Massey algorithm",
+"linear recurrence recovery",
+"minimal recurrence"
+],
+"summary": "Recovers the shortest linear recurrence from the first 2n sequence terms in O(n^2) using discrepancy updates and a connection polynomial. This bicsi/KACTL version uses the ModInt type so coefficient division is operator/, counts m from 1, and returns negated recurrence coefficients with the leading 1 erased.",
+"scope": "specialized",
+"specialization": "ModInt arithmetic with a fixed modulus",
+"also": [],
+"same_as": [
+2667,
+2673
+]
+},
+{
+"id": 2976,
+"core": "gaussian-elimination",
+"names": [
+"Gaussian elimination",
+"Gauss-Jordan elimination",
+"linear system solver",
+"row reduction",
+"reduced row echelon form",
+"solve linear equations"
+],
+"summary": "Solves Ax = b in O(n^2 m) by Gauss-Jordan elimination with partial pivoting, returning -1 if inconsistent and otherwise the rank with a kernel basis assigned back into A. This templated implementation uses an eps threshold for zero detection, tracks column permutations to reconstruct x, and supports rectangular systems.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2976
+]
+}
+]

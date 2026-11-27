@@ -1,0 +1,62 @@
+[
+{
+"id": 222,
+"file": "multilib/data-structures/bitset/other/bqi343__Bset.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 425,
+"file": "multilib/data-structures/hash-map/other/bqi343__HashMapSmall.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 589,
+"file": "multilib/data-structures/monotonic-queue/other/bqi343__MinDeque__8.2_.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 695,
+"file": "multilib/data-structures/priority-queue-with-updates/other/bqi343__PQ.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 622,
+"file": "multilib/data-structures/order-statistic-tree/other/bqi343__OrderStatisticTree.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 424,
+"file": "multilib/data-structures/hash-map/other/bqi343__HashMap.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 252,
+"file": "multilib/data-structures/convex-hull-trick/other/bqi343__LineContainer.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 426,
+"file": "multilib/data-structures/hash-map/other/bqi343__hashmap_old.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 254,
+"file": "multilib/data-structures/convex-hull-trick/other/bqi343__LineContainerNew.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 253,
+"file": "multilib/data-structures/convex-hull-trick/other/bqi343__LineContainerDeque.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 3778,
+"file": "multilib/various/subset-sum/other/dacin21__subset_sum.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 751,
+"file": "multilib/data-structures/rope/other/bqi343__Rope.h",
+"repo": "bqi343/cp-notebook"
+}
+]

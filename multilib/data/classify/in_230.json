@@ -1,0 +1,62 @@
+[
+{
+"id": 1553,
+"file": "multilib/graph/dinic/other/brunomaletta__dinitz.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 1676,
+"file": "multilib/graph/flow-with-lower-bounds/other/brunomaletta__lowerBoundMaxFlow.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 2097,
+"file": "multilib/graph/strongly-connected-components/other/brunomaletta__kosaraju.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 1944,
+"file": "multilib/graph/min-cost-max-flow/other/bqi343__CapacityScaling.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 1688,
+"file": "multilib/graph/ford-fulkerson/beet-aizu__fordfulkerson.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2098,
+"file": "multilib/graph/strongly-connected-components/other/brunomaletta__tarjan.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 1770,
+"file": "multilib/graph/hopcroft-karp/other/brunomaletta__hopcroftKarp.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 1693,
+"file": "multilib/graph/ford-fulkerson/other/indy256__max_flow_simple.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 1660,
+"file": "multilib/graph/eulerian-path/other/brunomaletta__eulerPath.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 2025,
+"file": "multilib/graph/prufer-code/other/brunomaletta__prufer.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 1689,
+"file": "multilib/graph/ford-fulkerson/ei1333__ford-fulkerson.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 1817,
+"file": "multilib/graph/kruskal/other/brunomaletta__kruskal.cpp",
+"repo": "brunomaletta/Biblioteca"
+}
+]

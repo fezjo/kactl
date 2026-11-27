@@ -1,0 +1,241 @@
+[
+{
+"id": 701,
+"core": "quadtree",
+"names": [
+"quadtree",
+"quad-tree",
+"QuadTree",
+"point quadtree",
+"region quadtree",
+"PR quadtree"
+],
+"summary": "Supports insertion of 2D integer points and counting the points inside an axis-aligned query rectangle, in O(depth) time over the fixed coordinate grid [0, 2^30). It is a pointer-based tree whose nodes store only a subtree point count and four quadrant children, with no deletion or other query types.",
+"scope": "specialized",
+"specialization": "2D integer points over a fixed [0, 2^30) grid; insertion and rectangle counting only",
+"also": [],
+"same_as": [
+701
+]
+},
+{
+"id": 1149,
+"core": "k-d-tree",
+"names": [
+"k-d tree",
+"kd-tree",
+"kdtree",
+"K-D tree",
+"k-dimensional tree",
+"kd tree"
+],
+"summary": "Builds a balanced k-d tree over an array of 2D points and counts how many points lie in a query rectangle using per-node bounding boxes, in roughly O(sqrt(n)) per query. It bulk-builds the tree with a randomized nth_element median split that alternates axes and stores subtree counts plus min/max boxes in parallel arrays.",
+"scope": "specialized",
+"specialization": "2D points only; static bulk build and rectangle point counting only",
+"also": [],
+"same_as": [
+1149,
+704
+]
+},
+{
+"id": 979,
+"core": "wavelet-tree",
+"names": [
+"wavelet tree",
+"wavelet-tree",
+"WaveletTree",
+"WT",
+"balanced wavelet tree"
+],
+"summary": "Builds a wavelet tree over an integer array supporting k-th smallest in a range, count of elements at most k, and count equal to k in O(log sigma) time. Each node stores a prefix-count array and construction partitions the array in place with a stable partition by value midpoint.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+979
+]
+},
+{
+"id": 704,
+"core": "k-d-tree",
+"names": [
+"k-d tree",
+"kd-tree",
+"kdtree",
+"K-D tree",
+"k-dimensional tree",
+"kd tree"
+],
+"summary": "Builds a balanced index over 2D line segments and finds the segment nearest to a query point using bounding-box pruning, in O(log n) expected time after construction. Despite its RTree name and comment, the code is a k-d tree bulk-built by randomized median splits on alternating axes, with each node holding one segment plus its subtree bounding box.",
+"scope": "specialized",
+"specialization": "2D line segments only; static bulk build and nearest-segment-to-point query",
+"also": [],
+"same_as": [
+1149,
+704
+]
+},
+{
+"id": 1851,
+"core": "link-cut-tree",
+"names": [
+"link-cut tree",
+"link-cut-tree",
+"Link-Cut Tree",
+"LCT",
+"dynamic tree",
+"Sleator-Tarjan tree"
+],
+"summary": "Implements a link-cut tree over a dynamic forest with amortized O(log n) path queries, maintaining node and subtree sums with lazy addition and path reversal. The shown fragment contains the splay, rotate and expose machinery with sum, lazy-add and revert flags, while the public link, cut and path-query methods are outside the snippet.",
+"scope": "specialized",
+"specialization": "path-sum queries with lazy add and reversal; no aggregate beyond sum shown",
+"also": [],
+"same_as": [
+1851,
+1852,
+1853
+]
+},
+{
+"id": 1853,
+"core": "link-cut-tree",
+"names": [
+"link-cut tree",
+"link-cut-tree",
+"Link-Cut Tree",
+"LCT",
+"dynamic tree",
+"Sleator-Tarjan tree"
+],
+"summary": "Provides findRoot, link, cut and lca on a dynamic forest using a link-cut tree in amortized O(log n) time. It uses plain splay nodes with an expose-based representation and no aggregate values, and checks that two nodes are connected before answering an LCA query.",
+"scope": "specialized",
+"specialization": "findRoot/link/cut/lca only; no path aggregates",
+"also": [],
+"same_as": [
+1851,
+1852,
+1853
+]
+},
+{
+"id": 1852,
+"core": "link-cut-tree",
+"names": [
+"link-cut tree",
+"link-cut-tree",
+"Link-Cut Tree",
+"LCT",
+"dynamic tree",
+"Sleator-Tarjan tree"
+],
+"summary": "Provides dynamic forest connectivity with makeRoot, connected, link and cut in amortized O(log n) time using a link-cut tree. It keeps only parent and child pointers plus an evert lazy flag, with no path aggregates or LCA support.",
+"scope": "specialized",
+"specialization": "dynamic connectivity only: makeRoot/link/cut/connected; no path aggregates",
+"also": [],
+"same_as": [
+1851,
+1852,
+1853
+]
+},
+{
+"id": 3234,
+"core": "subset-convolution",
+"names": [
+"subset convolution",
+"subset-convolution",
+"fast subset convolution",
+"disjoint subset convolution",
+"zeta transform subset convolution",
+"subset convolution by popcount"
+],
+"summary": "Computes c[k] = sum of a[i]*b[j] over i|j=k and i&j=0 in O(n log^2 n) for n a power of two, and also includes an O(3^log n) reference version. It groups subsets by popcount and applies forward and inverse zeta transforms over those layers using plain int arithmetic with no modulus.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3234
+]
+},
+{
+"id": 2993,
+"core": "matrix-operations",
+"names": [
+"matrix operations",
+"matrix-operations",
+"matrix library",
+"matrix arithmetic",
+"matrix toolkit",
+"matrix utilities"
+],
+"summary": "Provides int matrix addition, multiplication, exponentiation by squaring, and the geometric sum I + A + ... + A^(p-1) via divide and conquer. It is a stateless utility class of static methods with no modulus, dimension checks or optimization, working on square matrices where required.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"matrix-multiplication",
+"matrix-exponentiation",
+"matrix-geometric-series"
+],
+"same_as": [
+2993
+]
+},
+{
+"id": 2761,
+"core": "determinant",
+"names": [
+"determinant",
+"matrix determinant",
+"gaussian elimination",
+"Gaussian elimination",
+"det",
+"determinant by elimination"
+],
+"summary": "Computes the determinant of a square double matrix in O(n^3) using Gaussian elimination with partial pivoting and row normalization. It clones the input matrix, uses a 1e-10 epsilon for pivot checks and sparse-row skipping, and returns a double.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2761
+]
+},
+{
+"id": 1717,
+"core": "tutte-matrix-matching",
+"names": [
+"Tutte matrix matching",
+"randomized general matching",
+"general graph maximum matching",
+"non-bipartite maximum matching",
+"Tutte matrix rank",
+"matching by rank"
+],
+"summary": "Computes the size of a maximum matching in an undirected general graph by taking the rank of a randomized skew-symmetric Tutte matrix over the field modulo 29989, with high probability in O(n^3). It assigns random nonzero values to edges above the diagonal, implements modular Gaussian elimination, and returns only the matching size rather than the matching itself.",
+"scope": "specialized",
+"specialization": "undirected general graphs; randomized Tutte matrix over fixed modulus 29989; matching size only",
+"also": [],
+"same_as": [
+1717
+]
+},
+{
+"id": 1250,
+"core": "polygon-clipping",
+"names": [
+"polygon clipping",
+"convex polygon clipping",
+"Sutherland-Hodgman clipping",
+"half-plane clipping",
+"convex cut",
+"polygon cut"
+],
+"summary": "Clips a convex polygon by one directed line, returning the vertices on the left half-plane together with intersection points, in O(n) time. It is a compact static geometry utility using an orientation cross product with EPS 1e-9 and an explicit line-line intersection formula, and it assumes the input polygon is convex and ordered.",
+"scope": "specialized",
+"specialization": "convex polygons in 2D with double coordinates; a single half-plane clip only",
+"also": [],
+"same_as": [
+1250
+]
+}
+]

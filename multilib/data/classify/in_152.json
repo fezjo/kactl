@@ -1,0 +1,62 @@
+[
+{
+"id": 868,
+"file": "multilib/data-structures/sparse-table-2d/other/hockyy__Sparse2D.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 1892,
+"file": "multilib/graph/lowest-common-ancestor/other/spaghetti-source__least_common_ancestor_sparsetable.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 2809,
+"file": "multilib/numerical/formal-power-series-pow-2d/maspypy__fps_pow_1_2d.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1885,
+"file": "multilib/graph/lowest-common-ancestor/other/indy256__LcaSparseTable.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 2810,
+"file": "multilib/numerical/formal-power-series-pow-2d/maspypy__fps_pow_2d.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3462,
+"file": "multilib/strings/string-search/NyaanNyaan__string-search.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2979,
+"file": "multilib/numerical/linear-system-solver/other/hockyy__SolveLinear.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 2808,
+"file": "multilib/numerical/formal-power-series-log-2d/maspypy__fps_log_2d.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1865,
+"file": "multilib/graph/lowest-common-ancestor/ei1333__doubling-lowest-common-ancestor.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 1882,
+"file": "multilib/graph/lowest-common-ancestor/other/hockyy__LCA.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 2807,
+"file": "multilib/numerical/formal-power-series-inverse-2d/maspypy__fps_inv_2d.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1310,
+"file": "multilib/geometry/triangle-point-count/other/hockyy__TriangleCount.h",
+"repo": "hockyy/kactl"
+}
+]

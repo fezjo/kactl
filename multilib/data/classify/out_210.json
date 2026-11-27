@@ -1,0 +1,252 @@
+[
+{
+"id": 1435,
+"core": "boruvka-algorithm",
+"names": [
+"Boruvka's algorithm",
+"Boruvka",
+"Boruvka MST",
+"Sollin's algorithm",
+"boruvka-algorithm",
+"minimum spanning tree by Boruvka"
+],
+"summary": "Computes the weight of a minimum spanning forest by repeatedly asking a callback for the cheapest edge of each component (Boruvka phases) and merging chosen edges with a union-find, taking O(E log V) weight comparisons. It is templated over the weight type, receives the cheapest-edge information through a user-supplied update function that fills (cost, neighbor) pairs, and returns the INF sentinel when the graph is disconnected.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1435,
+2256
+]
+},
+{
+"id": 2256,
+"core": "boruvka-algorithm",
+"names": [
+"Boruvka's algorithm",
+"Boruvka",
+"Boruvka's Algorithm",
+"Sollin's algorithm",
+"boruvka-algorithm",
+"xor MST Boruvka"
+],
+"summary": "Finds the minimum spanning tree of the complete graph on a set of integers where each edge weight is the XOR of its endpoints, using O(log n) Boruvka phases in which each component's cheapest outgoing XOR edge is found by a binary trie. The trie supports insertion, deletion and min-XOR queries over a dynamic multiset, DSU merges the selected edges, and the implementation is hard-wired to 31-bit integer values from Codeforces 888G.",
+"scope": "specialized",
+"specialization": "minimum spanning tree with XOR edge weights on 31-bit integers; cheapest-edge queries answered by a binary trie over a dynamic multiset",
+"also": [],
+"same_as": [
+1435,
+2256
+]
+},
+{
+"id": 1814,
+"core": "kruskal-algorithm",
+"names": [
+"Kruskal's algorithm",
+"Kruskal",
+"Kruskal MST",
+"Kruskal's minimum spanning tree",
+"kruskal-algorithm",
+"minimum spanning tree by edge sorting"
+],
+"summary": "Sorts edges by cost and greedily unions endpoints with a union-find to return the total cost and the selected edges of a minimum spanning forest in O(E log E). It is templated over the cost type and works on the generic Edges<T>/Edge<T> representation, preserving the chosen edges in the order they were accepted.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1814,
+1815,
+1816
+]
+},
+{
+"id": 1575,
+"core": "edmonds-algorithm",
+"names": [
+"Edmonds' algorithm",
+"Chu-Liu/Edmonds",
+"Chu-Liu-Edmonds algorithm",
+"directed MST",
+"minimum arborescence",
+"edmonds-algorithm"
+],
+"summary": "Finds a directed minimum spanning tree rooted at a given vertex, returning its cost and parent array in O(E log V), or -1 if none exists. It follows the KACTL Edmonds implementation with a lazy skew heap, rollback union-find and a deque of contracted cycles for restoration, templated on a cost_t weight type with 0-based indexing.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1563,
+1569,
+1573,
+1575
+]
+},
+{
+"id": 2015,
+"core": "prim-algorithm",
+"names": [
+"Prim's algorithm",
+"Prim",
+"Prim MST",
+"Prim's minimum spanning tree",
+"Jarnik's algorithm",
+"prim-algorithm"
+],
+"summary": "Computes a minimum spanning tree by growing a tree from vertex 0 with a priority queue, returning the total cost and the chosen edges in O(E log V). It is templated over the cost type, works on the generic Graph<T> adjacency lists, and handles stale entries by a used array instead of decrease-key.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2015,
+2016
+]
+},
+{
+"id": 1815,
+"core": "kruskal-algorithm",
+"names": [
+"Kruskal's algorithm",
+"Kruskal",
+"Kruskal MST",
+"Kruskal's minimum spanning tree",
+"kruskal-algorithm",
+"minimum spanning tree by edge sorting"
+],
+"summary": "Sorts edges by cost and uses a union-find to return the MST cost, an in-MST mask and the MST graph in O(E log E), with a second routine computing for each edge the largest weight it could have while still being an MST edge. The extra data is obtained with tree monoid and dual tree monoid path operations on the constructed MST (path maximum and path minimum updates), and both routines are templated over cost and graph types.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1814,
+1815,
+1816
+]
+},
+{
+"id": 2016,
+"core": "prim-algorithm",
+"names": [
+"Prim's algorithm",
+"Prim",
+"Prim MST",
+"Prim's minimum spanning tree",
+"Jarnik's algorithm",
+"prim-algorithm"
+],
+"summary": "Computes the minimum spanning tree of a dense complete graph with the classic O(V^2) vertex scan and returns the maximum weight among the chosen edges, or -1 if the graph is disconnected. The graph is hard-wired as a 1-indexed fixed-size adjacency matrix N=2020 whose weights are the maximum per-character absolute differences of input strings, and it also records the chosen edges.",
+"scope": "specialized",
+"specialization": "dense adjacency matrix with O(V^2) scan; 1-indexed integer weights derived from strings and fixed maximum size 2020",
+"also": [],
+"same_as": [
+2015,
+2016
+]
+},
+{
+"id": 1816,
+"core": "kruskal-algorithm",
+"names": [
+"Kruskal's algorithm",
+"Kruskal",
+"Kruskal MST",
+"Kruskal's minimum spanning tree",
+"kruskal-algorithm",
+"minimum spanning tree by edge sorting"
+],
+"summary": "Sorts integer edges by weight and greedily merges their endpoints with a union-find to compute the total weight of a minimum spanning tree in O(E log E). It is a standalone main program hard-wired to 1-indexed edges read from stdin, a fixed maximum vertex count N=3e5 and int costs, and prints only the total cost.",
+"scope": "specialized",
+"specialization": "1-indexed integer edges read from stdin with fixed maximum size 3e5; returns only the total cost, not the edge list",
+"also": [],
+"same_as": [
+1814,
+1815,
+1816
+]
+},
+{
+"id": 1569,
+"core": "edmonds-algorithm",
+"names": [
+"Edmonds' algorithm",
+"Chu-Liu/Edmonds",
+"Chu-Liu-Edmonds algorithm",
+"directed MST",
+"minimum arborescence",
+"edmonds-algorithm"
+],
+"summary": "Computes the minimum directed spanning tree rooted at a given vertex in O(E log V) using Edmonds' cycle-contraction algorithm, returning the parent of each vertex. It uses meldable priority queues with a global lazy weight offset and a DSU for contraction, adds infinite-cost sentinel edges from every vertex to the next, and assumes a solution exists with all edges distinct.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1563,
+1569,
+1573,
+1575
+]
+},
+{
+"id": 3019,
+"core": "max-plus-convolution",
+"names": [
+"max-plus convolution",
+"maxplus convolution",
+"max-plus convolution (concave)",
+"concave max-plus convolution",
+"max-plus-convolution",
+"max-plus convolution of concave sequences"
+],
+"summary": "Computes the max-plus convolution C[k] = max_i (A[i] + B[k-i]) in linear time for two concave sequences via a two-pointer merge and via divide-and-conquer monotone optimization when only one sequence is concave. The dispatch template requires at least one input sequence to be concave, works for a generic weight type with an -infty sentinel, and trims trailing -infty padding.",
+"scope": "specialized",
+"specialization": "at least one input sequence must be concave (concave-concave or arbitrary-concave); generic weight type with -infty sentinel",
+"also": [],
+"same_as": [
+3019
+]
+},
+{
+"id": 1563,
+"core": "edmonds-algorithm",
+"names": [
+"Edmonds' algorithm",
+"Chu-Liu/Edmonds",
+"Chu-Liu-Edmonds algorithm",
+"directed MST",
+"minimum arborescence",
+"edmonds-algorithm"
+],
+"summary": "Finds a minimum directed spanning tree (arborescence) rooted at a given node, returning its cost and parent array in O(E log V), or -1 if no such tree exists. It keeps a lazy skew heap of incoming edges per vertex and uses a rollback union-find to contract cycles and later undo the contractions when reconstructing parents.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1563,
+1569,
+1573,
+1575
+]
+},
+{
+"id": 1573,
+"core": "edmonds-algorithm",
+"names": [
+"Edmonds' algorithm",
+"Chu-Liu/Edmonds",
+"directed MST",
+"minimum arborescence",
+"AGM Direcionada",
+"edmonds-algorithm"
+],
+"summary": "Computes the minimum cost of a directed spanning arborescence reachable from r in O(m log n) by repeatedly taking the cheapest incoming edge of each unvisited vertex and contracting cycles. It uses a randomized meldable heap with lazy weight shifts and a path-compressed DSU, returns only the total cost (LINF if impossible) rather than the parents, and uses int edge weights.",
+"scope": "specialized",
+"specialization": "computes only the total cost with no parent reconstruction; int edge weights and ll accumulated cost",
+"also": [],
+"same_as": [
+1563,
+1569,
+1573,
+1575
+]
+}
+]

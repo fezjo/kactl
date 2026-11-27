@@ -1,0 +1,272 @@
+[
+{
+"id": 992,
+"core": "3d-convex-hull",
+"names": [
+"3d-convex-hull",
+"3D convex hull",
+"convex hull 3D",
+"hull3d",
+"Hull3D",
+"incremental 3D convex hull"
+],
+"summary": "Computes all outward-oriented triangular faces of the convex hull of a set of 3D points in O(n^2) by incrementally inserting points and discarding faces visible from each new point. Requires at least four points with no four coplanar, uses Point3D<double>, and returns faces as outward normal vectors plus the three vertex indices.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+992,
+1002,
+993,
+996,
+994,
+995
+]
+},
+{
+"id": 1002,
+"core": "3d-convex-hull",
+"names": [
+"3d-convex-hull",
+"3D convex hull",
+"convex hull 3D",
+"hull3d",
+"Hull3D",
+"incremental 3D convex hull"
+],
+"summary": "Computes all outward-oriented triangular faces of the 3D convex hull in O(n^2) via incremental point insertion, returning each face's outward normal and three vertex indices. This is a verbatim copy of the KACTL hull3d implementation using Point3D<double>, and it requires at least four points with no four coplanar.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+992,
+1002,
+993,
+996,
+994,
+995
+]
+},
+{
+"id": 993,
+"core": "3d-convex-hull",
+"names": [
+"3d-convex-hull",
+"3D convex hull",
+"convex hull 3D",
+"hull3d",
+"Hull3D",
+"incremental 3D convex hull"
+],
+"summary": "Computes all outward-oriented triangular faces of the 3D convex hull in O(n^2) using incremental insertion, and additionally provides a helper for the signed volume of the resulting polyhedron. It requires at least four points with no four coplanar and uses the functional Point3D API with det and dot instead of cross products.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+992,
+1002,
+993,
+996,
+994,
+995
+]
+},
+{
+"id": 996,
+"core": "3d-convex-hull",
+"names": [
+"3d-convex-hull",
+"3D convex hull",
+"convex hull 3D",
+"hull3d",
+"Hull3D",
+"incremental 3D convex hull"
+],
+"summary": "Computes all outward-oriented triangular faces of a 3D point set's convex hull in O(n^2) by incremental insertion, and also provides a signedPolyVolume helper for the triangulated polyhedron. It uses bqi343's Point3D types and macros such as P3, vP3 and T, and requires at least four points with no four coplanar.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+992,
+1002,
+993,
+996,
+994,
+995
+]
+},
+{
+"id": 994,
+"core": "3d-convex-hull",
+"names": [
+"3d-convex-hull",
+"3D convex hull",
+"convex hull 3D",
+"hull3d",
+"Hull3D",
+"incremental 3D convex hull"
+],
+"summary": "Incrementally constructs all triangular faces of the 3D convex hull in O(n^2), with face orientations pointing outwards. It uses a dead-edge marking scheme derived from Monogon's Codeforces blog, requires no four coplanar points, and returns faces as triples of point indices.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+992,
+1002,
+993,
+996,
+994,
+995
+]
+},
+{
+"id": 1065,
+"core": "convex-hull",
+"names": [
+"convex-hull",
+"convex hull",
+"convexHull",
+"Andrew's monotone chain",
+"monotone chain",
+"2D convex hull"
+],
+"summary": "Builds the 2D convex hull of a set of integer points in O(n log n) by sorting and sweeping lower and upper hulls with Andrew's monotone chain, excluding collinear points from the result. Points are hard-wired to a struct of int coordinates with long long cross and dot products, and a main function with a usage example is included.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1055,
+1062,
+1059,
+1065
+]
+},
+{
+"id": 995,
+"core": "3d-convex-hull",
+"names": [
+"3d-convex-hull",
+"3D convex hull",
+"convex hull 3D",
+"hull3d",
+"Hull3D",
+"incremental 3D convex hull"
+],
+"summary": "Provides two incremental constructions of the 3D convex hull, hull3d in O(N^2) and hull3dFast in O(N log N), both returning outward-oriented triangular faces as index triples. It shuffles the input so the first four points are non-coplanar, tracks visible faces or adjacency to avoid rechecking, and may include or omit boundary points depending on the random seed.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+992,
+1002,
+993,
+996,
+994,
+995
+]
+},
+{
+"id": 1055,
+"core": "convex-hull",
+"names": [
+"convex-hull",
+"convex hull",
+"convexHull",
+"Andrew's monotone chain",
+"monotone chain",
+"2D convex hull"
+],
+"summary": "Returns the 2D convex hull points in counter-clockwise order in O(n log n) using a two-pass Andrew monotone-chain scan, excluding points lying on hull edges. It is hard-wired to Point<ll>, handles degenerate inputs of size at most one, and removes the duplicate point case when only two points remain.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1055,
+1062,
+1059,
+1065
+]
+},
+{
+"id": 1062,
+"core": "convex-hull",
+"names": [
+"convex-hull",
+"convex hull",
+"convexHull",
+"Andrew's monotone chain",
+"monotone chain",
+"2D convex hull"
+],
+"summary": "Returns the 2D convex hull points in counter-clockwise order in O(n log n) using a two-pass Andrew monotone-chain scan, excluding points lying on hull edges. This is a verbatim copy of KACTL's convexHull using Point<ll>, with degenerate-case handling for zero, one or two points.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1055,
+1062,
+1059,
+1065
+]
+},
+{
+"id": 1128,
+"core": "rotating-calipers",
+"names": [
+"rotating-calipers",
+"rotating calipers",
+"convex hull diameter",
+"diameter of convex polygon",
+"farthest pair of points",
+"antipodal pairs"
+],
+"summary": "Returns the two points at maximum squared distance on a convex polygon in O(n) using rotating calipers over antipodal pairs. It requires the input to be a convex hull in CCW order with no duplicate or collinear points, and returns an array of two points with distance measured by dist2.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1128
+]
+},
+{
+"id": 1059,
+"core": "convex-hull",
+"names": [
+"convex-hull",
+"convex hull",
+"convexHull",
+"Andrew's monotone chain",
+"monotone chain",
+"2D convex hull"
+],
+"summary": "Computes the 2D convex hull in O(n log n) by sorting the points and joining a lower and an upper hull built with HullHalf, returning them in counter-clockwise order. Unlike KACTL's version it keeps points that are collinear on hull edges, as controlled by the strict sign test, and it deduplicates input points first.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1055,
+1062,
+1059,
+1065
+]
+},
+{
+"id": 1213,
+"core": "point-in-convex-polygon",
+"names": [
+"point-in-convex-polygon",
+"point in convex hull",
+"point in convex polygon",
+"inside convex hull",
+"convex polygon containment",
+"inHull"
+],
+"summary": "Determines in O(log n) whether a point lies inside a convex polygon given in CCW order, excluding the boundary when strict is true. It binary-searches a fan of triangles from vertex zero using sideOf and OnSegment helpers from other headers, with special handling for polygons of fewer than three points.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1213
+]
+}
+]

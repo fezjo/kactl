@@ -1,0 +1,234 @@
+[
+{
+"id": 1472,
+"core": "claw-free-recognition",
+"names": [
+"claw-free recognition",
+"claw-free graph recognition",
+"claw-free",
+"claw-free testing",
+"K1,3-free recognition",
+"claw detection"
+],
+"summary": "Decides whether an undirected graph is claw-free by testing each vertex's neighborhood for three pairwise non-adjacent vertices, which form a claw centered there, in O(n d^3) time with d at most 2 sqrt(m). Neighbor lookups use unordered_sets, and any degree above the Turan bound 2 sqrt(m) triggers an immediate negative answer.",
+"scope": "specialized",
+"specialization": "claw-free graph recognition only (absence of K1,3 claws)",
+"also": [],
+"same_as": [
+1472
+]
+},
+{
+"id": 1739,
+"core": "vf2-algorithm",
+"names": [
+"VF2",
+"VF2 algorithm",
+"graph isomorphism",
+"VF2 isomorphism test",
+"Cordella-Foggia-Sansone-Vento algorithm",
+"CFSV algorithm"
+],
+"summary": "Tests whether two directed graphs are isomorphic with a backtracking VF2 feasibility check plus a largest-degree-first vertex heuristic, in O(d n!) time and O(n) space. It keeps separate in/out neighbor sets and includes a naive permutation-based isomorphism tester used only for verification.",
+"scope": "specialized",
+"specialization": "directed graphs; full graph isomorphism only, not subgraph isomorphism",
+"also": [],
+"same_as": [
+1739
+]
+},
+{
+"id": 2628,
+"core": "square-free-counting",
+"names": [
+"square-free counting",
+"count square-free numbers",
+"squarefree counting",
+"square-free integers up to N",
+"Mobius square-free counting",
+"\u7121\u5e73\u65b9\u6570"
+],
+"summary": "Counts the square-free integers up to N by summing cached Mobius prefix values over square-root quotient intervals. It precomputes the Mobius function up to N^0.4, memoizes recursive sums for larger arguments in an unordered_map, and uses isqrt for the interval endpoints.",
+"scope": "specialized",
+"specialization": "counts square-free integers up to N only",
+"also": [],
+"same_as": [
+2628
+]
+},
+{
+"id": 2208,
+"core": "triangle-enumeration",
+"names": [
+"triangle enumeration",
+"enumerate triangles",
+"find all triangles",
+"triangle listing",
+"3-cycle enumeration",
+"list triangles"
+],
+"summary": "Enumerates all triangles of an undirected graph in O(n + m sqrt(m)) time by orienting each edge from the lower to the higher endpoint by degree and index, then intersecting forward-neighbor sets. Input edges are deduplicated, self-loops are skipped, and the result is a vector of sorted vertex triples.",
+"scope": "specialized",
+"specialization": "enumerates triangles (3-cycles) in undirected graphs only",
+"also": [],
+"same_as": [
+2208,
+2205
+]
+},
+{
+"id": 1624,
+"core": "misra-gries-edge-coloring",
+"names": [
+"Misra-Gries edge coloring",
+"Misra & Gries edge coloring",
+"edge coloring",
+"Vizing edge coloring",
+"edge colouring",
+"fan-rotation edge coloring"
+],
+"summary": "Maintains a proper (D+1)-edge-coloring of a simple undirected graph incrementally using Misra-Gries fan rotation and color inversion, with O(N^2 M) worst-case time. This is a naive, fixed-size implementation parameterized by the template bound SZ, storing colors in an adj[SZ][SZ] matrix.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1624,
+1617
+]
+},
+{
+"id": 1799,
+"core": "k-core-decomposition",
+"names": [
+"k-core decomposition",
+"kcore decomposition",
+"k-core",
+"core decomposition",
+"degeneracy",
+"peeling algorithm"
+],
+"summary": "Computes the k-core decomposition of an undirected graph, assigning each vertex a core index and returning the degeneracy, by peeling minimum-degree vertices from a priority queue in O(m log n) time. Stale queue entries are discarded by comparing the stored key against the current degree.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1799
+]
+},
+{
+"id": 1617,
+"core": "misra-gries-edge-coloring",
+"names": [
+"Misra-Gries edge coloring",
+"Misra & Gries edge coloring",
+"edge coloring",
+"(D+1)-edge coloring",
+"edge colouring",
+"Vizing edge coloring"
+],
+"summary": "Computes a proper (D+1)-edge-coloring of a simple undirected graph of maximum degree D via Misra-Gries fan construction, cd-path inversion and fan rotation, in O(NM) time. It consumes a flat edge list and builds a per-vertex color-index adjacency matrix sized from the observed maximum degree.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1617,
+1624
+]
+},
+{
+"id": 1893,
+"core": "tarjan-offline-lca",
+"names": [
+"Tarjan offline LCA",
+"Tarjan's offline LCA",
+"offline LCA",
+"offline least common ancestor",
+"union-find LCA",
+"Tarjan LCA"
+],
+"summary": "Answers all given least-common-ancestor queries on a rooted tree in O((n+q) alpha(n)) using Tarjan's DFS combined with union-find. Queries are attached to both endpoints and each answer is written into the query's a field after the endpoint is finished.",
+"scope": "specialized",
+"specialization": "offline queries only; rooted tree with directed parent-to-child edges",
+"also": [],
+"same_as": [
+1893
+]
+},
+{
+"id": 1746,
+"core": "ore-hamiltonian-cycle",
+"names": [
+"Hamiltonian cycle under Ore condition",
+"Ore's theorem construction",
+"Palmer's construction",
+"Hamilton cycle (Ore)",
+"ore-hamiltonian-cycle",
+"Hamiltonian cycle via cycle rotation"
+],
+"summary": "Constructs a Hamiltonian cycle in an undirected graph satisfying Ore's condition d(u)+d(v) >= n by Palmer's cycle-rotation method in O(n^2) time. Starting from the identity permutation, it repeatedly reverses cycle segments to remove missing edges, and the main program stress-tests it on random Ore graphs.",
+"scope": "specialized",
+"specialization": "undirected graphs satisfying Ore's condition only",
+"also": [],
+"same_as": [
+1746
+]
+},
+{
+"id": 1969,
+"core": "minimum-feedback-arc-set",
+"names": [
+"minimum feedback arc set",
+"min feedback arc set",
+"MFAS",
+"minimum feedback edge set",
+"minimum weighted feedback arc set",
+"feedback arc set DP"
+],
+"summary": "Finds a minimum-weight feedback arc set of a small undirected weighted graph by subset DP over vertex orderings, in O(m 2^n) time. It also ships a next_permutation brute-force verifier, but add_edge references an undefined variable e when accumulating the weight bound.",
+"scope": "specialized",
+"specialization": "small n subset DP over all vertex orderings; undirected weighted graphs",
+"also": [],
+"same_as": [
+1969
+]
+},
+{
+"id": 1588,
+"core": "dominator-tree",
+"names": [
+"dominator tree",
+"Lengauer-Tarjan dominators",
+"Lengauer-Tarjan algorithm",
+"immediate dominators",
+"idom construction",
+"dominator tree construction"
+],
+"summary": "Builds the dominator tree of a directed graph from a chosen root r using the Lengauer-Tarjan algorithm in O(m log n) time, exposing immediate dominators through idom and a dominators(u) helper. The implementation uses recursive DFS, an eval routine with path compression, and semidominator bucket lists.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1588
+]
+},
+{
+"id": 2205,
+"core": "triangle-enumeration",
+"names": [
+"triangle enumeration",
+"enumerate triangles",
+"list all triangles",
+"triangle listing",
+"3-cycle enumeration",
+"enumerate-triangles"
+],
+"summary": "Enumerates all triangles of an undirected graph in O(m sqrt(m)) time by orienting edges according to (degree, index) and testing forward neighbors against a marker array. It is a templated library function over Graph<T> that returns sorted vertex triples.",
+"scope": "specialized",
+"specialization": "enumerates triangles (3-cycles) in undirected graphs only",
+"also": [],
+"same_as": [
+2205,
+2208
+]
+}
+]

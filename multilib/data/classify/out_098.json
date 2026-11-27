@@ -1,0 +1,230 @@
+[
+{
+"id": 405,
+"core": "fenwick-tree",
+"names": [
+"fenwick-tree",
+"Fenwick tree",
+"Binary Indexed Tree",
+"BIT",
+"binary indexed tree",
+"prefix sum tree"
+],
+"summary": "Supports point add with prefix sum queries and point max-update with prefix max queries, both in O(log n) over a caller-supplied zero-indexed IntArray. Distinctive: provides two static Fenwick variants (add/sum and set/max) as object functions with no generic monoid, and includes a small usage example.",
+"scope": "specialized",
+"specialization": "integer (Int) arrays only; prefix sum and prefix max only",
+"also": [],
+"same_as": [
+405
+]
+},
+{
+"id": 2486,
+"core": "modular-arithmetic",
+"names": [
+"modular-arithmetic",
+"modint",
+"ModInt",
+"modular integer",
+"modular arithmetic",
+"residue class"
+],
+"summary": "Implements arithmetic on residues modulo the fixed prime 1_000_000_007 (+, -, *, / and unary minus), computing division via a modular inverse from the extended Euclidean algorithm. Distinctive: a Kotlin @JvmInline value class wrapping a single Int with hard-wired modulus and an O(log m) inverse recomputed on every division.",
+"scope": "specialized",
+"specialization": "fixed modulus 1000000007; Int values only",
+"also": [],
+"same_as": [
+2486
+]
+},
+{
+"id": 2579,
+"core": "trial-division-factorization",
+"names": [
+"trial-division-factorization",
+"trial division",
+"integer factorization",
+"prime factorization",
+"factorization",
+"trial division factorization"
+],
+"summary": "Computes the prime factorization of a Long by trial division up to sqrt(N), returning a Map from prime factor to exponent in O(sqrt(N)) time. Distinctive: increments the trial divisor by one with no primality precomputation or wheel, and groups repeated factors with groupingBy/eachCount.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2579
+]
+},
+{
+"id": 1530,
+"core": "dijkstra",
+"names": [
+"dijkstra",
+"Dijkstra's algorithm",
+"Dijkstra algorithm",
+"shortest path",
+"single-source shortest path",
+"SSSP"
+],
+"summary": "Computes single-source shortest paths, returning distances and predecessors, in O(V^2 + E) by repeatedly scanning all vertices for the minimum-distance unsettled vertex. Distinctive: uses a linear-scan O(V^2) min selection instead of a priority queue and returns a ShortestPaths(dist, pred) data object.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1530
+]
+},
+{
+"id": 2762,
+"core": "determinant",
+"names": [
+"determinant",
+"determinant computation",
+"Gaussian elimination",
+"Gauss-Jordan elimination",
+"matrix determinant",
+"det"
+],
+"summary": "Computes the determinant of a square matrix of Doubles by Gauss-Jordan elimination with partial pivoting in O(n^3). Distinctive: copies the input, treats pivots below EPS=1e-10 as a zero determinant, and skips eliminating rows with negligible entries to speed up sparse matrices.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2762
+]
+},
+{
+"id": 939,
+"core": "treap",
+"names": [
+"treap",
+"Treap",
+"randomized binary search tree",
+"randomized BST",
+"keyed treap",
+"treap with priorities"
+],
+"summary": "Implements a randomized keyed treap over Int keys with random long priorities, supporting split by key threshold, merge, insert, remove and k-th order-statistic selection in O(log n) expected time. Distinctive: split is key-based (minRight), nodes cache subtree size for kth, all operations return a new root, and a randomized stress test compares against TreeSet.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+939
+]
+},
+{
+"id": 509,
+"core": "lazy-segment-tree",
+"names": [
+"lazy-segment-tree",
+"segment tree with lazy propagation",
+"lazy propagation segment tree",
+"segment tree",
+"segtree",
+"range-add range-max segment tree"
+],
+"summary": "Supports range-add updates and range queries returning both sum and maximum in O(log n), plus a findFirst predicate helper used to implement a sum lower-bound search. Distinctive: nodes cache mx/sum/add with explicit push/pull on a fixed 2n-1 array layout, range queries return a merged Node, and it is hard-wired to Long values.",
+"scope": "specialized",
+"specialization": "range add only; aggregates sum and max over Long; fixed 2n-1 array layout",
+"also": [],
+"same_as": [
+509
+]
+},
+{
+"id": 1555,
+"core": "dinic",
+"names": [
+"dinic",
+"Dinic's algorithm",
+"Dinic algorithm",
+"max flow",
+"maximum flow",
+"blocking flow"
+],
+"summary": "Computes maximum flow in an integer-capacity directed graph with Dinic's algorithm (BFS level graph plus blocking-flow DFS) in O(V^2 E). Distinctive: adjacency lists with reverse-edge indices, an addBidiEdge helper, minCut() read from the final BFS levels, and clearFlow() to reset flows.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1555
+]
+},
+{
+"id": 1064,
+"core": "convex-hull",
+"names": [
+"convex-hull",
+"convex hull",
+"monotone chain",
+"Andrew's monotone chain",
+"Andrew's algorithm",
+"convex hull algorithm"
+],
+"summary": "Computes the convex hull of a set of 2D integer points in O(n log n) using Andrew's monotone-chain scan with cross/dot turn tests and collinear-point pruning. Distinctive: sorts points by (x,y), builds the hull in a single 2n forward/backward pass using takeLast(2), and omits the repeated closing vertex.",
+"scope": "specialized",
+"specialization": "2D points with Int coordinates only",
+"also": [],
+"same_as": [
+1064
+]
+},
+{
+"id": 2142,
+"core": "topological-sort",
+"names": [
+"topological-sort",
+"topological sorting",
+"toposort",
+"topo sort",
+"topological order",
+"DFS topological sort"
+],
+"summary": "Computes a topological ordering of a directed graph as the reverse of DFS postorder in O(V+E). Distinctive: implements the DFS with Kotlin's DeepRecursiveFunction to avoid deep-stack overflow and takes an adjacency-list array of Int vertex indices.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2142
+]
+},
+{
+"id": 1395,
+"core": "maximum-bipartite-matching",
+"names": [
+"maximum-bipartite-matching",
+"bipartite matching",
+"max bipartite matching",
+"Kuhn's algorithm",
+"augmenting path algorithm",
+"matching in bipartite graph"
+],
+"summary": "Computes the size of a maximum matching in a bipartite graph using augmenting-path DFS (Kuhn's algorithm) in O(V E). Distinctive: takes a left-side adjacency list plus the right-partition size n2, returns only the cardinality with no explicit pairing, and uses DeepRecursiveFunction with a per-start visited array.",
+"scope": "specialized",
+"specialization": "bipartite graphs only; returns matching size only (not the pairing); Int vertex indices",
+"also": [],
+"same_as": [
+1395
+]
+},
+{
+"id": 3736,
+"core": "quicksort",
+"names": [
+"quicksort",
+"quick sort",
+"randomized quicksort",
+"Hoare quicksort",
+"quick-sort",
+"partition exchange sort"
+],
+"summary": "Sorts an IntArray in ascending order in place with randomized quicksort and Hoare-style partitioning, O(n log n) expected time. Distinctive: exposes injectable Random and explicit low/high range parameters, swaps equal elements during partitioning, and recurses on [low, j] and [i, high].",
+"scope": "specialized",
+"specialization": "IntArray (integer values) only; ascending order",
+"also": [],
+"same_as": [
+3736
+]
+}
+]

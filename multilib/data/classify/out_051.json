@@ -1,0 +1,264 @@
+[
+{
+"id": 185,
+"core": "2d-prefix-sum",
+"names": [
+"2d-prefix-sum",
+"2D prefix sum",
+"2D cumulative sum",
+"2D imos method",
+"rectangle sum query",
+"2D imos"
+],
+"summary": "Supports point additions and half-open rectangle-sum queries on a 2D array in O(1) per query after an O(HW) build, plus an imos helper for rectangle range addition. Distinctive for its add/build/query cycle with 1-indexed padding and an imos_get accessor for the difference-array value.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+185,
+186,
+187,
+188,
+189,
+693
+]
+},
+{
+"id": 186,
+"core": "2d-prefix-sum",
+"names": [
+"2d-prefix-sum",
+"2D prefix sum",
+"2D cumulative sum",
+"2D imos method",
+"rectangle sum",
+"2D cumsum"
+],
+"summary": "Builds a 2D prefix-sum table from point additions and answers half-open rectangle-sum queries in O(1) after an O(HW) build. Distinctive for its compact interface that silently ignores out-of-bounds additions and takes the width before the height in the constructor.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+185,
+186,
+187,
+188,
+189,
+693
+]
+},
+{
+"id": 691,
+"core": "prefix-sum",
+"names": [
+"prefix-sum",
+"prefix sum",
+"cumulative sum",
+"partial sum",
+"fold",
+"running sum"
+],
+"summary": "Supports point additions and O(1) half-open range-sum queries on a 1D array through a prefix-sum array. Distinctive for its fold(r) and fold(l,r) query methods and a default-constructible empty state.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+690,
+691
+]
+},
+{
+"id": 360,
+"core": "2d-fenwick-tree",
+"names": [
+"2d-fenwick-tree",
+"2D Fenwick tree",
+"2D binary indexed tree",
+"2D BIT",
+"two-dimensional Fenwick tree",
+"2D cumulative frequency tree"
+],
+"summary": "Supports point additions and prefix or closed-rectangle sum queries on a fixed 2D grid in O(log H log W) time. Distinctive for its imos rectangle range-add helper and clamping of query coordinates outside the grid.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+360
+]
+},
+{
+"id": 693,
+"core": "2d-prefix-sum",
+"names": [
+"2d-prefix-sum",
+"2D prefix sum",
+"2D cumulative sum",
+"2D imos method",
+"torus cumulative sum",
+"rectangle sum"
+],
+"summary": "Provides 1D and 2D cumulative-sum builders together with a frozen 2D table supporting O(1) rectangle queries and a get_torus helper for wrapped rectangles. Distinctive for its freeze() barrier that separates all additions from queries and its extensive assertions on bounds and frozen state.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"prefix-sum"
+],
+"same_as": [
+185,
+186,
+187,
+188,
+189,
+693
+]
+},
+{
+"id": 188,
+"core": "2d-prefix-sum",
+"names": [
+"2d-prefix-sum",
+"2D prefix sum",
+"2D cumulative sum",
+"prefix sum 2D",
+"rectangle sum",
+"2D imos method"
+],
+"summary": "Reads an integer matrix and answers inclusive rectangle-sum queries in O(1) using a 2D prefix-sum table. Distinctive as a standalone program using fixed 1005x1005 int arrays and 1-indexed inclusive [x1,y1,x2,y2] queries.",
+"scope": "specialized",
+"specialization": "integers only; fixed 1005x1005 static arrays; standalone main() with inclusive rectangle queries",
+"also": [],
+"same_as": [
+185,
+186,
+187,
+188,
+189,
+693
+]
+},
+{
+"id": 189,
+"core": "2d-prefix-sum",
+"names": [
+"2d-prefix-sum",
+"2D prefix sum",
+"2D cumulative sum",
+"prefix sums 2D",
+"rectangle sum",
+"2D imos method"
+],
+"summary": "Builds a 2D prefix-sum table from a supplied matrix and answers inclusive rectangle sums in O(1). Distinctive for its init(vector<vector<T>>) entry point and get(X1,X2,Y1,Y2) query that takes inclusive lower and upper bounds.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+185,
+186,
+187,
+188,
+189,
+693
+]
+},
+{
+"id": 755,
+"core": "2d-segment-tree",
+"names": [
+"2d-segment-tree",
+"2D segment tree",
+"two-dimensional segment tree",
+"segment tree of segment trees",
+"2D segtree",
+"2D range query tree"
+],
+"summary": "Supports point updates and half-open rectangle range queries under an arbitrary associative operation with identity in O(log H log W) time. Distinctive for its flattened 4*H*W array layout, separate build pass, and inner-dimension _inner_query helper.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+755
+]
+},
+{
+"id": 388,
+"core": "fenwick-tree",
+"names": [
+"fenwick-tree",
+"Fenwick tree",
+"binary indexed tree",
+"BIT",
+"Fenwick",
+"prefix sum tree"
+],
+"summary": "Supports point additions, prefix and inclusive-range sum queries, and lower_bound/upper_bound in O(log N) time. Distinctive for its imos range-add helper and for providing both lower_bound and upper_bound alongside the standard Fenwick interface.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+388
+]
+},
+{
+"id": 361,
+"core": "dynamic-2d-fenwick-tree",
+"names": [
+"dynamic-2d-fenwick-tree",
+"dynamic 2D Fenwick tree",
+"dynamic 2D binary indexed tree",
+"sparse 2D Fenwick tree",
+"dynamic 2D BIT",
+"dynamic binary indexed tree 2D"
+],
+"summary": "Supports point updates and half-open rectangle-sum queries on a sparse 2D grid using inner dynamic Fenwick trees in O(log^2 N) time. Distinctive for allocating one DynamicFenwickTree per outer index and using signed traversal for half-open [nl,nr)x[ml,mr) queries.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+361
+]
+},
+{
+"id": 690,
+"core": "prefix-sum",
+"names": [
+"prefix-sum",
+"prefix sum",
+"cumulative sum",
+"partial sum",
+"std::partial_sum",
+"running sum"
+],
+"summary": "Precomputes a prefix-sum array from a supplied vector and answers half-open range-sum queries in O(1). Distinctive for its single-constructor design that consumes the whole vector at once and its simple query(l,r) method.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+690,
+691
+]
+},
+{
+"id": 187,
+"core": "2d-prefix-sum",
+"names": [
+"2d-prefix-sum",
+"2D prefix sum",
+"2D cumulative sum",
+"monoid 2D prefix sum",
+"2D cumsum",
+"rectangle sum"
+],
+"summary": "Builds a 2D prefix-sum table over an arbitrary commutative monoid and answers rectangle sums in O(1) using the monoid inverse. Distinctive for its monoid-driven generic interface and an optional allow_out_of_range flag that clamps query coordinates.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+185,
+186,
+187,
+188,
+189,
+693
+]
+}
+]

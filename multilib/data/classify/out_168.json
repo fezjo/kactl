@@ -1,0 +1,236 @@
+[
+{
+"id": 1013,
+"core": "sweep-line-algorithm",
+"names": [
+"sweep line",
+"sweep-line algorithm",
+"line sweep",
+"scanline algorithm",
+"plane sweep",
+"segment intersection sweep"
+],
+"summary": "Uses a sweep line over sorted endpoint events and a TreeSet ordered by a custom segment comparator to detect whether any two line segments intersect, returning the first such pair in O(n log n). Distinctive: it stops at the first intersection instead of reporting all crossings, uses exact integer arithmetic, and also handles vertical segments.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1013,
+1015
+]
+},
+{
+"id": 1297,
+"core": "segment-intersection",
+"names": [
+"segment intersection",
+"segment intersection test",
+"segments intersect",
+"orientation test",
+"cross product intersection",
+"intersecting segments"
+],
+"summary": "Provides cross-product orientation predicates to test whether two segments properly cross or cross-or-touch, plus a formula for the intersection point of their supporting lines. Distinctive: uses exact long integer arithmetic with separate strictly-crossing and touching-allowed variants and returns only booleans or a line intersection point.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1297,
+1293
+]
+},
+{
+"id": 1015,
+"core": "sweep-line-algorithm",
+"names": [
+"sweep line",
+"sweep-line algorithm",
+"line sweep",
+"scanline algorithm",
+"plane sweep",
+"segment intersection sweep"
+],
+"summary": "Sweeps sorted start and end events with an ordered std::set of active segments ordered by height at the sweep x to return the indices of the first intersecting pair in O(n log n). Distinctive: a C++ implementation that requires Segment.id to be set, compares segment heights with a double epsilon, and uses integer point coordinates.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1013,
+1015
+]
+},
+{
+"id": 1256,
+"core": "polygon-intersection-area",
+"names": [
+"polygon intersection area",
+"polygon overlap area",
+"intersection area of polygons",
+"polygon intersection",
+"overlap area",
+"polygon area sweep"
+],
+"summary": "Computes the overlap area of two polygons by collecting x-coordinates of vertices and edge crossings, then sweeping vertical slices whose inside/outside state is tracked with a two-bit mask. Distinctive: uses double coordinates, line intersection and epsilon comparisons, and returns only the numeric area rather than the intersection polygon.",
+"scope": "specialized",
+"specialization": "computes only the overlap area, not the intersection polygon; double coordinates",
+"also": [],
+"same_as": [
+1256
+]
+},
+{
+"id": 1291,
+"core": "line-segment-intersection",
+"names": [
+"line segment intersection",
+"line-segment intersection test",
+"is_intersect_ls",
+"line intersects segment",
+"segment line intersection",
+"ls intersection predicate"
+],
+"summary": "Tests whether a line intersects a segment by checking via cross-product signs that the segment endpoints lie on opposite sides of the line or on it. Distinctive: a single templated boolean predicate from ei1333 geometry library that computes no intersection point.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1291
+]
+},
+{
+"id": 3643,
+"core": "interval-union",
+"names": [
+"interval union",
+"union of intervals",
+"merge intervals",
+"segment union",
+"union length of segments",
+"merged intervals"
+],
+"summary": "Computes the total length of the union of one-dimensional intervals by sorting endpoints tagged as start or end and sweeping with a balance counter in O(n log n). Distinctive: takes two double arrays of interval endpoints, assumes each interval is given left-to-right, and returns only the union length.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3643
+]
+},
+{
+"id": 1231,
+"core": "point-to-segment-distance",
+"names": [
+"point to segment distance",
+"distance from point to segment",
+"point-segment distance",
+"closest point on segment",
+"ptSegDist",
+"point to line distance"
+],
+"summary": "Computes the Euclidean distance from a point to a segment by projecting and clamping to its endpoints, and also provides the distance from a point to a line in ax+by+c form. Distinctive: uses exact long arithmetic for the dot-product clamp test and a custom fast square-root based hypot, with integer inputs.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1231
+]
+},
+{
+"id": 1170,
+"core": "line-intersection",
+"names": [
+"line intersection",
+"line-line intersection test",
+"is_intersect_ll",
+"two lines intersect",
+"intersecting lines predicate",
+"line intersection predicate"
+],
+"summary": "Tests whether two lines intersect by checking that they are not parallel, with coincident lines treated as intersecting. Distinctive: a single boolean predicate that uses cross products plus an epsilon equality check and computes no intersection point.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1170
+]
+},
+{
+"id": 1050,
+"core": "closest-pair",
+"names": [
+"closest pair",
+"closest pair of points",
+"closest pair algorithm",
+"nearest pair",
+"minimum distance pair",
+"divide and conquer closest pair"
+],
+"summary": "Finds the closest pair of points in O(n log^2 n) using divide and conquer, re-sorting by y at each recursive step and scanning the strip around the dividing line. Distinctive: uses integer coordinates with long squared distances and mutates the input array through those repeated sorts.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1050,
+1051
+]
+},
+{
+"id": 1016,
+"core": "bentley-ottmann",
+"names": [
+"Bentley-Ottmann",
+"Bentley Ottmann algorithm",
+"sweep line segment intersection",
+"plane sweep intersection reporting",
+"all intersections sweep",
+"BO algorithm"
+],
+"summary": "Reports all pairs of properly crossing segments with a sweep line and a priority queue of endpoint and crossing events in O((n+k) log n) for k crossings, using exact __int128 arithmetic. Distinctive: it assumes general position, forbids vertical segments, bounds coordinates by 10^6, and schedules intersection events that swap neighbouring segments in the status.",
+"scope": "specialized",
+"specialization": "reports all proper crossings only; requires general position, distinct endpoint x-coordinates, no vertical segments, integer coordinates within 1e6",
+"also": [],
+"same_as": [
+1016
+]
+},
+{
+"id": 1051,
+"core": "closest-pair",
+"names": [
+"closest pair",
+"closest pair of points",
+"closest pair algorithm",
+"nearest pair",
+"minimum distance pair",
+"divide and conquer closest pair"
+],
+"summary": "Finds the closest pair of points in O(n log n) using divide and conquer while maintaining separate x-sorted and y-sorted arrays and splitting the y-array by a mark flag at each step. Distinctive: avoids the per-level re-sorting of the basic version, using integer coordinates and long squared distances.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1050,
+1051
+]
+},
+{
+"id": 1293,
+"core": "segment-intersection",
+"names": [
+"segment intersection",
+"segment intersection point",
+"segments intersect",
+"intersecting segments",
+"cross product intersection",
+"segInter"
+],
+"summary": "Returns the intersection of two segments as a vector of points: one point for a proper crossing, an empty vector if none, or the two endpoints of a common overlapping subsegment. Distinctive: templated on the point type using cross products and onSegment checks, and note that integer points give a wrong position when the intersection is non-integral.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1297,
+1293
+]
+}
+]

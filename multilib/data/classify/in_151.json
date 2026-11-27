@@ -1,0 +1,62 @@
+[
+{
+"id": 858,
+"file": "multilib/data-structures/slope-trick/maspypy__slope_trick_0.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1932,
+"file": "multilib/graph/min-cost-matching-on-line/maspypy__min_cost_matching_on_line.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1185,
+"file": "multilib/geometry/min-slope-sum/maspypy__min_slope_sum.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3543,
+"file": "multilib/various/aliens-trick/maspypy__alien_trick.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2287,
+"file": "multilib/number-theory/convex-floor-sum/maspypy__convex_floor_sum.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3542,
+"file": "multilib/various/aliens-trick/AliensTrick.h",
+"repo": "kth/kactl"
+},
+{
+"id": 1487,
+"file": "multilib/graph/convex-cost-flow/maspypy__convex_min_cost_flow.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1940,
+"file": "multilib/graph/min-cost-max-flow/maspypy__min_cost_flow.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2400,
+"file": "multilib/number-theory/lattice-point-count/maspypy__lattice_point_count.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1017,
+"file": "multilib/geometry/bulldozer-trick/other/sharaelong__BulldozerTrick.h",
+"repo": "sharaelong/kactl"
+},
+{
+"id": 1072,
+"file": "multilib/geometry/convex-polygon-count/other/hockyy__PolygonCount.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 1934,
+"file": "multilib/graph/min-cost-max-flow/NyaanNyaan__mincostflow.hpp",
+"repo": "NyaanNyaan/library"
+}
+]

@@ -1,0 +1,229 @@
+[
+{
+"id": 112,
+"core": "integer-partition",
+"names": [
+"integer partition",
+"integer partitions",
+"partition function",
+"partition number",
+"next partition",
+"p(n)"
+],
+"summary": "Enumerates integer partitions of n in lexicographic successor order, counts them with dynamic programming, and maps partitions to and from their lexicographic indices in O(n) per operation. Distinctive for providing both the p(n) partition-function table and a bijection between partition indices and partitions as static utility methods.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+112
+]
+},
+{
+"id": 149,
+"core": "set-partition",
+"names": [
+"set partition",
+"set partitions",
+"restricted growth string",
+"RGS",
+"restricted growth sequence",
+"Bell number enumeration"
+],
+"summary": "Enumerates all set partitions of an n-element set by iterating restricted growth strings in amortized O(1) time per partition and converting each string to its blocks via toSets. Distinctive for representing a partition solely as an int[] restricted growth string rather than nested collections.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+149
+]
+},
+{
+"id": 198,
+"core": "min-queue",
+"names": [
+"min queue",
+"minimum queue",
+"queue with minimum",
+"min-queue",
+"two-stack min queue"
+],
+"summary": "Supports addLast, removeFirst and min queries in amortized O(1) time using two stacks, each carrying its own running minimum per the cp-algorithms stack_queue_modification technique. Distinctive for being hard-wired to int elements with a minimum-only query and no generic type parameter.",
+"scope": "specialized",
+"specialization": "int elements only; minimum query only",
+"also": [],
+"same_as": [
+198
+]
+},
+{
+"id": 2141,
+"core": "topological-sort",
+"names": [
+"topological sort",
+"topological ordering",
+"toposort",
+"topsort",
+"topological sorting",
+"DAG ordering"
+],
+"summary": "Computes a topological ordering of a directed acyclic graph by reversing DFS postorder in O(V + E) time. Distinctive for being a single static recursive method over List<Integer>[] adjacency that returns the order as a List.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2141
+]
+},
+{
+"id": 1662,
+"core": "euler-cycle",
+"names": [
+"Euler cycle",
+"Eulerian cycle",
+"Euler circuit",
+"Euler tour",
+"Eulerian circuit",
+"Euler path"
+],
+"summary": "Finds Eulerian cycles in directed and undirected graphs in O(V + E) using Hierholzer's algorithm with per-vertex edge pointers and a used-edge set for the undirected case. Distinctive for offering four entry points: recursive and iterative variants for both directed and undirected graphs.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1662
+]
+},
+{
+"id": 1510,
+"core": "depth-first-search",
+"names": [
+"DFS",
+"depth-first search",
+"iterative DFS",
+"non-recursive DFS",
+"depth-first traversal",
+"stack-based DFS"
+],
+"summary": "Performs depth-first search from a given root in O(V + E) using an explicit int stack and per-vertex edge index pointers instead of recursion. Distinctive for being a utility that prints visited vertices to stdout and returns no traversal result.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1510
+]
+},
+{
+"id": 2101,
+"core": "kosaraju-algorithm",
+"names": [
+"Kosaraju",
+"Kosaraju's algorithm",
+"strongly connected components",
+"SCC",
+"SCC decomposition",
+"two-pass DFS SCC"
+],
+"summary": "Finds strongly connected components of a directed graph with Kosaraju's two DFS passes in O(V + E), and can build the condensation DAG with duplicate edges removed. Distinctive for exposing a separate sccGraph helper that maps components to indices and deduplicates inter-component edges.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2101
+]
+},
+{
+"id": 1883,
+"core": "lowest-common-ancestor",
+"names": [
+"LCA",
+"lowest common ancestor",
+"least common ancestor",
+"LCA query",
+"Euler tour RMQ",
+"nearest common ancestor"
+],
+"summary": "Answers lowest-common-ancestor queries on a rooted tree in O(log n) after O(n) preprocessing by RMQ over the minimum-depth vertex in an Euler-tour array. Distinctive for using a segment-tree RMQ built over the doubled DFS order plus a first-occurrence array, rather than binary lifting.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1883
+]
+},
+{
+"id": 124,
+"core": "partial-permutation",
+"names": [
+"arrangement",
+"k-permutation",
+"partial permutation",
+"arrangements",
+"permutation of length k",
+"ordered selection"
+],
+"summary": "Generates, counts, and rank/unranks ordered selections of m items from n (partial permutations) in O(n) per arrangement, with an additional odometer-style generator for selections with repetitions. Distinctive for its pair of inverse numberByArrangement/arrangementByNumber methods and a separate nextArrangementWithRepeats routine.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+124
+]
+},
+{
+"id": 674,
+"core": "persistent-segment-tree",
+"names": [
+"persistent segment tree",
+"persistent tree",
+"functional segment tree",
+"versioned segment tree",
+"immutable segment tree",
+"fully persistent segment tree"
+],
+"summary": "Supports building a segment tree over a fixed range, point assignment returning a new version, and range-sum queries in O(log n) time with path copying. Distinctive for its static utility API over Node roots with int sums only and no per-instance class wrapping.",
+"scope": "specialized",
+"specialization": "range sum over int values only; point assignment updates; fixed range known at build time",
+"also": [],
+"same_as": [
+674
+]
+},
+{
+"id": 3596,
+"core": "digit-dp",
+"names": [
+"digit DP",
+"digit dynamic programming",
+"digit-DP counting",
+"prefix enumeration",
+"numbers by prefix",
+"digit DP counting"
+],
+"summary": "Counts integers up to a bound satisfying a caller-supplied predicate by enumerating digit-by-digit prefixes and delegating the count to a BiFunction in O(number of digits times predicate cost). Distinctive for its fully generic callback interface, demonstrated by counting numbers consisting only of the digits 2 and 5.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3596
+]
+},
+{
+"id": 558,
+"core": "fenwick-tree",
+"names": [
+"Fenwick tree",
+"binary indexed tree",
+"BIT",
+"Fenwick tree extended",
+"prefix sum tree",
+"binary indexed tree with range updates"
+],
+"summary": "Provides point add, prefix and range sum, O(n) array build, point get/set, lower_bound, plus two-BIT range-add/range-sum and single-BIT range-add/point-query variants in O(log n) time. Distinctive for its purely static methods on int[] arrays and hard-wiring to additive integer sums with no generic type.",
+"scope": "specialized",
+"specialization": "int arrays; additive sums only; static methods on raw int[] with no object wrapper",
+"also": [],
+"same_as": [
+558
+]
+}
+]

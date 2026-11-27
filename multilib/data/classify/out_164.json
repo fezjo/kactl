@@ -1,0 +1,258 @@
+[
+{
+"id": 1003,
+"core": "angular-sort",
+"names": [
+"angular-sort",
+"angle sort",
+"polar angle sort",
+"sort by angle",
+"angle comparator",
+"atan2 sort"
+],
+"summary": "Sorts a vector of points by polar angle in (-pi, pi] in O(n log n) using a cross-product comparator that places the origin first. This templated argsort mutates the input vector in place and uses a quadrant-style classifier instead of atan2, with no distance tie-breaking.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1003,
+1004,
+1005,
+1006,
+1007
+]
+},
+{
+"id": 1004,
+"core": "angular-sort",
+"names": [
+"angular-sort",
+"angle sort",
+"polar angle sort",
+"sort by angle",
+"angle comparator",
+"atan2 sort"
+],
+"summary": "Returns an index permutation ordering points by polar angle in (-pi, pi] in O(n log n) via a cross-product comparator, with the origin treated as angle 0. It offers separate angle_sort overloads for Point<T> and pair<T,T> and factors the comparison into a three-way angle_comp_3 helper, rather than sorting the input directly.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1003,
+1004,
+1005,
+1006,
+1007
+]
+},
+{
+"id": 1006,
+"core": "angular-sort",
+"names": [
+"angular-sort",
+"angle sort",
+"polar angle sort",
+"sort by angle",
+"angle comparator",
+"atan2 sort"
+],
+"summary": "Supplies an angleCmp comparator that orders points by ascending polar angle in (-pi, pi], equivalent to atan2(y, x), in O(n log n) when used with sort. It is a single templated header defining only this comparator with a half-plane helper and cross, treating (0,0) as angle 0 and ignoring distance.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1003,
+1004,
+1005,
+1006,
+1007
+]
+},
+{
+"id": 1005,
+"core": "angular-sort",
+"names": [
+"angular-sort",
+"angle sort",
+"polar angle sort",
+"sort by angle",
+"angle comparator",
+"atan2 sort"
+],
+"summary": "Sorts points by polar angle in (-pi, pi] in O(n log n) with a comparator that first splits by a lower/upper half-plane test and then applies the cross product. It is a bare sort snippet over a typed point class with cross, gives the origin angle 0, and has no distance tie-break; the author notes it is not stress-tested.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1003,
+1004,
+1005,
+1006,
+1007
+]
+},
+{
+"id": 1007,
+"core": "angular-sort",
+"names": [
+"angular-sort",
+"angle sort",
+"polar angle sort",
+"sort by angle",
+"angle comparator",
+"atan2 sort"
+],
+"summary": "Sorts points on a raw array by polar angle in O(n log n), and when two points are collinear it breaks the tie by increasing distance via hypot. It uses a pi(x, y)-based half-plane comparison plus ccw rather than quadrant arithmetic, and the comparator captures the array by reference.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1003,
+1004,
+1005,
+1006,
+1007
+]
+},
+{
+"id": 1104,
+"core": "angle-between-vectors",
+"names": [
+"angle-between-vectors",
+"angle between vectors",
+"smaller angle",
+"angle at point",
+"atan2 angle",
+"angle computation"
+],
+"summary": "Computes the smaller angle at vertex b between the vectors to a and c using atan2, returning radians in [0, pi], and also provides radian/degree conversion helpers, all in O(1). It is a floating-point-only (Real) geometry utility that swaps the two angles and takes min(theta, 2*PI - theta), with no integer or cross-product logic.",
+"scope": "specialized",
+"specialization": "floating-point Real only; smaller angle at a point, plus radian/degree conversion",
+"also": [],
+"same_as": [
+1104
+]
+},
+{
+"id": 1116,
+"core": "computational-geometry",
+"names": [
+"computational-geometry",
+"geometry utilities",
+"geometry library",
+"geometry toolkit",
+"geometry primitives",
+"computational geometry"
+],
+"summary": "Bundles unrelated geometry primitives: two atan2-based angle_between variants, double signed area, orientation and betweenness tests, a Point comparator sorting by angle with a distance tie-break, vector rotation, and the perpendicular line. It is a single self-contained file of standalone functions and structs mixing double and long long arithmetic with a dummy main, and has no common class or namespace.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"angle-between-vectors",
+"angular-sort",
+"signed-area",
+"orientation-test",
+"point-between-test",
+"vector-rotation",
+"perpendicular-line"
+],
+"same_as": [
+1116
+]
+},
+{
+"id": 3383,
+"core": "manacher",
+"names": [
+"manacher",
+"Manacher's algorithm",
+"palindrome radii",
+"longest palindromic substring",
+"odd palindrome radii",
+"manacher algorithm"
+],
+"summary": "Computes odd-length palindrome radii for every center of a string in O(n) using Manacher's algorithm with the standard mirror-radius optimization. It returns one vector vs where vs[i] is the radius j of s[i-j..i+j], so even-length palindromes are deliberately not handled.",
+"scope": "specialized",
+"specialization": "odd-length palindromes only (single radius array, no even centers)",
+"also": [],
+"same_as": [
+3383
+]
+},
+{
+"id": 2574,
+"core": "trial-division",
+"names": [
+"trial-division",
+"prime factorization",
+"integer factorization",
+"factorize",
+"trial division factorization",
+"naive factorization"
+],
+"summary": "Factors an integer x by trial division up to sqrt(x), returning a map from prime factor to exponent in O(sqrt(x)) divisions in the worst case. It is a small generic factorize<T> template requiring only division and comparison, and it records the leftover x > 1 as a final prime.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2574
+]
+},
+{
+"id": 2823,
+"core": "formal-power-series-logarithm",
+"names": [
+"formal-power-series-logarithm",
+"FPS log",
+"power series logarithm",
+"formal power series",
+"log of power series",
+"fps logarithm"
+],
+"summary": "Computes the first deg coefficients of the formal power series log(as) through the identity integral(diff(as) * inv(as)), i.e. inversion, differentiation, multiplication and integration, in O(M(deg)) ring operations. It is only a method of the FormalPowerSeries<M> template and depends on inv, diff, integral and mul from companion headers rather than implementing them locally.",
+"scope": "specialized",
+"specialization": "logarithm only; needs an invertible series with as[0] != 0",
+"also": [],
+"same_as": [
+2823
+]
+},
+{
+"id": 2664,
+"core": "fast-zeta-transform",
+"names": [
+"fast-zeta-transform",
+"zeta transform",
+"SOS DP",
+"sum over subsets",
+"subset zeta transform",
+"M\u00f6bius transform"
+],
+"summary": "Defines the additive zeta transform and its inverse M\u00f6bius transform over the subset (bitwise-AND) lattice, each an O(k*2^k) sweep of lo += hi / lo -= hi across k bits. It is a minimal fragment of two generic lambdas in namespace bitwise_and meant as building blocks for a convolution framework, with no driver or size handling.",
+"scope": "specialized",
+"specialization": "sum-over-subsets (bitwise AND) lattice; additive lo+=hi / lo-=hi only",
+"also": [],
+"same_as": [
+2664
+]
+},
+{
+"id": 2822,
+"core": "formal-power-series-inverse",
+"names": [
+"formal-power-series-inverse",
+"FPS inverse",
+"power series inversion",
+"Newton iteration",
+"formal power series",
+"fps inv"
+],
+"summary": "Computes the inverse of a formal power series modulo x^deg by Newton iteration, doubling the correct coefficient count each round in O(M(deg)) ring operations. It is a FormalPowerSeries<M> method requiring a nonzero constant term, building the result with mul and truncation pre from the base header.",
+"scope": "specialized",
+"specialization": "inverse only; requires invertible constant term as[0] != 0",
+"also": [],
+"same_as": [
+2822
+]
+}
+]

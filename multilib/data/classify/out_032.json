@@ -1,0 +1,237 @@
+[
+{
+"id": 91,
+"core": "binomial-coefficients",
+"names": [
+"binomial coefficients",
+"binomial coefficient precomputation",
+"nCr precomputation",
+"factorials and inverse factorials",
+"combi",
+"choose mod prime"
+],
+"summary": "Precomputes factorials, inverse factorials and modular inverses up to a fixed limit so combinations nCr can be returned in O(1) modulo 1e9+7. The `combi` struct uses a templated `modint` but hard-wires the global modulus 1e9+7 and a compile-time maximum size N=3e5+9.",
+"scope": "specialized",
+"specialization": "fixed modulus 1e9+7 and fixed precomputation limit N=3e5+9",
+"also": [],
+"same_as": [
+91
+]
+},
+{
+"id": 2420,
+"core": "lucas-theorem",
+"names": [
+"Lucas theorem",
+"Lucas's theorem",
+"Lucas",
+"nCr modulo prime via digits",
+"binomial coefficient mod p",
+"lucas nCr"
+],
+"summary": "Computes nCr modulo the prime 1e6+3 using Lucas' theorem, recursing on base-p digits with O(log n) calls to precomputed small binomials. It relies on the same factorial and inverse-factorial `combi` table as the basic combinatorics file and is restricted to that one prime modulus.",
+"scope": "specialized",
+"specialization": "fixed prime modulus 1e6+3",
+"also": [],
+"same_as": [
+2420
+]
+},
+{
+"id": 3153,
+"core": "sum-of-exponential-times-polynomial",
+"names": [
+"sum of exponential times polynomial",
+"exponential times polynomial sum",
+"sum a^i f(i)",
+"geometric-polynomial sum",
+"finite-difference exponential sum",
+"power sum with geometric weight"
+],
+"summary": "Computes S(n) = sum_{i=0}^{n} a^i f(i) for a degree-k polynomial f from the first k+1 values, in O(k log mod) using finite differences plus Lagrange interpolation. The file also contains a reusable O(k) Lagrange routine for equally spaced points and a factorial table, and handles a=1 by direct interpolation.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"lagrange-interpolation",
+"binomial-coefficients"
+],
+"same_as": [
+3153
+]
+},
+{
+"id": 2929,
+"core": "lagrange-interpolation",
+"names": [
+"Lagrange interpolation",
+"Lagrange",
+"interpolation",
+"equidistant Lagrange interpolation",
+"finite difference interpolation",
+"Lagrange evaluation"
+],
+"summary": "Evaluates a polynomial of degree n at a point x from its values at equally spaced points starting at a with step d, using prefix/suffix products and factorial inverses in O(n). The implementation is hard-wired to modulus 1e9+7 and defaults to a=0, d=1, with a fast path returning p[x] when x is a known integer point.",
+"scope": "specialized",
+"specialization": "equally spaced points, fixed modulus 1e9+7",
+"also": [],
+"same_as": [
+2929,
+2930
+]
+},
+{
+"id": 2800,
+"core": "fibonacci",
+"names": [
+"Fibonacci",
+"Fibonacci numbers",
+"Binet's formula",
+"Fibonacci via golden ratio",
+"fib",
+"Fibonacci closed form"
+],
+"summary": "Computes the n-th Fibonacci number modulo 998244353 by Binet's formula, representing numbers as a + b*sqrt(5) in a custom quadratic field and raising the golden ratio phi to the n-th power. The field operations, namely addition, multiplication, inverse and exponentiation, are implemented generically for Q(sqrt5), but the driver only outputs Fibonacci values for this fixed prime.",
+"scope": "specialized",
+"specialization": "Fibonacci modulo 998244353 via the quadratic field Q(sqrt5) with golden ratio",
+"also": [],
+"same_as": [
+2800
+]
+},
+{
+"id": 769,
+"core": "lazy-segment-tree",
+"names": [
+"lazy segment tree",
+"segment tree with lazy propagation",
+"lazy propagation segment tree",
+"segtree with lazy",
+"range-update range-query segment tree",
+"AP lazy segment tree"
+],
+"summary": "Supports range addition of an arithmetic progression and range sum queries in O(log n) using lazy tags that store the progression's first term and difference. The tree is hard-wired to sums modulo 1e9+7 and is applied here to a reversible-array problem, with a fixed array bound N=1010.",
+"scope": "specialized",
+"specialization": "range-add arithmetic progression plus range sum, fixed modulus 1e9+7, fixed maximum size",
+"also": [],
+"same_as": [
+769
+]
+},
+{
+"id": 3798,
+"core": "divide-and-conquer-polynomial-multiplication",
+"names": [
+"divide-and-conquer polynomial multiplication",
+"D&C polynomial multiplication",
+"+1 trick",
+"x2+1 trick",
+"product of linear factors",
+"elementary symmetric sums"
+],
+"summary": "Computes all elementary symmetric sums of products of k distinct indices from 0..n by building the polynomial product of (1 + i*X) with a divide-and-conquer recursion in O(k^2 log n). The recursion handles odd n by peeling one factor and even n by splitting into two halves and convolving with binomial coefficients; results are modulo 1e9+7.",
+"scope": "specialized",
+"specialization": "elementary symmetric sums of consecutive integers 0..n, fixed modulus 1e9+7",
+"also": [],
+"same_as": [
+3798
+]
+},
+{
+"id": 2930,
+"core": "lagrange-interpolation",
+"names": [
+"Lagrange interpolation",
+"brute Lagrange",
+"Lagrange polynomial coefficients",
+"explicit Lagrange interpolation",
+"interpolating polynomial construction",
+"Lagrange basis polynomial"
+],
+"summary": "Constructs the full coefficient vector of the interpolating polynomial for arbitrary distinct x-points in O(n^2) by expanding the product of all (X - x_i) factors and dividing by (X - x_i) for each basis term. Unlike the equidistant version it returns polynomial coefficients rather than evaluating at a single point, and is fixed to modulus 1e9+7.",
+"scope": "specialized",
+"specialization": "builds explicit coefficient vector in O(n^2), fixed modulus 1e9+7",
+"also": [],
+"same_as": [
+2929,
+2930
+]
+},
+{
+"id": 663,
+"core": "persistent-lazy-segment-tree",
+"names": [
+"persistent lazy segment tree",
+"persistent segment tree with lazy propagation",
+"persistent segtree with lazy",
+"fully persistent segment tree",
+"versioned lazy segment tree",
+"PST with lazy"
+],
+"summary": "Maintains a persistent versioned array with lazy range bit-flip updates and supports comparing any two versions lexicographically in O(log n), using a rolling hash-style value plus a per-leaf bit. Each update clones O(log n) nodes; the implementation is tailored to binary strings with a fixed hash base P=37 modulo 998244353 and a fixed node pool.",
+"scope": "specialized",
+"specialization": "binary string flip updates and version comparison, fixed hash base 37 modulo 998244353",
+"also": [],
+"same_as": [
+663
+]
+},
+{
+"id": 2774,
+"core": "floor-sum",
+"names": [
+"floor sum",
+"floor_sum",
+"generalized floor sum",
+"floor linear sum",
+"Euclidean floor sum",
+"sum of floor((a*i+b)/c)"
+],
+"summary": "Computes sum_{x=0}^{n} x^{k1} * floor((a*x+b)/c)^{k2} modulo 1e9+7 by recursively reducing a and b modulo c in the style of Euclidean floor sum, in O((k1+k2)^3 log n log mod). It precomputes power sums via explicit Lagrange interpolation and returns all exponent pairs up to the given k1+k2 at once.",
+"scope": "specialized",
+"specialization": "fixed modulus 1e9+7, small exponent bound N=25, requires (a*n+b) to fit in long long",
+"also": [],
+"same_as": [
+2774,
+2775
+]
+},
+{
+"id": 2775,
+"core": "floor-sum",
+"names": [
+"floor sum",
+"floor_sum",
+"generalized floor sum",
+"floor linear sum",
+"Euclidean floor sum",
+"sum of floor((a*i+b)/c)"
+],
+"summary": "Computes the same power-weighted floor sum sum x^{k1} floor((a*x+b)/c)^{k2} modulo 1e9+7 via Euclidean-style recursion on a/c and b/c, with power sums precomputed through brute Lagrange interpolation. It is essentially identical to the generalized floor sum file, sharing the same fixed modulus, exponent bound and long long input constraint.",
+"scope": "specialized",
+"specialization": "fixed modulus 1e9+7, small exponent bound N=25, requires (a*n+b) to fit in long long",
+"also": [],
+"same_as": [
+2774,
+2775
+]
+},
+{
+"id": 3268,
+"core": "vandermonde-matrix-inverse",
+"names": [
+"Vandermonde matrix inverse",
+"inverse Vandermonde matrix",
+"Vandermonde inversion",
+"Vandermonde solve",
+"Lagrange basis matrix",
+"interpolation matrix inverse"
+],
+"summary": "Builds the inverse of an n x n Vandermonde matrix over a finite field by computing the coefficients of each Lagrange basis polynomial in O(n^2), then uses it to recover polynomial coefficients from point values. The construction and driver are restricted to modulus 1e9+7 and use consecutive integer nodes x_i = 1..n.",
+"scope": "specialized",
+"specialization": "fixed modulus 1e9+7, nodes x_i = 1..n in the driver, O(n^2) construction",
+"also": [],
+"same_as": [
+3268
+]
+}
+]

@@ -1,0 +1,62 @@
+[
+{
+"id": 150,
+"file": "multilib/combinatorial/sidon-sequence/maspypy__sidon_sequence.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2882,
+"file": "multilib/numerical/geometric-series-sum/maspypy__geometric_sequence_sum.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3342,
+"file": "multilib/strings/interpolate-periodic-sequence/maspypy__interpolate_periodic_sequence.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2306,
+"file": "multilib/number-theory/discrete-logarithm/maspypy__mod_log_u64.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2587,
+"file": "multilib/number-theory/primitive-root/maspypy__primitive_root.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2601,
+"file": "multilib/number-theory/range-rational-count/maspypy__range_rational_count.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2499,
+"file": "multilib/number-theory/modular-exponentiation/maspypy__mod_pow_u64.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2294,
+"file": "multilib/number-theory/dirichlet-convolution/maspypy__multiplicative_convolution_mod_p.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2742,
+"file": "multilib/numerical/convolution-u64/maspypy__convolution_u64.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2259,
+"file": "multilib/number-theory/array-on-floor/maspypy__array_on_floor.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3098,
+"file": "multilib/numerical/online-exp/maspypy__online_exp.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2880,
+"file": "multilib/numerical/geometric-series-sum/beet-aizu__sum_of_geometric_sequence.cpp",
+"repo": "beet-aizu/library"
+}
+]

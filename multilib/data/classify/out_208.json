@@ -1,0 +1,280 @@
+[
+{
+"id": 1417,
+"core": "blossom-algorithm",
+"names": [
+"blossom-algorithm",
+"Blossom algorithm",
+"Edmonds blossom",
+"Edmonds' blossom algorithm",
+"Gabow-Edmonds",
+"maximum matching in general graphs"
+],
+"summary": "Computes a maximum-cardinality matching in a general undirected graph using Edmonds' blossom algorithm with group-finding contraction, in O(NM) time; afterwards white[v] == 0 means v belongs to every maximum matching. Distinctive 1-indexed struct MaxMatching takes an adjacency list in its constructor, exposes max_matching(), and reports vertices present in all maximum matchings through the white array.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1417,
+1418,
+1427,
+1433,
+1434
+]
+},
+{
+"id": 1433,
+"core": "blossom-algorithm",
+"names": [
+"blossom-algorithm",
+"Blossom algorithm",
+"Edmonds blossom",
+"Edmonds' blossom algorithm",
+"Gabow-Edmonds",
+"maximum matching in general graphs"
+],
+"summary": "Computes a maximum-cardinality matching in a general undirected graph using the classic BFS-based blossom algorithm, with label, orig and parent arrays plus LCA-based blossom contraction and augmenting paths. Distinctive 0-indexed struct GeneralMatching exposes add_edge(u, v) and get_match() and is copied from a Yosupo general_matching submission, with reported tests on qbflower, UOJ 79 and Timus 1099.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1417,
+1418,
+1427,
+1433,
+1434
+]
+},
+{
+"id": 2247,
+"core": "weighted-blossom-algorithm",
+"names": [
+"weighted-blossom-algorithm",
+"weighted blossom",
+"maximum weight matching",
+"maximum weight general matching",
+"primal-dual blossom",
+"mwmatching"
+],
+"summary": "Computes a maximum-cost matching, not necessarily of maximum cardinality, in a general weighted graph using Edmonds' weighted blossom algorithm, in O(n^3) time. Distinctive 1-indexed struct Blossom uses long long weights with a fixed capacity of N=405 and exposes add_edge(u, v, w) for building the graph.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2246,
+2247,
+2249,
+2250,
+2252,
+2254
+]
+},
+{
+"id": 1418,
+"core": "blossom-algorithm",
+"names": [
+"blossom-algorithm",
+"Blossom algorithm",
+"Edmonds blossom",
+"Edmonds' blossom algorithm",
+"Gabow-Edmonds",
+"maximum matching in general graphs"
+],
+"summary": "Computes a maximum-cardinality matching in a general graph using the Gabow-Edmonds variant of the blossom algorithm, with DSU-style find, rematch and assign_label using edge indices as labels. Distinctive 1-indexed struct GabowEdmonds exposes add_edge(u, v) and max_matching() returning matched vertex pairs, and applies an internal one-based offset to the input vertices.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1417,
+1418,
+1427,
+1433,
+1434
+]
+},
+{
+"id": 2254,
+"core": "weighted-blossom-algorithm",
+"names": [
+"weighted-blossom-algorithm",
+"weighted blossom",
+"maximum weight matching",
+"maximum weight general matching",
+"primal-dual blossom",
+"mwmatching"
+],
+"summary": "Computes a maximum-weight matching in a general graph using the weighted blossom algorithm from UOJ submission 187480, in O(N^3) time, fast in practice. Distinctive file-scope implementation uses int weights, a fixed capacity of N=514 and 1-indexed vertices, keeping all algorithm state in global arrays instead of a struct.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2246,
+2247,
+2249,
+2250,
+2252,
+2254
+]
+},
+{
+"id": 2246,
+"core": "weighted-blossom-algorithm",
+"names": [
+"weighted-blossom-algorithm",
+"weighted blossom",
+"maximum weight matching",
+"maximum weight general matching",
+"primal-dual blossom",
+"mwmatching"
+],
+"summary": "Computes a maximum-weight matching in a general undirected graph using the weighted blossom primal-dual algorithm, in O(N^3) time. Distinctive 1-indexed namespace WeightedBlossom exposes run(n, edges) returning the total weight and matched vertex pairs, with a fixed maximum size of N=501*2 and long long weights.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2246,
+2247,
+2249,
+2250,
+2252,
+2254
+]
+},
+{
+"id": 1434,
+"core": "blossom-algorithm",
+"names": [
+"blossom-algorithm",
+"Blossom algorithm",
+"Edmonds blossom",
+"Edmonds' blossom algorithm",
+"Gabow-Edmonds",
+"maximum matching in general graphs"
+],
+"summary": "Computes a maximum-cardinality matching in a general graph using Gabow's simplified blossom algorithm with lazy label updates, in O(n m log n) time. Distinctive struct Graph exposes addEdge(u, v) and maximumMatching() returning the count, keeps mate as a member, resets labels incrementally after each augmentation, and includes a separate LA3820 demo routine.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1417,
+1418,
+1427,
+1433,
+1434
+]
+},
+{
+"id": 1427,
+"core": "blossom-algorithm",
+"names": [
+"blossom-algorithm",
+"Blossom algorithm",
+"Edmonds blossom",
+"Edmonds' blossom algorithm",
+"Gabow-Edmonds",
+"maximum matching in general graphs"
+],
+"summary": "Computes a maximum-cardinality matching in a general graph using Edmonds' blossom algorithm based on the Boost Graph Library implementation, in O(NM log N) worst case and O(NM \u03b1(N)) average time with O(N+M) memory. Distinctive struct Matcher exposes add_edge, clearMatching and augment(), seeds all unmatched vertices at once, and contains its own iterative path-compression DSU for blossom contraction.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1417,
+1418,
+1427,
+1433,
+1434
+]
+},
+{
+"id": 2249,
+"core": "weighted-blossom-algorithm",
+"names": [
+"weighted-blossom-algorithm",
+"weighted blossom",
+"maximum weight matching",
+"maximum weight general matching",
+"primal-dual blossom",
+"mwmatching"
+],
+"summary": "Computes a maximum-weight maximum-cardinality matching in a general graph using the weighted blossom algorithm, reported as O(N^3) time. Distinctive template<int SZ> struct WeightedMatch is 1-indexed, requires positive edge weights, and exposes ae, init and calc for building and solving the instance.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2246,
+2247,
+2249,
+2250,
+2252,
+2254
+]
+},
+{
+"id": 2250,
+"core": "weighted-blossom-algorithm",
+"names": [
+"weighted-blossom-algorithm",
+"weighted blossom",
+"maximum weight matching",
+"maximum weight general matching",
+"primal-dual blossom",
+"mwmatching"
+],
+"summary": "Computes a maximum-weight matching in a general graph using the primal-dual blossom algorithm based on van Rantwijk's Python mwmatching implementation, in O(V^3) time. Distinctive struct Matcher uses edge-index adjacency, doubles edge weights so slacks stay integral, and maintains explicit blossom-tree arrays with best-edge tracking.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2246,
+2247,
+2249,
+2250,
+2252,
+2254
+]
+},
+{
+"id": 2252,
+"core": "weighted-blossom-algorithm",
+"names": [
+"weighted-blossom-algorithm",
+"weighted blossom",
+"maximum weight matching",
+"maximum weight general matching",
+"primal-dual blossom",
+"mwmatching"
+],
+"summary": "Computes a maximum-weight matching in a general graph using the weighted blossom algorithm from UOJ submission 187480, in O(N^3) time. Distinctive Java class MaxGeneralWeightedMatchingV3 uses int weights, a fixed capacity of N=1032, 1-indexed vertices, and explicit static helpers for rotate and reverse on lists.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2246,
+2247,
+2249,
+2250,
+2252,
+2254
+]
+},
+{
+"id": 1716,
+"core": "randomized-matching",
+"names": [
+"randomized-matching",
+"Tutte matrix",
+"Tutte matrix matching",
+"randomized matching via matrix inversion",
+"linear algebra matching",
+"Mucha-Sankowski matching"
+],
+"summary": "Computes a maximum matching in a general graph via a randomized linear-algebra method: form a Tutte matrix with random modular entries, find its rank and extract a nonsingular principal submatrix whose nonzero off-diagonal entries give the matching, in O(N^3). Distinctive free function generalMatching(N, ed) depends on the matInv routine from the modular matrix-inverse header, fails with probability N/mod, and pads with extra vertices until the matrix rank is even.",
+"scope": "specialized",
+"specialization": "randomized over a fixed prime modulus from the modular matrix-inverse header; probabilistic with failure probability N/mod",
+"also": [],
+"same_as": [
+1716
+]
+}
+]

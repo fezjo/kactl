@@ -1,0 +1,252 @@
+[
+{
+"id": 1508,
+"core": "depth-first-search",
+"names": [
+"DFS",
+"depth-first search",
+"depth-first-search",
+"dense DFS",
+"bit-packed DFS",
+"DenseDFS"
+],
+"summary": "Implements depth-first search on a dense graph by storing the adjacency matrix and the set of unvisited vertices as bit-packed 64-bit words, so a full traversal costs O(n^2/64) time and space. The interface is a step(i, callback) routine enumerating unvisited neighbours of i, with the caller required to call setVisited on children, backed by a small BitMatrix bit get/set helper.",
+"scope": "specialized",
+"specialization": "dense graphs only (n up to ~1000); bit-packed adjacency matrix and unvisited-vertex bitset; callback-based step interface",
+"also": [],
+"same_as": [
+1508
+]
+},
+{
+"id": 3764,
+"core": "smawk-algorithm",
+"names": [
+"SMAWK",
+"SMAWK algorithm",
+"smawk-algorithm",
+"totally monotone matrix row minima",
+"matrix searching",
+"row minimum algorithm"
+],
+"summary": "Finds the minimizing column of every row of an H by W totally monotone matrix in O(H + W) comparator calls, returning an array of argmin indices (-1 for empty rows). The routine takes an arbitrary comparator comp(row, oldCol, newCol), uses odd/even row elimination with a reduced column set, and is parameterized only by matrix dimensions.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3764
+]
+},
+{
+"id": 2994,
+"core": "matrix-exponentiation",
+"names": [
+"matrix exponentiation",
+"matrix-exponentiation",
+"fast matrix power",
+"binary matrix power",
+"matpow",
+"exponentiation by squaring"
+],
+"summary": "Provides a generic dense matrix toolkit over vector<vector<T>> with identity construction, addition, multiplication, transpose, binary exponentiation, a matrix geometric-series sum, and nth-term linear-recurrence evaluation in O(k^3 log n). Matrices have dynamic sizes, all operations are templated operators/functions, and powers and sums are computed with an explicit highest-set-bit loop rather than a fixed modulus.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"matrix-multiplication",
+"linear-recurrence",
+"matrix-geometric-series",
+"matrix-transpose"
+],
+"same_as": [
+2994,
+2995,
+2997
+]
+},
+{
+"id": 3026,
+"core": "min-plus-convolution",
+"names": [
+"min-plus convolution",
+"min-plus-convolution",
+"min-plus convolution of concave sequences",
+"concave min-plus convolution",
+"min convolution",
+"distance transform"
+],
+"summary": "Computes c[k] = min_i (a[i] + b[k-i]) for two concave sequences of arbitrary lengths, using a divide-and-conquer over monotone row/column bounds and SMAWK row-minima searches on totally monotone submatrices. It is restricted to concave inputs, constructs explicit min/max index bounds for each row and column, and delegates the actual matrix searching to the separate smawk.hpp helper.",
+"scope": "specialized",
+"specialization": "concave sequences only, arbitrary lengths; min-plus convolution",
+"also": [],
+"same_as": [
+3026
+]
+},
+{
+"id": 2760,
+"core": "matrix-determinant",
+"names": [
+"determinant",
+"matrix determinant",
+"matrix-determinant",
+"determinant via row echelon",
+"det"
+],
+"summary": "Computes the determinant of an N by N matrix in O(N^3) by reducing it to row echelon form with RowEchelon and multiplying the resulting diagonal entries by the sign returned from elimination. It is a thin wrapper around the external RowEchelon.h helper using bicsi's mat and ld type aliases, and its header comment states that the code is untested.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2760
+]
+},
+{
+"id": 2966,
+"core": "gaussian-elimination",
+"names": [
+"Gaussian elimination",
+"gaussian-elimination",
+"Gauss elimination",
+"GF(2) Gaussian elimination",
+"binary rank",
+"row reduction"
+],
+"summary": "Computes the rank of a set of binary vectors by Gaussian elimination over GF(2), using bitset rows and XOR in O(n * m * bitset_cost) time. It is hard-wired to 0/1 vectors stored as bitset<B>, eliminates both below and above each pivot (full reduction), and returns only the rank rather than a reduced basis.",
+"scope": "specialized",
+"specialization": "binary vectors over GF(2) only; bitset rows; rank only",
+"also": [],
+"same_as": [
+2966
+]
+},
+{
+"id": 3012,
+"core": "matrix-inverse",
+"names": [
+"matrix inverse",
+"matrix-inverse",
+"matrix inversion",
+"Gauss-Jordan inverse",
+"inverse matrix",
+"invert"
+],
+"summary": "Inverts an N by N matrix in O(N^3) by appending an identity matrix, reducing the augmented matrix to row echelon form via RowEchelon, dividing each pivot row, and returning false if the matrix is singular. It operates on bicsi's mat type and mutates the argument in place, with comments noting an adjugate sign variant and the mod-p^k lifting formula A^{-1}(2I - AA^{-1}).",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3012,
+3013
+]
+},
+{
+"id": 2831,
+"core": "formal-power-series-inverse",
+"names": [
+"formal power series inverse",
+"formal-power-series-inverse",
+"FPS inverse",
+"power series inversion",
+"fps_inv",
+"Newton iteration for series inverse"
+],
+"summary": "Computes the multiplicative inverse of a formal power series modulo x^N, requiring f[0] to be nonzero, by choosing between a sparse term-based recurrence and a dense doubling method that uses NTT when supported. The dispatcher counts nonzero terms and switches to the dense path above a threshold of 160 for NTT-capable coefficient types and 820 otherwise, with a generic convolution fallback.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2831
+]
+},
+{
+"id": 3013,
+"core": "matrix-inverse",
+"names": [
+"matrix inverse",
+"matrix-inverse",
+"matrix inversion",
+"Gauss-Jordan inverse",
+"inverse matrix",
+"invert"
+],
+"summary": "Inverts an N by N matrix in O(N^3) by Gauss-Jordan elimination on an augmented [A|I] matrix, using the same gauss() routine that also yields the determinant and rank of a matrix. It overloads pivot selection for floating point with EPS-based partial pivoting and for modints with first-nonzero selection, tracks determinant sign and zero products, and returns an empty matrix when the input is singular.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"gaussian-elimination",
+"matrix-determinant",
+"matrix-rank"
+],
+"same_as": [
+3012,
+3013
+]
+},
+{
+"id": 2997,
+"core": "matrix-exponentiation",
+"names": [
+"matrix exponentiation",
+"matrix-exponentiation",
+"fast matrix power",
+"binary matrix power",
+"matpow",
+"exponentiation by squaring"
+],
+"summary": "Defines fixed-size matrices as std::array<std::array<T, W>, H> and supplies compile-time-dimensioned addition, matrix-matrix and matrix-vector multiplication, zero and unit matrices, and binary matrix exponentiation through matpow. All dimensions are template parameters, operations use value semantics with zero-initialized results, and there is no runtime size checking or modular reduction.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"matrix-multiplication",
+"matrix-vector-multiplication"
+],
+"same_as": [
+2994,
+2995,
+2997
+]
+},
+{
+"id": 2995,
+"core": "matrix-exponentiation",
+"names": [
+"matrix exponentiation",
+"matrix-exponentiation",
+"fast matrix power",
+"binary matrix power",
+"matpow",
+"exponentiation by squaring"
+],
+"summary": "Defines dynamic matrices as vector<vector<T>> and provides matrix-matrix and matrix-vector multiplication, zero and unit matrix construction, and binary matrix exponentiation via matpow. Matrices are assumed square for multiplication and exponentiation, the loops perform plain arithmetic with no pivoting or modular reduction, and it is the vector-based counterpart of a fixed-size matrix template.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"matrix-multiplication",
+"matrix-vector-multiplication"
+],
+"same_as": [
+2994,
+2995,
+2997
+]
+},
+{
+"id": 3176,
+"core": "rank-for-all-column-subsets",
+"names": [
+"rank for all column subsets",
+"rank-for-all-column-subsets",
+"rank of every column subset",
+"all-subsets column rank",
+"subset rank",
+"linear matroid rank for all subsets"
+],
+"summary": "Computes the rank of every subset of the M columns of an N by M matrix, returning an array of 2^M ranks in (N + M)^3 + 2^M time. It first Gauss-Jordan reduces the matrix to a row basis, then performs a DFS over columns with snapshot and rollback of the working matrix for include/exclude branches, exploiting that a column with zero pivot does not change rank.",
+"scope": "specialized",
+"specialization": "matrices over a field with division; only ranks of all 2^M column subsets are computed",
+"also": [],
+"same_as": [
+3176
+]
+}
+]

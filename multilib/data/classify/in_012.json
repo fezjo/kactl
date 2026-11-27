@@ -1,0 +1,62 @@
+[
+{
+"id": 36,
+"file": "multilib/combinatorial/count-grid-path/maspypy__count_grid_path.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1745,
+"file": "multilib/graph/grid-hamiltonian-path/maspypy__grid_hamiltonian_path.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1351,
+"file": "multilib/graph/bfs/ei1333__grid-bfs.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 1355,
+"file": "multilib/graph/bfs/maspypy__grid_bfs.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3045,
+"file": "multilib/numerical/multipoint-evaluation/maspypy__multipoint.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 49,
+"file": "multilib/combinatorial/equal-4square-sum-grid/maspypy__equal_4square_sum_grid.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2943,
+"file": "multilib/numerical/limit-poly-exp-sum/maspypy__limit_poly_exp_sum.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2901,
+"file": "multilib/numerical/interpolate-poly-exp/maspypy__interpolate_poly_exp.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3258,
+"file": "multilib/numerical/taylor-shift/maspypy__poly_taylor_shift.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1357,
+"file": "multilib/graph/bfs/other/bqi343__GridBFS__7.2_.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 162,
+"file": "multilib/combinatorial/stirling-numbers/maspypy__stirling_number_1.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3178,
+"file": "multilib/numerical/rational-fps-slice/maspypy__slice_rational_fps.hpp",
+"repo": "maspypy/library"
+}
+]

@@ -1,0 +1,62 @@
+[
+{
+"id": 193,
+"file": "multilib/data-structures/aggregate-queue/beet-aizu__slidingwindowaggregation.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 706,
+"file": "multilib/data-structures/radix-heap/beet-aizu__radixheap.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2049,
+"file": "multilib/graph/rerooting-dp/beet-aizu__rerooting.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 855,
+"file": "multilib/data-structures/slope-trick/beet-aizu__slope.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 226,
+"file": "multilib/data-structures/cartesian-tree/beet-aizu__cartesiantree.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 208,
+"file": "multilib/data-structures/binary-trie/beet-aizu__binarytrie.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 280,
+"file": "multilib/data-structures/disjoint-sparse-table/beet-aizu__disjointsparsetable.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 3436,
+"file": "multilib/strings/runs/beet-aizu__run.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 1520,
+"file": "multilib/graph/dijkstra/beet-aizu__dijkstra.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 923,
+"file": "multilib/data-structures/suffix-max/maspypy__suffix_max.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 545,
+"file": "multilib/data-structures/merge-sort-tree/beet-aizu__static.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 3724,
+"file": "multilib/various/optimal-binary-search-tree/beet-aizu__optimalbinarytree.cpp",
+"repo": "beet-aizu/library"
+}
+]

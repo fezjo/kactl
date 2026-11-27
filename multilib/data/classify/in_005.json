@@ -1,0 +1,62 @@
+[
+{
+"id": 24,
+"file": "multilib/combinatorial/binomial-congruence-sums/other/ShahjalalShohag__Sum_of_nCi_over_a_Fixed_Congruence_Class.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3079,
+"file": "multilib/numerical/ntt/other/ShahjalalShohag__NTT.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 165,
+"file": "multilib/combinatorial/stirling-numbers/other/ShahjalalShohag__Stirling_Number_of_the_First_Kind_for_Fixed_k.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 166,
+"file": "multilib/combinatorial/stirling-numbers/other/ShahjalalShohag__Stirling_Number_of_the_First_Kind_for_Fixed_n.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 168,
+"file": "multilib/combinatorial/stirling-numbers/other/ShahjalalShohag__Stirling_Number_of_the_Second_Kind_for_Fixed_n.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3095,
+"file": "multilib/numerical/online-convolution/other/ShahjalalShohag__NTT_Online.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2405,
+"file": "multilib/number-theory/linear-congruence/other/ShahjalalShohag__Linear_Congruence_Equation.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3080,
+"file": "multilib/numerical/ntt/other/ShahjalalShohag__NTT_2D.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2406,
+"file": "multilib/number-theory/linear-congruence/other/ngthanhtrung23__congruence.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 3141,
+"file": "multilib/numerical/polynomial-matrix-exponentiation/other/ShahjalalShohag__Matrix_Exponentiation_With_Polynomial_Coefficients.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 143,
+"file": "multilib/combinatorial/q-binomial/other/ShahjalalShohag__q_Binomial.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2596,
+"file": "multilib/number-theory/quadratic-congruence/other/ShahjalalShohag__Number_of_Solutions_to_x_2___1_mod_m.cpp",
+"repo": "ShahjalalShohag/code-library"
+}
+]

@@ -1,0 +1,62 @@
+[
+{
+"id": 45,
+"file": "multilib/combinatorial/derangements/beet-aizu__montmort.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 46,
+"file": "multilib/combinatorial/derangements/ei1333__montmort.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 47,
+"file": "multilib/combinatorial/derangements/other/ShahjalalShohag__Derangement.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2496,
+"file": "multilib/number-theory/modular-exponentiation/beet-aizu__pow.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2531,
+"file": "multilib/number-theory/multiplicative-order/beet-aizu__order.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2303,
+"file": "multilib/number-theory/discrete-logarithm/beet-aizu__log.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2510,
+"file": "multilib/number-theory/modular-inverse/beet-aizu__inverse.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2766,
+"file": "multilib/numerical/dual-numbers/beet-aizu__dual.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2555,
+"file": "multilib/number-theory/power-tower/beet-aizu__tetration.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 1349,
+"file": "multilib/graph/bfs/beet-aizu__bfs.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2469,
+"file": "multilib/number-theory/modint/beet-aizu__mint.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2368,
+"file": "multilib/number-theory/floor-sum/beet-aizu__sum_of_floor.cpp",
+"repo": "beet-aizu/library"
+}
+]

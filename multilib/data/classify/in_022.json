@@ -1,0 +1,62 @@
+[
+{
+"id": 61,
+"file": "multilib/combinatorial/huffman-coding/other/potatoesandfrenchfries__Huffman.h",
+"repo": "potatoesandfrenchfries/kactl"
+},
+{
+"id": 2020,
+"file": "multilib/graph/prim/other/potatoesandfrenchfries__Prim.h",
+"repo": "potatoesandfrenchfries/kactl"
+},
+{
+"id": 1973,
+"file": "multilib/graph/minimum-path-cover/other/potatoesandfrenchfries__PathCover.h",
+"repo": "potatoesandfrenchfries/kactl"
+},
+{
+"id": 954,
+"file": "multilib/data-structures/trie/other/potatoesandfrenchfries__Trie.h",
+"repo": "potatoesandfrenchfries/kactl"
+},
+{
+"id": 1506,
+"file": "multilib/graph/dag-shortest-path/other/potatoesandfrenchfries__DagPaths.h",
+"repo": "potatoesandfrenchfries/kactl"
+},
+{
+"id": 771,
+"file": "multilib/data-structures/segment-tree-arithmetic-progression/other/potatoesandfrenchfries__AddAP.h",
+"repo": "potatoesandfrenchfries/kactl"
+},
+{
+"id": 2064,
+"file": "multilib/graph/shortest-cycle/other/potatoesandfrenchfries__Girth.h",
+"repo": "potatoesandfrenchfries/kactl"
+},
+{
+"id": 2592,
+"file": "multilib/number-theory/primitive-root/other/potatoesandfrenchfries__PrimitiveRoot.h",
+"repo": "potatoesandfrenchfries/kactl"
+},
+{
+"id": 3741,
+"file": "multilib/various/radix-sort/other/potatoesandfrenchfries__RadixSort.h",
+"repo": "potatoesandfrenchfries/kactl"
+},
+{
+"id": 1316,
+"file": "multilib/graph/a-star/other/potatoesandfrenchfries__AStar.h",
+"repo": "potatoesandfrenchfries/kactl"
+},
+{
+"id": 2081,
+"file": "multilib/graph/steiner-tree/other/potatoesandfrenchfries__SteinerTree.h",
+"repo": "potatoesandfrenchfries/kactl"
+},
+{
+"id": 544,
+"file": "multilib/data-structures/maximum-subarray/other/potatoesandfrenchfries__MaxSubarray.h",
+"repo": "potatoesandfrenchfries/kactl"
+}
+]

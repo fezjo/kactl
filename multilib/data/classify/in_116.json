@@ -1,0 +1,62 @@
+[
+{
+"id": 511,
+"file": "multilib/data-structures/lazy-segment-tree/other/indy256__segment_tree_interval_add_max.py",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 797,
+"file": "multilib/data-structures/segment-tree/NyaanNyaan__segtree-immutable.py",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 798,
+"file": "multilib/data-structures/segment-tree/NyaanNyaan__segtree-mutable.py",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3073,
+"file": "multilib/numerical/ntt/NyaanNyaan__ntt.py",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3561,
+"file": "multilib/various/binary-search/other/indy256__binary_search.py",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 1557,
+"file": "multilib/graph/dinic/other/indy256__maxflow_dinic.py",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 1538,
+"file": "multilib/graph/dijkstra/other/indy256__dijkstra_heap.py",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 1117,
+"file": "multilib/geometry/geometry-primitives/other/indy256__angle_area_orientation_sort_rotation_perpendicular.py",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 2504,
+"file": "multilib/number-theory/modular-exponentiation/other/indy256__binary_exponentiation.py",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 1955,
+"file": "multilib/graph/min-cost-max-flow/other/indy256__min_cost_flow.py",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 2621,
+"file": "multilib/number-theory/sieve-of-eratosthenes/other/indy256__primes.py",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 3563,
+"file": "multilib/various/binary-search/other/kmyk__binary_search.py",
+"repo": "kmyk/competitive-programming-library"
+}
+]

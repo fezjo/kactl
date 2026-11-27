@@ -1,0 +1,244 @@
+[
+{
+"id": 1175,
+"core": "manhattan-mst",
+"names": [
+"Manhattan MST",
+"Manhattan minimum spanning tree",
+"rectilinear MST",
+"grid MST",
+"L1 MST",
+"manhattan-mst"
+],
+"summary": "Computes in O(N log N) a set of edges guaranteed to contain the minimum spanning tree of N points under the Manhattan (L1) metric, using four rotated sweeps sorted by x+y with a map keyed by the negated y-coordinate. Distinctive: returns only vertex-index pairs without distances and breaks x+y ties by +/-i ordering instead of adding infinitesimal perturbations.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1175,
+1176,
+1179,
+1180
+]
+},
+{
+"id": 1176,
+"core": "manhattan-mst",
+"names": [
+"Manhattan MST",
+"Manhattan minimum spanning tree",
+"rectilinear MST",
+"grid MST",
+"L1 MST",
+"manhattan-mst"
+],
+"summary": "Computes in O(N log N) a set of edges guaranteed to contain the L1 minimum spanning tree of N points via four sweeps sorted by x+y and a map from -y to the most recently seen index. Distinctive: returns an Edges<T> object carrying actual Manhattan weights, and its sort comparator ignores x+y ties while the map key is a single T value.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1175,
+1176,
+1179,
+1180
+]
+},
+{
+"id": 1179,
+"core": "manhattan-mst",
+"names": [
+"Manhattan MST",
+"Manhattan minimum spanning tree",
+"rectilinear MST",
+"grid MST",
+"L1 MST",
+"manhattan-mst"
+],
+"summary": "Computes the exact Manhattan MST of N integer points in O(N log N) by generating candidate edges with four coordinate-transformed sweeps backed by a Fenwick tree, then running Kruskal with a DSU. Distinctive: a complete stdin/stdout program that coordinate-compresses y-x, outputs the MST cost plus zero-based edges, and builds an adjacency list of the chosen tree.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1175,
+1176,
+1179,
+1180
+]
+},
+{
+"id": 1180,
+"core": "manhattan-mst",
+"names": [
+"Manhattan MST",
+"Manhattan minimum spanning tree",
+"rectilinear MST",
+"grid MST",
+"L1 MST",
+"manhattan-mst"
+],
+"summary": "Returns in O(N log N) up to 4N edges guaranteed to contain the L1 minimum spanning tree of N points using four sorted sweeps with a map keyed by -y. Distinctive: edges are packaged as {distance, {src,dst}} for direct use by any standard MST routine, and the passes alternate negating x and swapping x/y.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1175,
+1176,
+1179,
+1180
+]
+},
+{
+"id": 3692,
+"core": "manhattan-path",
+"names": [
+"Manhattan path",
+"Manhattan walk",
+"prescribed-distance lattice path",
+"L1 path construction",
+"grid path with given step lengths",
+"manhattan-path"
+],
+"summary": "Constructs an integer point sequence starting at s and ending at t whose consecutive Manhattan distances equal the given step lengths D[i], in O(N) time, returning an empty vector when impossible. Distinctive: uses forward and backward interval propagation via nxt_range to determine feasible distances and a recursive step routine that normalizes signs and swaps axes to emit the actual displacements.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3692,
+3693
+]
+},
+{
+"id": 1565,
+"core": "chu-liu-edmonds",
+"names": [
+"Chu-Liu/Edmonds",
+"Edmonds' algorithm",
+"minimum arborescence",
+"optimum branching",
+"directed MST",
+"chu-liu-edmonds"
+],
+"summary": "Finds the minimum-cost arborescence rooted at r in a directed graph in roughly O(E*V) by repeatedly selecting the cheapest incoming edge per node, contracting cycles detected via SCC, and rebasing edge costs. Distinctive: templated on the cost type, returns only the total cost rather than the edge set, and includes a separate strongly connected components implementation for contraction.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1565
+]
+},
+{
+"id": 3693,
+"core": "manhattan-path",
+"names": [
+"Manhattan path",
+"Manhattan walk",
+"prescribed-distance lattice path",
+"L1 path construction",
+"grid path with given step lengths",
+"manhattan-path"
+],
+"summary": "Constructs an integer lattice path from s to t with prescribed Manhattan step lengths D[i] in O(N), or returns an empty vector if no such path exists. Distinctive: the content is identical to the manhattan_path implementation despite the 'walk' filename, and it relies on nxt_range interval propagation plus a recursive step function for point generation.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3692,
+3693
+]
+},
+{
+"id": 1637,
+"core": "voronoi-mst",
+"names": [
+"Voronoi MST",
+"Voronoi minimum spanning tree",
+"Voronoi diagram MST",
+"graph Voronoi MST",
+"shortest-path MST",
+"voronoi-mst"
+],
+"summary": "Computes the minimum spanning tree of a weighted graph where effective edge weights are shortest-path distances between terminal nodes, using a multi-source Dijkstra Voronoi partition in O((V+E) log V) without building the full distance graph. Distinctive: adds n dummy nodes carrying the site weights x[i], tracks region ownership through the from[] array, and returns an explicit weighted graph H to be fed to Kruskal.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1637
+]
+},
+{
+"id": 1182,
+"core": "manhattan-nearest-neighbor",
+"names": [
+"Manhattan nearest neighbor",
+"Manhattan NNS",
+"L1 nearest neighbor search",
+"Manhattan closest point",
+"taxicab nearest neighbor",
+"manhattan-nearest-neighbor"
+],
+"summary": "Finds for each of N source points the nearest target point among M candidates under Manhattan distance in O((N+M) log M), returning distances and neighbor indices. Distinctive: sweeps points by x twice, negating x on the second pass, and uses two segment trees over compressed y-coordinates storing argmin of y-x and -(x+y).",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1182
+]
+},
+{
+"id": 1819,
+"core": "kruskal",
+"names": [
+"Kruskal",
+"Kruskal's algorithm",
+"kruskal MST",
+"Kruskal's MST",
+"DSU-based MST",
+"minimum spanning tree by Kruskal"
+],
+"summary": "Computes the minimum spanning tree, or a forest if disconnected, of an undirected graph in O(E log E) by sorting edges and merging endpoints with a DSU, returning the total cost and the selected edges. Distinctive: generic over any edge type providing operator<, uses zero-based indexing with an extra DSU slot to tolerate one-based input, and supplies an ostream operator for edges.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1819
+]
+},
+{
+"id": 3419,
+"core": "palindromic-tree",
+"names": [
+"palindromic tree",
+"eertree",
+"Eertree",
+"palindromic automaton",
+"palindromic tree automaton",
+"palindromic-tree"
+],
+"summary": "Builds an online palindromic tree (Eertree) over a string, representing every distinct palindromic substring with a node, suffix link, length, and occurrence count. Distinctive: uses std::map<char,int> for transitions, maintains the two special roots of lengths -1 and 0, and derives occurrence counts afterwards by propagating counts along a computed suffix-link traversal order.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3419
+]
+},
+{
+"id": 2331,
+"core": "totient-sieve",
+"names": [
+"totient sieve",
+"Euler's totient sieve",
+"Euler phi sieve",
+"euler-totient",
+"phi function sieve",
+"totient table"
+],
+"summary": "Computes Euler's totient phi(k) for every k up to n in O(n log log n) time and O(n) space. Distinctive: initializes the table to the identity and applies the multiplicative update phi[j] = phi[j]/p*(p-1) for each prime p discovered by the sieve, returning a vector<int> of size n+1.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2331
+]
+}
+]

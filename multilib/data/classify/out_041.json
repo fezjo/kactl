@@ -1,0 +1,240 @@
+[
+{
+"id": 140,
+"core": "polya-enumeration-theorem",
+"names": [
+"Polya enumeration theorem",
+"Burnside's lemma",
+"Polya counting",
+"necklace counting",
+"cycle coloring count",
+"orbit counting"
+],
+"summary": "Counts the number of distinct colorings of an n-cycle with k colors (necklaces) modulo MOD using the Polya/Burnside formula summing phi(d)*k^(n/d) over divisors d and dividing by n. The implementation is restricted to cyclic rotation symmetry and requires factoring n to list divisors and compute Euler's phi, running in O(d(n)^2 + sqrt n).",
+"scope": "specialized",
+"specialization": "cycle/necklace colorings under rotation only; requires prime factorization of n",
+"also": [],
+"same_as": [
+140
+]
+},
+{
+"id": 2622,
+"core": "sieve-of-eratosthenes",
+"names": [
+"Sieve of Eratosthenes",
+"sieve of Eratosthenes",
+"prime sieve",
+"Eratosthenes sieve",
+"enumerate primes"
+],
+"summary": "Provides prime-related utilities: sieve primes below n in O(n log log n), trial-division primality test and factorization in O(sqrt n), divisor enumeration from prime factors, and a fully factorizing sieve. This is a multi-utility bundle (sieve, primality test, factorization, divisor enumeration) with no single class; list_divisors_from_prime_factors needs precomputed factors and the extended sieve returns full factor lists.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"prime-factorization",
+"primality-test",
+"divisor-enumeration"
+],
+"same_as": [
+2622
+]
+},
+{
+"id": 1371,
+"core": "bipartite-check",
+"names": [
+"bipartite check",
+"bipartite graph check",
+"bipartiteness test",
+"two-coloring",
+"graph bipartition",
+"DFS 2-coloring"
+],
+"summary": "Checks whether a graph is bipartite by recursive DFS 2-coloring and returns the size of one color class, or -1 on a conflict. It assumes the graph is connected (coloring starts at vertex 0) and uses integer-indexed adjacency lists.",
+"scope": "specialized",
+"specialization": "connected graphs only; returns size of one part; integer-indexed vertices",
+"also": [],
+"same_as": [
+1371
+]
+},
+{
+"id": 174,
+"core": "subset-enumeration",
+"names": [
+"subset enumeration",
+"enumerate subsets",
+"bitmask subset iteration",
+"SOS iteration",
+"Gosper's hack",
+"next subset"
+],
+"summary": "A fragment of bit-manipulation loops that enumerate all subsets of a mask in ascending or descending order, enumerate supersets of a mask within an n-bit universe, and enumerate k-element subsets (the last loop is Gosper's hack). It is a code-snippet utility rather than a standalone algorithm, and the k-subset iterator relies on __builtin_ctz and signed-integer bit tricks.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+174
+]
+},
+{
+"id": 2338,
+"core": "euler-totient",
+"names": [
+"Euler's totient",
+"Euler totient",
+"phi function",
+"totient function",
+"Euler's phi function",
+"euler_phi"
+],
+"summary": "Computes Euler's totient phi(n) by multiplying (p-1) for distinct prime factors and p for repeated ones using a precomputed prime-factor list, and also converts that list into a map from prime to exponent. It is a thin wrapper around a prepared_primes factorization object, restricted to int64_t n whose factorization that object can supply.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2338
+]
+},
+{
+"id": 1503,
+"core": "cycle-detection",
+"names": [
+"cycle detection",
+"functional graph iteration",
+"iterate until repeat",
+"rho cycle detection",
+"preperiod and cycle",
+"sequence cycle decomposition"
+],
+"summary": "Iterates a function f from a start value until a repeat is found, recording the preperiod (offset) and cycle length, and supports constant-time indexed access via at() using the cycle decomposition. It uses a hash map to detect the first repeated value rather than Floyd/Brent pointer algorithms, and is restricted to int-valued functions.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1503
+]
+},
+{
+"id": 1118,
+"core": "2d-geometry",
+"names": [
+"2D geometry",
+"2D point",
+"point/vector struct",
+"geometry primitives",
+"euclidean plane geometry",
+"integer 2D point"
+],
+"summary": "Defines an integer 2D point type with vector arithmetic (+, -, scalar *), comparison, length/length_squared, dot, cross, ccw orientation, stream I/O, plus a field-boundary predicate and four directional unit vectors. It is a geometry primitives utility/fragment rather than a complete algorithm, with coordinates hard-wired to long long and normalized() going through double.",
+"scope": "specialized",
+"specialization": "integer (long long) coordinates only",
+"also": [],
+"same_as": [
+1118
+]
+},
+{
+"id": 1367,
+"core": "binary-lifting",
+"names": [
+"binary lifting",
+"doubling",
+"doubling technique",
+"binary lifting table",
+"jump table",
+"sparse table on functional graph"
+],
+"summary": "Implements the doubling (binary lifting) technique: builds a table with table[k+1][i] = table[k][table[k][i]] in O(N log K) and answers f^k(i) queries in O(log K). It requires the next array to contain valid indices in [0, n] with n as a null sink, defaults the table size to ceil(log2 n), and returns n when a jump leaves the domain.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1367
+]
+},
+{
+"id": 3488,
+"core": "suffix-array",
+"names": [
+"suffix array",
+"SA",
+"suffix-array search",
+"binary search on suffix array",
+"suffix array pattern matching",
+"suffix array lower bound"
+],
+"summary": "Searches an existing suffix array with binary search: sa_lower_bound and sa_prefix_upper_bound locate the range of suffixes starting with a pattern, and sa_match returns the match count in O(m log n). It does not construct the suffix array or LCP itself (both are passed in), and the LCP segment tree argument is not actually used by sa_match.",
+"scope": "specialized",
+"specialization": "pattern search on a pre-built suffix array; requires an externally supplied SA and LCP structure",
+"also": [],
+"same_as": [
+3488
+]
+},
+{
+"id": 2680,
+"core": "bernoulli-numbers",
+"names": [
+"Bernoulli numbers",
+"Bernoulli number",
+"Bernoulli sequence",
+"Faulhaber's formula",
+"sum of powers",
+"power sum formula"
+],
+"summary": "Computes Bernoulli numbers modulo a prime MOD in O(n^2) via the standard recurrence with a static cache, then applies Faulhaber's formula to compute the sum of k-th powers from 0 to n-1 even when n >= MOD. This is a two-routine number-theory bundle, both restricted to a compile-time prime modulus and dependent on modular inverses of small integers.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"faulhaber-formula"
+],
+"same_as": [
+2680
+]
+},
+{
+"id": 2324,
+"core": "divisor-enumeration",
+"names": [
+"divisor enumeration",
+"enumerate divisors",
+"list divisors",
+"get divisors",
+"divisors of n",
+"trial division divisors"
+],
+"summary": "Enumerates all divisors of n in O(sqrt n) by trial division up to sqrt(n), sorts them, and answers a k-th smallest divisor query (or -1 if k exceeds the count). It is a standalone competitive-programming solution for CF 762A built around a simple get_divisors helper using long long n.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2324
+]
+},
+{
+"id": 2258,
+"core": "array-on-divisors",
+"names": [
+"array on divisors",
+"divisor-indexed array",
+"divisor zeta transform",
+"divisor Mobius transform",
+"multiplicative Mobius transform",
+"zeta transform on divisor lattice"
+],
+"summary": "Stores an array indexed by all divisors of N built from its prime factorization, and supports multiplicative assignment, Euler phi/Mobius initialization, and divisor/multiple zeta and Mobius transforms in time proportional to the divisor count. It is a multi-purpose divisor-lattice toolkit combining the divisor-indexed array with four transform variants and a custom hash map, parameterized over any value type T with additive semantics.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"divisor-zeta-transform",
+"divisor-mobius-transform",
+"euler-totient",
+"mobius-function"
+],
+"same_as": [
+2258
+]
+}
+]

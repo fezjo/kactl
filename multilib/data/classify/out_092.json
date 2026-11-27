@@ -1,0 +1,236 @@
+[
+{
+"id": 351,
+"core": "sparse-segment-tree",
+"names": [
+"sparse segment tree",
+"sparse-segment-tree",
+"dynamic segment tree",
+"compressed segment tree",
+"pointer-based segment tree",
+"bit-trie segment tree"
+],
+"summary": "Supports point assignments and range-minimum queries on an implicitly indexed array in O(log n) per operation. It builds a compressed binary trie over index bits, allocating nodes lazily so memory is O(q) for q updates instead of O(n) for the implicit size.",
+"scope": "specialized",
+"specialization": "range minimum with point assignment only, on non-negative integer indices",
+"also": [],
+"same_as": [
+351
+]
+},
+{
+"id": 763,
+"core": "2d-segment-tree",
+"names": [
+"2D segment tree",
+"2d-segment-tree",
+"two-dimensional segment tree",
+"iterative 2D segment tree",
+"segment tree of segment trees",
+"2D iterative segtree"
+],
+"summary": "Supports point updates and axis-aligned rectangle sum queries on an n by n grid in O(log^2 n) per operation after an O(n^2) build. It is a flat iterative segment tree of segment trees indexed 1-based with leaves at [n+i][n+j], and its comments give a coordinate transform for Manhattan-distance queries.",
+"scope": "specialized",
+"specialization": "rectangle sum queries with point assignment on a square int grid",
+"also": [],
+"same_as": [
+763
+]
+},
+{
+"id": 673,
+"core": "persistent-segment-tree",
+"names": [
+"persistent segment tree",
+"persistent-segment-tree",
+"versioned segment tree",
+"fully persistent segment tree",
+"path-copying segment tree",
+"functional segment tree"
+],
+"summary": "Supports range-sum queries and point-add updates against any stored version in O(log n) time, allocating O(log n) new nodes per update. It uses explicit node arrays with path copying, tracks versions through root indices, and defaults updates to the latest version.",
+"scope": "specialized",
+"specialization": "range sum with point increments only; fixed-capacity arrays (MAX, UPD, LOG)",
+"also": [],
+"same_as": [
+667,
+673
+]
+},
+{
+"id": 667,
+"core": "persistent-segment-tree",
+"names": [
+"persistent segment tree",
+"persistent-segment-tree",
+"persistent lazy segment tree",
+"persistent segment tree with lazy propagation",
+"versioned lazy segment tree",
+"path-copying lazy segment tree"
+],
+"summary": "Supports range-maximum queries and range-add updates against any stored version in O(log n) time, creating a new version per update. It copies path nodes and stores lazy increments at nodes without pushing them down, adding them into query results instead, all in fixed-capacity arrays.",
+"scope": "specialized",
+"specialization": "range maximum with range additions only; fixed-capacity arrays (MAX, UPD, LOG)",
+"also": [],
+"same_as": [
+667,
+673
+]
+},
+{
+"id": 796,
+"core": "segment-tree",
+"names": [
+"segment tree",
+"segment-tree",
+"iterative segment tree",
+"monoid segment tree",
+"AtCoder segment tree",
+"non-recursive segment tree"
+],
+"summary": "Implements a monoid segment tree over a half-open range with point set/add, range query, and max_right/min_left search, all in O(log n). It is templated over the combine function and identity, uses a power-of-two iterative array, and exposes leaves directly through operator[].",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+796,
+835
+]
+},
+{
+"id": 838,
+"core": "lazy-segment-tree",
+"names": [
+"lazy segment tree",
+"lazy-segment-tree",
+"segment tree with lazy propagation",
+"iterative lazy segment tree",
+"range-add range-sum segment tree",
+"lazy propagated segment tree"
+],
+"summary": "Supports range-add updates and range-sum queries in O(log n) using an iterative segment tree with lazy values on internal nodes. It pushes lazy values along the root-to-leaf path before queries and recomputes affected ancestors after updates, with helper functions hard-wired to long long sums but easy to swap.",
+"scope": "specialized",
+"specialization": "range add and range sum only (long long), iterative with fixed MAX/LOG",
+"also": [],
+"same_as": [
+838
+]
+},
+{
+"id": 623,
+"core": "split-merge-set",
+"names": [
+"split-merge set",
+"split-merge-set",
+"SMS",
+"mergeable binary trie set",
+"dynamic segment tree set",
+"mergeable sparse set"
+],
+"summary": "Represents a set or, with MULTI, a multiset of non-negative integers as a dynamic binary trie over [0, N], supporting insert, erase, count, order_of_key, k-th element, and amortized O(log N) merge in O(log N) per operation. It stores only subtree counts, doubles N to grow the trie on demand, and is templated over key and count types.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+623,
+624
+]
+},
+{
+"id": 653,
+"core": "persistent-implicit-treap",
+"names": [
+"persistent implicit treap",
+"persistent-implicit-treap",
+"persistent treap",
+"functional implicit treap",
+"persistent rope",
+"copy-on-write treap"
+],
+"summary": "Implements a fully persistent implicit treap over a sequence with path-copying join and split operations in expected O(log n), keeping each version as a root pointer. Every touched node is cloned before modification, and the maintained aggregate is the subtree sum modulo a fixed MOD.",
+"scope": "specialized",
+"specialization": "sequence join/split only, with subtree sum modulo a fixed MOD",
+"also": [],
+"same_as": [
+653
+]
+},
+{
+"id": 936,
+"core": "treap",
+"names": [
+"treap",
+"randomized binary search tree",
+"randomized BST",
+"FHQ treap",
+"keyed treap",
+"treap with meld"
+],
+"summary": "Implements a keyed randomized binary search tree supporting insert, erase, count, value- and rank-based splits, join, and a segmented meld that merges two treaps in amortized O(log^2 n). Nodes carry subtree size and minimum, priorities come from mt19937, and copying a treap is explicitly forbidden.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+936
+]
+},
+{
+"id": 434,
+"core": "implicit-treap",
+"names": [
+"implicit treap",
+"implicit-treap",
+"sequence treap",
+"rope",
+"randomized sequence treap",
+"FHQ treap"
+],
+"summary": "Implements an implicit treap over a sequence with split and join by position, supporting range-sum query, range-add update, and range reversal in expected O(log n). Nodes carry lazy add and reverse flags propagated during traversal, and the aggregate is hard-wired to a sum of a templated additive value type.",
+"scope": "specialized",
+"specialization": "range sum with range add and range reverse only",
+"also": [],
+"same_as": [
+434
+]
+},
+{
+"id": 835,
+"core": "segment-tree",
+"names": [
+"segment tree",
+"segment-tree",
+"iterative segment tree",
+"range-max segment tree",
+"half-open segment tree",
+"non-recursive segment tree"
+],
+"summary": "Implements a compact iterative segment tree for point assignment and half-open range-maximum queries in O(log n). It is hard-wired to long long values with -INF as identity and max as the combine operation, storing everything in a flat 2n array.",
+"scope": "specialized",
+"specialization": "range maximum with point assignment on long long only",
+"also": [],
+"same_as": [
+796,
+835
+]
+},
+{
+"id": 624,
+"core": "split-merge-set",
+"names": [
+"split-merge-set",
+"split-merge set",
+"lazy split-merge set",
+"SMS with lazy propagation",
+"mergeable binary trie set",
+"complementable sparse set"
+],
+"summary": "Represents a set of non-negative integers as a dynamic binary trie with subtree counts and a lazy flip flag, supporting insert, erase, count, order_of_key, k-th element, and amortized O(log N) merge in O(log N) per operation. It propagates flips by complementing counts and materializing children on demand, and unlike the plain variant it stores no multiplicities.",
+"scope": "specialized",
+"specialization": "binary 0/1 membership with lazy range complement, no multiplicities",
+"also": [],
+"same_as": [
+623,
+624
+]
+}
+]

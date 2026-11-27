@@ -1,0 +1,62 @@
+[
+{
+"id": 2396,
+"file": "multilib/number-theory/jacobi-symbol/JacobiSymbol.h",
+"repo": "this repo"
+},
+{
+"id": 2397,
+"file": "multilib/number-theory/jacobi-symbol/other/potatoesandfrenchfries__Jacobi.h",
+"repo": "potatoesandfrenchfries/kactl"
+},
+{
+"id": 3330,
+"file": "multilib/strings/earley-parser/other/spaghetti-source__earley.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 3482,
+"file": "multilib/strings/suffix-array/other/indy256__SuffixArray.kt",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 3487,
+"file": "multilib/strings/suffix-array/other/indy256__suffix-array.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 3290,
+"file": "multilib/strings/aho-corasick/AhoCorasick.h",
+"repo": "kth/kactl"
+},
+{
+"id": 3304,
+"file": "multilib/strings/aho-corasick/other/hockyy__AhoCorasick.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 3159,
+"file": "multilib/numerical/polynomial/other/bqi343__Poly.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 3481,
+"file": "multilib/strings/suffix-array/other/indy256__SuffixArray.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 2495,
+"file": "multilib/number-theory/modular-exponentiation/NyaanNyaan__fastpow.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2619,
+"file": "multilib/number-theory/sieve-of-eratosthenes/other/bqi343__Sieve.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 3410,
+"file": "multilib/strings/nfa-to-dfa/other/spaghetti-source__NFAtoDFA.cc",
+"repo": "spaghetti-source/algorithm"
+}
+]

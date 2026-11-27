@@ -1,0 +1,239 @@
+[
+{
+"id": 991,
+"core": "zdd",
+"names": [
+"ZDD",
+"zero-suppressed BDD",
+"zero-suppressed binary decision diagram",
+"ZDD family algebra",
+"Minato ZDD",
+"zero-suppressed decision diagram"
+],
+"summary": "Represents a family of sets of integers as a reduced, ordered zero-suppressed binary decision diagram and supports union (cup), intersection (cap), difference (sub), product (mul), quotient (div), remainder (mod) and counting, with all operations memoized and complexity proportional to the number of essentially disjoint subsets. This implementation shares nodes via a hash map, canonicalizes by node ordering, and exposes integer node handles in a single ZDD struct with a demonstration main.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+991
+]
+},
+{
+"id": 3162,
+"core": "polynomial-arithmetic",
+"names": [
+"polynomial arithmetic",
+"polynomial",
+"polynomial mod M",
+"poly arithmetic",
+"polynomial operations",
+"polynomial over a finite ring"
+],
+"summary": "Provides arithmetic on polynomials with integer coefficients modulo a caller-supplied modulus M: addition, subtraction, naive/Karatsuba/FFT multiplication, long or Newton division, gcd, multipoint evaluation, interpolation, shifts and factorial modulo M. This is a multi-operation toolkit whose multiplication has three interchangeable implementations, with Karatsuba for 64-bit moduli and an FFT-style transform for a compile-time integer modulus, and whose division requires an invertible leading coefficient.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"karatsuba-multiplication",
+"number-theoretic-transform",
+"newton-iteration-polynomial-division",
+"polynomial-gcd",
+"multipoint-evaluation",
+"polynomial-interpolation"
+],
+"same_as": [
+3162
+]
+},
+{
+"id": 2381,
+"core": "floor-sum",
+"names": [
+"floor sum",
+"floor_sum",
+"sum of floor of linear function",
+"AtCoder floor sum",
+"floor_sum_unsigned",
+"sum_div"
+],
+"summary": "Computes the sum of floor((a + d*i)/m) over i in [0, n-1) and, via it, the sum of (a + d*i) mod m, using an Euclidean-style reciprocal recursion that takes O(log m) steps. This compact header exposes only the two free functions sum_div and sum_mod, uses long long arithmetic, and was copied from a Yosupo submission for the sum of floor of linear problem.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2381
+]
+},
+{
+"id": 2168,
+"core": "tree-decomposition",
+"names": [
+"tree decomposition",
+"treewidth",
+"minimum degree heuristic",
+"min-fill tree decomposition",
+"tree decomposition by elimination",
+"minimum degree elimination ordering"
+],
+"summary": "Builds a tree decomposition and computes the treewidth of an undirected graph with the minimum-degree elimination heuristic, using a star representation and union-find-like contraction to keep the work O(treewidth * n). This is a heuristic with no approximation guarantee, implemented with a priority queue for vertex degrees and a bag list that stores the decomposition.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2168
+]
+},
+{
+"id": 2316,
+"core": "discrete-root",
+"names": [
+"discrete root",
+"k-th root modulo a prime",
+"n-th root modulo prime",
+"discrete kth root",
+"Adleman-Manders-Miller root extraction",
+"p-th root modulo p"
+],
+"summary": "Solves x^k = a (mod p) for a prime p by reducing the exponent, extracting prime-power roots with an Adleman-Manders-Miller-style algorithm and a baby-step/giant-step table, in about O(p^(1/4)) time. This implementation returns -1 when no root exists, follows the Yosupo kth_root_mod interface with one query per line, and includes its own modular inverse, gcd and power helpers.",
+"scope": "specialized",
+"specialization": "prime modulus only (k-th roots modulo a prime)",
+"also": [],
+"same_as": [
+2316
+]
+},
+{
+"id": 1650,
+"core": "euler-tour-tree",
+"names": [
+"Euler tour tree",
+"ETT",
+"Euler-tour tree",
+"dynamic tree",
+"splay-based Euler tour tree",
+"Euler tour tree with link and cut"
+],
+"summary": "Maintains a dynamic unrooted forest, supporting make_node, link, cut and the sum of all node values in a component in O(log n) amortized time by representing each Euler tour as a splay tree. This implementation is pointer-based, aggregates integer sums, and uses paired nodes with cross-pointers for the two orientations of each edge.",
+"scope": "specialized",
+"specialization": "component integer sum aggregation only; unrooted dynamic forests",
+"also": [],
+"same_as": [
+1650
+]
+},
+{
+"id": 2697,
+"core": "boolean-matrix-multiplication",
+"names": [
+"boolean matrix multiplication",
+"Boolean matrix",
+"bitset matrix multiplication",
+"bit-packed matrix multiplication",
+"Four Russians matrix multiplication",
+"bitwise matrix multiply"
+],
+"summary": "Implements boolean matrix addition, multiplication, exponentiation and transposition, packing an 8x8 block into one 64-bit word so that a block product is computed by a short sequence of bit operations. The file provides two variants, a fast bitmatrix namespace and a naive vector<bool> reference implementation, both operating only on boolean entries.",
+"scope": "specialized",
+"specialization": "boolean matrices only, bit-packed into 8x8 blocks",
+"also": [],
+"same_as": [
+2697
+]
+},
+{
+"id": 2692,
+"core": "big-integer",
+"names": [
+"big integer",
+"bignum",
+"arbitrary precision integer",
+"BigInt",
+"multiple precision integer",
+"big integer arithmetic"
+],
+"summary": "Implements a signed arbitrary-precision integer stored little-endian in base 10^9 with addition, subtraction, multiplication, comparison, negation, division by a small integer and string conversion. This is a self-contained struct with no big-by-big division, taking O(n) time for addition, subtraction and small division and O(nm) for multiplication, and is reported as stress-tested against __int128.",
+"scope": "specialized",
+"specialization": "base 10^9; division only by |m| less than 2^31, no big-by-big division",
+"also": [],
+"same_as": [
+2692
+]
+},
+{
+"id": 1461,
+"core": "chordal-graph-recognition",
+"names": [
+"chordal graph recognition",
+"chordality test",
+"perfect elimination ordering",
+"PEO",
+"maximum cardinality search",
+"MCS chordal test"
+],
+"summary": "Tests whether an undirected graph is chordal by running maximum cardinality search to obtain a candidate perfect elimination ordering and verifying that each later-neighbor set is a clique, in O(n+m) time. The same file also computes the maximum clique size of a chordal graph from the ordering, using bucket-based priority queues rather than a heap.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"maximum-clique-in-chordal-graph"
+],
+"same_as": [
+1461
+]
+},
+{
+"id": 1070,
+"core": "convex-hull",
+"names": [
+"convex hull",
+"Andrew's monotone chain",
+"monotone chain convex hull",
+"2D convex hull",
+"convex hull of points",
+"Andrew monotone chain"
+],
+"summary": "Computes the convex hull of a set of 2D points in O(n log n) with Andrew's monotone chain after sorting the points lexicographically. This implementation uses complex<long long> points with dot, cross and ccw helpers, returns the hull in counterclockwise order, and includes a SPOJ Build the Fence driver.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1070
+]
+},
+{
+"id": 3613,
+"core": "algorithm-x",
+"names": [
+"Algorithm X",
+"dancing links",
+"DLX",
+"Knuth's Algorithm X",
+"exact cover algorithm",
+"dancing links algorithm X"
+],
+"summary": "Solves the exact cover problem by Knuth's Algorithm X, choosing a minimum-size column and covering and uncovering rows with a toroidal doubly-linked list (dancing links). This implementation builds the links from a vector of sets, returns the first solution found as a list of row indices, and includes a sudoku solver that demonstrates the interface.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3613
+]
+},
+{
+"id": 2819,
+"core": "formal-power-series",
+"names": [
+"formal power series",
+"FPS",
+"power series",
+"formal power series division",
+"FPS division",
+"truncated power series"
+],
+"summary": "A fragment implementing division of two formal power series by reversing the series, calling the precomputed inverse (Newton iteration) of the divisor and truncating to the needed number of coefficients. It is a template method of FormalPowerSeries<M> that depends on external base.cpp and inv.cpp helpers and assumes the divisor has an invertible constant term.",
+"scope": "specialized",
+"specialization": "division only; requires an invertible divisor and external base and inv helpers",
+"also": [],
+"same_as": [
+2819
+]
+}
+]

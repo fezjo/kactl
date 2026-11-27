@@ -1,0 +1,62 @@
+[
+{
+"id": 305,
+"file": "multilib/data-structures/dsu-with-potentials/maspypy__potentialized_unionfind.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 730,
+"file": "multilib/data-structures/range-parallel-unionfind/maspypy__parallel_unionfind.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 307,
+"file": "multilib/data-structures/dsu-with-potentials/other/ngthanhtrung23__DSU_weighted.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 1995,
+"file": "multilib/graph/nonzero-group-product-shortest-path/maspypy__nonzero_group_product_shortest_path.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 646,
+"file": "multilib/data-structures/persistent-dsu/other/ShahjalalShohag__DSU_Partially_Persistent.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 924,
+"file": "multilib/data-structures/suffix-min/maspypy__suffix_min.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1612,
+"file": "multilib/graph/edge-biconnected-components/ei1333__two-edge-connected-components.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 306,
+"file": "multilib/data-structures/dsu-with-potentials/other/ShahjalalShohag__Augmented_DSU.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1859,
+"file": "multilib/graph/longest-shortest-path/maspypy__longest_shortest_path.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3343,
+"file": "multilib/strings/inverse-manacher/maspypy__inverse_manacher.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1654,
+"file": "multilib/graph/eulerian-path/maspypy__euler_walk.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1972,
+"file": "multilib/graph/minimum-path-cover/maspypy__dag_path_cover.hpp",
+"repo": "maspypy/library"
+}
+]

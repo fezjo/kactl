@@ -1,0 +1,274 @@
+[
+{
+"id": 1317,
+"core": "feedback-vertex-set",
+"names": [
+"feedback vertex set",
+"feedback-vertex-set",
+"FVS",
+"cycle hitting set",
+"all cycle common vertices",
+"vertex deletion to DAG"
+],
+"summary": "Enumerates all vertices of a directed graph that lie on every cycle, equivalently whose deletion turns the graph into a DAG, by counting DFS arc differences over a main cycle. Distinctive: works only when there is at most one nontrivial strongly connected component, assumes no self-loops, and verifies each candidate by checking acyclicity with toposort.",
+"scope": "specialized",
+"specialization": "single-vertex feedback vertex sets only; at most one nontrivial SCC; directed graphs without self-loops",
+"also": [],
+"same_as": [
+1317
+]
+},
+{
+"id": 2092,
+"core": "strongly-connected-components",
+"names": [
+"SCC",
+"strongly connected components",
+"strongly-connected-components",
+"Tarjan's algorithm",
+"Kosaraju's algorithm",
+"strong components"
+],
+"summary": "Computes the strongly connected components of a directed graph in O(V+E) using an iterative Tarjan-style DFS with low-link values and a vertex stack, returning the component count and an id array. Distinctive: it works on the library's CSR graph representation and additionally supplies scc_dag() which builds the condensation DAG with duplicate edges removed.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2092,
+2090,
+2102,
+2084,
+2099,
+2100,
+2093
+]
+},
+{
+"id": 2090,
+"core": "strongly-connected-components",
+"names": [
+"SCC",
+"strongly connected components",
+"strongly-connected-components",
+"Tarjan's algorithm",
+"Kosaraju's algorithm",
+"strong components"
+],
+"summary": "Finds strongly connected components of a directed graph in O(V+E) with an explicit-stack Tarjan DFS that numbers components in reverse topological order. Distinctive: a Graph<T>-derived templated struct that also exposes the condensation dag with preserved edge costs, per-component vertex groups, and operator[] access to component ids.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2092,
+2090,
+2102,
+2084,
+2099,
+2100,
+2093
+]
+},
+{
+"id": 2102,
+"core": "strongly-connected-components",
+"names": [
+"SCC",
+"strongly connected components",
+"strongly-connected-components",
+"Tarjan's algorithm",
+"Kosaraju's algorithm",
+"strong components"
+],
+"summary": "Finds strongly connected components of a directed graph in O(V+E) with Kosaraju's two-pass DFS, first recording finish order and then exploring the reverse graph. Distinctive: standalone recursive free functions where scc() returns vertex lists and scc_graph() builds the condensed graph with deduplicated edges, followed by a small usage example in main().",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2092,
+2090,
+2102,
+2084,
+2099,
+2100,
+2093
+]
+},
+{
+"id": 1996,
+"core": "odd-cycle-detection",
+"names": [
+"odd cycle detection",
+"odd-cycle-detection",
+"find odd cycle",
+"odd cycle",
+"non-bipartite cycle",
+"parity BFS"
+],
+"summary": "Finds an odd cycle in a graph in O(V+E) by BFS on a doubled 2N-state parity graph and reconstructing the cycle from the walk joining two parities of one vertex. Distinctive: for directed graphs it first computes SCCs and ignores cross-component edges, and the resulting walk is trimmed down to the actual simple cycle before return.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1996
+]
+},
+{
+"id": 2084,
+"core": "strongly-connected-components",
+"names": [
+"SCC",
+"strongly connected components",
+"strongly-connected-components",
+"Tarjan's algorithm",
+"Kosaraju's algorithm",
+"strong components"
+],
+"summary": "Computes strongly connected components and their condensation DAG of a directed graph in O(V+E) using Kosaraju's algorithm with recursive forward and reverse DFS. Distinctive: a struct holding a reference to the input graph that offers operator[] for component ids, belong() to list the vertices of a component, and a dag that keeps parallel edges.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2092,
+2090,
+2102,
+2084,
+2099,
+2100,
+2093
+]
+},
+{
+"id": 2099,
+"core": "strongly-connected-components",
+"names": [
+"SCC",
+"strongly connected components",
+"strongly-connected-components",
+"Tarjan's algorithm",
+"Kosaraju's algorithm",
+"strong components"
+],
+"summary": "Computes strongly connected components of a directed graph in O(V+E) by Kosaraju's algorithm, running DFS on the graph and then on its inverse in decreasing finish time. Distinctive: a self-contained StrongComp class with add_edge() maintaining both adjacency and inverse adjacency, assigning component ids in the order found while popping the finish stack.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2092,
+2090,
+2102,
+2084,
+2099,
+2100,
+2093
+]
+},
+{
+"id": 2100,
+"core": "strongly-connected-components",
+"names": [
+"SCC",
+"strongly connected components",
+"strongly-connected-components",
+"Tarjan's algorithm",
+"Kosaraju's algorithm",
+"strong components"
+],
+"summary": "Finds strongly connected components of a directed graph in O(V+E) using recursive Tarjan's algorithm and assigns component indices in reverse topological order. Distinctive: a compact KACTL-style implementation with global state that invokes a caller-supplied callback on each component as it is popped from the stack.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2092,
+2090,
+2102,
+2084,
+2099,
+2100,
+2093
+]
+},
+{
+"id": 1494,
+"core": "cycle-detection",
+"names": [
+"cycle detection",
+"cycle-detection",
+"find cycle",
+"find-cycle",
+"back edge DFS",
+"cycle finding"
+],
+"summary": "Detects a cycle in a directed graph in O(V+E) with a three-color DFS that stores predecessor edges and stops at the first back edge. Distinctive: a Graph<T>-derived CycleDetection struct that reconstructs the cycle by following predecessor edges back to the repeated vertex and returns only the cycle edges.",
+"scope": "specialized",
+"specialization": "directed graphs only; returns the first cycle found, not necessarily a minimal one",
+"also": [],
+"same_as": [
+1494,
+1495
+]
+},
+{
+"id": 2093,
+"core": "strongly-connected-components",
+"names": [
+"SCC",
+"strongly connected components",
+"strongly-connected-components",
+"Tarjan's algorithm",
+"Kosaraju's algorithm",
+"strong components"
+],
+"summary": "Uses Kosaraju's algorithm in O(V+E) to find strongly connected components and their condensation, then computes the minimum number of edges to add so the whole graph becomes strongly connected. Distinctive: a standalone 1-indexed program with fixed-size arrays that condenses via two DFS passes and answers the maximum of the numbers of source and sink components.",
+"scope": "specialized",
+"specialization": "computes only the minimum number of edges needed to make the graph strongly connected; fixed 1-indexed arrays, standalone program",
+"also": [],
+"same_as": [
+2092,
+2090,
+2102,
+2084,
+2099,
+2100,
+2093
+]
+},
+{
+"id": 1495,
+"core": "cycle-detection",
+"names": [
+"cycle detection",
+"cycle-detection",
+"find cycle",
+"find-cycle",
+"back edge DFS",
+"cycle finding"
+],
+"summary": "Finds a cycle in a directed or undirected graph in O(V+E), returning its vertex and edge-index lists after shrinking it to a minimal cycle. Distinctive: provides separate find_cycle_directed and find_cycle_undirected routines on CSR graphs, using DFS colors plus cross-edge shortcuts for directed graphs and a DFS tree with the shortest non-tree edge for undirected graphs.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1494,
+1495
+]
+},
+{
+"id": 2217,
+"core": "2-sat",
+"names": [
+"2-sat",
+"2-SAT",
+"two satisfiability",
+"two-satisfiability",
+"2CNF satisfiability",
+"implication graph"
+],
+"summary": "Solves 2-SAT in O(V+E) by building the implication graph for all literals, computing strongly connected components, and returning a satisfying assignment or an empty vector when a variable and its negation share a component. Distinctive: derives from StronglyConnectedComponents<bool> and supplies add_if, add_or, add_nand, set_true, set_false helpers with rev() for literal complementation.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2217
+]
+}
+]

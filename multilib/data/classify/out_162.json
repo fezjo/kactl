@@ -1,0 +1,240 @@
+[
+{
+"id": 997,
+"core": "3d-convex-hull",
+"names": [
+"3d-convex-hull",
+"3D convex hull",
+"convex hull 3D",
+"gift wrapping 3D",
+"Jarvis march 3D",
+"convexhull3d"
+],
+"summary": "Computes the triangular faces of the convex hull of 3D integer points by gift wrapping with explicit handling of coplanar faces; the main routine also tests whether the origin lies inside the hull. Distinctive features are `long long` 3D points, `strip_collinear` preprocessing, a stack of directed edges, and output-sensitive traversal that includes points on edges.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+997
+]
+},
+{
+"id": 1255,
+"core": "convex-hull",
+"names": [
+"convex-hull",
+"convex hull",
+"ConvexHull",
+"monotone chain",
+"Andrew's monotone chain",
+"2D convex hull"
+],
+"summary": "A polygon toolkit whose main routine builds a 2D convex hull by monotone chain, with optional removal of redundant collinear points, and additionally offers area, centroid, perimeter, convexity checks, point-in-polygon and O(log N) point-in-convex-polygon queries. It is templated over point type, mostly accepts both integer and floating coordinates, and uses `#define REMOVE_REDUNDANT` to control whether boundary-collinear points are kept.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"point-in-polygon",
+"point-in-convex-polygon",
+"polygon-area",
+"centroid",
+"perimeter",
+"is-convex",
+"convex-diameter"
+],
+"same_as": [
+1255
+]
+},
+{
+"id": 1094,
+"core": "dynamic-convex-hull",
+"names": [
+"dynamic-convex-hull",
+"dynamic convex hull",
+"fully dynamic convex hull",
+"online convex hull",
+"DynHull",
+"deletable convex hull"
+],
+"summary": "Maintains a fully dynamic upper or lower convex hull over a known point set, supporting insertion and deletion by original index in O(log^2 n) per update and reporting the current hull in O(h log^2 n). It uses a segment tree over x-sorted points with segment-hull merging at internal nodes, returns original input indices, and is designed for computing onion layers with all points supplied at construction.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1094
+]
+},
+{
+"id": 1097,
+"core": "online-convex-hull",
+"names": [
+"online-convex-hull",
+"online convex hull",
+"incremental convex hull",
+"dynamic convex hull",
+"set-based convex hull",
+"semi-dynamic convex hull"
+],
+"summary": "Maintains the convex hull of 2D integer points under insertions, using a `set` ordered by x with cross-product pruning of obsolete vertices and a signed cross-sum for area. It is insertion-only with no arbitrary deletion, forbids collinear points, and keeps the upper and lower hulls as two mirrored sets in a hardcoded demo.",
+"scope": "specialized",
+"specialization": "incremental insertions only, no collinear points, 2D integer coordinates",
+"also": [],
+"same_as": [
+1097
+]
+},
+{
+"id": 1188,
+"core": "minimum-enclosing-circle",
+"names": [
+"minimum-enclosing-circle",
+"minimum enclosing circle",
+"MEC",
+"smallest enclosing circle",
+"minimal enclosing circle",
+"Welzl's algorithm"
+],
+"summary": "Computes the minimum enclosing circle of a set of points in expected O(N) time by randomized incremental construction (Welzl-style) using three nested rejection loops. It shuffles the input with a global RNG, uses EPS tolerance, and returns a `Circle` determined by at most three boundary points.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1188
+]
+},
+{
+"id": 1092,
+"core": "delaunay-triangulation",
+"names": [
+"delaunay-triangulation",
+"Delaunay triangulation",
+"DT",
+"Fast Delaunay",
+"divide-and-conquer Delaunay",
+"Delaunay triangulation 2D"
+],
+"summary": "Computes the Delaunay triangulation of 2D points in O(n log n) with a divide-and-conquer algorithm built on a quad-edge structure. It requires no duplicate and not-all-collinear points, uses `__int128` for the incircle determinant, and returns counter-clockwise triangles in a flat array.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1092,
+1087
+]
+},
+{
+"id": 1204,
+"core": "onion-decomposition",
+"names": [
+"onion-decomposition",
+"onion decomposition",
+"onion layers",
+"convex layers",
+"nested convex hulls",
+"convex hull peeling"
+],
+"summary": "Computes the onion decomposition (nested convex layers) of distinct 2D points in O(n log^2 n) by repeatedly extracting the current hull and deleting its vertices. It is backed by a custom decremental convex hull `LeftHull` with O(log^2 n) single-point deletions, runs two mirrored hulls, and records a layer number for every input point.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1204
+]
+},
+{
+"id": 1210,
+"core": "point-in-convex-polygon",
+"names": [
+"point-in-convex-polygon",
+"point in convex polygon",
+"point in convex hull",
+"inHull",
+"convex hull membership test",
+"point within convex polygon"
+],
+"summary": "Decides in O(log N) whether a point lies inside a convex polygon given in counter-clockwise order, with an optional strict mode that excludes the boundary. It assumes no collinear vertices, falls back to an on-segment test for hulls of size below three, and is a compact `inHull` function built on `sideOf.h` and `OnSegment.h`.",
+"scope": "specialized",
+"specialization": "convex polygon in CCW order with no collinear points, 2D",
+"also": [],
+"same_as": [
+1210
+]
+},
+{
+"id": 1000,
+"core": "convex-hull-trick",
+"names": [
+"convex-hull-trick",
+"convex hull trick",
+"CHT",
+"convex hull optimization",
+"dynamic convex hull trick",
+"3D convex hull trick"
+],
+"summary": "Implements a dynamic 3D convex hull trick supporting insertion/deletion of planes and maximum-value queries along a direction in O(log^2 n) per operation. It is built on a persistent randomized treap with split/merge and a fixed node pool, requires distinct monotone x-coordinates, and answers queries by a tangent walk through the treap.",
+"scope": "specialized",
+"specialization": "3D planes with distinct monotone x-coordinates, max queries only, long long arithmetic",
+"also": [],
+"same_as": [
+1000
+]
+},
+{
+"id": 1087,
+"core": "delaunay-triangulation",
+"names": [
+"delaunay-triangulation",
+"Delaunay triangulation",
+"DT",
+"Fast Delaunay",
+"divide-and-conquer Delaunay",
+"Delaunay triangulation 2D"
+],
+"summary": "Computes the Delaunay triangulation of 2D points in O(N log N) via divide-and-conquer with a quad-edge representation, returning counter-clockwise triangles. It assumes no duplicates and not-all-collinear input, uses `__int128` for the incircle determinant with a smaller-coordinate switch, and is the KACTL version with a flat triangle output.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1092,
+1087
+]
+},
+{
+"id": 1133,
+"core": "rotating-calipers",
+"names": [
+"rotating-calipers",
+"rotating calipers",
+"diameter of point set",
+"convex diameter",
+"farthest pair",
+"convex polygon diameter"
+],
+"summary": "Finds the diameter (farthest pair distance) of a point set by constructing the convex hull and then applying rotating calipers, in O(n log n). It uses `pair<double,double>` points with a monotone-chain hull and a clockwise test, and returns a single `double` distance.",
+"scope": "specialized",
+"specialization": "diameter (farthest pair) only, double coordinates",
+"also": [],
+"same_as": [
+1133
+]
+},
+{
+"id": 1235,
+"core": "3d-geometry-primitives",
+"names": [
+"3d-geometry-primitives",
+"3D geometry primitives",
+"3D point",
+"3D vector",
+"Plane",
+"line-plane intersection"
+],
+"summary": "Defines basic 3D geometry primitives: `Point_3D` with vector arithmetic, dot, cross, norm and parallelism, `Line_3D` with containment and parallelism, and `Plane` with side classification and line intersection. It is a templated utility header rather than a standalone algorithm, containing no hull or triangulation routine.",
+"scope": "specialized",
+"specialization": "basic 3D point/line/plane primitives only; utility header, no algorithm",
+"also": [],
+"same_as": [
+1235
+]
+}
+]

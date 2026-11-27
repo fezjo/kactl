@@ -1,0 +1,1 @@
+../../matrix-exponentiation/other/kmyk__matrix_template.hpp

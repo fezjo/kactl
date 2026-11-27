@@ -1,0 +1,304 @@
+[
+{
+"id": 1545,
+"core": "dinic",
+"names": [
+"dinic",
+"Dinic capacity scaling",
+"capacity-scaling Dinic",
+"Dinic's algorithm",
+"Dinits",
+"blocking flow"
+],
+"summary": "Computes maximum flow in a directed graph with Dinic's blocking-flow algorithm, using capacity scaling over bit levels for O(VE log U), and exposes per-edge flow and a min-cut query. It stores forward and reverse capacities (c, oc), accepts an optional reverse capacity in addEdge, and reports the source side of the final level graph through leftOfMinCut.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1545,
+1547,
+1548,
+1550,
+1552,
+1556,
+1559,
+1560,
+1561
+]
+},
+{
+"id": 1556,
+"core": "dinic",
+"names": [
+"dinic",
+"Dinic",
+"Dinic's algorithm",
+"Dinits",
+"blocking flow algorithm",
+"Dinic max flow"
+],
+"summary": "Computes maximum s-t flow with Dinic's algorithm in O(V^2 E) using int capacities, a level BFS and blocking-flow DFS with current-arc pointers. It tracks flow separately from capacity, provides min_cut() as a reachability query after max_flow, and can reset accumulated flow with clear_flow().",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1545,
+1547,
+1548,
+1550,
+1552,
+1556,
+1559,
+1560,
+1561
+]
+},
+{
+"id": 1561,
+"core": "dinic",
+"names": [
+"dinic",
+"Dinic",
+"Dinic's algorithm",
+"Dinits",
+"blocking flow algorithm",
+"Dinic max flow"
+],
+"summary": "Computes maximum flow for long long capacities on a 0-indexed directed graph with Dinic's level BFS and recursive blocking-flow DFS, allowing an independent reverse capacity in add_edge(u,v,cap_uv,cap_vu). It stores separate flow and capacity fields, stops the BFS early once the sink is labelled, and offers clear_flow() before reuse.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1545,
+1547,
+1548,
+1550,
+1552,
+1556,
+1559,
+1560,
+1561
+]
+},
+{
+"id": 1559,
+"core": "dinic",
+"names": [
+"dinic",
+"Dinic",
+"Dinic's algorithm",
+"Dinits",
+"blocking flow algorithm",
+"Dinic max flow"
+],
+"summary": "Computes maximum flow with Dinic's algorithm in O(V^2 E) using a flat edge list plus per-vertex adjacency indices, 0-indexed int capacities and current-arc DFS. Source and sink are stored as object state, the only public operation is getMaxFlow(), and the header notes tests on Gomory-Hu-related problems.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1545,
+1547,
+1548,
+1550,
+1552,
+1556,
+1559,
+1560,
+1561
+]
+},
+{
+"id": 1552,
+"core": "dinic",
+"names": [
+"dinic",
+"Dinic",
+"Dinic's algorithm",
+"Dinits",
+"blocking flow algorithm",
+"Dinic max flow"
+],
+"summary": "Computes maximum flow with Dinic's algorithm in O(N^2 M), or O(M sqrt N) for bipartite matching, using long long flows, a flat edge array and iterator-based current arcs. It accepts an optional reverse capacity per edge for Gomory-Hu style use, takes a flow limit in one overload, and documents min-cut edges as those with lev[u] >= 0 and lev[v] < 0.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1545,
+1547,
+1548,
+1550,
+1552,
+1556,
+1559,
+1560,
+1561
+]
+},
+{
+"id": 1560,
+"core": "dinic",
+"names": [
+"dinic",
+"Dinic",
+"Dinic's algorithm",
+"Dinits",
+"max flow with trace",
+"blocking flow algorithm"
+],
+"summary": "Computes maximum flow with Dinic's algorithm using int capacities and can trace a minimum cut by returning the user IDs of edges crossing from reachable to unreachable vertices after a final BFS. Every added edge is one-directional and carries an explicit id, and trace() selects edges with d[a] >= 0, d[b] < 0 and positive capacity.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1545,
+1547,
+1548,
+1550,
+1552,
+1556,
+1559,
+1560,
+1561
+]
+},
+{
+"id": 1547,
+"core": "dinic",
+"names": [
+"dinic",
+"Dinic",
+"Dinic's algorithm",
+"Dinits",
+"blocking flow algorithm",
+"Dinic max flow"
+],
+"summary": "Computes maximum flow with Dinic's algorithm, templated on the flow type and on a directed flag, and additionally offers cut() and link() capacity updates intended for Gomory-Hu style algorithms. It uses a flat edge array with reverse indices, stops the level BFS at the sink, and supports an explicit flow limit in one flow() overload.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1545,
+1547,
+1548,
+1550,
+1552,
+1556,
+1559,
+1560,
+1561
+]
+},
+{
+"id": 1548,
+"core": "dinic",
+"names": [
+"dinic",
+"Dinic capacity scaling",
+"capacity-scaling Dinic",
+"Dinic's algorithm",
+"Dinits",
+"blocking flow"
+],
+"summary": "Computes maximum flow with Dinic's capacity-scaling variant, iterating over powers of two from the largest capacity down and building level graphs using only edges with residual capacity at least the current scale. It is templated on an integral flow type, keeps optional edge indices for reporting flows, and its DFS pushes multiple augmentations per phase until the remaining flow drops below the scale.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1545,
+1547,
+1548,
+1550,
+1552,
+1556,
+1559,
+1560,
+1561
+]
+},
+{
+"id": 1550,
+"core": "dinic",
+"names": [
+"dinic",
+"Dinic",
+"Dinic's algorithm",
+"Dinits",
+"blocking flow algorithm",
+"Dinic max flow"
+],
+"summary": "Computes maximum flow with Dinic's algorithm using long long capacities, optional edge IDs and a flow_through array filled with the flow of each ID after max_flow. The constructor allocates n + 10 slack vertices, reverse edges default to zero capacity, and a main function reads a directed graph from stdin and prints flow from 1 to n.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1545,
+1547,
+1548,
+1550,
+1552,
+1556,
+1559,
+1560,
+1561
+]
+},
+{
+"id": 1674,
+"core": "lower-upper-bound-flow",
+"names": [
+"lower-upper-bound-flow",
+"LR flow",
+"flow with lower bounds",
+"feasible flow",
+"feasible circulation",
+"lower bounded flow"
+],
+"summary": "Supports flows with per-edge lower and upper bounds: feasibility is tested by adding a super source and sink, and maximum or minimum feasible s-t flow is obtained by reusing the residual network, with the minimum found by binary search on an added t to s edge. It bundles a long long Dinic implementation with a flow_through array, and a main solves a bipartite-style problem with 0/1 bounds.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"dinic"
+],
+"same_as": [
+1674
+]
+},
+{
+"id": 1733,
+"core": "gomory-hu-tree",
+"names": [
+"gomory-hu-tree",
+"Gomory-Hu tree",
+"Gomory Hu tree",
+"cut tree",
+"cut-equivalent tree",
+"Gomory-Hu algorithm"
+],
+"summary": "Builds a Gomory-Hu tree, or cut-equivalent tree, by repeatedly computing maximum flows between representative vertices and regrouping vertices according to the resulting minimum cut. The function takes an externally built max_flow_dinic network, clears and recomputes flow for each pair using a parent array, and returns adjacency pairs of vertex and min-cut value, with a worked usage example.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1733
+]
+},
+{
+"id": 2028,
+"core": "push-relabel",
+"names": [
+"push-relabel",
+"push relabel",
+"highest-label push-relabel",
+"preflow-push",
+"Goldberg-Tarjan algorithm",
+"push-relabel max flow"
+],
+"summary": "Computes maximum flow with the push-relabel preflow-push algorithm using highest-label selection and the gap heuristic, running in O(V^2 sqrt E). It maintains height buckets and current-arc pointers, returns the negated excess at the source as the flow value, and exposes leftOfMinCut() based on final heights.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2028
+]
+}
+]

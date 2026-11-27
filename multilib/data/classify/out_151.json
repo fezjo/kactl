@@ -1,0 +1,234 @@
+[
+{
+"id": 858,
+"core": "slope-trick",
+"names": [
+"slope trick",
+"slope-trick",
+"Slope Trick",
+"Slope_Trick",
+"convex piecewise-linear minimization with heaps",
+"priority-queue slope trick"
+],
+"summary": "Maintains a convex piecewise-linear function with two priority queues (max-heap of left breakpoints, min-heap of right breakpoints) and supports adding constants, linear functions, (x-a)+, (a-x)+, |x-a|, shifting, sliding-window minimization, and point evaluation in O(log N) per breakpoint moved. This is the simple '0' version: breakpoints are stored relative to additive offsets, the accumulated minimum is kept in i128 so infinities can be added and subtracted safely, and eval copies both heaps to evaluate a point in O(size log size).",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+858
+]
+},
+{
+"id": 1932,
+"core": "min-cost-matching-on-line",
+"names": [
+"min cost matching on a line",
+"minimum cost matching on a line",
+"line matching",
+"1D transportation",
+"transportation on a line",
+"earth mover distance on a line"
+],
+"summary": "Computes the minimum cost of matching A[i] supplies at positions 0 to N-1 into capacities B[i] at the same positions with a slope-trick computation and returns the cost as an ll. It is hard-wired to the one-dimensional problem (asserting total supply is at most total capacity), builds N+1 (a-x)+ terms, then shifts, clears the right side and adds |x| at each position before evaluating at 0.",
+"scope": "specialized",
+"specialization": "only one-dimensional matching of integer supplies into integer capacities, with total supply at most total capacity",
+"also": [],
+"same_as": [
+1932
+]
+},
+{
+"id": 1185,
+"core": "min-slope-sum",
+"names": [
+"min slope sum",
+"minimum slope of sum of convex chains",
+"convex hull Minkowski sum minimum slope",
+"lower convex hull sum",
+"min slope of A+B",
+"slope of Minkowski sum"
+],
+"summary": "Given two lower convex hulls A and B of generic points with x and y coordinates, finds the vector A[i]+B[j] of minimum slope y/x with positive x by a binary-search-like walk along both chains in O(log N + log M). It assumes both inputs are lower convex hulls and that the sum has positive x-coordinate, compares slopes by cross products, and answers only this single query rather than computing a full Minkowski sum.",
+"scope": "specialized",
+"specialization": "two lower convex hulls whose sum has positive x-coordinate, single minimum-slope query only",
+"also": [],
+"same_as": [
+1185
+]
+},
+{
+"id": 3543,
+"core": "alien-trick",
+"names": [
+"alien trick",
+"alien-trick",
+"Aliens trick",
+"WQS binary search",
+"Lagrangian relaxation",
+"parametric search"
+],
+"summary": "Given a solver returning the optimal value and item count under a penalty lambda, finds the value and count at a target count K by exponential bracketing followed by binary search, supporting minimization and maximization with O(log range) solver calls. It is templated on an integer type (ll or i128) and a MINIMIZE flag, assumes the count is monotone in lambda and all internal arithmetic is overflow-free, and uses doubling steps of 2*d to locate the bracket.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3543,
+3542
+]
+},
+{
+"id": 2287,
+"core": "convex-floor-sum",
+"names": [
+"convex floor sum",
+"convex-floor-sum",
+"floor sum of convex function",
+"sum of floor of convex function",
+"floor sum for convex functions",
+"lattice points under a convex curve"
+],
+"summary": "Computes the sum over 0 <= x < N of floor(f(x)) for a convex, nonnegative, increasing function f given only the predicates above(x,y) and slope(x,a,b), using a doubling walk along the graph and a stack of Stern-Brocot-like direction pairs. The implementation is oracle-based and parameterized by an unsigned coordinate type and an answer type, assumes f(0)=0 and the convexity and monotonicity constraints, and divides the accumulated lattice count by two using exact arithmetic.",
+"scope": "specialized",
+"specialization": "convex, nonnegative, increasing f with f(0)=0, accessed only through above and slope oracles",
+"also": [],
+"same_as": [
+2287
+]
+},
+{
+"id": 3542,
+"core": "alien-trick",
+"names": [
+"alien trick",
+"Aliens trick",
+"WQS binary search",
+"Lagrangian relaxation",
+"parametric optimization",
+"DP optimization with penalty"
+],
+"summary": "Optimizes a DP that chooses exactly k items at minimum cost by binary searching a penalty lambda added to each chosen item and reconstructing f(k) as g(lambda) minus lambda*k, assuming the slope of f(k) is non-increasing. This is a compact ll-only minimization version with a hard-coded search range [0, 1e11), returning f(k) or optionally the optimal lambda, with the caller supplying g(lambda) and a sufficiently large upper bound.",
+"scope": "specialized",
+"specialization": "ll only, minimization only, fixed penalty range [0,1e11), requires non-increasing slope of f(k)",
+"also": [],
+"same_as": [
+3543,
+3542
+]
+},
+{
+"id": 1487,
+"core": "convex-min-cost-flow",
+"names": [
+"convex min cost flow",
+"convex-min-cost-flow",
+"minimum cost flow with convex costs",
+"convex cost min cost flow",
+"MCMF with convex edge costs",
+"convex cost flow"
+],
+"summary": "Sends flow from source to sink minimizing total cost where each edge cost is a convex piecewise-linear function f(flow) with f(0)=0, represented as blocks of unit capacity with constant marginal cost, via successive shortest augmenting paths with potentials, returning the full (flow, cost) slope curve. It is parameterized by capacity and cost types and a DAG flag that permits negative marginal costs when vertices are in topological order, and additionally exposes add_convex with convexity assertions, path_decomposition, and potentials.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1487
+]
+},
+{
+"id": 1940,
+"core": "min-cost-flow",
+"names": [
+"min cost flow",
+"min-cost-flow",
+"minimum cost flow",
+"mcmf",
+"min cost max flow",
+"AtCoder mcf_graph"
+],
+"summary": "Computes the minimum-cost flow from source to sink with successive shortest augmenting paths using potential-based Dijkstra on a CSR residual graph, returning both a flow/cost pair and the full slope curve in roughly O(F (N+M) log N). This is a modified AtCoder Library mcf_graph with a DAG flag that allows negative edge costs when vertices are topologically ordered, plus flow_limit, path_decomposition, and get_potentials helpers.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1940,
+1934
+]
+},
+{
+"id": 2400,
+"core": "lattice-point-count",
+"names": [
+"lattice point count",
+"lattice-point-count",
+"counting lattice points in a convex polygon",
+"integer points in a convex polygon",
+"lattice points in a halfplane intersection",
+"2D lattice point enumeration"
+],
+"summary": "Counts integer points satisfying a set of halfplanes ax+by<=c by reducing them to lower and upper piecewise-linear rational envelope functions over the x-range, merging their breakpoints, and summing floor_sum_of_linear over each segment with exact i128 arithmetic. It returns 0 for unbounded regions and relies on external line_min_function_rational and floor_sum_of_linear helpers, so it is not self-contained.",
+"scope": "specialized",
+"specialization": "two-dimensional lattice points in a bounded convex region described by halfplanes ax+by<=c",
+"also": [],
+"same_as": [
+2400
+]
+},
+{
+"id": 1017,
+"core": "bulldozer-trick",
+"names": [
+"bulldozer trick",
+"bulldozer-trick",
+"bulldozer",
+"slope-sorted line sweep with point swaps",
+"permutation by slope lines",
+"sorting all pair lines by slope"
+],
+"summary": "A fragment of the bulldozer trick: it forms a line for every pair of pre-sorted points, sorts the lines by slope using comparisons of dy*dx with original-index tie-breaking, then visits groups of equal slope and swaps the corresponding points in the ordering. The provided Solve is incomplete because the per-group update is left as a TODO, so the file supplies only the line class, its comparison operators, and the enumeration skeleton.",
+"scope": "specialized",
+"specialization": "requires points pre-sorted, handles collinear points by index tie-breaking, and is an incomplete fragment with a TODO",
+"also": [],
+"same_as": [
+1017
+]
+},
+{
+"id": 1072,
+"core": "convex-polygon-count",
+"names": [
+"convex polygon count",
+"convex-polygon-count",
+"count convex polygons",
+"number of convex polygons from points",
+"convex polygon counting",
+"counting convex polygons modulo a prime"
+],
+"summary": "Counts the convex polygons formable from a given permutation of points by enumerating directed slopes, running DP over upper and lower convex hull prefixes stored in memo, and multiplying matched hull counts modulo MOD in O(n^3). It explicitly handles collinear points using powers of two based on the number of intermediate collinear points, and is a self-contained fragment that reads input and prints the answer instead of exposing a reusable function.",
+"scope": "specialized",
+"specialization": "counts convex polygons modulo MOD for a fixed point ordering with tie-breaking by x and y, including collinear points",
+"also": [],
+"same_as": [
+1072
+]
+},
+{
+"id": 1934,
+"core": "min-cost-flow",
+"names": [
+"min cost flow",
+"min-cost-flow",
+"minimum cost flow",
+"mcmf",
+"AtCoder Library mcf_graph",
+"min cost max flow"
+],
+"summary": "AtCoder Library's mcf_graph computes minimum-cost flow from s to t with successive shortest augmenting paths using dual and potential based Dijkstra on a CSR residual graph, exposing add_edge, flow, slope, get_edge, and edges. It requires nonnegative edge costs and takes an explicit source and sink per query, with no DAG or negative-cost mode, and returns flow/cost pairs together with the full slope curve.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1940,
+1934
+]
+}
+]

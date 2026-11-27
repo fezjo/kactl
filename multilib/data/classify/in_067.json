@@ -1,0 +1,62 @@
+[
+{
+"id": 235,
+"file": "multilib/data-structures/common-interval-decomposition/maspypy__common_interval_decomposition.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 337,
+"file": "multilib/data-structures/dual-segment-tree/maspypy__dynamic_dual_segtree.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 345,
+"file": "multilib/data-structures/dynamic-segment-tree/maspypy__dynamic_lazy_segtree.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 793,
+"file": "multilib/data-structures/segment-tree-interval-decomposition/NyaanNyaan__divide-interval.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 723,
+"file": "multilib/data-structures/range-add-make-monotonic/maspypy__range_add_make_increasing.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 864,
+"file": "multilib/data-structures/sortable-segment-tree/maspypy__sortable_segtree.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 347,
+"file": "multilib/data-structures/dynamic-segment-tree/maspypy__dynamic_segtree.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 490,
+"file": "multilib/data-structures/lazy-segment-tree/maspypy__range_add_range_max.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 492,
+"file": "multilib/data-structures/lazy-segment-tree/maspypy__range_add_range_min.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 717,
+"file": "multilib/data-structures/randomized-bst/maspypy__rbst_acted_monoid.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 722,
+"file": "multilib/data-structures/range-add-make-monotonic/maspypy__range_add_make_decreasing.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 519,
+"file": "multilib/data-structures/leftist-heap/maspypy__meldable_heap.hpp",
+"repo": "maspypy/library"
+}
+]

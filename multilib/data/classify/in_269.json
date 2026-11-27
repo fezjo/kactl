@@ -1,0 +1,62 @@
+[
+{
+"id": 2264,
+"file": "multilib/number-theory/binary-gcd/NyaanNyaan__fast-gcd.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2541,
+"file": "multilib/number-theory/pollard-rho/NyaanNyaan__fast-factorize.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3758,
+"file": "multilib/various/simulated-annealing/NyaanNyaan__sa-manager.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2745,
+"file": "multilib/numerical/convolution/maspypy__convolution_naive.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2388,
+"file": "multilib/number-theory/gcd-convolution/maspypy__gcd_convolution.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3137,
+"file": "multilib/numerical/polynomial-gcd/NyaanNyaan__polynomial-gcd.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3759,
+"file": "multilib/various/simulated-annealing/NyaanNyaan__simulated-annealing.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2295,
+"file": "multilib/number-theory/dirichlet-hyperbola/maspypy__dirichlet.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2387,
+"file": "multilib/number-theory/gcd-convolution/NyaanNyaan__gcd-convolution.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3121,
+"file": "multilib/numerical/polynomial-composition/NyaanNyaan__fps-composition-fast-old.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2708,
+"file": "multilib/numerical/carryless-multiplication/maspypy__convolution_mod_2.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2707,
+"file": "multilib/numerical/carryless-multiplication/maspypy__convolution.hpp",
+"repo": "maspypy/library"
+}
+]

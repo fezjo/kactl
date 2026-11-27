@@ -1,0 +1,62 @@
+[
+{
+"id": 2390,
+"file": "multilib/number-theory/gf2-field/maspypy__GF2.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2477,
+"file": "multilib/number-theory/modint/maspypy__modint61.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3071,
+"file": "multilib/numerical/ntt/NyaanNyaan__ntt-sse42.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2963,
+"file": "multilib/numerical/linear-system-gf2/maspypy__xor__solve_linear.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3068,
+"file": "multilib/numerical/ntt/NyaanNyaan__ntt-avx2.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2802,
+"file": "multilib/numerical/finite-field-arithmetic/other/ShahjalalShohag__Finite_Field_Arithmetic_Binary.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2990,
+"file": "multilib/numerical/matrix-arithmetic/maspypy__matrix_mul.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2463,
+"file": "multilib/number-theory/modint/NyaanNyaan__modint-cpp11.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3078,
+"file": "multilib/numerical/ntt/maspypy__ntt.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3264,
+"file": "multilib/numerical/transposed-ntt/maspypy__transposed_ntt.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3009,
+"file": "multilib/numerical/matrix-inverse/other/ShahjalalShohag__Inverse_of_A_Matrix.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3000,
+"file": "multilib/numerical/matrix-exponentiation/maspypy__linalg__matrix_pow.hpp",
+"repo": "maspypy/library"
+}
+]

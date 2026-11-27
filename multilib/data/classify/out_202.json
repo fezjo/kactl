@@ -1,0 +1,238 @@
+[
+{
+"id": 1382,
+"core": "kuhn-algorithm",
+"names": [
+"Kuhn's algorithm",
+"Kuhn",
+"bipartite matching",
+"maximum bipartite matching",
+"augmenting-path algorithm",
+"Kuhn matching"
+],
+"summary": "Computes a maximum matching in a bipartite graph (O(V\u00b7E)) by repeatedly running DFS augmenting paths with shuffled adjacency and vertex order, then uses Kosaraju SCC to count edges absent from all maximum matchings given a perfect matching. Distinctive: two-phase 1-indexed implementation (`add_edge` left\u2192right, `maximum_matching`, `l`/`r` arrays) that assumes a perfect matching (`assert(cnt == n)`) and randomizes for speed.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1382,
+1387,
+1388
+]
+},
+{
+"id": 1917,
+"core": "maximum-closure",
+"names": [
+"maximum closure problem",
+"maximum weight closure",
+"maximum closure",
+"max closure",
+"closure problem",
+"maximum-weight closed subset"
+],
+"summary": "Computes the maximum-weight closed subset of a directed graph (choosing a vertex forces selection of all its out-neighbors) by condensing strongly connected components and solving one s-t min cut with Dinic. Distinctive: `MaximumClosure(n)` interface with `w[]`, `add_edge` and `solve()` that adds infinite-capacity edges between components and returns total positive weight minus the min cut, allowing an empty or disconnected answer.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1917
+]
+},
+{
+"id": 1420,
+"core": "blossom-algorithm",
+"names": [
+"Blossom algorithm",
+"Edmonds' blossom algorithm",
+"blossom",
+"general graph maximum matching",
+"maximum matching",
+"Edmonds' algorithm"
+],
+"summary": "Computes a maximum matching in a general (non-bipartite) undirected graph with Edmonds' blossom algorithm using BFS augmenting paths, LCA-based blossom contraction and an initial greedy matching. Distinctive: 1-indexed `Blossom(n)`/`add_edge` interface with randomized initialization and an `ad` array reused to report vertices unmatched in some maximum matching.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1420,
+1421
+]
+},
+{
+"id": 1421,
+"core": "blossom-algorithm",
+"names": [
+"Blossom algorithm",
+"Edmonds' blossom algorithm",
+"blossom",
+"general graph maximum matching",
+"maximum matching",
+"Edmonds' algorithm"
+],
+"summary": "Computes a maximum matching in a general (non-bipartite) undirected graph with Edmonds' blossom algorithm using BFS augmenting paths, LCA-based blossom contraction and an initial greedy matching. Distinctive: 1-indexed `Blossom(n)`/`add_edge` interface with randomized initialization and an `ad` array reused to report vertices unmatched in some maximum matching.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1420,
+1421
+]
+},
+{
+"id": 1714,
+"core": "maximum-matching",
+"names": [
+"maximum matching",
+"general graph maximum matching",
+"randomized matching",
+"randomized augmenting-path matching",
+"heuristic matching",
+"unweighted maximum matching"
+],
+"summary": "Heuristically computes a maximum matching in an undirected unweighted general graph by repeating randomized DFS augmenting-path searches (5 iterations) over shuffled adjacency lists. Distinctive: O(n\u00b7m\u00b7it) randomized approach with hardcoded N=510 and no blossom contraction or exactness guarantee, printing both the matching size and the `match` array.",
+"scope": "specialized",
+"specialization": "general unweighted undirected graphs only; randomized 5-iteration heuristic (no exactness guarantee), fixed N=510",
+"also": [],
+"same_as": [
+1714
+]
+},
+{
+"id": 1387,
+"core": "kuhn-algorithm",
+"names": [
+"Kuhn's algorithm",
+"Kuhn",
+"bipartite matching",
+"maximum bipartite matching",
+"augmenting-path algorithm",
+"Kuhn matching"
+],
+"summary": "Computes a maximum matching in a bipartite graph in O(V\u00b7E) with Kuhn's randomized DFS augmenting paths and can recover a minimum vertex cover via the `recover` helper. Distinctive: 0-indexed two-partition interface (`kuhn(n, m)`, `add(a, b)`, `ma`/`mb`, repeated full phases) with edge shuffling and a separate `recover` function returning cover vertices from both partitions.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1382,
+1387,
+1388
+]
+},
+{
+"id": 1720,
+"core": "stoer-wagner-algorithm",
+"names": [
+"Stoer-Wagner",
+"Stoer-Wagner algorithm",
+"global minimum cut",
+"minimum cut",
+"min-cut",
+"stoer wagner"
+],
+"summary": "Computes the global minimum cut of an undirected weighted graph in O(n^3) by repeated maximum-weight-adjacency vertex merges. Distinctive: 1-indexed `StoerWagner(n)`/`add_edge` with a fixed N=155 dense matrix, randomized initial vertex order, merged parallel edges, and `solve()` returning the cut value.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1720
+]
+},
+{
+"id": 2219,
+"core": "2-sat",
+"names": [
+"2-SAT",
+"2-sat",
+"two-SAT",
+"2-CNF satisfiability",
+"implication graph",
+"boolean satisfiability"
+],
+"summary": "Decides satisfiability of a 2-CNF formula by building the implication graph and finding strongly connected components with Kosaraju DFS, recovering a satisfying assignment when possible. Distinctive: zero-indexed `twosat(vars)` with `addOR`, `addXOR` and `add` (implication) clause builders plus `ok()` that reports impossibility or fills `res[]`.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2219
+]
+},
+{
+"id": 2231,
+"core": "dinic",
+"names": [
+"Dinic",
+"Dinic's algorithm",
+"max flow",
+"maximum flow",
+"blocking flow",
+"s-t min cut"
+],
+"summary": "Runs Dinic max flow on a network where every undirected input edge is added in both directions with a shared id, then tests whether the s-t minimum cut is unique using residual reachability from s and from t. Distinctive: main reads n, m, s, t and prints `UNIQUE` or `AMBIGUOUS`, assuming s and t are connected and recording per-edge flow in `flow_through[]`.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2231
+]
+},
+{
+"id": 1388,
+"core": "kuhn-algorithm",
+"names": [
+"Kuhn's algorithm",
+"Kuhn",
+"bipartite matching",
+"maximum bipartite matching",
+"augmenting-path algorithm",
+"Kuhn matching"
+],
+"summary": "Computes a maximum matching in a bipartite graph using randomized DFS augmenting paths over phases, with worst case O(V\u00b7E) but speed close to push-relabel after edge shuffling. Distinctive: supports incremental graph updates via `add_edge`/`remove_edge`, `p2(i)` to search augmenting paths from one vertex, and explicit accessors to get and clear left-right matches.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1382,
+1387,
+1388
+]
+},
+{
+"id": 2008,
+"core": "perfect-matching-xor",
+"names": [
+"perfect matching XOR values",
+"all possible perfect matching XOR values",
+"permutation XOR",
+"assignment XOR",
+"XOR perfect matching",
+"perfect matching"
+],
+"summary": "Enumerates all distinct XOR values of a[i][p[i]] over permutations p (perfect matchings of the complete bipartite assignment matrix) by DFS over transpositions from the identity, memoizing reached XOR states. Distinctive: fixed N=1030 with a 1024-entry `vis[]` array, so it explores XOR states rather than all permutations and prints reachable values in increasing order.",
+"scope": "specialized",
+"specialization": "complete bipartite assignment matrix only; XOR values fit in 1024 states, fixed N=1030, 1-indexed",
+"also": [],
+"same_as": [
+2008
+]
+},
+{
+"id": 1480,
+"core": "bipartite-check",
+"names": [
+"bipartite check",
+"2-coloring",
+"bipartiteness",
+"bipartite graph",
+"graph two-coloring",
+"DFS 2-coloring"
+],
+"summary": "2-colors a graph to test bipartiteness and outputs an S/V coloring, where each vertex's neighbor list may be given either directly or as its inverse (non-neighbors). Distinctive: handles the 'N' inverse-adjacency format with a DSU used to skip already-colored vertices, 1-indexed with fixed N=3e5.",
+"scope": "specialized",
+"specialization": "2-coloring of graphs given as normal or inverse (complement) adjacency lists only; fixed N=3e5",
+"also": [],
+"same_as": [
+1480
+]
+}
+]

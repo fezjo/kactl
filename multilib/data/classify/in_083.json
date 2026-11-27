@@ -1,0 +1,62 @@
+[
+{
+"id": 297,
+"file": "multilib/data-structures/dsu-rollback/other/bqi343__DSUrb__15.5_.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 602,
+"file": "multilib/data-structures/offline-dynamic-connectivity/other/bqi343__DynaCon.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 1571,
+"file": "multilib/graph/directed-mst/other/bqi343__DirectedMST.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 563,
+"file": "multilib/data-structures/mo-algorithm-rollback/other/brunomaletta__moDsu.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 1594,
+"file": "multilib/graph/dsu-on-tree/other/bqi343__SmallToLarge__10.2_.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 562,
+"file": "multilib/data-structures/mo-algorithm-rollback/other/ShahjalalShohag__MOs_with_DSU.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1572,
+"file": "multilib/graph/directed-mst/other/bqi343__DirectedMST_KACTL.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 298,
+"file": "multilib/data-structures/dsu-rollback/other/kmyk__union_find_tree_foldable_undoable.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 605,
+"file": "multilib/data-structures/offline-dynamic-connectivity/other/ngthanhtrung23__DSU_dynamic_connectivity.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 1601,
+"file": "multilib/graph/dynamic-connectivity/other/SathvikKuthuru__DynamicConnectivity.h",
+"repo": "SathvikKuthuru/CatalanHackpack"
+},
+{
+"id": 1574,
+"file": "multilib/graph/directed-mst/other/ngthanhtrung23__DirectedMST.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 1528,
+"file": "multilib/graph/dijkstra/other/bqi343__Dijkstra__7.3_.h",
+"repo": "bqi343/cp-notebook"
+}
+]

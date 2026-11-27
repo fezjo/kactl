@@ -1,0 +1,228 @@
+[
+{
+"id": 275,
+"core": "pair-hash",
+"names": [
+"pair hash",
+"hash_pair",
+"random pair hash",
+"pair hashing",
+"hash a pair"
+],
+"summary": "Maps a pair<T,T> to a single 64-bit hash using a lazily initialized random base as base*first + second. It is a small stateless utility with no container or algorithm of its own, depending on RNG_64() from random/base.hpp for randomness.",
+"scope": "specialized",
+"specialization": "pairs of two equal-type values, one random 64-bit base",
+"also": [],
+"same_as": [
+275
+]
+},
+{
+"id": 276,
+"core": "hash-table",
+"names": [
+"hash table",
+"gp_hash_table",
+"open addressing hash table",
+"custom hash table",
+"splitmix64 hash table",
+"unordered map"
+],
+"summary": "Uses GNU PBDS gp_hash_table with a splitmix64 custom hash (seeded from the steady clock) to detect a pair of array elements summing to x in expected O(n) time. The hash table itself is the stock PBDS container; the only custom code is the anti-hack hash functor and the single-pass two-sum loop.",
+"scope": "specialized",
+"specialization": "int keys and values; two-sum query",
+"also": [],
+"same_as": [
+276
+]
+},
+{
+"id": 3795,
+"core": "vector-hash",
+"names": [
+"vector hash",
+"hash_vector",
+"array hash",
+"hash_array",
+"random linear hash",
+"Zobrist-style hash"
+],
+"summary": "Computes a 64-bit hash of a vector or fixed-size array as a random weighted sum of its elements with modint61 and per-index random bases generated lazily. It is a standalone sequence-hashing utility providing separate hash_vector and hash_array functions for runtime-length and compile-time-sized inputs.",
+"scope": "specialized",
+"specialization": "sequences of elements convertible to modint61; 64-bit output",
+"also": [],
+"same_as": [
+3795
+]
+},
+{
+"id": 2185,
+"core": "subtree-hash",
+"names": [
+"subtree hash",
+"subtree hashing",
+"rerooting subtree hash",
+"tree hash",
+"all-root subtree hash"
+],
+"summary": "Computes random hashes of all subtrees of a tree via rerooting DP, supporting the full-tree hash for any root and the hash of subtree v relative to a given root in O(log N) using jump queries. It wraps a Rerooting_DP over (size, modint61 hash) values and is documented as safe to reuse across multiple trees.",
+"scope": "specialized",
+"specialization": "tree subtree hashing via rerooting DP with modint61 random hashes",
+"also": [],
+"same_as": [
+2185
+]
+},
+{
+"id": 2183,
+"core": "tree-hash",
+"names": [
+"tree hash",
+"unrooted tree hash",
+"centroid tree hash",
+"tree isomorphism hash",
+"canonical tree hash"
+],
+"summary": "Computes a canonical hash of an unrooted tree by hashing it rooted at each centroid (or twice for a single centroid) with RootedTreeHash and sorting the resulting hashes. This centroid-based canonicalization makes the value independent of the chosen root, suitable for unrooted tree isomorphism comparison.",
+"scope": "specialized",
+"specialization": "unrooted trees canonicalized via centroid(s)",
+"also": [],
+"same_as": [
+2183
+]
+},
+{
+"id": 3449,
+"core": "rolling-hash",
+"names": [
+"rolling hash",
+"rolling hash monoid",
+"polynomial hash",
+"Rabin-Karp hash",
+"monoid rolling hash"
+],
+"summary": "Defines a monoid whose value is a (base power, hash) pair over modint61, letting rolling hashes be composed inside any monoid-based structure such as a segment tree. The base is a lazily generated random 64-bit value, op combines hashes as (x.fi*y.fi, x.se*y.fi + y.se), and the monoid is non-commutative.",
+"scope": "specialized",
+"specialization": "modint61 with one random base; non-commutative monoid interface",
+"also": [],
+"same_as": [
+3449,
+3451,
+3454
+]
+},
+{
+"id": 2182,
+"core": "rooted-tree-hash",
+"names": [
+"rooted tree hash",
+"rooted-tree-hash",
+"rooted tree isomorphism hash",
+"tree hashing",
+"rooted hash"
+],
+"summary": "Computes a hash for every node of a tree rooted at a given vertex, where a node's hash is the product over children of (basis[depth] + child_hash) using depth-dependent random bases from internal::Hash mod 2^61-1. The resulting hash depends on the chosen root and supports rooted tree isomorphism testing, with the root defaulting to vertex 0.",
+"scope": "specialized",
+"specialization": "rooted trees with a root parameter; internal Hash<1> mod 2^61-1",
+"also": [],
+"same_as": [
+2182
+]
+},
+{
+"id": 3744,
+"core": "random-number-generator",
+"names": [
+"RNG",
+"random number generator",
+"xorshift RNG",
+"random source",
+"RNG_64"
+],
+"summary": "Provides RNG_64(), RNG(lim) and RNG(l,r) helpers that generate clock-seeded pseudo-random 64-bit values mixed with xor and shift operations. It is a fragmentary random-source utility used by the hashing helpers rather than a standalone algorithm.",
+"scope": "specialized",
+"specialization": "clock-seeded 64-bit pseudo-random values",
+"also": [],
+"same_as": [
+3744
+]
+},
+{
+"id": 3444,
+"core": "modular-hash",
+"names": [
+"internal hash",
+"Hash struct",
+"multi-base modular hash",
+"modint61 hash",
+"modular hash value type"
+],
+"summary": "Defines an array-backed multi-component hash value type modulo 2^61-1 with addition, subtraction, multiplication, powers and primitive random basis generation using 128-bit modular arithmetic. It acts as a reusable algebraic hash building block for structures such as rooted-tree-hash rather than implementing an algorithm by itself.",
+"scope": "specialized",
+"specialization": "modulus 2^61-1 with an array of BASE_NUM components",
+"also": [],
+"same_as": [
+3444
+]
+},
+{
+"id": 416,
+"core": "hash-map",
+"names": [
+"hash map",
+"hash table",
+"open addressing hash map",
+"linear probing hash map",
+"custom hash map",
+"multiplicative hash"
+],
+"summary": "Implements a growable open-addressing hash map using multiplicative hashing ((u64)key * r >> shift) with linear probing and automatic reallocation at 75% load. It supports operator[], find returning nullptr for missing keys, enumerate, size and a configurable default value for newly inserted keys.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+416
+]
+},
+{
+"id": 3451,
+"core": "rolling-hash",
+"names": [
+"rolling hash",
+"string rolling hash",
+"polynomial hash",
+"Rabin-Karp hash",
+"prefix hash"
+],
+"summary": "Implements a string rolling hash over modint61 with a random base, providing prefix-hash build, substring query, concatenation, append and LCP via binary search. Powers of the base are expanded lazily and the modulus is fixed to the modint61 prime, so all hashes are single 61-bit values.",
+"scope": "specialized",
+"specialization": "modint61 modulus, one random base, single hash value",
+"also": [],
+"same_as": [
+3449,
+3451,
+3454
+]
+},
+{
+"id": 3454,
+"core": "rolling-hash",
+"names": [
+"rolling hash",
+"61-bit rolling hash",
+"multi rolling hash",
+"polynomial hash",
+"Rabin-Karp hash",
+"random base hash"
+],
+"summary": "Implements 61-bit polynomial rolling hashes with a template-selectable number of independent random bases and modular arithmetic via 128-bit multiplication. It offers hashify for strings, character append/subtract with tracked length, and lazily cached base powers in blocks of 1000.",
+"scope": "specialized",
+"specialization": "modulus 2^61-1 with a template-selected number of independent bases",
+"also": [],
+"same_as": [
+3449,
+3451,
+3454
+]
+}
+]

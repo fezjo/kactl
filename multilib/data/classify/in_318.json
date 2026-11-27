@@ -1,0 +1,22 @@
+[
+{
+"id": 3567,
+"file": "multilib/various/bounded-knapsack/ei1333__knapsack-limitations-2.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 3568,
+"file": "multilib/various/bounded-knapsack/ei1333__knapsack-limitations.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 3656,
+"file": "multilib/various/knapsack/ei1333__knapsack-01.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 3794,
+"file": "multilib/various/unbounded-knapsack/ei1333__knapsack.hpp",
+"repo": "ei1333/library"
+}
+]

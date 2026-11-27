@@ -1,0 +1,62 @@
+[
+{
+"id": 1880,
+"file": "multilib/graph/lowest-common-ancestor/other/dacin21__lca_linear.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 1886,
+"file": "multilib/graph/lowest-common-ancestor/other/indy256__lca_rmq_schieber_vishkin.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 1884,
+"file": "multilib/graph/lowest-common-ancestor/other/indy256__LcaSchieberVishkin.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 1891,
+"file": "multilib/graph/lowest-common-ancestor/other/spaghetti-source__least_common_ancestor_heavylight.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 2034,
+"file": "multilib/graph/push-relabel/other/dacin21__maxflow_short_low.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 2441,
+"file": "multilib/number-theory/min-of-linear-mod/maspypy__min_of_linear.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3251,
+"file": "multilib/numerical/sum-over-subsets/other/brunomaletta__sosDP.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 2635,
+"file": "multilib/number-theory/sum-of-divisors/other/ShahjalalShohag__Sum_of_The_Number_of_Divisors_in_cbrt_n_.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2962,
+"file": "multilib/numerical/linear-system-gf2/maspypy__solve_linear.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3254,
+"file": "multilib/numerical/sum-over-subsets/other/ngthanhtrung23__magic.cpp",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 3370,
+"file": "multilib/strings/longest-common-substring/ei1333__longest-common-substring.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 3280,
+"file": "multilib/numerical/xor-basis/other/ShahjalalShohag__Basis_Vector.cpp",
+"repo": "ShahjalalShohag/code-library"
+}
+]

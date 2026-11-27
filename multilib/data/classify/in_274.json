@@ -1,0 +1,62 @@
+[
+{
+"id": 2291,
+"file": "multilib/number-theory/dirichlet-convolution/NyaanNyaan__multiplicative-convolution-mod-p.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2293,
+"file": "multilib/number-theory/dirichlet-convolution/maspypy__multiplicative_convolution_mod_2n.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2806,
+"file": "multilib/numerical/formal-power-series-exp-2d/maspypy__fps_exp_2d.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3091,
+"file": "multilib/numerical/online-convolution/NyaanNyaan__relaxed-convolution.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3227,
+"file": "multilib/numerical/subset-convolution/NyaanNyaan__set-function__subset-convolution.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2530,
+"file": "multilib/number-theory/multiplicative-function/other/indy256__MultiplicativeFunction.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 2292,
+"file": "multilib/number-theory/dirichlet-convolution/beet-aizu__divisor.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2526,
+"file": "multilib/number-theory/multiplicative-function-prefix-sum/maspypy__multiplicative_sum.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3229,
+"file": "multilib/numerical/subset-convolution/ei1333__subset-convolution.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 2730,
+"file": "multilib/numerical/convolution-all/maspypy__convolution_all.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2529,
+"file": "multilib/number-theory/multiplicative-function-sieve/other/ngthanhtrung23__multiplicative_function.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 3237,
+"file": "multilib/numerical/sum-of-exp-bx/maspypy__sum_of_exp_bx.hpp",
+"repo": "maspypy/library"
+}
+]

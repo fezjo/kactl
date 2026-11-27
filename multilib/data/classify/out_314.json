@@ -1,0 +1,234 @@
+[
+{
+"id": 3262,
+"core": "tridiagonal-matrix-algorithm",
+"names": [
+"Tridiagonal matrix algorithm",
+"tridiagonal-matrix-algorithm",
+"Thomas algorithm",
+"TDMA",
+"tridiagonal_solve",
+"forward elimination and back substitution"
+],
+"summary": "Solves a tridiagonal linear system Ax=b in O(n) time using forward elimination followed by back substitution, templated over the scalar type T. It takes the main diagonal, superdiagonal, subdiagonal and right-hand side as separate vectors and updates local copies of the diagonal and RHS in place.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3262
+]
+},
+{
+"id": 3357,
+"core": "kmp",
+"names": [
+"KMP",
+"kmp",
+"Knuth-Morris-Pratt",
+"prefix function",
+"failure function",
+"KMP algorithm"
+],
+"summary": "Computes the KMP prefix (failure) function of a pattern in O(m) time and locates the first occurrence of a needle in a haystack in O(n+m) time. It exposes two standalone functions over std::string, with the search returning the zero-based start index or -1 (0 for an empty needle).",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3357
+]
+},
+{
+"id": 3754,
+"core": "clarkson-algorithm",
+"names": [
+"Clarkson's algorithm",
+"clarkson-algorithm",
+"randomized LP",
+"randomized linear programming",
+"Clarkson randomized LP",
+"LP Clarkson"
+],
+"summary": "Solves a homogeneous linear feasibility problem, finding x with a.x <= 0 for every constraint row a, by Clarkson's randomized algorithm in expected O(d^2 n + d^4 sqrt(n) log n + d^{O(d)} log n) time using exact Big_Int arithmetic. It delegates small subproblems to Lp_Seidel and offers a two-phase or one-phase mode through a template flag.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3754,
+3755
+]
+},
+{
+"id": 3748,
+"core": "roc-auc",
+"names": [
+"ROC AUC",
+"roc-auc",
+"AUC",
+"Area Under the ROC Curve",
+"receiver operating characteristic",
+"roc_auc"
+],
+"summary": "Computes the ROC AUC of binary test labels against real-valued prediction scores by sorting by score and integrating the true-positive/false-positive curve with trapezoids in O(n log n) time. Tied scores are handled by adding area only when the score changes, and the final area is normalized by the total number of positives times negatives.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3748
+]
+},
+{
+"id": 3755,
+"core": "clarkson-algorithm",
+"names": [
+"barrierless Clarkson LP",
+"clarkson-algorithm",
+"Clarkson's algorithm",
+"randomized linear programming",
+"LP Clarkson Barrierless",
+"barrierless randomized LP"
+],
+"summary": "Solves the same homogeneous linear feasibility problem by Clarkson's randomized algorithm in expected O(d^2 n + d^4 sqrt(n) log n + d^{O(d)} log n) time with exact arithmetic. It is the barrierless variant, substituting Lp_Seidel_Barierless and Barrier_Int for the subproblem solver while keeping the same two-phase template interface.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3754,
+3755
+]
+},
+{
+"id": 3766,
+"core": "smawk",
+"names": [
+"SMAWK",
+"smawk",
+"SMAWK algorithm",
+"totally monotone matrix row maxima",
+"Monge matrix row maxima",
+"Stenger-Aggarwal-Maggs-Welzl-Kueltz algorithm"
+],
+"summary": "Finds the column index of each row maximum of a totally monotone matrix (given as a negation) in O(R+C) evaluations of the entry function f. It is the recursive SMAWK algorithm with a brute-force base case for small dimensions, breaking ties toward the smaller column index and allowing an O(C(1+log(R/C))) evaluation count.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3766
+]
+},
+{
+"id": 3307,
+"core": "aho-corasick",
+"names": [
+"Aho-Corasick",
+"aho-corasick",
+"Aho-Corasick automaton",
+"AC automaton",
+"multi-pattern string matching",
+"trie with failure links"
+],
+"summary": "Builds an Aho-Corasick trie for a set of patterns and prints each text position where some pattern ends, in linear time after O(total pattern length times alphabet) construction. It is restricted to a fixed 26-letter lowercase alphabet, uses static transition and link arrays capped at 200000 states, and precomputes escape links for output reporting.",
+"scope": "specialized",
+"specialization": "fixed 26-letter lowercase alphabet and static arrays limited to 200000 states",
+"also": [],
+"same_as": [
+3307
+]
+},
+{
+"id": 3328,
+"core": "hopcroft-dfa-minimization",
+"names": [
+"Hopcroft's algorithm",
+"hopcroft-dfa-minimization",
+"DFA minimization",
+"DFA minimization algorithm",
+"automaton minimization",
+"Hopcroft minimization"
+],
+"summary": "Minimizes a deterministic finite automaton to an equivalent DFA with the fewest states using Hopcroft's partition-refinement algorithm in O(|A| n log n) time, after discarding unreachable states. The implementation hard-wires a 10-symbol alphabet (digits 0-9), builds inverse transitions for refinement and returns a completed minimized automaton.",
+"scope": "specialized",
+"specialization": "alphabet fixed to 10 digit symbols 0-9; only reachable states are minimized",
+"also": [],
+"same_as": [
+3328
+]
+},
+{
+"id": 3655,
+"core": "0-1-knapsack",
+"names": [
+"0/1 knapsack",
+"0-1-knapsack",
+"zero-one knapsack",
+"binary knapsack",
+"knapsack_01_2",
+"one-zero knapsack"
+],
+"summary": "Solves the 0/1 knapsack problem in its min-weight-for-exact-value form, filling dp[value] with the least achievable weight in O(N times sum of values) and returning the greatest value whose least weight fits in capacity W. Weights and capacity are templated as type T, while item values are plain ints that define the DP array size.",
+"scope": "specialized",
+"specialization": "0/1 items, integer values used as the DP dimension, minimizes weight and returns maximum value fitting capacity W",
+"also": [],
+"same_as": [
+3655
+]
+},
+{
+"id": 3569,
+"core": "bounded-knapsack",
+"names": [
+"bounded knapsack",
+"bounded-knapsack",
+"bounded knapsack problem",
+"multiplicity knapsack",
+"knapsack with bounded multiplicities",
+"monotonic queue optimized knapsack"
+],
+"summary": "Solves the bounded knapsack problem, maximizing profit for capacity W in O(n W) time via a monotonic-queue optimization applied separately to each residue class of item weight. It is hard-wired to integer profits, weights and multiplicities and returns the best value over all capacities up to W.",
+"scope": "specialized",
+"specialization": "integer profits, weights and per-item multiplicities; maximization only",
+"also": [],
+"same_as": [
+3569
+]
+},
+{
+"id": 3390,
+"core": "manacher",
+"names": [
+"Manacher's algorithm",
+"manacher",
+"Manacher",
+"palindrome radii",
+"longest palindromic substring",
+"Manacher palindrome algorithm"
+],
+"summary": "Computes the radii of all longest palindromes in a string, both parities packed into one array, in O(n) time using Manacher's algorithm on a length 2n-1 sentinel-separated string. This compact single-function version is marked untested, uses the separator value -1, and applies a final adjustment plus halving to produce the radii.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3384,
+3390
+]
+},
+{
+"id": 3384,
+"core": "manacher",
+"names": [
+"Manacher's algorithm",
+"manacher",
+"Manacher",
+"longest palindromic substring",
+"palindrome radii",
+"longest palindrome radii"
+],
+"summary": "Computes every longest-palindrome radius in O(n) time with Manacher's algorithm, optionally limited to odd palindromes through the calc_even flag. It is templated over the character container type and inserts the minimum character as an in-place separator when even palindromes are required.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3384,
+3390
+]
+}
+]

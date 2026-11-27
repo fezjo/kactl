@@ -1,0 +1,62 @@
+[
+{
+"id": 732,
+"file": "multilib/data-structures/range-tree/NyaanNyaan__abstract-range-tree.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 917,
+"file": "multilib/data-structures/static-range-frequency/ei1333__static-range-frequency.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 963,
+"file": "multilib/data-structures/wavelet-tree/NyaanNyaan__segment-tree-on-wavelet-matrix.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 767,
+"file": "multilib/data-structures/segment-tree-2d/other/ngthanhtrung23__SegTree2D.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 962,
+"file": "multilib/data-structures/wavelet-tree/NyaanNyaan__fenwick-tree-on-wavelet-matrix.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 964,
+"file": "multilib/data-structures/wavelet-tree/NyaanNyaan__wavelet-matrix.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 978,
+"file": "multilib/data-structures/wavelet-tree/other/dacin21__wavelet_tree.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 2125,
+"file": "multilib/graph/top-tree/ei1333__static-top-tree.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 737,
+"file": "multilib/data-structures/range-union-find/other/kmyk__range-union-find-tree.inc.cpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 1281,
+"file": "multilib/geometry/rectangle-union/other/ngthanhtrung23__area_of_union_of_rectangles.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 2117,
+"file": "multilib/graph/top-tree/NyaanNyaan__static-top-tree-edge-based.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 1672,
+"file": "multilib/graph/flow-with-lower-bounds/ei1333__maxflow-lower-bound.hpp",
+"repo": "ei1333/library"
+}
+]

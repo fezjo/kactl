@@ -1,0 +1,238 @@
+[
+{
+"id": 1009,
+"core": "apollonian-circle",
+"names": [
+"apollonian-circle",
+"Apollonian circle",
+"circle of Apollonius",
+"Apollonius circle",
+"Apollonian circle of two weighted points"
+],
+"summary": "Computes the circle of Apollonius for two points A, B with weights a, b by taking internal and external division points and using their midpoint as the center. This is a single templated geometry utility function with REAL output and T input coordinates, with no surrounding class or intersection logic.",
+"scope": "specialized",
+"specialization": "two weighted points only; requires a != b",
+"also": [],
+"same_as": [
+1009
+]
+},
+{
+"id": 1025,
+"core": "circle",
+"names": [
+"circle",
+"Circle",
+"circle primitive",
+"circle data type",
+"disk"
+],
+"summary": "Defines a Circle primitive consisting of a center Point and a Real radius, together with the Circles vector alias. It is a plain data-structure header with no geometric algorithms implemented in this file.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1025
+]
+},
+{
+"id": 1024,
+"core": "circle-circle-intersection",
+"names": [
+"circle-circle-intersection",
+"circle intersection",
+"circle-circle intersection",
+"intersecting two circles",
+"crosspoint",
+"circle intersection points"
+],
+"summary": "Provides circle-circle intersection: intersect classifies the relative position of two circles into five integer cases, and crosspoint returns their intersection points. The implementation is templated on the Real coordinate type from the shared geometry base and clamps the cosine argument to handle tangency.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1024,
+1019
+]
+},
+{
+"id": 1187,
+"core": "minimum-enclosing-circle",
+"names": [
+"minimum-enclosing-circle",
+"minimum enclosing circle",
+"smallest enclosing circle",
+"minimum bounding circle",
+"smallest bounding circle",
+"Welzl's algorithm"
+],
+"summary": "Finds the minimum enclosing circle of a non-empty set of 2D points in expected O(N) time by randomized incremental construction, also returning the indices of the defining points. The implementation shuffles the points, uses a three-level incremental loop with a containment predicate based on the circumcircle side test, and warns about coordinate-fourth-power overflow.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1187
+]
+},
+{
+"id": 2479,
+"core": "modint-real",
+"names": [
+"modint-real",
+"modint_real",
+"modint real",
+"modular-real composite number",
+"hybrid modint-real number",
+"composite modular-real type"
+],
+"summary": "modint_real<mint, Re> is a composite numeric type holding a modular integer and a real number, with componentwise arithmetic, comparison, inversion, and conversion accessors. It is a utility type fragment intended to let Point and Line style geometry code work with a modint paired with a floating-point value, rather than an algorithm.",
+"scope": "specialized",
+"specialization": "exactly one modint and one real component; equality compares only the modular part",
+"also": [],
+"same_as": [
+2479
+]
+},
+{
+"id": 1107,
+"core": "point",
+"names": [
+"point",
+"Point",
+"2D point",
+"vector2",
+"point struct"
+],
+"summary": "Provides the base 2D computational-geometry types: Point with vector arithmetic, dot/det, norm, angle and rotation; Line in ax+by+c form with normalization and predicates; Segment with containment; and Circle. It also includes the ccw orientation test, point-point distance and FASTIO helpers, making it a primitives header rather than a single algorithm.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"line",
+"segment",
+"circle",
+"ccw"
+],
+"same_as": [
+1107
+]
+},
+{
+"id": 1019,
+"core": "circle-circle-intersection",
+"names": [
+"circle-circle-intersection",
+"circle-circle intersection",
+"circle intersection points",
+"cross_point_cc",
+"intersection of two circles",
+"common points of two circles"
+],
+"summary": "cross_point_cc computes the intersection points of two circles, returning an empty vector, a one-point vector, or a two-point vector. It uses std::polar and std::arg with the Real type from the ei1333 geometry base and checks separation before applying the law-of-cosines formula.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1019,
+1024
+]
+},
+{
+"id": 1194,
+"core": "fermat-point",
+"names": [
+"fermat-point",
+"Fermat point",
+"Torricelli point",
+"Fermat-Torricelli point",
+"minimum three distance sum",
+"geometric median of three points"
+],
+"summary": "Computes the minimum possible sum of distances from one point to three given 2D points, which is the Fermat (Torricelli) point when all angles are below 120 degrees and otherwise one of the vertices. It evaluates the three vertex-pair sums as candidates and intersects two equilateral-triangle-derived circles via cross_point_circle to test the Fermat candidates.",
+"scope": "specialized",
+"specialization": "exactly three 2D points with real coordinates",
+"also": [],
+"same_as": [
+1194
+]
+},
+{
+"id": 1109,
+"core": "distance",
+"names": [
+"distance",
+"point-line distance",
+"segment-point distance",
+"segment-segment distance",
+"distance between geometric objects",
+"exact distance"
+],
+"summary": "Supplies overloaded distance routines: point-to-segment, segment-to-segment, point-to-line, plus an exact squared-distance variant for a segment and point that returns a pair {a,b} with dist = sqrt(a/b). The segment cases use dot-product projection tests and the line formula abs(ax+by+c)/sqrt(a^2+b^2), with integer-exact arithmetic in distance_exact.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1109
+]
+},
+{
+"id": 1108,
+"core": "line-line-intersection",
+"names": [
+"line-line-intersection",
+"line intersection",
+"line-line intersection",
+"cross_point",
+"cross_point_exact",
+"intersection of two lines"
+],
+"summary": "A geometry intersection toolkit providing line-line intersection in floating and exact rational forms, segment-segment crossing count with optional endpoint inclusion, circle-line intersection, and circle-circle intersection. The exact variants use integer determinant arithmetic to avoid floating error, while the circle routines solve a quadratic discriminant and return zero, one, or two points.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"segment-intersection",
+"circle-line-intersection",
+"circle-circle-intersection"
+],
+"same_as": [
+1108
+]
+},
+{
+"id": 1173,
+"core": "projection",
+"names": [
+"projection",
+"point-line projection",
+"orthogonal projection",
+"project point onto line",
+"foot of perpendicular",
+"perpendicular projection"
+],
+"summary": "Computes the orthogonal projection of a point P onto a line L given in ax+by+c form, returning the foot of the perpendicular as Point<REAL>. The implementation is a single short templated function using signed-distance scaling of the line normal.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1173
+]
+},
+{
+"id": 1308,
+"core": "incircle",
+"names": [
+"incircle",
+"inscribed circle",
+"incenter",
+"triangle incircle",
+"inradius",
+"inner circle"
+],
+"summary": "Computes the incircle of a triangle ABC, returning a Circle whose center is the side-length-weighted average of the vertices and whose radius is 2*area/perimeter. It is restricted to triangles and relies on the shared distance and triangle_area helpers.",
+"scope": "specialized",
+"specialization": "triangle only; 2D real coordinates",
+"also": [],
+"same_as": [
+1308
+]
+}
+]

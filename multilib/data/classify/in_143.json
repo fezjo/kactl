@@ -1,0 +1,62 @@
+[
+{
+"id": 745,
+"file": "multilib/data-structures/retroactive-priority-queue/ei1333__partially-retroactive-priority-queue.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 746,
+"file": "multilib/data-structures/retroactive-queue/other/spaghetti-source__retroactive_queue.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 3529,
+"file": "multilib/strings/z-function/ei1333__z-algorithm.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 1802,
+"file": "multilib/graph/k-shortest-paths/ei1333__k-shortest-path.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 1378,
+"file": "multilib/graph/bipartite-matching/ei1333__bipartite-matching.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 1377,
+"file": "multilib/graph/bipartite-matching/ei1333__bipartite-flow.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 2251,
+"file": "multilib/graph/weighted-general-matching/other/indy256__MaxGeneralWeightedMatchingEVlogV.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 3397,
+"file": "multilib/strings/many-string-compare/maspypy__many_string_compare.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 791,
+"file": "multilib/data-structures/segment-tree-beats/other/potatoesandfrenchfries__SegTreeBeats.h",
+"repo": "potatoesandfrenchfries/kactl"
+},
+{
+"id": 1697,
+"file": "multilib/graph/functional-graph/NyaanNyaan__functional-graph.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 934,
+"file": "multilib/data-structures/treap/other/bicsi__Treap.h",
+"repo": "bicsi/kactl"
+},
+{
+"id": 2253,
+"file": "multilib/graph/weighted-general-matching/other/indy256__max_general_weighted_matching_EVlogV.cpp",
+"repo": "indy256/codelibrary"
+}
+]

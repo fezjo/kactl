@@ -1,0 +1,1 @@
+{"gid": "p798", "outliers": [{"id": 2558, "what_it_is": "range power-tower queries (Codeforces 906D 'Power Tower'): evaluates a_l^(a_{l+1}^(...^a_r)) mod m for arbitrary bases over an interval \u2014 an application, not tetration"}, {"id": 2559, "what_it_is": "general power tower over a vector of arbitrary bases: vec[0]^(vec[1]^(...)) mod m, not the fixed-base tower a^^b"}]}

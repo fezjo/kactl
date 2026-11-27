@@ -1,0 +1,230 @@
+[
+{
+"id": 219,
+"core": "bitset",
+"names": [
+"bitset",
+"bit array",
+"Bit_Array",
+"dynamic bitset",
+"bit vector",
+"bit-packed array"
+],
+"summary": "Stores a variable-length sequence of bits packed into 64-bit words and supports resize, fill, push_back, bit access and assignment, bitwise AND/OR/XOR/NOT, set difference, popcount, and F_2 arithmetic on individual bits. Distinctive points: a Proxy provides per-bit read/write and GF(2) operations, and the raw word array is exposed so other structures can operate on it directly.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+219
+]
+},
+{
+"id": 220,
+"core": "bit-vector",
+"names": [
+"bit vector",
+"bitvector",
+"ranked bit vector",
+"bit vector with rank",
+"Bit_Vector",
+"rank-support bit vector"
+],
+"summary": "Stores bits in 64-bit words and, after a build step that caches per-word prefix counts, answers rank queries such as the number of ones or zeros in a prefix or range, plus bit access and string conversion. Distinctive points: it is immutable once built (set/reset must precede build) and each word is stored as a (bits, prefix-count) pair.",
+"scope": "specialized",
+"specialization": "rank queries only (count of ones/zeros in prefix or range); no select operation; read-only after build",
+"also": [],
+"same_as": [
+220
+]
+},
+{
+"id": 358,
+"core": "fast-set",
+"names": [
+"fast set",
+"FastSet",
+"hierarchical bitset",
+"64-ary bitset tree",
+"fast bitset",
+"dynamic bitset with next/prev"
+],
+"summary": "Maintains a dynamic subset of {0..n-1} in a 64-ary hierarchy of bit masks, supporting insert, erase, membership, next/prev successor queries, range emptiness tests, and enumeration in O(log_64 n) per query. Distinctive points: the branching factor is 64 with levels stored as bitset words, enumeration can optionally erase visited elements, and there is a predicate-based bulk build.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+358
+]
+},
+{
+"id": 422,
+"core": "hash-map",
+"names": [
+"hash map",
+"hash table",
+"unordered map",
+"open addressing hash table",
+"flat hash map",
+"HashMap"
+],
+"summary": "Implements a hash map from u64 keys to values of type Val using linear-probing open addressing, a splitmix64-style randomized hash, and automatic doubling rehash when full. Distinctive points: keys are fixed to u64, operator[] default-constructs missing entries, and enumerate_all() iterates all occupied slots with an early-exit flag.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+422
+]
+},
+{
+"id": 357,
+"core": "decremental-fast-set",
+"names": [
+"decremental fast set",
+"Decremental_FastSet",
+"erase-only fast set",
+"decremental bitset",
+"decremental hierarchical bitset",
+"decremental set"
+],
+"summary": "Maintains a subset of {0..N-1} under deletions only, answering membership, next/prev neighbor queries, and enumeration in amortized near-constant time per operation. Distinctive points: it uses a union-find over 64-bit blocks to skip emptied words in amortized linear total time instead of a full hierarchy, and it cannot insert elements after construction.",
+"scope": "specialized",
+"specialization": "erase-only updates (no insertion); fixed universe 0..N-1",
+"also": [],
+"same_as": [
+357
+]
+},
+{
+"id": 636,
+"core": "persistent-array",
+"names": [
+"persistent array",
+"dynamic array",
+"Dynamic_Array",
+"persistent dynamic array",
+"16-ary trie array",
+"immutable array"
+],
+"summary": "Implements a sparse array from non-negative integer indices to values of type T with a default value, using a 16-ary trie whose nodes come from a pool, with get and set taking O(log_16 index) time. Distinctive points: the PERSISTENT template flag chooses between copy-on-write versioning where each set returns a new root and in-place mutation, and unvisited paths stay null.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+636
+]
+},
+{
+"id": 477,
+"core": "lazy-segment-tree",
+"names": [
+"lazy segment tree",
+"lazy segtree",
+"Lazy_SegTree",
+"segment tree with lazy propagation",
+"lazy propagation segment tree",
+"segtree"
+],
+"summary": "Implements a segment tree for an acted monoid, pairing a value monoid X with an update-action monoid A, and supports point set, point multiply, range product, range apply, all-product, and max_right/min_left binary searches in O(log n). Distinctive points: it is generic over the ActedMonoid concept using explicit has_laz flags, and both point multiply and range apply are built from the same action type.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+477
+]
+},
+{
+"id": 749,
+"core": "rollback-array",
+"names": [
+"rollback array",
+"Rollback_Array",
+"undo array",
+"rollbackable array",
+"array with history",
+"time-travel array"
+],
+"summary": "Wraps a fixed-size array of T with set operations that push (index, old value) onto a history stack, allowing rollback to any earlier time in O(number of undone operations). Distinctive points: it exposes a time() counter and get_all(), and only changes made through set are recorded so direct writes to the underlying data bypass history.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+749
+]
+},
+{
+"id": 267,
+"core": "coordinate-compression",
+"names": [
+"coordinate compression",
+"index compression",
+"discretization",
+"compress coordinates",
+"rank compression",
+"compress"
+],
+"summary": "Maps values to dense zero-based ranks and back with four selectable variants: SAME versus DISTINCT (equal values share one rank versus each occurrence getting its own rank) and SMALL versus LARGE (counting sort over the value range versus sort-based compression). Distinctive points: build() rewrites the input vector in place to its compressed form, provides val_to_idx() and idx_to_val(), and the SMALL variants are restricted to int with a bounded value range.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+267
+]
+},
+{
+"id": 395,
+"core": "fenwick-tree",
+"names": [
+"Fenwick tree",
+"binary indexed tree",
+"BIT",
+"FenwickTree",
+"prefix sum tree",
+"1D Fenwick tree"
+],
+"summary": "Implements a 1D Fenwick (binary indexed) tree over a commutative monoid with inverse, supporting prefix and range products, point add or multiply, point set, and max_right-style binary searches in O(log n). Distinctive points: it is generic over any commutative group Monoid and uses G::inverse for range differences rather than being sum-only, caches the total, and offers an index-aware max_right_with_index callback variant.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+395
+]
+},
+{
+"id": 2698,
+"core": "linear-basis",
+"names": [
+"linear basis",
+"xor basis",
+"GF(2) linear basis",
+"xor linear basis",
+"vector space basis",
+"basis"
+],
+"summary": "Maintains a linear basis of bit-vectors over GF(2) stored as unsigned integers, supporting insertion, membership, normalization to reduced row-echelon form, kth vector, lower_bound, min/max with an optional xor offset, merge, intersection, and bit-transpose in O(MAX_DIM) per operation. Distinctive points: it is templated on the unsigned integer type and maximum dimension, tracks whether the basis is normalized, and the intersection routine is restricted to u32 with MAX_DIM at most 32.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2698
+]
+},
+{
+"id": 925,
+"core": "sum-over-bit-positions",
+"names": [
+"sum over bit positions",
+"weighted bitset sum",
+"bitset weighted range sum",
+"Sum_Over_Bit_Positions",
+"bitmask sum query",
+"lookup-table bitset weighted sum"
+],
+"summary": "Preprocesses an array of weights so that, given a bitset x and a range [l,r), it returns the sum of weights at the set-bit positions of x inside that range, scanning unaligned ends elementwise and processing aligned 64-bit blocks by lookup. Distinctive points: it uses a static 11-bit lookup table per 11-bit chunk of each word, which requires T to hold 11-bit sums, and it queries a Bit_Array directly rather than owning its own bitset.",
+"scope": "specialized",
+"specialization": "sums weights at set-bit positions of a Bit_Array over a range; requires T to hold 11-bit sums and N at most MAXSIZE; uses 11-bit lookup tables",
+"also": [],
+"same_as": [
+925
+]
+}
+]

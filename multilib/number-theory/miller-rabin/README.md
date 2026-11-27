@@ -1,0 +1,22 @@
+# miller-rabin
+
+number-theory · 3 at the top level (kactl / tier 1) · 9 in `other/` (tier 2)
+
+Decides whether an integer is prime with the Miller-Rabin strong probable-prime test using modular exponentiation, either with random bases (probabilistic) or fixed witness sets that are deterministic for 32/64-bit inputs. Costs O(k log n) modular operations, about 7 exponentiations for the common 64-bit deterministic variant.
+
+Also called: primality test, is prime, prime check, strong probable prime test, Rabin-Miller
+
+| file | source | scope | notes | original |
+|---|---|---|---|---|
+| [MillerRabin.h](MillerRabin.h) | kth/kactl | specialized: unsigned 64-bit integers up to 7*10^18 via a fixed seven-witness set |  | [content/number-theory/MillerRabin.h](../../../content/number-theory/MillerRabin.h) |
+| [NyaanNyaan__miller-rabin.hpp](NyaanNyaan__miller-rabin.hpp) | NyaanNyaan/library | general |  | [prime/miller-rabin.hpp](https://github.com/NyaanNyaan/library/blob/b3981adc80a800b2584980b01821324ea6c77183/prime/miller-rabin.hpp) |
+| [maspypy__is_prime.hpp](maspypy__is_prime.hpp) | maspypy/library | specialized: 64-bit inputs x < 2^62 with hard-coded witness sets and Montgomery_modint_64 arithmetic |  | [nt/is_prime.hpp](https://github.com/maspypy/library/blob/107abac23c1bf6037ce592f882b79fbb564a1c2a/nt/is_prime.hpp) |
+| [other/ShahjalalShohag__Miller_Rabin.cpp](other/ShahjalalShohag__Miller_Rabin.cpp) | ShahjalalShohag/code-library | general |  | [Number Theory/Miller Rabin.cpp](https://github.com/ShahjalalShohag/code-library/blob/0884be6ab81fce26b8bba76d6013b3fcaadd92fd/Number%20Theory/Miller%20Rabin.cpp) |
+| [other/bicsi__MillerRabin.h](other/bicsi__MillerRabin.h) | bicsi/kactl (modified kactl file) | specialized: unsigned 64-bit integers up to 7*10^18 via a fixed seven-witness set |  | [content/number-theory/MillerRabin.h](https://github.com/bicsi/kactl/blob/eed10bfe157207e25ae22d6a2830044dda8d4073/content/number-theory/MillerRabin.h) |
+| [other/bqi343__MillerRabin.h](other/bqi343__MillerRabin.h) | bqi343/cp-notebook | specialized: deterministic witness set valid for all 64-bit unsigned integers (ul); uses external overflow-safe modMul and modPow |  | [Implementations/content/number-theory (11.1)/Primality/MillerRabin.h](https://github.com/bqi343/cp-notebook/blob/292c614b7b83c355b188234966b3b336bc009f16/Implementations/content/number-theory%20(11.1)/Primality/MillerRabin.h) |
+| [other/brunomaletta__millerRabin.cpp](other/brunomaletta__millerRabin.cpp) | brunomaletta/Biblioteca | specialized: 64-bit integers (ll) with fixed witness base set {2,325,9375,28178,450775,9780504,1795265022} valid up to 2^64; long-double modular multiplication |  | [Codigo/Matematica/millerRabin.cpp](https://github.com/brunomaletta/Biblioteca/blob/967190dc9973782e9feb3328691ead3168b47f87/Codigo/Matematica/millerRabin.cpp) |
+| [other/hockyy__MillerRabin.h](other/hockyy__MillerRabin.h) | hockyy/kactl (rewrite of the kactl file) | specialized: unsigned 64-bit integers up to 7*10^18 via a fixed seven-witness set |  | [content/number-theory/MillerRabin.h](https://github.com/hockyy/kactl/blob/79cb98d6b986692300778dbb82d0e4239ccbfbc5/content/number-theory/MillerRabin.h) |
+| [other/kmyk__miller-rabin.hpp](other/kmyk__miller-rabin.hpp) | kmyk/competitive-programming-library | general |  | [number/miller-rabin.hpp](https://github.com/kmyk/competitive-programming-library/blob/77efa23a69f06202bb43f4dc6b0550e4cdb48e0b/number/miller-rabin.hpp) |
+| [other/kmyk__miller_rabin.py](other/kmyk__miller_rabin.py) | kmyk/competitive-programming-library | general |  | [python/miller_rabin.py](https://github.com/kmyk/competitive-programming-library/blob/77efa23a69f06202bb43f4dc6b0550e4cdb48e0b/python/miller_rabin.py) |
+| [other/ngthanhtrung23__RabinMiller.h](other/ngthanhtrung23__RabinMiller.h) | ngthanhtrung23/ACM_Notebook_new | specialized: deterministic for uint64_t using bases 2 through 37 and A014233 bounds; includes small-prime trial division |  | [Math/Prime/RabinMiller.h](https://github.com/ngthanhtrung23/ACM_Notebook_new/blob/4bd4c2e20d4504a5465c400c90861aed369f2c1c/Math/Prime/RabinMiller.h) |
+| [other/ngthanhtrung23__RabinMiller32.h](other/ngthanhtrung23__RabinMiller32.h) | ngthanhtrung23/ACM_Notebook_new | specialized: unsigned 32-bit integers only, bases 2, 7 and 61 |  | [Math/Prime/RabinMiller32.h](https://github.com/ngthanhtrung23/ACM_Notebook_new/blob/4bd4c2e20d4504a5465c400c90861aed369f2c1c/Math/Prime/RabinMiller32.h) |

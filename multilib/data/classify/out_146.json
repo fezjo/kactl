@@ -1,0 +1,240 @@
+[
+{
+"id": 843,
+"core": "segment-tree",
+"names": [
+"segment tree",
+"iterative segment tree",
+"bottom-up segment tree",
+"array segment tree",
+"min segment tree",
+"implicit segment tree"
+],
+"summary": "Supports point-add updates and range-minimum queries on a fixed-size array in O(log n) time using an iterative, array-based bottom-up segment tree. The implementation is hard-wired to integer minimum, uses t.size()/2 as the leaf offset, and needs neither recursion nor a node class.",
+"scope": "specialized",
+"specialization": "range minimum with point-add updates only, integer values",
+"also": [],
+"same_as": [
+843
+]
+},
+{
+"id": 2958,
+"core": "linear-recurrence",
+"names": [
+"linear recurrence",
+"linear recurrence solver",
+"Kitamasa",
+"linear recurrence doubling",
+"k-th term of linear recurrence",
+"linear recurrence via exponentiation"
+],
+"summary": "Computes the k-th term of a linear recurrence x[i+n] = sum a[j]x[i+j] from coefficients and initial values in O(n^2 log k) time and O(n log k) space using a doubling recursion. The implementation uses plain int arithmetic with no modulus and reuses one scratch vector t inside a recursive lambda that builds the coefficient vector f(k).",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2958
+]
+},
+{
+"id": 2559,
+"core": "power-tower",
+"names": [
+"power tower",
+"tetration",
+"modular tetration",
+"iterated exponentiation",
+"modular power tower",
+"Euler totient power tower"
+],
+"summary": "Computes a power tower vec[0]^(vec[1]^(...)) modulo a given modulus by recursing down the tower with Euler's totient and using an overflow flag to decide when to add the modulus back. The implementation depends on external phi[], Pow(), and ll/__int128 helpers, and its comment explicitly states that it is not tested.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2559
+]
+},
+{
+"id": 1301,
+"core": "segment-union",
+"names": [
+"segment union",
+"interval union",
+"union of intervals",
+"union of segments",
+"merge intervals",
+"union length"
+],
+"summary": "Computes the total length covered by a set of one-dimensional intervals by sorting their 2n endpoints and sweeping while maintaining a coverage counter. The function takes vector<pair<double,double>> segments, orders end events after start events, and returns the covered measure as a double.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1301
+]
+},
+{
+"id": 1232,
+"core": "point-to-segment-distance",
+"names": [
+"point to segment distance",
+"point-segment distance",
+"distance from point to line segment",
+"closest distance point to segment",
+"segment-point distance",
+"P2S distance"
+],
+"summary": "Computes the Euclidean distance from a point to a line segment, and also provides a helper for the distance from a point to a line ax+by+c=0. The segment routine takes integer coordinates, uses long long for squared lengths and dot products, and clamps the projection parameter to [0,1] via a fastHypot helper.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1227,
+1228,
+1232
+]
+},
+{
+"id": 1288,
+"core": "segment-geometry",
+"names": [
+"segment geometry",
+"line segment",
+"Segment struct",
+"segment primitives",
+"segment utilities",
+"segment operations"
+],
+"summary": "Provides a Segment type derived from Line together with point-on-segment and segment-segment intersection predicates and point-to-segment and segment-to-segment distance functions. The implementation delegates to external helpers such as projection, ccw, and abs, and uses products of ccw signs for its inclusive intersection test.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"segment-intersection",
+"point-to-segment-distance",
+"segment-to-segment-distance"
+],
+"same_as": [
+1288
+]
+},
+{
+"id": 1300,
+"core": "segment-to-segment-distance",
+"names": [
+"segment to segment distance",
+"segment-segment distance",
+"distance between two segments",
+"minimum distance between segments",
+"distance_ss",
+"seg-seg distance"
+],
+"summary": "Computes the minimum Euclidean distance between two segments, returning 0 immediately if they intersect and otherwise the minimum of the four point-to-segment distances. It is a thin geometry namespace wrapper that relies on distance_sp, is_intersect_ss, and segment headers and contains no local vector arithmetic.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1300
+]
+},
+{
+"id": 1227,
+"core": "point-to-segment-distance",
+"names": [
+"point to segment distance",
+"point-segment distance",
+"distance from point to line segment",
+"closest distance point to segment",
+"segDist",
+"P2S distance"
+],
+"summary": "Returns the shortest distance between a point p and the segment from s to e in O(1) time. The implementation uses Point<double>, handles the degenerate case s==e, and computes a clamped projection parameter t = min(d, max(0, (p-s)\u00b7(e-s))) before dividing by d = |e-s|^2.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1227,
+1228,
+1232
+]
+},
+{
+"id": 1534,
+"core": "dijkstra",
+"names": [
+"Dijkstra",
+"Dijkstra's algorithm",
+"Dijkstra shortest paths",
+"single-source shortest paths",
+"Dijkstra with segment tree",
+"Dijkstra priority queue"
+],
+"summary": "Computes single-source shortest paths in O(E log V) time and O(V) memory, filling distance and predecessor arrays. Its distinctive feature is an implicit array-based segment tree used as the priority queue for decrease-key and global-minimum extraction instead of a binary heap.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1534
+]
+},
+{
+"id": 760,
+"core": "2d-fenwick-tree",
+"names": [
+"2D Fenwick tree",
+"2D BIT",
+"2D binary indexed tree",
+"BIT of segment trees",
+"Fenwick tree of segment trees",
+"2D range query tree"
+],
+"summary": "Implements a Fenwick tree of sparse segment trees supporting point updates that add a value and rectangle-sum queries in O(log^2 N) time and O(N log^2 N) memory. It is specialized to range sums on a fixed compile-time grid size SZ with x in (0,SZ) and y in [0,SZ).",
+"scope": "specialized",
+"specialization": "2D point-add updates and rectangle-sum queries only, fixed grid size SZ",
+"also": [],
+"same_as": [
+760
+]
+},
+{
+"id": 1228,
+"core": "point-to-segment-distance",
+"names": [
+"point to segment distance",
+"point-segment distance",
+"distance from point to line segment",
+"closest distance point to segment",
+"distance_sp",
+"P2S distance"
+],
+"summary": "Computes the distance between a point and a segment by projecting the point onto the segment's line and falling back to the nearer endpoint when the projection lies outside. The geometry namespace function uses the projection and is_intersect_sp helpers and returns a Real.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1227,
+1228,
+1232
+]
+},
+{
+"id": 1299,
+"core": "segment-intersection",
+"names": [
+"segment intersection",
+"segment-segment intersection",
+"line segment intersection",
+"intersect segments",
+"segment intersection classification",
+"intersection point of segments"
+],
+"summary": "Classifies the intersection of two segments as NONE, ENDEND, ENDMID, MID, or INF and, when they cross, returns the intersection point as reduced fractions computed with __int128 arithmetic. The implementation handles collinearity and endpoint-touching explicitly and normalizes fraction signs and gcds.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1299
+]
+}
+]

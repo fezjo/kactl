@@ -1,0 +1,54 @@
+// Source: https://github.com/ei1333/library/blob/5b877b0d84925a027fafa142d3550f3b74efc0ea/structure/heap/erasable-heap.hpp
+#pragma once
+
+#include <cassert>
+#include <functional>
+#include <queue>
+#include <utility>
+#include <vector>
+
+template <typename T, class Container = std::vector<T>,
+          class Compare = std::less<typename Container::value_type>>
+class erasable_heap {
+  std::priority_queue<T, Container, Compare> base, erased;
+
+  void normalize() {
+    while (true) {
+      if (base.empty()) break;
+      if (erased.empty()) break;
+      if (base.top() != erased.top()) break;
+      base.pop();
+      erased.pop();
+    }
+  }
+
+ public:
+  bool empty() const { return base.empty(); }
+
+  const T& top() const {
+    assert(!empty());
+    return base.top();
+  }
+
+  void push(T val) {
+    base.push(std::move(val));
+    normalize();
+  }
+
+  template <class... Args>
+  void emplace(Args... args) {
+    base.emplace(args...);
+    normalize();
+  }
+
+  void pop() {
+    assert(!empty());
+    base.pop();
+    normalize();
+  }
+
+  void erase(T val) {
+    erased.push(std::move(val));
+    normalize();
+  }
+};

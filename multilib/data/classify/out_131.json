@@ -1,0 +1,243 @@
+[
+{
+"id": 629,
+"core": "skyline",
+"names": [
+"skyline",
+"Pareto frontier",
+"maximal points",
+"non-dominated points",
+"2D skyline",
+"Pareto front"
+],
+"summary": "Maintains a dynamic set of 2D integer points under insertion, discarding any point dominated by an existing one, and supports O(log n) dominance tests plus an O(1) query for the minimum x+y among the gap points between consecutive frontier points. Implemented with a std::set of non-dominated points and a multiset of gap values updated incrementally in amortized O(log n) per insert.",
+"scope": "specialized",
+"specialization": "2D integer points only; insertion-only; dominance test and minimum x+y gap query",
+"also": [],
+"same_as": [
+629
+]
+},
+{
+"id": 1585,
+"core": "dominator-tree",
+"names": [
+"dominator tree",
+"Lengauer-Tarjan",
+"immediate dominator tree",
+"idom tree",
+"dominators"
+],
+"summary": "Builds the dominator tree of a directed graph from a root using the Lengauer-Tarjan algorithm in O(m log n) and answers dominance queries in O(1) via Euler-tour intervals of the tree. Uses fixed-size MAX arrays and recursive DFS with eval path compression, treating unreachable nodes as vacuously dominated and leaving the root without an idom.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1585,
+1579,
+1582,
+1583,
+1586
+]
+},
+{
+"id": 1074,
+"core": "3d-maxima",
+"names": [
+"3D maxima",
+"maximal points",
+"Pareto frontier in 3D",
+"Kung-Luccio-Preparata",
+"vector maxima",
+"non-dominated points"
+],
+"summary": "Counts the maximal non-dominated points of a set of 3D integer points in O(n log n), where one point dominates another if all three coordinates are strictly smaller. Implements the Kung-Luccio-Preparata sweep by processing points in decreasing x order and maintaining a multiset frontier in the (y,z) plane, with input coordinates negated in main.",
+"scope": "specialized",
+"specialization": "3D integer points only; counts maximal points; strict coordinate-wise dominance",
+"also": [],
+"same_as": [
+1074
+]
+},
+{
+"id": 1579,
+"core": "dominator-tree",
+"names": [
+"dominator tree",
+"Lengauer-Tarjan",
+"immediate dominator tree",
+"idom tree",
+"semidominator tree"
+],
+"summary": "Intended to build a dominator tree using the Lengauer-Tarjan approach, with a union-find-like structure whose eval uses a comparator on semidominators and a reverse graph built from the input graph. This is an unfinished fragment: run only processes reverse edges to compute semidominators and never derives idom or constructs the tree, and its DFS and link code contain errors.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1585,
+1579,
+1582,
+1583,
+1586
+]
+},
+{
+"id": 3541,
+"core": "3d-lis",
+"names": [
+"3D LIS",
+"3D longest increasing subsequence",
+"longest chain in 3D",
+"CDQ DP",
+"dominance DP",
+"3D dominance longest chain"
+],
+"summary": "Computes for each 3D point i the value dp[i] = 1 plus the maximum dp[j] over points j dominated by i, giving the longest chain under three-coordinate dominance in O(n log squared n) time and O(n) memory. Uses a CDQ-style divide-and-conquer over groups of equal x combined with a coordinate-compressed Fenwick tree over z, updating answers from the left half into the right half.",
+"scope": "specialized",
+"specialization": "maximum-length chain in 3D integer point dominance only",
+"also": [],
+"same_as": [
+3541
+]
+},
+{
+"id": 1582,
+"core": "dominator-tree",
+"names": [
+"dominator tree",
+"Lengauer-Tarjan",
+"immediate dominator tree",
+"idom array",
+"dominators"
+],
+"summary": "Returns the array of immediate dominators, with -1 for unreachable vertices, for a directed graph from a given root via the Lengauer-Tarjan algorithm. Templated on the graph type, it uses DFS order, a reverse graph, recursive find with semidominator-based path compression and bucket processing, and depends on an external reverse_graph helper.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1585,
+1579,
+1582,
+1583,
+1586
+]
+},
+{
+"id": 1285,
+"core": "topological-sweep",
+"names": [
+"topological sweep",
+"rotating sweep",
+"rotating line sweep",
+"allowable sequence",
+"sweep by direction"
+],
+"summary": "Enumerates all point orderings induced by sweeping a direction over a planar point set by sorting directed pairs by the angle of their rotated difference vector and swapping adjacent points in O(n squared log n) time. Assumes no coincident points, relies on external rotate90, quad and compare_angle helpers, and asserts that every swapped pair is adjacent in the current order.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1285
+]
+},
+{
+"id": 1089,
+"core": "delaunay-triangulation",
+"names": [
+"Delaunay triangulation",
+"Delaunay graph",
+"quad-edge Delaunay",
+"Voronoi dual",
+"divide-and-conquer Delaunay",
+"DT"
+],
+"summary": "Computes the Delaunay triangulation of distinct 2D points as an adjacency list in O(n log n) using a divide-and-conquer quad-edge implementation. Neighbors of each vertex are emitted in angular order, the incircle test uses __int128 to support coordinates up to 1e9, and the collinear case is special-cased to a path.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1089
+]
+},
+{
+"id": 3411,
+"core": "non-dominated-suffix",
+"names": [
+"non-dominated suffix",
+"non-dominated suffixes",
+"Lyndon factorization",
+"Duval algorithm",
+"Z algorithm",
+"border chain"
+],
+"summary": "Returns the lengths of the non-dominated suffixes of a string, meaning suffixes X for which no smaller suffix Y exists with Y not a prefix of X, and these lengths form a chain of mutually bordering suffixes. Combines an incremental Lyndon factorization with the Z algorithm on the reversed string to test the dominance condition for candidate cut points.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3411
+]
+},
+{
+"id": 1303,
+"core": "simple-polygon-test",
+"names": [
+"simple polygon test",
+"polygon simplicity test",
+"self-intersection detection",
+"segment intersection sweep",
+"simple polygon check"
+],
+"summary": "Decides whether a polygon given by its vertices is simple, with no self-intersections, in O(n log n) by sweeping segment endpoints and checking only neighboring active edges for intersection. Uses a custom line comparator in a std::set sweep status, ignores intersections between adjacent edges, and additionally rejects degenerate cases where a neighboring vertex lies on an edge.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1303
+]
+},
+{
+"id": 1583,
+"core": "dominator-tree",
+"names": [
+"dominator tree",
+"Lengauer-Tarjan",
+"immediate dominator tree",
+"idom tree",
+"dominators"
+],
+"summary": "Builds the dominator tree of a directed graph from root 1 using the Lengauer-Tarjan algorithm and reports input edges (u,v) for which u does not dominate v. Hard-wired to N=2e5 with static arrays and a stdin and stdout main, it derives idom from semidominators with a custom DSU-like find and answers dominance using Euler intervals of the built tree.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1585,
+1579,
+1582,
+1583,
+1586
+]
+},
+{
+"id": 1586,
+"core": "dominator-tree",
+"names": [
+"dominator tree",
+"Lengauer-Tarjan",
+"immediate dominator tree",
+"idom tree",
+"dominators"
+],
+"summary": "Computes immediate dominators of a directed graph from a source with the Lengauer-Tarjan algorithm in O(M log N over log of 2 plus M over N) time and O(M plus N) space, returning the idom array. Uses an iterative DFS, a min-valued DSU with path compression for eval, semidominator buckets, and a two-pass correction of idom, with edges supplied through add_edge.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1585,
+1579,
+1582,
+1583,
+1586
+]
+}
+]

@@ -1,0 +1,230 @@
+[
+{
+"id": 2285,
+"core": "continued-fraction",
+"names": [
+"continued-fraction",
+"continued fraction",
+"continued fraction expansion",
+"simple continued fraction",
+"CF expansion",
+"regular continued fraction"
+],
+"summary": "Computes the simple continued fraction expansion of a rational p/q via the Euclidean algorithm together with the convergents of every prefix of that expansion. get_frac returns the coefficient vector in O(log q) and convergents returns numerator/denominator pairs for each prefix; the interface is restricted to signed 64-bit integer inputs.",
+"scope": "specialized",
+"specialization": "rational numbers p/q given as 64-bit integers only",
+"also": [],
+"same_as": [
+2285
+]
+},
+{
+"id": 2286,
+"core": "gosper-algorithm",
+"names": [
+"gosper-algorithm",
+"Gosper's algorithm",
+"continued fraction arithmetic",
+"homographic algorithm",
+"bihomographic algorithm",
+"CF arithmetic"
+],
+"summary": "Implements exact arithmetic on continued fractions with Gosper's homographic (HoloGen) and bihomographic (ArithGen) transformations, supporting addition, subtraction, multiplication, division, scalar multiplication, comparison and real evaluation without converting to rationals. Coefficients are produced lazily by shared_ptr-linked Generator objects so infinite fractions can be combined, and toReal unrolls only 20 terms.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2286
+]
+},
+{
+"id": 2537,
+"core": "pells-equation",
+"names": [
+"pells-equation",
+"Pell's equation",
+"Pell equation",
+"Pell's equation solver",
+"x^2 - n y^2 = 1",
+"Pell solver"
+],
+"summary": "Generates the first k positive integer solutions (x, y) to x^2 - n*y^2 = 1 from the periodic continued fraction expansion of sqrt(n). The period is found in O(sqrt n) with the standard (n, m, a) recurrence, convergents are built by recursion, and later solutions are powers of the fundamental solution; n must be positive and non-square.",
+"scope": "specialized",
+"specialization": "solves x^2 - n*y^2 = 1 only; requires positive non-square n; O(sqrt n)",
+"also": [],
+"same_as": [
+2537
+]
+},
+{
+"id": 2633,
+"core": "simplest-fraction-in-interval",
+"names": [
+"simplest-fraction-in-interval",
+"simplest fraction in interval",
+"simplest rational in interval",
+"lowest denominator fraction in interval",
+"fraction with minimum denominator between two fractions",
+"simplest rational between two rationals"
+],
+"summary": "Finds the fraction f with the smallest denominator strictly between two given fractions a < b using a recursive continued-fraction step that removes the common integer part and swaps the remaining fractions. The single function bet takes (numerator, denominator) pairs with non-negative components and is stated to work for all values below 2^62.",
+"scope": "specialized",
+"specialization": "fractions with non-negative numerator and denominator; values below 2^62",
+"also": [],
+"same_as": [
+2633
+]
+},
+{
+"id": 3179,
+"core": "rational-gcd",
+"names": [
+"rational-gcd",
+"rational gcd",
+"gcd of rationals",
+"gcd of fractions",
+"qgcd",
+"greatest common divisor of rational numbers"
+],
+"summary": "Computes the gcd and lcm of rational numbers given as Python Fraction objects, with qlcm formed from lcm of the cross-products over the common denominator and qgcd defined as p*q/qlcm(p,q). The file is just two small utility functions with no input handling or additional rational arithmetic beyond the fractions module.",
+"scope": "specialized",
+"specialization": "Python Fraction rational operands only",
+"also": [],
+"same_as": [
+3179
+]
+},
+{
+"id": 2799,
+"core": "fast-doubling",
+"names": [
+"fast-doubling",
+"fast doubling",
+"Fibonacci fast doubling",
+"Fibonacci doubling formula",
+"binary doubling Fibonacci",
+"Fibonacci in O(log n)"
+],
+"summary": "Computes the nth Fibonacci number modulo a caller-supplied modulus in O(log n) using the fast-doubling identities for F(2k) and F(2k+1). The function iterates over the bits of a non-negative long long n and returns an int, so the modulus is effectively limited to 32-bit signed values.",
+"scope": "specialized",
+"specialization": "single Fibonacci number modulo given int modulus; n >= 0; result returned as int",
+"also": [],
+"same_as": [
+2799
+]
+},
+{
+"id": 2307,
+"core": "baby-step-giant-step",
+"names": [
+"baby-step-giant-step",
+"baby-step giant-step",
+"BSGS",
+"discrete logarithm",
+"Shanks baby-step giant-step",
+"discrete log via BSGS"
+],
+"summary": "Finds the minimum non-negative x with a^x = b (mod m) in O(sqrt m) using baby-step giant-step with a GNU pb_ds gp_hash_table for the baby steps, returning -1 when no solution exists. A companion routine handles non-coprime a and m by repeatedly dividing out gcds and using a modular inverse obtained from extended Euclid, while the main routine assumes gcd(a,m)=1.",
+"scope": "specialized",
+"specialization": "discrete logarithm modulo integer m; main routine assumes gcd(a,m)=1, with a non-coprime fallback",
+"also": [],
+"same_as": [
+2307
+]
+},
+{
+"id": 2375,
+"core": "floor-sum",
+"names": [
+"floor-sum",
+"floor sum",
+"floor_sum",
+"sum of floor of arithmetic progression",
+"Euclidean floor sum",
+"AtCoder floor sum"
+],
+"summary": "Computes sum_{i=0}^{n-1} floor((a + d*i)/m) in O(log m) with a Euclidean-style recursion and derives mod_sum for the corresponding sum of residues. The demo main uses mod_sum over successive powers of two to recover a bit-level answer for POJ 3495; all values are long long and the recursion assumes 0 <= a,d < m.",
+"scope": "specialized",
+"specialization": "floor sums and residue sums of integer arithmetic progressions modulo m; O(log m)",
+"also": [],
+"same_as": [
+2375
+]
+},
+{
+"id": 2399,
+"core": "distinct-kth-powers-modulo-n",
+"names": [
+"distinct-kth-powers-modulo-n",
+"number of distinct k-th powers modulo n",
+"distinct kth powers modulo n",
+"k-th power residues",
+"power residue count",
+"count of distinct powers mod n"
+],
+"summary": "Counts the distinct values of a^k mod n over all integers a by multiplicatively combining per-prime-power counts derived from Euler's totient and gcd. The helper f handles a prime power recursively with a special branch for p=2 in O(cnt^2), while yo factors n by trial division up to sqrt(n).",
+"scope": "specialized",
+"specialization": "counts distinct k-th power residues modulo n; assumes integer k >= 0 and n factored by trial division",
+"also": [],
+"same_as": [
+2399
+]
+},
+{
+"id": 2625,
+"core": "smallest-number-with-k-divisors",
+"names": [
+"smallest-number-with-k-divisors",
+"smallest number with k divisors",
+"minimum integer with exactly k divisors",
+"smallest integer with given number of divisors",
+"minimal number with d divisors",
+"minimum number with k factors"
+],
+"summary": "Finds the smallest positive integer with exactly a given number of divisors by factoring the desired divisor count into factors x, assigning exponent x-1 to successive primes and minimizing via memoized DP over log-primes. A linear sieve provides smallest prime factors and primes below 1e6 and modular exponentiation produces the answer modulo 1e9+7; the input count is incremented by one before use.",
+"scope": "specialized",
+"specialization": "finds smallest integer with exactly k divisors; uses primes below 1e6 and returns the value modulo 1e9+7",
+"also": [],
+"same_as": [
+2625
+]
+},
+{
+"id": 2523,
+"core": "lattice-point-count",
+"names": [
+"lattice-point-count",
+"lattice point counting",
+"count lattice points under a line",
+"lattice points in a right triangle",
+"modular range count",
+"counting solutions to ax+by<=c"
+],
+"summary": "Counts non-negative integer solutions (x, y) to a*x + b*y <= c in logarithmic time with an Euclidean-style recursion and uses it to count x in [0,n] with a*x mod m inside a given range. mod_count_range assembles four mod_count calls for full range queries; every argument is a long long and the coefficients and modulus must be positive.",
+"scope": "specialized",
+"specialization": "counts lattice points and modular residues in ranges; requires positive coefficients and positive modulus",
+"also": [],
+"same_as": [
+2523
+]
+},
+{
+"id": 2686,
+"core": "sparse-big-integer",
+"names": [
+"sparse-big-integer",
+"sparse big integer",
+"big number with sparse digits",
+"Trygub number",
+"sparse big number",
+"big integer with sparse digits"
+],
+"summary": "Maintains an arbitrarily large signed integer as a sparse map from exponents to digits in base b^K with b=2 and K=30, supporting add(x,e) to add x*b^e and kth_digit(k) to read a binary digit. Carries propagate lazily during insertion with amortized O(log_b(n)^2 / K) cost, and intermediate digits may be negative or exceed the base.",
+"scope": "specialized",
+"specialization": "fixed base 2 stored in 2^30 chunks; only add(x,e) and kth_digit(k) are supported",
+"also": [],
+"same_as": [
+2686
+]
+}
+]

@@ -1,0 +1,243 @@
+[
+{
+"id": 913,
+"core": "sqrt-tree",
+"names": [
+"sqrt tree",
+"Sqrt Tree",
+"square root tree",
+"sqrt decomposition tree",
+"SQRT Tree"
+],
+"summary": "Builds a static sqrt-decomposition tree over an arbitrary monoid and answers associative range-product queries prod(L, R) in O(1) time after O(n log log n) preprocessing. This implementation fixes three layers with block sizes 8, 64 and 4096 (N <= 2^24) and has no point-update operation.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+913,
+914
+]
+},
+{
+"id": 914,
+"core": "sqrt-tree",
+"names": [
+"sqrt tree",
+"Sqrt Tree",
+"square root tree",
+"sqrt decomposition tree",
+"SQRT tree",
+"\u221a tree"
+],
+"summary": "Builds a sqrt tree over an associative operation with O(n log log n) preprocessing, O(1) range queries and O(sqrt(n)) point updates. The item type and op function are global definitions meant to be edited per problem, while layer block sizes are derived automatically from n.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+913,
+914
+]
+},
+{
+"id": 3506,
+"core": "suffix-automaton",
+"names": [
+"suffix automaton",
+"Suffix Automaton",
+"SAM",
+"DAWG",
+"deterministic acyclic word graph",
+"suffix automaton DAWG"
+],
+"summary": "Constructs a suffix automaton (DAWG) of a string in O(n) time with a fixed-size array of states holding 128-entry transition tables, suffix links, inverse suffix links and first occurrence positions. The file only demonstrates construction on the sample string ababcc and provides no substring query helpers.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3505,
+3506
+]
+},
+{
+"id": 3515,
+"core": "suffix-tree",
+"names": [
+"suffix tree",
+"Suffix Tree",
+"Ukkonen's algorithm",
+"Ukkonen suffix tree",
+"online suffix tree",
+"compressed suffix trie"
+],
+"summary": "Builds a suffix tree online with Ukkonen's algorithm in O(26 N) for a lowercase-letter string stored in fixed-size arrays, with nodes holding [l, r) index ranges. A static LCS routine concatenates two strings with separators and finds the longest common substring by a DFS over the tree.",
+"scope": "specialized",
+"specialization": "lowercase 'a'-'z' alphabet only (ALPHA=26), fixed capacity N=200010",
+"also": [],
+"same_as": [
+3512,
+3515,
+3516
+]
+},
+{
+"id": 3505,
+"core": "suffix-automaton",
+"names": [
+"suffix automaton",
+"Suffix Automaton",
+"SAM",
+"DAWG",
+"deterministic acyclic word graph",
+"suffix automaton string matcher"
+],
+"summary": "Builds a suffix automaton in O(n) time with Java State objects and uses it in methods that enumerate all occurrences of a pattern and compute the longest common substring of two strings. Inverse suffix links and first positions are stored to support occurrence enumeration, and the builder is parameterised over CharSequence.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3505,
+3506
+]
+},
+{
+"id": 3512,
+"core": "suffix-tree",
+"names": [
+"suffix tree",
+"Suffix Tree",
+"Ukkonen's algorithm",
+"Ukkonen suffix tree",
+"online suffix tree",
+"ST"
+],
+"summary": "Implements Ukkonen's online suffix tree construction in O(26 N) using fixed-size arrays, where each node stores an [l, r) range into the input string. A static LCS routine finds the longest common substring of two strings by concatenating them with two separator symbols and traversing the tree.",
+"scope": "specialized",
+"specialization": "lowercase 'a'-'z' alphabet only (ALPHA=26), fixed capacity N=200010",
+"also": [],
+"same_as": [
+3512,
+3515,
+3516
+]
+},
+{
+"id": 3516,
+"core": "suffix-tree",
+"names": [
+"suffix tree",
+"Suffix Tree",
+"Ukkonen's algorithm",
+"Ukkonen suffix tree",
+"online suffix tree",
+"compressed suffix trie"
+],
+"summary": "Implements Ukkonen's online suffix tree construction in O(26 N) using fixed-size arrays, with nodes storing [l, r) index ranges into the string. A DFS-based static LCS routine finds the longest common substring of two strings joined by two separator symbols.",
+"scope": "specialized",
+"specialization": "lowercase 'a'-'z' alphabet only (ALPHA=26), fixed capacity N=200010",
+"also": [],
+"same_as": [
+3512,
+3515,
+3516
+]
+},
+{
+"id": 3347,
+"core": "z-function",
+"names": [
+"Z-function",
+"Z-algorithm",
+"Z-array",
+"prefix-prefix array",
+"prefix-prefix function",
+"z-values"
+],
+"summary": "Computes the Z-function of an integer array in O(n), where ret[i] is the length of the longest prefix with str[0..m) equal to str[i..i+m) and ret[0] equals n. It extends the current Z-box and copies earlier values, operating on vector<int> rather than characters.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3347
+]
+},
+{
+"id": 2055,
+"core": "rerooting-dp",
+"names": [
+"rerooting DP",
+"re-rooting DP",
+"all directions DP",
+"rerooting dynamic programming",
+"tree rerooting",
+"all-direction tree DP"
+],
+"summary": "Performs all-directions (rerooting) DP on a tree in O(n) using two DFS passes that combine prefix and suffix aggregates over each node's children. A Traits template supplies the value type, neutral element, merge, init and post-processing hooks, exposing values for both directions of every edge and for every vertex.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2055
+]
+},
+{
+"id": 2235,
+"core": "maximum-vertex-edge-matching",
+"names": [
+"maximum matching between vertices and edges",
+"vertex-edge matching",
+"edge-vertex matching",
+"incidence graph matching",
+"maximum bipartite matching in incidence graph",
+"vertex edge matching"
+],
+"summary": "Finds a maximum matching that pairs vertices of an undirected graph with incident edges, returned as (vertex, edge-id) pairs, in linear time. It runs a DFS per connected component, using the first back edge as the unmatched root edge and flipping matches as it unwinds.",
+"scope": "specialized",
+"specialization": "undirected graphs only; matches vertices to incident edges of the same graph",
+"also": [],
+"same_as": [
+2235
+]
+},
+{
+"id": 3565,
+"core": "bit-matrix-transpose",
+"names": [
+"bit matrix transpose",
+"bitwise matrix transpose",
+"binary matrix transpose",
+"matrix transpose",
+"bit transpose",
+"delta-swap transpose"
+],
+"summary": "Transposes an n x m bit matrix packed into machine-word rows in O((n+m) log(n+m)) using word-level delta-swap operations. It requires max(n,m) to fit in the UINT bit width, can preserve the input with keep_A, and returns an m-row packed matrix.",
+"scope": "specialized",
+"specialization": "bit-packed matrices stored in UINT words; max(n,m) <= UINT bit width",
+"also": [],
+"same_as": [
+3565
+]
+},
+{
+"id": 2568,
+"core": "lehmer-prime-counting",
+"names": [
+"Lehmer prime counting",
+"Lehmer's prime counting algorithm",
+"prime counting function",
+"pi(x) counting",
+"Legendre prime counting",
+"Meissel-Lehmer algorithm"
+],
+"summary": "Computes the prime-counting function pi(n) using Lehmer's algorithm, backed by a sieve, a precomputed Legendre phi table and a recursive yo(n, k) routine, with main() printing Lehmer(n). It also exposes Legendre's O(n^(2/3)) method and uses fixed limits MAXN = 20000010, PHI_N = 100000 and PHI_K = 100.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"legendre-prime-counting",
+"sieve-of-erathosthenes",
+"legendre-phi-function"
+],
+"same_as": [
+2568
+]
+}
+]

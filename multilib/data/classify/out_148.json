@@ -1,0 +1,232 @@
+[
+{
+"id": 778,
+"core": "range-chmin-chmax",
+"names": [
+"range chmin chmax",
+"chmin chmax",
+"range clamp",
+"range min-max clamp",
+"clamp add with cost",
+"segment tree beats monoid"
+],
+"summary": "Defines a monoid of functions x -> clamp(x, L, R) + a that track the costs of forcing chmax and chmin, and composes them in O(1) via op. It is a function-composition building block rather than a standalone data structure, parameterized by the value type T.",
+"scope": "specialized",
+"specialization": "clamp/add with chmin and chmax costs only",
+"also": [],
+"same_as": [
+778
+]
+},
+{
+"id": 782,
+"core": "segment-tree-beats",
+"names": [
+"segment tree beats",
+"beats",
+"segment tree beats (chmax/add)",
+"range chmax segment tree",
+"beats segment tree",
+"segment tree beats with add and chmax"
+],
+"summary": "A segment tree beats structure supporting range add, range chmax, point set, and range sum/min queries in amortized logarithmic time. It is specialized to the add-plus-chmax update family, maintaining min, min2, minc and sum and flagging when the beats invariant fails.",
+"scope": "specialized",
+"specialization": "range add and range chmax updates with sum and min query",
+"also": [],
+"same_as": [
+782
+]
+},
+{
+"id": 2172,
+"core": "tree-diameter",
+"names": [
+"tree diameter",
+"diameter of a tree",
+"tree diameter monoid",
+"diameter merging",
+"tree diameter endpoints"
+],
+"summary": "Provides a monoid that merges diameter endpoint pairs of tree subtrees using a fixed tree's distance function, enabling diameter composition over a sequence. It requires registering a live tree via set_tree and uses a static tree pointer keyed by an id template parameter.",
+"scope": "specialized",
+"specialization": "requires an external tree with a dist() method; merges endpoint pairs only",
+"also": [],
+"same_as": [
+2172
+]
+},
+{
+"id": 2373,
+"core": "floor-sum",
+"names": [
+"floor sum",
+"floor_sum",
+"sum of floor",
+"floor path power sum",
+"Euclidean floor sum",
+"floor linear sum"
+],
+"summary": "Defines a monoid that accumulates sums of x^k1 y^k2 along the floor path of the Euclidean-style floor decomposition, tracking x and y displacements for composition. It is parameterized by exponent bounds K1, K2 and a value type, and serves as a composition building block rather than a standalone solver.",
+"scope": "specialized",
+"specialization": "monomial sums x^k1 y^k2 along a floor path with fixed K1, K2",
+"also": [],
+"same_as": [
+2373,
+2374
+]
+},
+{
+"id": 2374,
+"core": "floor-sum",
+"names": [
+"weighted floor sum",
+"floor sum with weights p q",
+"floor path weighted power sum",
+"p^x q^y floor sum",
+"floor_sum",
+"floor path sum"
+],
+"summary": "Implements the same floor-path power-sum monoid but multiplies each contribution by p^x q^y, with p and q configurable through set_pq. It is the weighted generalization used for sums of p^x q^y x^k1 y^k2 and is likewise a composition building block.",
+"scope": "specialized",
+"specialization": "weighted (p^x q^y) monomial sums x^k1 y^k2 along a floor path",
+"also": [],
+"same_as": [
+2373,
+2374
+]
+},
+{
+"id": 3031,
+"core": "min-plus-matrix",
+"names": [
+"min-plus matrix multiplication",
+"min-plus matrix",
+"distance product",
+"tropical matrix multiplication",
+"min-plus product",
+"min-plus matrix monoid"
+],
+"summary": "Defines a monoid for K by K matrices under min-plus (tropical) multiplication, with an optional upper-triangular fast path that skips below-diagonal entries. It supplies the identity matrix and composes matrices in O(K^3) time, or about half that in upper-triangular mode.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3031
+]
+},
+{
+"id": 3021,
+"core": "max-plus-matrix",
+"names": [
+"max-plus matrix multiplication",
+"max-plus matrix",
+"max-plus product",
+"max tropical matrix multiplication",
+"max-plus matrix monoid",
+"max-plus matrix product"
+],
+"summary": "Defines a monoid for K by K matrices under max-plus multiplication, with an optional upper-triangular fast path. It mirrors the min-plus variant but uses max and negative infinity, composing matrices in O(K^3) time.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3021
+]
+},
+{
+"id": 3768,
+"core": "merge-sort",
+"names": [
+"merge sort",
+"mergesort",
+"merge_sort",
+"stable sort",
+"divide and conquer sort"
+],
+"summary": "Implements a merge sort over vectors of ints using a temporary buffer, and also a counting sort for bounded non-negative ints, with a main demonstrating both. The merge sort is the general O(n log n) routine while counting sort runs in O(n + max) and is restricted to small non-negative keys.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"counting-sort"
+],
+"same_as": [
+3768
+]
+},
+{
+"id": 3035,
+"core": "binary-exponentiation",
+"names": [
+"binary exponentiation",
+"exponentiation by squaring",
+"fast power",
+"monoid power",
+"pow",
+"repeated squaring"
+],
+"summary": "Implements monoid_pow, which raises a monoid element to a non-negative integer exponent by binary exponentiation in O(log exp) calls to op. If the monoid provides its own power() method it is detected through has_power_method and used, otherwise the function falls back to repeated squaring from the identity.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3035
+]
+},
+{
+"id": 3616,
+"core": "expression-evaluation",
+"names": [
+"arithmetic expression evaluation",
+"expression evaluation",
+"expression parser monoid",
+"arithmetic expression monoid",
+"evaluating + and * expressions",
+"expression monoid"
+],
+"summary": "Defines a monoid over characters that evaluates arithmetic expressions built from digits and the operators + and *, using a normalized small state (types 1, 2, 3) plus powers of ten for digit concatenation. It is restricted to single-digit non-negative operands with multiplication binding tighter than addition, and computes results in the given mint type.",
+"scope": "specialized",
+"specialization": "single-digit operands, only + and * operators, multiplication before addition",
+"also": [],
+"same_as": [
+3616
+]
+},
+{
+"id": 1524,
+"core": "dijkstra",
+"names": [
+"Dijkstra",
+"Dijkstra's algorithm",
+"dijkstra",
+"single-source shortest path",
+"SSA shortest path",
+"priority-queue shortest path"
+],
+"summary": "Implements Dijkstra's shortest-path algorithm with a sparse priority-queue version, an O(N^2) dense version, and a multi-source variant returning distances, parents and roots. It is generic over distance type T and graph type GT, with the multi-source overload requiring a prepared graph.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1524
+]
+},
+{
+"id": 1930,
+"core": "min-cost-flow",
+"names": [
+"min cost flow",
+"minimum cost flow",
+"min-cost flow",
+"min cost circulation",
+"successive shortest path",
+"dynamic min cost flow"
+],
+"summary": "Implements a dynamic min-cost flow on a line (path) graph, supporting online insertion and removal of sources and sinks with costs and capacities in O(|cap| log N) per operation. It uses two segment trees, one lazy over residual capacities and one over terminal costs, to greedily route flow toward a hub while accumulating total cost in ANS.",
+"scope": "specialized",
+"specialization": "dynamic min-cost flow restricted to a line/path graph with a hub",
+"also": [],
+"same_as": [
+1930
+]
+}
+]

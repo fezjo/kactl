@@ -1,0 +1,62 @@
+[
+{
+"id": 2297,
+"file": "multilib/number-theory/dirichlet-prefix-sum/maspypy__zeta.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3242,
+"file": "multilib/numerical/sum-over-subsets/NyaanNyaan__zeta-mobius-transform.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3248,
+"file": "multilib/numerical/sum-over-subsets/maspypy__zeta.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3243,
+"file": "multilib/numerical/sum-over-subsets/ei1333__subset-zeta-moebius-transform.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 2663,
+"file": "multilib/numerical/and-convolution/NyaanNyaan__and-convolution.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3103,
+"file": "multilib/numerical/or-convolution/NyaanNyaan__or-convolution.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2455,
+"file": "multilib/number-theory/mobius-function/ei1333__moebius-mu-table.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 3245,
+"file": "multilib/numerical/sum-over-subsets/ei1333__superset-zeta-moebius-transform.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 2615,
+"file": "multilib/number-theory/sieve-of-eratosthenes/ei1333__prime-table.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 2871,
+"file": "multilib/numerical/fwht/maspypy__bitwise_transform.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2322,
+"file": "multilib/number-theory/divisors/ei1333__divisor.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 3231,
+"file": "multilib/numerical/subset-convolution/other/ShahjalalShohag__SOS_convolutions.cpp",
+"repo": "ShahjalalShohag/code-library"
+}
+]

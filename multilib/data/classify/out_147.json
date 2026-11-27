@@ -1,0 +1,236 @@
+[
+{
+"id": 756,
+"core": "2d-segment-tree",
+"names": [
+"2D Segment Tree",
+"2D segtree",
+"2D SegmentTree",
+"Range Tree",
+"segment tree of segment trees",
+"2d-segment-tree"
+],
+"summary": "Supports point updates and axis-aligned rectangle queries over a 2D point set, combining values with a caller-supplied monoid in O(log^2 n) time. Distinctive: it is built offline from pre-collected (p,q) coordinates, compresses coordinates at every node, and is templated on the inner SegmentTree type.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+756
+]
+},
+{
+"id": 2551,
+"core": "pollard-rho",
+"names": [
+"Pollard's Rho",
+"Pollard Rho",
+"Pollard-rho factorization",
+"rho algorithm",
+"Pollard's rho factoring",
+"pollard-rho"
+],
+"summary": "Factorizes a 64-bit integer into its prime factors using Pollard's rho with a Miller-Rabin primality test and asymptotically about O(N^0.25) work. Distinctive: it uses a floating-point-based modular multiplication routine, fixed Miller-Rabin witness sets for 32-bit and larger inputs, and returns both a flat factor list and grouped (prime, exponent) pairs.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"miller-rabin-primality-test"
+],
+"same_as": [
+2551
+]
+},
+{
+"id": 3339,
+"core": "2d-rolling-hash",
+"names": [
+"2D Rolling Hash",
+"Rectangle Hash",
+"2D polynomial hash",
+"2D string hash",
+"rolling hash over a matrix",
+"2d-rolling-hash"
+],
+"summary": "Computes the hash of every r by c subrectangle of a character matrix by first hashing row fragments with one rolling hash and then hashing the resulting column of hashes. Distinctive: it is a thin function templated on modulus and two bases that relies on an included 1D RollingHash class and returns a full matrix of hashes.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3339
+]
+},
+{
+"id": 2121,
+"core": "top-tree",
+"names": [
+"Top Tree",
+"TopTree",
+"top-tree",
+"top tree data structure",
+"top-tree farthest query",
+"tree contraction data structure"
+],
+"summary": "Uses top-tree compress and rake aggregates to track farthest distances and to enumerate all vertices at maximum distance from a given vertex in a weighted tree. Distinctive: it supplies only the Farthest monoid and get_all_farthests routine on top of an externally included TopTree, navigating exposed compress/rake nodes rather than implementing the tree structure.",
+"scope": "specialized",
+"specialization": "farthest-node queries on weighted trees; requires an external TopTree implementation",
+"also": [],
+"same_as": [
+2121
+]
+},
+{
+"id": 2059,
+"core": "segment-tree-graph",
+"names": [
+"Range to Range",
+"RangeToRange",
+"segment tree graph",
+"range-to-range edges",
+"range edge decomposition",
+"segment-tree-graph"
+],
+"summary": "Builds an auxiliary graph made of two segment trees (a 'from' tree and a 'to' tree) so that a range-to-range edge can be expanded into O(log n) edges through a new intermediate node. Distinctive: it is a graph-construction utility that takes caller-provided callbacks f and g to actually add edges and only manages node numbering and the O(n) tree skeleton.",
+"scope": "specialized",
+"specialization": "range-to-range edges in graphs; requires caller-supplied edge callbacks",
+"also": [],
+"same_as": [
+2059
+]
+},
+{
+"id": 1493,
+"core": "cycle-detection",
+"names": [
+"Cycle Detection",
+"cycle-detection",
+"DFS cycle detection",
+"find cycle in graph",
+"cycle finding",
+"graph cycle detection"
+],
+"summary": "Finds one cycle in a graph with a DFS that marks vertices as in-progress or finished and reconstructs the cycle when a back edge is seen. Distinctive: a single template flag selects directed or undirected behavior, and build() returns the vertex sequence of the first cycle found or an empty vector.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1493
+]
+},
+{
+"id": 2330,
+"core": "euler-totient",
+"names": [
+"Euler's Totient",
+"Euler totient function",
+"Euler phi function",
+"phi function",
+"totient",
+"euler-totient"
+],
+"summary": "Computes Euler's totient phi(n) by trial-dividing n and multiplying the result by (p-1)/p for each distinct prime factor, in O(sqrt(n)) time. Distinctive: it is a single templated function for any integer type with no sieve or precomputation, handling the leftover large prime factor directly.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2330
+]
+},
+{
+"id": 2238,
+"core": "virtual-tree",
+"names": [
+"Virtual Tree",
+"Auxiliary Tree",
+"virtual tree construction",
+"compressed tree",
+"virtual-tree",
+"auxiliary-tree"
+],
+"summary": "Constructs the virtual tree spanning a given set of vertices, sorting them by DFS order, adding LCAs of consecutive vertices with a stack, and linking them in O(k log k). Distinctive: it inherits from an included LowestCommonAncestor for DFS order and depths, mutates the input vector by inserting LCAs, and relies on clear() to reset used nodes between queries.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2238
+]
+},
+{
+"id": 2204,
+"core": "triangle-enumeration",
+"names": [
+"Triangle Enumeration",
+"enumerate triangles",
+"triangle counting",
+"find all triangles",
+"triangle listing",
+"triangle-enumeration"
+],
+"summary": "Enumerates all triangles of an undirected graph by orienting edges from lower to higher (degree, vertex id) and marking common higher-ranked neighbors, invoking a callback for each triple. Distinctive: it assumes a simple graph (the comment suggests vector<set<int>> otherwise), runs in O(m^{3/2}), and reports triangles through a user-supplied f(x,y,z) instead of storing them.",
+"scope": "specialized",
+"specialization": "simple undirected graphs (no multi-edges); oriented by (degree, vertex id)",
+"also": [],
+"same_as": [
+2204
+]
+},
+{
+"id": 3369,
+"core": "longest-common-substring",
+"names": [
+"Longest Common Substring",
+"longest common substring",
+"LCS substring",
+"longest shared substring",
+"substring LCS",
+"longest-common-substring"
+],
+"summary": "Finds a longest common substring of two strings with an O(nm) DP where dp[i][j] is the length of the common suffix, then backtracks to return the substring itself. Distinctive: it uses sentinels and a full O(nm) table with chmax transitions, returning the empty string if no common character exists rather than using a suffix automaton.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3369
+]
+},
+{
+"id": 2694,
+"core": "gaussian-elimination",
+"names": [
+"Gaussian Elimination",
+"GF(2) Gaussian elimination",
+"Gauss-Jordan elimination",
+"binary Gaussian elimination",
+"row reduction",
+"gaussian-elimination"
+],
+"summary": "Provides bitset-based Gaussian elimination over GF(2) together with rank computation, matrix multiplication and matrix exponentiation. Distinctive: it is hard-wired to a bitset<4004> (MAX=2002) binary-matrix representation, uses augmented rows so gauss can also solve systems, and multiplies with a naive cubic loop over integer counters.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"matrix-rank",
+"matrix-multiplication",
+"matrix-exponentiation"
+],
+"same_as": [
+2694
+]
+},
+{
+"id": 3331,
+"core": "edit-distance",
+"names": [
+"Edit Distance",
+"Levenshtein Distance",
+"Levenshtein edit distance",
+"minimum edit distance",
+"string edit distance",
+"edit-distance"
+],
+"summary": "Computes the Levenshtein edit distance between two strings in O(nm) time and O(nm) space with unit insertion, deletion and substitution costs. Distinctive: it fills a full DP table initialized to n+m+1 using chmin transitions and returns only the final distance without any reconstruction.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3331
+]
+}
+]

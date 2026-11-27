@@ -1,0 +1,62 @@
+[
+{
+"id": 241,
+"file": "multilib/data-structures/convex-hull-trick/beet-aizu__convexhulltrick.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 243,
+"file": "multilib/data-structures/convex-hull-trick/beet-aizu__withindex.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 246,
+"file": "multilib/data-structures/convex-hull-trick/maspypy__cht_monotone.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 441,
+"file": "multilib/data-structures/interval-set/beet-aizu__segmentcontainer.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 247,
+"file": "multilib/data-structures/convex-hull-trick/maspypy__cht_monotone_F.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 249,
+"file": "multilib/data-structures/convex-hull-trick/other/ShahjalalShohag__Convex_Hull_Trick.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 260,
+"file": "multilib/data-structures/convex-hull-trick/other/kmyk__convex-hull-trick-with-monotonicity.inc.cpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 1058,
+"file": "multilib/geometry/convex-hull/maspypy__lower_integer_hull.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3730,
+"file": "multilib/various/persistent-convex-hull-trick/other/ShahjalalShohag__Persistent_CHT.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 262,
+"file": "multilib/data-structures/convex-hull-trick/other/ngthanhtrung23__convex_hull.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 259,
+"file": "multilib/data-structures/convex-hull-trick/other/indy256__ConvexHullOptimization.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 1056,
+"file": "multilib/geometry/convex-hull/ei1333__convex_hull.hpp",
+"repo": "ei1333/library"
+}
+]

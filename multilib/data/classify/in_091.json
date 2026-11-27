@@ -1,0 +1,62 @@
+[
+{
+"id": 346,
+"file": "multilib/data-structures/dynamic-segment-tree/maspypy__dynamic_lazy_segtree_sparse.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 348,
+"file": "multilib/data-structures/dynamic-segment-tree/maspypy__dynamic_segtree_sparse.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 718,
+"file": "multilib/data-structures/randomized-bst/maspypy__rbst_acted_set.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 984,
+"file": "multilib/data-structures/weight-balanced-leafy-tree/maspypy__wbt_acted_monoid.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 720,
+"file": "multilib/data-structures/randomized-bst/maspypy__rbst_monoid.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 719,
+"file": "multilib/data-structures/randomized-bst/maspypy__rbst_commutative_monoid.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 987,
+"file": "multilib/data-structures/weight-balanced-leafy-tree/maspypy__wbt_monoid.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 784,
+"file": "multilib/data-structures/segment-tree-beats/maspypy__segtree_beats.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 478,
+"file": "multilib/data-structures/lazy-segment-tree/maspypy__max_add.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 483,
+"file": "multilib/data-structures/lazy-segment-tree/maspypy__min_add.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 480,
+"file": "multilib/data-structures/lazy-segment-tree/maspypy__max_max.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 486,
+"file": "multilib/data-structures/lazy-segment-tree/maspypy__min_min.hpp",
+"repo": "maspypy/library"
+}
+]

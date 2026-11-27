@@ -1,0 +1,62 @@
+[
+{
+"id": 1504,
+"file": "multilib/graph/cycle-enumeration/other/spaghetti-source__cycle_enumeration.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 1797,
+"file": "multilib/graph/johnson-algorithm/other/ShahjalalShohag__Johnson_s_Algorithm.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1798,
+"file": "multilib/graph/johnson-algorithm/other/brunomaletta__johnson.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 3279,
+"file": "multilib/numerical/xor-basis/other/SathvikKuthuru__CycleBasis.h",
+"repo": "SathvikKuthuru/CatalanHackpack"
+},
+{
+"id": 1669,
+"file": "multilib/graph/find-4-cycle/maspypy__find_C4.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2524,
+"file": "multilib/number-theory/multiplicative-function-enumeration/NyaanNyaan__enamurate-multiplicative-function.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2003,
+"file": "multilib/graph/outerplanar-graph/maspypy__outerplanar.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1651,
+"file": "multilib/graph/eulerian-path/EulerWalk.h",
+"repo": "kth/kactl"
+},
+{
+"id": 1661,
+"file": "multilib/graph/eulerian-path/other/hockyy__EulerWalk.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 1657,
+"file": "multilib/graph/eulerian-path/other/ahsoltan__EulerWalk.h",
+"repo": "ahsoltan/kactl2"
+},
+{
+"id": 2443,
+"file": "multilib/number-theory/misc-number-theory/NyaanNyaan__elementary-function.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3429,
+"file": "multilib/strings/palindromic-tree/other/spaghetti-source__palindromic_tree.cc",
+"repo": "spaghetti-source/algorithm"
+}
+]

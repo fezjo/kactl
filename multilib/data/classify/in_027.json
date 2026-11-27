@@ -1,0 +1,62 @@
+[
+{
+"id": 75,
+"file": "multilib/combinatorial/loopy-nim/other/bqi343__LoopyNim.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 1807,
+"file": "multilib/graph/k-shortest-paths/other/bqi343__KthWalk.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 107,
+"file": "multilib/combinatorial/nim-product/maspypy__base.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1584,
+"file": "multilib/graph/dominator-tree/other/bqi343__DominatorTree.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 3514,
+"file": "multilib/strings/suffix-tree/other/bqi343__SuffixTree.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 2095,
+"file": "multilib/graph/strongly-connected-components/other/bqi343__SCCK.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 2116,
+"file": "multilib/graph/three-edge-connected-components/other/bqi343__ThreeEdgeCC.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 110,
+"file": "multilib/combinatorial/nim-product/other/ngthanhtrung23__nim_product.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 1422,
+"file": "multilib/graph/blossom/other/bqi343__FakeMatch.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 1615,
+"file": "multilib/graph/edge-biconnected-components/other/bqi343__TwoEdgeCC.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 2166,
+"file": "multilib/graph/tree-decomposition-width-2/other/bqi343__TreeDecomp2.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 1914,
+"file": "multilib/graph/maximum-clique/other/bqi343__MaxClique.h",
+"repo": "bqi343/cp-notebook"
+}
+]

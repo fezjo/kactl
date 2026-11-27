@@ -1,0 +1,234 @@
+[
+{
+"id": 1257,
+"core": "polygon-region-decomposition",
+"names": [
+"polygon region decomposition",
+"polygon-region-decomposition",
+"polygon subdivision",
+"polygon partition",
+"non-crossing diagonal regions",
+"face decomposition"
+],
+"summary": "Splits a simple polygon whose vertices are 0-indexed in boundary order by a set of non-crossing diagonals into the resulting regions, and also records the dual adjacency between regions separated by each diagonal. It processes diagonals sorted by boundary distance using an ordered set to extract each region, and is a fragment with global adjacency arrays capped at MN = 300111.",
+"scope": "specialized",
+"specialization": "simple polygons with non-crossing diagonals only",
+"also": [],
+"same_as": [
+1257
+]
+},
+{
+"id": 1444,
+"core": "centroid-decomposition",
+"names": [
+"centroid decomposition",
+"centroid-decomposition",
+"tree centroid decomposition",
+"centroid decomposition tree",
+"separator decomposition",
+"CentroidDecomposition"
+],
+"summary": "Builds a centroid decomposition of an undirected tree and exposes the resulting decomposition tree as per-centroid child lists together with the root. The template accepts any adjacency-list graph G, constructs the decomposition recursively using subtree-size and centroid searches in O(n log n), and stores children in `tree`.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1444,
+1446
+]
+},
+{
+"id": 1626,
+"core": "bipartite-edge-coloring",
+"names": [
+"bipartite edge coloring",
+"bipartite-edge-coloring",
+"bipartite edge colouring",
+"edge coloring of bipartite graphs",
+"regular bipartite edge coloring",
+"BipartiteEdgeColoring"
+],
+"summary": "Colors the edges of a bipartite graph using the minimum number of colors via repeated Euler-tour splitting and a perfect-matching routine. It assumes both sides have n vertices, supports multiple edges, is 0-indexed, and runs in O(M log M).",
+"scope": "specialized",
+"specialization": "bipartite graphs with equal-sized sides",
+"also": [],
+"same_as": [
+1626
+]
+},
+{
+"id": 2104,
+"core": "strongly-connected-components",
+"names": [
+"strongly connected components",
+"strongly-connected-components",
+"SCC",
+"Tarjan's SCC algorithm",
+"Tarjan algorithm",
+"DirectedDfs"
+],
+"summary": "Finds all strongly connected components of a directed graph with a recursive Tarjan low-link DFS and assigns each vertex a component id. Components are emitted in topological order, the interface is 0-indexed, and `build_scc_dag()` returns the condensation DAG.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2104
+]
+},
+{
+"id": 1734,
+"core": "gomory-hu-tree",
+"names": [
+"Gomory-Hu tree",
+"gomory-hu-tree",
+"Gomory Hu tree",
+"minimum cut tree",
+"min-cut tree",
+"cut-equivalent tree"
+],
+"summary": "Computes the minimum cut value between every pair of vertices of an undirected graph by constructing a Gomory-Hu tree with n max-flow calls. It relies on an external Dinic `MaxFlow`, keeps capacities in a matrix, and reports disconnected pairs as INF.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1734
+]
+},
+{
+"id": 2038,
+"core": "push-relabel",
+"names": [
+"push-relabel",
+"push relabel",
+"push-relabel max flow",
+"highest-label push-relabel",
+"preflow-push",
+"Goldberg-Tarjan algorithm"
+],
+"summary": "Computes maximum flow with a highest-label push-relabel (preflow-push) algorithm using the gap heuristic in O(V^2 sqrt(E)). The `MaxFlow` template is parameterized by flow type, is 0-indexed, supports directed and undirected edges via a reverse-capacity argument, and the code notes it fails for unsigned flow types.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2038
+]
+},
+{
+"id": 1399,
+"core": "bipartite-matching",
+"names": [
+"bipartite matching",
+"bipartite-matching",
+"maximum bipartite matching",
+"Kuhn's algorithm",
+"augmenting path algorithm",
+"Matching"
+],
+"summary": "Finds a maximum bipartite matching by repeatedly running DFS augmenting-path searches from all unmatched left vertices until no more matches are found. It assumes both sides have the same number of vertices, is 0-indexed, and uses an iteration-stamped `seen` array to avoid clearing visited flags between passes.",
+"scope": "specialized",
+"specialization": "equal-sized bipartitions with n vertices per side",
+"also": [],
+"same_as": [
+1399
+]
+},
+{
+"id": 1329,
+"core": "biconnected-components",
+"names": [
+"biconnected components",
+"biconnected-components",
+"2-vertex-connected components",
+"two-node-connected components",
+"block-cut tree",
+"Tarjan biconnected components"
+],
+"summary": "Finds articulation points and biconnected components of an undirected graph in O(n + m) with an iterative Hopcroft-Tarjan DFS and also builds the block-cut tree. It exposes `is_articulation`, a `block` list of vertex sets, and a `Graph` whose nodes are blocks and articulation points.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1329,
+2233
+]
+},
+{
+"id": 1627,
+"core": "vizing-algorithm",
+"names": [
+"Vizing's algorithm",
+"vizing-algorithm",
+"Vizing edge coloring",
+"edge coloring",
+"edge colouring",
+"D+1 edge coloring"
+],
+"summary": "Colors the edges of a simple undirected graph with at most D+1 colors, where D is the maximum degree, using Vizing's fan-augmentation algorithm in O(VE). It is 1-indexed, fixed to MAX_N = 444 vertices, and stores the coloring in matrix `G` with auxiliary arrays `C` and `X`.",
+"scope": "specialized",
+"specialization": "simple undirected graphs, D+1 colors, 1-indexed, MAX_N = 444",
+"also": [],
+"same_as": [
+1627
+]
+},
+{
+"id": 1446,
+"core": "centroid-decomposition",
+"names": [
+"centroid decomposition",
+"centroid-decomposition",
+"tree centroid decomposition",
+"centroid decomposition tree",
+"centroid-decomposition-tree",
+"CentroidDecomposition"
+],
+"summary": "Builds a centroid decomposition of a tree given as an ei1333-style `Graph<T>` and stores the result as `Graph<int> tree`. It recomputes subtree sizes and selects centroids recursively in O(n log n) and returns the root centroid from `build()`.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1444,
+1446
+]
+},
+{
+"id": 2167,
+"core": "tree-decomposition",
+"names": [
+"tree decomposition",
+"tree-decomposition",
+"treewidth-2 tree decomposition",
+"nice tree decomposition",
+"tree decomposition of treewidth 2",
+"get_tree_decomposition"
+],
+"summary": "Computes a tree decomposition, as bags and parent pointers, of a simple connected graph of treewidth at most 2 in O(N), and provides `get_nice_tree_decomposition` to convert it to leaf/introduce/forget/join form. It returns an empty pair when the input has treewidth greater than 2 and uses union-find with path compression over bags of size at most three.",
+"scope": "specialized",
+"specialization": "simple connected graphs of treewidth at most 2",
+"also": [],
+"same_as": [
+2167
+]
+},
+{
+"id": 2233,
+"core": "biconnected-components",
+"names": [
+"two-node-connected components",
+"2-vertex-connected components",
+"biconnected components",
+"biconnected-components",
+"2-node-connected components decomposition",
+"Tarjan biconnected components"
+],
+"summary": "Decomposes a simple undirected graph into its 2-node-connected (biconnected) components with Tarjan DFS in O(V + E). It returns a list of components, each a list of edges stored as ordered vertex pairs, collected from an explicit edge stack.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1329,
+2233
+]
+}
+]

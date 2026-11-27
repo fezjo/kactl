@@ -1,0 +1,62 @@
+[
+{
+"id": 1043,
+"file": "multilib/geometry/closest-pair/ClosestPair.h",
+"repo": "kth/kactl"
+},
+{
+"id": 1044,
+"file": "multilib/geometry/closest-pair/functional__ClosestPair.h",
+"repo": "kth/kactl"
+},
+{
+"id": 1047,
+"file": "multilib/geometry/closest-pair/other/bicsi__ClosestPair.h",
+"repo": "bicsi/kactl"
+},
+{
+"id": 1046,
+"file": "multilib/geometry/closest-pair/other/ShahjalalShohag__Closest_Pair_of_Points.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1045,
+"file": "multilib/geometry/closest-pair/maspypy__closest_pair.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1052,
+"file": "multilib/geometry/closest-pair/other/ngthanhtrung23__closest_pair.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 1137,
+"file": "multilib/geometry/kd-tree/geometry__kdTree.h",
+"repo": "kth/kactl"
+},
+{
+"id": 1147,
+"file": "multilib/geometry/kd-tree/other/hockyy__kdTree.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 1084,
+"file": "multilib/geometry/delaunay-triangulation/other/bicsi__Delaunay.h",
+"repo": "bicsi/kactl"
+},
+{
+"id": 1201,
+"file": "multilib/geometry/minkowski-sum/other/potatoesandfrenchfries__MinkowskiSum.h",
+"repo": "potatoesandfrenchfries/kactl"
+},
+{
+"id": 2284,
+"file": "multilib/number-theory/continued-fractions/ContinuedFractions.h",
+"repo": "kth/kactl"
+},
+{
+"id": 1167,
+"file": "multilib/geometry/line-hull-intersection/other/bqi343__LineHull.h",
+"repo": "bqi343/cp-notebook"
+}
+]

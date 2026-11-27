@@ -1,0 +1,237 @@
+[
+{
+"id": 2289,
+"core": "coprime-factorization",
+"names": [
+"coprime factorization",
+"pairwise coprime factorization",
+"coprime basis",
+"coprime decomposition",
+"gcd-based factorization",
+"coprime factor decomposition"
+],
+"summary": "Computes a pairwise coprime basis and expresses each input integer as a product of powers of these basis elements, returned as (index, exponent) pairs. It builds the basis incrementally via gcd-based cancellation in O(N^2 log A) time and is templated over any integer type T.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2289
+]
+},
+{
+"id": 3373,
+"core": "lyndon-factorization",
+"names": [
+"Lyndon factorization",
+"incremental Lyndon factorization",
+"Chen-Fox-Lyndon factorization",
+"Duval algorithm",
+"Lyndon word factorization",
+"minimal suffix factorization"
+],
+"summary": "Computes the Lyndon factorization of a string incrementally, supporting single-character appends and returning the minimum suffix length or the factorization boundaries. It maintains Lyndon/suffix pointers in Duval style and answers factorization in linear time after all characters are added.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3373
+]
+},
+{
+"id": 3136,
+"core": "cyclotomic-polynomial",
+"names": [
+"cyclotomic polynomial",
+"cyclotomic polynomial computation",
+"phi_N(x)",
+"cyclotomic factorization",
+"factorization of x^n - 1",
+"cyclotomic polynomial via Mobius inversion"
+],
+"summary": "Computes cyclotomic polynomials phi_N(x) modulo 998244353 and outputs the factorization of x^N - 1 into cyclotomic factors. It uses Mobius inversion with multiply/divide by x^d - 1, precomputes primes and Mobius values up to 1.1e5, and caches each computed polynomial.",
+"scope": "specialized",
+"specialization": "fixed modulus 998244353 and precomputed data only up to N = 1.1e5",
+"also": [],
+"same_as": [
+3136
+]
+},
+{
+"id": 2578,
+"core": "integer-factorization",
+"names": [
+"integer factorization",
+"prime factorization",
+"Pollard rho",
+"Fermat factorization",
+"trial division",
+"divisor enumeration"
+],
+"summary": "Factors a long by trial division in O(sqrt n) into a map of prime divisor to exponent, and also exposes Pollard's rho and Fermat methods that return a single divisor plus divisor enumeration. This Java class seeds Pollard rho with a fixed Random(1) and implements gcd, the quadratic g(x) = 41x+1, and a Fermat difference-of-squares loop.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"pollard-rho",
+"fermat-factorization",
+"trial-division",
+"divisor-enumeration"
+],
+"same_as": [
+2578
+]
+},
+{
+"id": 3415,
+"core": "palindromic-tree",
+"names": [
+"palindromic tree",
+"eertree",
+"palindrome tree",
+"palindromic automaton",
+"Eertree with series links",
+"minimum palindrome factorization"
+],
+"summary": "Implements an eertree (palindromic tree) that maintains distinct palindromic substrings, supports occurrence counting, and includes a series-link DP for minimum palindrome factorization. It is hard-wired to a 26-letter lowercase alphabet via nxt[26] and the main routine outputs the total count of palindromic occurrences.",
+"scope": "specialized",
+"specialization": "fixed 26-letter lowercase alphabet (nxt[26])",
+"also": [],
+"same_as": [
+3415
+]
+},
+{
+"id": 2544,
+"core": "pollard-rho",
+"names": [
+"Pollard rho",
+"Pollard's rho algorithm",
+"Pollard-Rho factorization",
+"Brent's rho",
+"Monte Carlo factorization",
+"fast prime factorization"
+],
+"summary": "Factors a 64-bit integer into its prime factors using deterministic-base Miller-Rabin tests and a Brent-batched Pollard rho recursion. It uses Montgomery modular arithmetic (Mint) with a static modulus to speed up modular multiplication inside the rho loop.",
+"scope": "specialized",
+"specialization": "64-bit unsigned integers only (uint64_t with static Montgomery modulus and fixed Miller-Rabin bases)",
+"also": [],
+"same_as": [
+2544
+]
+},
+{
+"id": 2550,
+"core": "squfof",
+"names": [
+"SQUFOF",
+"square form factorization",
+"Shanks' square form factorization",
+"squfof factorization",
+"continued fraction factorization",
+"integer factorization"
+],
+"summary": "Factors integers up to about 10^18 in O(N^{1/4}) using Shanks' SQUFOF with several multipliers, backed by Miller-Rabin tests and integer sqrt/cbrt helpers. It is templated over integral types with automatic promotion to __int128 for intermediate arithmetic and several fixes for perfect-power cases such as p^3.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2550
+]
+},
+{
+"id": 3241,
+"core": "sum-of-rational-functions",
+"names": [
+"sum of rational functions",
+"sum of rationals",
+"rational function summation",
+"sum of fractions",
+"rational sum divide and conquer",
+"addition of rational functions"
+],
+"summary": "Computes the sum of rational functions (numerator/denominator polynomial pairs) by divide and conquer in O(N log^2 N), plus a fast variant for sums of wt[i]/(1 - A[i]x). The fast variant uses NTT-based merging with a naive cutoff for small blocks and returns the reduced numerator and denominator.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3241
+]
+},
+{
+"id": 2301,
+"core": "baby-step-giant-step",
+"names": [
+"baby-step giant-step",
+"BSGS",
+"Shanks' baby-step giant-step",
+"discrete logarithm",
+"modular logarithm",
+"modLog"
+],
+"summary": "Returns the smallest positive x with a^x = b mod m (the discrete logarithm), or -1, in O(sqrt m) via baby-step giant-step; passing b=1 yields the multiplicative order. It extends textbook BSGS to non-coprime a and m using a gcd(a^n,m) == gcd(b,m) check after testing all small exponents.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2301,
+2308
+]
+},
+{
+"id": 2308,
+"core": "baby-step-giant-step",
+"names": [
+"baby-step giant-step",
+"BSGS",
+"Shanks' baby-step giant-step",
+"discrete logarithm",
+"modular logarithm",
+"ModLog"
+],
+"summary": "Returns the smallest positive x with a^x = b mod m (the discrete logarithm), or -1, in O(sqrt m) via a hash-map baby-step giant-step; ModLog(a,1,m) gives the order of a. It supports non-coprime inputs by checking all exponents up to n and then applying the gcd(a^n,m) == gcd(b,m) criterion.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2301,
+2308
+]
+},
+{
+"id": 2867,
+"core": "frobenius-normal-form",
+"names": [
+"Frobenius normal form",
+"rational canonical form",
+"Frobenius form",
+"companion matrix decomposition",
+"Frobenius canonical form",
+"rational canonical basis"
+],
+"summary": "Computes the Frobenius (rational canonical) form of a matrix over a finite field, P^{-1} A P as a block diagonal of companion matrices, and supports powers, polynomial evaluation, and the characteristic polynomial. It uses a randomized Krylov-subspace basis construction in O(N^3) with failure probability O(N/mod), retrying the trial until it succeeds.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2867
+]
+},
+{
+"id": 3211,
+"core": "simplex-algorithm",
+"names": [
+"simplex algorithm",
+"simplex method",
+"two-phase simplex",
+"linear programming simplex",
+"LP solver",
+"simplex LP"
+],
+"summary": "Implements the two-phase simplex algorithm for linear programming, maximizing C[0]*X subject to <= constraints and returning -INF if infeasible or INF if unbounded. It uses fixed 400x400 double arrays with EPS = 1e-9, Bland-style variable selection, and explicit basis/out bookkeeping during pivots.",
+"scope": "specialized",
+"specialization": "maximization with <= constraints only, double arithmetic with EPS = 1e-9, fixed 400x400 arrays",
+"also": [],
+"same_as": [
+3211
+]
+}
+]

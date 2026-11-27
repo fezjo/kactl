@@ -1,0 +1,238 @@
+[
+{
+"id": 2858,
+"core": "rational-number",
+"names": [
+"rational-number",
+"Rational",
+"rational",
+"fraction",
+"exact rational arithmetic",
+"BigRational"
+],
+"summary": "Implements exact rational arithmetic with BigInteger numerator/denominator normalized by gcd, supporting add, subtract, multiply, divide, negate, inverse, abs, signum, comparison, conversion and constants for zero, one and infinities. Distinctive: Java class using java.math.BigInteger for arbitrary precision, representing infinities with denominator zero and normalizing sign so the denominator stays positive.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2858,
+2859,
+2861
+]
+},
+{
+"id": 2859,
+"core": "rational-number",
+"names": [
+"rational-number",
+"Rational",
+"rational",
+"fraction",
+"exact rational arithmetic",
+"BigRational"
+],
+"summary": "Implements exact rational arithmetic with BigInteger numerator/denominator normalized by gcd, supporting the four operations, negation, inverse, abs, signum, comparison, conversions and ZERO/ONE/infinity constants. Distinctive: Kotlin version using operator overloading (+, -, *, /, unary minus) and a default denominator of one, keeping the same denominator-zero infinity convention.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2858,
+2859,
+2861
+]
+},
+{
+"id": 2861,
+"core": "rational-number",
+"names": [
+"rational-number",
+"rational",
+"fraction",
+"make_rational",
+"exact rational",
+"rational arithmetic"
+],
+"summary": "Implements exact rational arithmetic as an int numerator/denominator pair normalized by gcd, with +, -, *, /, less-than, greater-than, equality and inequality operators plus stream output. Distinctive: minimal C++ header of free operator functions using long intermediate casts, treating denominator zero as \"invalid\" on output and requiring an external gcd definition.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2858,
+2859,
+2861
+]
+},
+{
+"id": 3209,
+"core": "simplex-algorithm",
+"names": [
+"simplex-algorithm",
+"Simplex",
+"simplex method",
+"linear programming",
+"LP solver",
+"two-phase simplex"
+],
+"summary": "Implements the simplex method for linear programming, maximizing c*x subject to A*x <= b and x >= 0, returning the optimum, null if infeasible, positive infinity if unbounded, and optionally filling an optimal solution vector. Distinctive: all tableau arithmetic is exact via the Rational class, it uses a two-phase formulation with smallest-index pivot tie-breaking to avoid cycling, and it exposes one static simplex(A, b, c, x) entry point.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3209
+]
+},
+{
+"id": 3083,
+"core": "number-theoretic-transform",
+"names": [
+"number-theoretic-transform",
+"NTT",
+"number theoretic transform",
+"modular convolution",
+"FFT over finite field",
+"fast number theoretic transform"
+],
+"summary": "Implements the number theoretic transform via bit-reversal permutation and iterative Cooley-Tukey butterflies with modular exponentiation, supporting both forward and inverse transforms of power-of-two length arrays. Distinctive: the ntt(a, invert, mod, root) routine takes modulus and primitive root as parameters, while the bundled multiply() hard-wires mod 998244353 with root 3 and performs base-10 carry propagation for big-integer multiplication.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3083
+]
+},
+{
+"id": 2910,
+"core": "karatsuba-multiplication",
+"names": [
+"karatsuba-multiplication",
+"Karatsuba",
+"Karatsuba algorithm",
+"Karatsuba multiply",
+"divide-and-conquer multiplication",
+"fast multiplication"
+],
+"summary": "Implements Karatsuba multiplication of two int arrays of digits, recursively splitting operands into halves and combining three recursive products to compute the full convolution in O(n^1.585). Distinctive: it zero-pads to equal lengths, switches to O(n^2) schoolbook multiplication for subproblems of size at most 10, and returns a 2n-length int result array.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2910
+]
+},
+{
+"id": 2980,
+"core": "gaussian-elimination",
+"names": [
+"gaussian-elimination",
+"Gaussian elimination",
+"Gauss",
+"Gauss elimination",
+"linear system solver",
+"row reduction"
+],
+"summary": "Implements Gaussian elimination with partial pivoting to solve a square linear system A*x = b over doubles, returning the solution vector. Distinctive: it clones its inputs to avoid mutation, normalizes each pivot row in an in-place forward-elimination loop with a strided inner update, and uses floating-point double arithmetic rather than exact rationals.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2980
+]
+},
+{
+"id": 3483,
+"core": "suffix-array",
+"names": [
+"suffix-array",
+"suffix array",
+"SA",
+"suffix array doubling",
+"suffix-array construction",
+"rank doubling"
+],
+"summary": "Implements suffix array construction by rank doubling: suffixes are repeatedly sorted by a composite key of their rank and the rank 2^k positions ahead until all ranks are distinct, in O(n log^2 n). Distinctive: it uses boxed Integer indices with Arrays.sort, packs the pair of ranks into a long key ((rank << 32) + next rank), and operates directly on a CharSequence over arbitrary characters.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3483
+]
+},
+{
+"id": 3737,
+"core": "quicksort",
+"names": [
+"quicksort",
+"quick sort",
+"randomized quicksort",
+"Hoare quicksort",
+"partition exchange sort",
+"quicksort int array"
+],
+"summary": "Implements randomized quicksort over an index range of an int array, using a uniformly random pivot and a two-sided Hoare-style partition, with expected O(n log n) time and in-place swapping. Distinctive: it is hard-wired to int[], picks the pivot with java.util.Random, and exposes quickSort(a, low, high) taking explicit bounds instead of a generic comparator.",
+"scope": "specialized",
+"specialization": "int arrays only; sorts a caller-specified index range in place with a random pivot",
+"also": [],
+"same_as": [
+3737
+]
+},
+{
+"id": 3306,
+"core": "aho-corasick",
+"names": [
+"aho-corasick",
+"Aho-Corasick",
+"Aho-Corasick automaton",
+"AC automaton",
+"multi-pattern string matching",
+"trie automaton"
+],
+"summary": "Implements an Aho-Corasick automaton for multi-pattern matching: it builds a trie of every prefix of the given words using string keys in a TreeMap and computes, for each state and each letter, the transition to the longest suffix that is still a trie prefix. Distinctive: trie nodes are represented as strings rather than objects with explicit failure links, only a transition table and a prefixes array are returned, and the alphabet is restricted to lowercase a-z with no match/output reporting.",
+"scope": "specialized",
+"specialization": "lowercase a-z alphabet only; builds prefix-string trie transitions only, no terminal/output match reporting",
+"also": [],
+"same_as": [
+3306
+]
+},
+{
+"id": 3685,
+"core": "longest-increasing-subsequence",
+"names": [
+"longest-increasing-subsequence",
+"LIS",
+"longest increasing subsequence",
+"patience sorting",
+"LIS O(n log n)",
+"increasing subsequence"
+],
+"summary": "Implements the O(n log n) longest increasing subsequence algorithm using a tail array, binary search via lower_bound and predecessor pointers, returning one actual LIS as an int array. Distinctive: it reconstructs the subsequence through per-element parent links and uses lower_bound so equal elements do not extend the strictly increasing sequence; input is hard-wired to int[].",
+"scope": "specialized",
+"specialization": "int arrays only; strictly increasing; returns one reconstructed subsequence",
+"also": [],
+"same_as": [
+3685,
+3686
+]
+},
+{
+"id": 3686,
+"core": "longest-increasing-subsequence",
+"names": [
+"longest-increasing-subsequence",
+"LIS",
+"longest increasing subsequence",
+"LIS DP",
+"LIS O(n^2)",
+"increasing subsequence"
+],
+"summary": "Implements the O(n^2) dynamic programming solution for the longest increasing subsequence, computing prefix lengths and predecessors and reconstructing one actual LIS as an int array. Distinctive: it uses a plain double loop with a strict x[j] < x[i] comparison and tracks the best ending index to rebuild the answer via parent pointers; input is hard-wired to int[].",
+"scope": "specialized",
+"specialization": "int arrays only; strictly increasing; O(n^2) DP returning one reconstructed subsequence",
+"also": [],
+"same_as": [
+3685,
+3686
+]
+}
+]

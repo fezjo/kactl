@@ -1,0 +1,26 @@
+# eulerian-path
+
+graph · 4 at the top level (kactl / tier 1) · 12 in `other/` (tier 2)
+
+Finds an Eulerian path (trail) or circuit — a walk that visits every edge exactly once — in a directed or undirected graph using Hierholzer's algorithm (cycle splicing in reverse postorder). Use it to construct such a walk or decide whether one exists; it runs in O(V + E) time.
+
+Also called: hierholzer-algorithm, hierholzer, euler-path, euler-circuit, eulerian-trail, euler-walk
+
+| file | source | scope | notes | original |
+|---|---|---|---|---|
+| [EulerWalk.h](EulerWalk.h) | kth/kactl | general |  | [content/graph/EulerWalk.h](../../../content/graph/EulerWalk.h) |
+| [beet-aizu__multipleeuleriantrail.cpp](beet-aizu__multipleeuleriantrail.cpp) | beet-aizu/library | specialized: directed graphs without parallel edges; existence of an Eulerian trail or circuit only |  | [graph/multipleeuleriantrail.cpp](https://github.com/beet-aizu/library/blob/4f26a088ff995dd9fc2612dbbafef9b56bdb0c61/graph/multipleeuleriantrail.cpp) |
+| [ei1333__eulerian-trail.hpp](ei1333__eulerian-trail.hpp) | ei1333/library | general |  | [graph/others/eulerian-trail.hpp](https://github.com/ei1333/library/blob/5b877b0d84925a027fafa142d3550f3b74efc0ea/graph/others/eulerian-trail.hpp) |
+| [maspypy__euler_walk.hpp](maspypy__euler_walk.hpp) | maspypy/library | general |  | [graph/euler_walk.hpp](https://github.com/maspypy/library/blob/107abac23c1bf6037ce592f882b79fbb564a1c2a/graph/euler_walk.hpp) |
+| [other/ShahjalalShohag__Euler_Path_Directed.cpp](other/ShahjalalShohag__Euler_Path_Directed.cpp) | ShahjalalShohag/code-library | specialized: directed graphs only; includes CF 508D-specific two-character-string input parsing and main() |  | [Graph Theory/Euler Path Directed.cpp](https://github.com/ShahjalalShohag/code-library/blob/0884be6ab81fce26b8bba76d6013b3fcaadd92fd/Graph%20Theory/Euler%20Path%20Directed.cpp) |
+| [other/ShahjalalShohag__Euler_Path_Undirected.cpp](other/ShahjalalShohag__Euler_Path_Undirected.cpp) | ShahjalalShohag/code-library | specialized: undirected graphs only; fixed N=420; adds a dummy vertex to pair odd-degree nodes |  | [Graph Theory/Euler Path Undirected.cpp](https://github.com/ShahjalalShohag/code-library/blob/0884be6ab81fce26b8bba76d6013b3fcaadd92fd/Graph%20Theory/Euler%20Path%20Undirected.cpp) |
+| [other/ahsoltan__EulerWalk.h](other/ahsoltan__EulerWalk.h) | ahsoltan/kactl2 (modified kactl file) | general |  | [content/graph/EulerWalk.h](https://github.com/ahsoltan/kactl2/blob/e6e4b9b03b85899eefc2bbaecb91e83e7856d268/content/graph/EulerWalk.h) |
+| [other/bicsi__EulerWalk.h](other/bicsi__EulerWalk.h) | bicsi/kactl (rewrite of the kactl file) | general |  | [content/graph/EulerWalk.h](https://github.com/bicsi/kactl/blob/eed10bfe157207e25ae22d6a2830044dda8d4073/content/graph/EulerWalk.h) |
+| [other/bqi343__EulerPath__12.2_.h](other/bqi343__EulerPath__12.2_.h) | bqi343/cp-notebook | general |  | [Implementations/content/graphs (12)/DFS/EulerPath (12.2).h](https://github.com/bqi343/cp-notebook/blob/292c614b7b83c355b188234966b3b336bc009f16/Implementations/content/graphs%20(12)/DFS/EulerPath%20(12.2).h) |
+| [other/brunomaletta__eulerPath.cpp](other/brunomaletta__eulerPath.cpp) | brunomaletta/Biblioteca | general |  | [Codigo/Grafos/eulerPath.cpp](https://github.com/brunomaletta/Biblioteca/blob/967190dc9973782e9feb3328691ead3168b47f87/Codigo/Grafos/eulerPath.cpp) |
+| [other/hockyy__EulerWalk.h](other/hockyy__EulerWalk.h) | hockyy/kactl (rewrite of the kactl file) | general |  | [content/graph/EulerWalk.h](https://github.com/hockyy/kactl/blob/79cb98d6b986692300778dbb82d0e4239ccbfbc5/content/graph/EulerWalk.h) |
+| [other/indy256__EulerCycle.java](other/indy256__EulerCycle.java) | indy256/codelibrary | general |  | [java/graphs/dfs/EulerCycle.java](https://github.com/indy256/codelibrary/blob/3f9b810e4043260aab8127465fc392c0a81c21b4/java/graphs/dfs/EulerCycle.java) |
+| [other/kmyk__euler_graph.hpp](other/kmyk__euler_graph.hpp) | kmyk/competitive-programming-library | specialized: undirected graphs only; Eulerian cycles with all-even degrees; returns edge indices |  | [graph/euler_graph.hpp](https://github.com/kmyk/competitive-programming-library/blob/77efa23a69f06202bb43f4dc6b0550e4cdb48e0b/graph/euler_graph.hpp) |
+| [other/ngthanhtrung23__EulerPath.h](other/ngthanhtrung23__EulerPath.h) | ngthanhtrung23/ACM_Notebook_new | specialized: undirected graphs only; edge set only (isolated vertices ignored) |  | [Graph/Misc/EulerPath.h](https://github.com/ngthanhtrung23/ACM_Notebook_new/blob/4bd4c2e20d4504a5465c400c90861aed369f2c1c/Graph/Misc/EulerPath.h) |
+| [other/ngthanhtrung23__EulerPathDirected.h](other/ngthanhtrung23__EulerPathDirected.h) | ngthanhtrung23/ACM_Notebook_new | specialized: directed graphs only |  | [Graph/Misc/EulerPathDirected.h](https://github.com/ngthanhtrung23/ACM_Notebook_new/blob/4bd4c2e20d4504a5465c400c90861aed369f2c1c/Graph/Misc/EulerPathDirected.h) |
+| [other/spaghetti-source__eulerian_path_undirected.cc](other/spaghetti-source__eulerian_path_undirected.cc) | spaghetti-source/algorithm | specialized: undirected graphs only; destructive DFS; vertex-sequence output |  | [graph/eulerian_path_undirected.cc](https://github.com/spaghetti-source/algorithm/blob/4fdac8202e26def25c1baf9127aaaed6a2c9f7c7/graph/eulerian_path_undirected.cc) |

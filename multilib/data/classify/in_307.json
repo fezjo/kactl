@@ -1,0 +1,62 @@
+[
+{
+"id": 2904,
+"file": "multilib/numerical/josephus/other/ShahjalalShohag__Josephus_Problem.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3770,
+"file": "multilib/various/subarray-bit-aggregation/other/ShahjalalShohag__Logarithmic_Subarray_Aggregator.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3617,
+"file": "multilib/various/expression-parser/other/ShahjalalShohag__Expression_Parsing.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3663,
+"file": "multilib/various/knapsack/other/spaghetti-source__knapsack.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 3341,
+"file": "multilib/strings/hashing-2d/other/ShahjalalShohag__String_Hashing_2D.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3359,
+"file": "multilib/strings/kmp/other/ngthanhtrung23__kmp.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 3780,
+"file": "multilib/various/subset-union-bitsets/other/ShahjalalShohag__Subset_Union_of_Bitsets.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3297,
+"file": "multilib/strings/aho-corasick/other/ShahjalalShohag__Aho_Corasick.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3351,
+"file": "multilib/strings/kmp/other/ShahjalalShohag__KMP.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3350,
+"file": "multilib/strings/kmp/maspypy__kmp.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3315,
+"file": "multilib/strings/all-substring-lcs/other/ShahjalalShohag__All_Substring_Longest_Common_Subsequence.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3604,
+"file": "multilib/various/divide-and-conquer-dp/other/ShahjalalShohag__Divide_and_Conquer_Optimization.cpp",
+"repo": "ShahjalalShohag/code-library"
+}
+]

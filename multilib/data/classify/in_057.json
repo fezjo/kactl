@@ -1,0 +1,62 @@
+[
+{
+"id": 204,
+"file": "multilib/data-structures/binary-search-tree/other/ShahjalalShohag__BST.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 205,
+"file": "multilib/data-structures/binary-search-tree/other/ShahjalalShohag__BST_using_STL.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 206,
+"file": "multilib/data-structures/binary-search-tree/other/indy256__BinarySearchTree.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 721,
+"file": "multilib/data-structures/randomized-bst/other/spaghetti-source__randomized_binary_search_tree.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 940,
+"file": "multilib/data-structures/treap/other/indy256__treap_bst.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 521,
+"file": "multilib/data-structures/leftist-heap/other/spaghetti-source__leftist_heap.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 941,
+"file": "multilib/data-structures/treap/other/indy256__treap_bst.py",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 942,
+"file": "multilib/data-structures/treap/other/indy256__treap_bst_shared_ptr.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 212,
+"file": "multilib/data-structures/binary-trie/other/ShahjalalShohag__Trie.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 938,
+"file": "multilib/data-structures/treap/other/indy256__Treap.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 716,
+"file": "multilib/data-structures/randomized-bst/maspypy__rbst.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 413,
+"file": "multilib/data-structures/fibonacci-heap/ei1333__fibonacchi-heap.hpp",
+"repo": "ei1333/library"
+}
+]

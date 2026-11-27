@@ -1,0 +1,236 @@
+[
+{
+"id": 1591,
+"core": "dsu-on-tree",
+"names": [
+"dsu-on-tree",
+"DSU on tree",
+"DSU-on-tree",
+"sack",
+"small-to-large",
+"subtree DSU"
+],
+"summary": "The Sack struct implements DSU-on-tree (small-to-large merging) to answer offline subtree queries in O(n log n): it finds the heavy child, keeps its contributions, and re-adds or clears light subtrees via user callbacks. Distinctive: generic over callback functions expand, shrink, and query, with queries attached per vertex through add_query(v,k), so any aggregate can be maintained.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1591,
+1595,
+1596
+]
+},
+{
+"id": 1595,
+"core": "dsu-on-tree",
+"names": [
+"dsu-on-tree",
+"DSU on tree",
+"DSU-on-tree",
+"sack",
+"small-to-large",
+"DSU em arvores"
+],
+"summary": "Implements DSU on tree (Sack) offline to compute, for every vertex, how many nodes of each color its subtree contains in O(n log n). Distinctive: hard-wired to a single integer color count array cnt[color] with global fixed-size arrays and a keep/clear recursion, rather than generic callbacks.",
+"scope": "specialized",
+"specialization": "counts integer node colors in subtrees; global fixed-size arrays, offline DFS only",
+"also": [],
+"same_as": [
+1591,
+1595,
+1596
+]
+},
+{
+"id": 1596,
+"core": "dsu-on-tree",
+"names": [
+"dsu-on-tree",
+"DSU on tree",
+"DSU-on-tree",
+"sack",
+"small-to-large",
+"DSU on tree color counting"
+],
+"summary": "Implements DSU on tree to count the number of vertices of a given color in each subtree in O(n log n), using a heavy child whose contributions are kept while light subtrees are added and cleared. Distinctive: a compact KACTL-style header fixed to globals cnt, col, sz, g and to color counting, with no query interface beyond the maintained cnt array.",
+"scope": "specialized",
+"specialization": "counts integer node colors in subtrees; global fixed-size arrays (cnt, col, sz, g), offline",
+"also": [],
+"same_as": [
+1591,
+1595,
+1596
+]
+},
+{
+"id": 2825,
+"core": "formal-power-series",
+"names": [
+"formal-power-series",
+"formal power series",
+"FPS",
+"formal power series pow",
+"power series exponentiation",
+"FPS exponentiation"
+],
+"summary": "Computes A(x)^k truncated to degree deg for a formal power series in O(n log n), using A = x^cnt * c * (1 + ...) and evaluating exp(k * log(normalized A)) * c^k before shifting back. Distinctive: it explicitly strips leading zero coefficients, returns all zeros when cnt*k reaches deg, and relies on mul, exp, log, and inv from the included FormalPowerSeries base.",
+"scope": "specialized",
+"specialization": "integer power k of a formal power series truncated to a degree; first nonzero coefficient must be invertible",
+"also": [],
+"same_as": [
+2825
+]
+},
+{
+"id": 2950,
+"core": "linear-recurrence",
+"names": [
+"linear-recurrence",
+"linear recurrence",
+"linear recurrence sequence",
+"recursive sequence",
+"LRS",
+"linear recurrence with range updates"
+],
+"summary": "Supports adding shifted copies of a linear recurrence sequence to ranges [l,r) and then computes the accumulated sequence ss in time linear in the recurrence order k and the number of updates. Distinctive: range adds are recorded as add and sub event vectors and unfolded through coefficients cs given in reverse order using the identity a_{i+k} = sum_j c_j a_{i+j}, with generic type T.",
+"scope": "specialized",
+"specialization": "linear recurrences of fixed order k with range-add queries; generic T, no modulus assumption",
+"also": [],
+"same_as": [
+2950
+]
+},
+{
+"id": 2944,
+"core": "affine-function",
+"names": [
+"affine-function",
+"affine function",
+"linear function",
+"LinearFunction",
+"affine transformation",
+"ax+b"
+],
+"summary": "Defines an affine function a*x+b over a generic type T with pointwise addition and function composition via operator*, together with additive and multiplicative identity monoid constants and evaluation via operator(). Distinctive: a tiny utility struct rather than a standalone algorithm, intended to be plugged into monoid-based structures such as a lazy segment tree for range affine updates.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2944
+]
+},
+{
+"id": 2803,
+"core": "floor-division-decomposition",
+"names": [
+"floor-division-decomposition",
+"floor division decomposition",
+"quotient decomposition",
+"floor division trick",
+"division blocks",
+"floor sum trick"
+],
+"summary": "Returns the list of intervals [l,r] partitioning [1,n] on which floor(n/i) is constant, in O(sqrt n) intervals. Distinctive: a standalone generic function over integer type T that emits the small singleton quotients m with m*m<=n first and then the large ones in descending i, skipping gaps via the vp.back().second < l check.",
+"scope": "specialized",
+"specialization": "floor-division quotient grouping of [1,n] for integer type T",
+"also": [],
+"same_as": [
+2803
+]
+},
+{
+"id": 2869,
+"core": "fast-walsh-hadamard-transform",
+"names": [
+"fast-walsh-hadamard-transform",
+"FWHT",
+"fast Walsh-Hadamard transform",
+"Walsh-Hadamard transform",
+"fast Hadamard transform",
+"Walsh transform"
+],
+"summary": "Performs an in-place fast Walsh-Hadamard transform in O(n log n), applying a caller-supplied butterfly f to each pair (as[i+j], as[i+j+d]) at every stage. Distinctive: generic over element type T and butterfly function F, so XOR, AND, OR, and other convolutions are obtained just by choosing f, with no hard-wired modulus.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2869
+]
+},
+{
+"id": 2187,
+"core": "ahu-algorithm",
+"names": [
+"ahu-algorithm",
+"AHU algorithm",
+"AHU",
+"tree isomorphism",
+"tree canonical form",
+"canonical tree encoding"
+],
+"summary": "Computes the AHU canonical form of a rooted tree: recursively collect children IDs, sort them, and intern the sorted vector in a global map to obtain an integer isomorphism class ID from build(r). Distinctive: uses a static map<vector<int>,int> interner shared across all AHU instances and accepts edges via add_edge, so unrooted trees can be handled by choosing a root.",
+"scope": "specialized",
+"specialization": "rooted tree isomorphism canonical form (unrooted via a chosen root); integer vertices with adjacency lists",
+"also": [],
+"same_as": [
+2187
+]
+},
+{
+"id": 3528,
+"core": "z-algorithm",
+"names": [
+"z-algorithm",
+"Z algorithm",
+"Z-function",
+"Z-array",
+"zalgorithm",
+"Z-values"
+],
+"summary": "Computes the Z-array in linear time, where z[i] is the longest common prefix of the sequence and its suffix starting at i, returning n+1 entries with z[0]=n. Distinctive: templated over any vector<T> with a string convenience overload, and the extra terminal entry plus the copy loop for runs make it suitable for enumerating periods and runs.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3528
+]
+},
+{
+"id": 3362,
+"core": "longest-common-prefix",
+"names": [
+"longest-common-prefix",
+"longest common prefix",
+"LCP",
+"LCP query",
+"LCP array",
+"Kasai's algorithm"
+],
+"summary": "Builds a suffix array of s, computes the LCP array using the sa.rev mapping and a decaying counter t, and answers the LCP of two suffixes in O(1) via a sparse-table RMQ over that array after O(n log n) preprocessing. Distinctive: query() works on suffix-array indices while lcp() works on string positions, and it asserts that the two indices differ.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3362
+]
+},
+{
+"id": 2119,
+"core": "top-tree",
+"names": [
+"top-tree",
+"top tree",
+"top tree base",
+"cluster",
+"rake and compress",
+"top tree interface"
+],
+"summary": "Defines the base building blocks of a top tree: a Vertex holding an opaque handle and a Cluster with toggle(), compress(x,v,y), and rake(x,y) that are left empty. Distinctive: it is only an interface skeleton fragment with no algorithm implemented, meant to be specialized by a concrete top-tree implementation that supplies the cluster aggregation operations.",
+"scope": "specialized",
+"specialization": "interface skeleton only; cluster operations toggle, compress, and rake are not implemented",
+"also": [],
+"same_as": [
+2119
+]
+}
+]

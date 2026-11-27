@@ -1,0 +1,62 @@
+[
+{
+"id": 2209,
+"file": "multilib/graph/tutte-matrix/other/ShahjalalShohag__Tuttes_Theorem.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2753,
+"file": "multilib/numerical/determinant/NyaanNyaan__determinant-arbitrary-mod.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2751,
+"file": "multilib/numerical/determinant/Determinant.h",
+"repo": "kth/kactl"
+},
+{
+"id": 2759,
+"file": "multilib/numerical/determinant/other/ahsoltan__Determinant.h",
+"repo": "ahsoltan/kactl2"
+},
+{
+"id": 3007,
+"file": "multilib/numerical/matrix-inverse/maspypy__matrix_inv.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3272,
+"file": "multilib/numerical/wiedemann-determinant/other/ShahjalalShohag__Determinant_of_Sparse_Matrix.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2274,
+"file": "multilib/number-theory/chinese-remainder-theorem/other/ShahjalalShohag__CRT.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2999,
+"file": "multilib/numerical/matrix-arithmetic/other/spaghetti-source__matrix_double.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 3274,
+"file": "multilib/numerical/wiedemann-determinant/other/bqi343__SparseDet.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 2268,
+"file": "multilib/number-theory/chinese-remainder-theorem/CRT.h",
+"repo": "kth/kactl"
+},
+{
+"id": 2276,
+"file": "multilib/number-theory/chinese-remainder-theorem/other/bicsi__CRT.h",
+"repo": "bicsi/kactl"
+},
+{
+"id": 2996,
+"file": "multilib/numerical/matrix-arithmetic/other/kmyk__matrix.inc.cpp",
+"repo": "kmyk/competitive-programming-library"
+}
+]

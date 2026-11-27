@@ -1,0 +1,62 @@
+[
+{
+"id": 1818,
+"file": "multilib/graph/kruskal/other/kmyk__kruskal.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 1968,
+"file": "multilib/graph/minimum-diameter-spanning-tree/other/spaghetti-source__kariv_hakimi.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 2226,
+"file": "multilib/graph/two-sat/other/kmyk__two_satisfiability.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 2623,
+"file": "multilib/number-theory/sieve-of-eratosthenes/other/kmyk__primes.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 2300,
+"file": "multilib/number-theory/dirichlet-prefix-sum/other/kmyk__fast_zeta_transform.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 2938,
+"file": "multilib/numerical/lagrange-interpolation/other/kmyk__lagrange_interpolation.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 2218,
+"file": "multilib/graph/two-sat/maspypy__twosat.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3651,
+"file": "multilib/various/inversion-count/other/kmyk__inversion_number.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 2312,
+"file": "multilib/number-theory/discrete-logarithm/other/kmyk__modlog.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 1898,
+"file": "multilib/graph/matrix-tree-theorem/other/bqi343__MatrixTree.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 2795,
+"file": "multilib/numerical/fft/other/kmyk__fast_fourier_transformation.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 2843,
+"file": "multilib/numerical/formal-power-series/other/kmyk__formal_power_series.hpp",
+"repo": "kmyk/competitive-programming-library"
+}
+]

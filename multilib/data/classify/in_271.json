@@ -1,0 +1,62 @@
+[
+{
+"id": 2283,
+"file": "multilib/number-theory/cipolla-algorithm/other/ngthanhtrung23__SqrtMod.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 2348,
+"file": "multilib/number-theory/extended-euclid/other/ShahjalalShohag__Extended_Euclid.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2350,
+"file": "multilib/number-theory/extended-euclid/other/bqi343__Euclid.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 2355,
+"file": "multilib/number-theory/extended-euclid/other/ngthanhtrung23__ExtendedEuclid.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 2349,
+"file": "multilib/number-theory/extended-euclid/other/bicsi__Euclid.h",
+"repo": "bicsi/kactl"
+},
+{
+"id": 2344,
+"file": "multilib/number-theory/extended-euclid/ei1333__extgcd.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 2345,
+"file": "multilib/number-theory/extended-euclid/euclid.h",
+"repo": "kth/kactl"
+},
+{
+"id": 2351,
+"file": "multilib/number-theory/extended-euclid/other/hockyy__euclid.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 2646,
+"file": "multilib/number-theory/tonelli-shanks/ei1333__mod-sqrt.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 2651,
+"file": "multilib/number-theory/tonelli-shanks/other/hockyy__ModSqrt.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 2643,
+"file": "multilib/number-theory/tonelli-shanks/ModSqrt.h",
+"repo": "kth/kactl"
+},
+{
+"id": 2321,
+"file": "multilib/number-theory/divisor-count/other/ngthanhtrung23__cnt_divisors.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+}
+]

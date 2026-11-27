@@ -1,0 +1,1 @@
+../../combinatorial/stirling-numbers-first-kind/NyaanNyaan__fps-famous-series.hpp

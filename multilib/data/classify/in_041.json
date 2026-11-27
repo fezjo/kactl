@@ -1,0 +1,62 @@
+[
+{
+"id": 140,
+"file": "multilib/combinatorial/polya-enumeration/other/kmyk__polya-enumeration.inc.cpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 2622,
+"file": "multilib/number-theory/sieve-of-eratosthenes/other/kmyk__primes-small.inc.cpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 1371,
+"file": "multilib/graph/bipartite-coloring/other/kmyk__bipartite-graph.inc.cpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 174,
+"file": "multilib/combinatorial/subset-enumeration/other/kmyk__subset.inc.cpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 2338,
+"file": "multilib/number-theory/euler-totient/other/kmyk__primes_extra.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 1503,
+"file": "multilib/graph/cycle-detection/other/kmyk__iterate.inc.cpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 1118,
+"file": "multilib/geometry/geometry-primitives/other/kmyk__point-int.inc.cpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 1367,
+"file": "multilib/graph/binary-lifting/other/kmyk__doubling.inc.cpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 3488,
+"file": "multilib/strings/suffix-array/other/kmyk__suffix-array.inc.cpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 2680,
+"file": "multilib/numerical/bernoulli-numbers/other/kmyk__bernoulli-number.inc.cpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 2324,
+"file": "multilib/number-theory/divisors/other/ShahjalalShohag__Divisors.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2258,
+"file": "multilib/number-theory/array-on-divisors/maspypy__array_on_divisors.hpp",
+"repo": "maspypy/library"
+}
+]

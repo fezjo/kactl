@@ -1,0 +1,62 @@
+[
+{
+"id": 2642,
+"file": "multilib/number-theory/three-triangular-numbers/maspypy__three_triangular.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3267,
+"file": "multilib/numerical/triangular-matrix-diagonalization/maspypy__diagonalize_triangular_matrix.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3591,
+"file": "multilib/various/cube-rolling/other/spaghetti-source__cube.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 3377,
+"file": "multilib/strings/main-lorentz/MainLorentz.h",
+"repo": "kth/kactl"
+},
+{
+"id": 2801,
+"file": "multilib/numerical/finite-differences/other/ngthanhtrung23__PolynomialValues.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 2908,
+"file": "multilib/numerical/karatsuba/other/bqi343__Karatsuba.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 3599,
+"file": "multilib/various/digit-dp/other/spaghetti-source__digit_dp.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 3691,
+"file": "multilib/various/longest-zigzag-subsequence/other/spaghetti-source__longest_zigzag_subsequence.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 3511,
+"file": "multilib/strings/suffix-lcp-intervals/maspypy__suffix_lcp_change.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2777,
+"file": "multilib/numerical/fft/FastFourierTransform.h",
+"repo": "kth/kactl"
+},
+{
+"id": 3371,
+"file": "multilib/strings/longest-common-substring/maspypy__longest_common_substring.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3592,
+"file": "multilib/various/date-conversion/maspypy__datetime.hpp",
+"repo": "maspypy/library"
+}
+]

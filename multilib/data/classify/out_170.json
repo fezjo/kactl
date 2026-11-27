@@ -1,0 +1,253 @@
+[
+{
+"id": 1026,
+"core": "circle-segment-intersection",
+"names": [
+"circle-segment-intersection",
+"circle-segment intersection",
+"cross_point_cs",
+"circle segment intersection points",
+"intersection of a circle and a segment",
+"circle-segment crossing"
+],
+"summary": "Computes the 0, 1, or 2 intersection points between a circle and a segment and returns them as a vector of points. It delegates the case count to is_intersect_cs and the coordinates to cross_point_cl, using a dot-product test to order the single-point result.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1026
+]
+},
+{
+"id": 1027,
+"core": "circle-segment-intersection-test",
+"names": [
+"circle-segment-intersection-test",
+"is_intersect_cs",
+"circle-segment intersection count",
+"segment-circle intersection test",
+"circle segment intersection check",
+"circle-segment intersection detection"
+],
+"summary": "Returns the number of intersections (0, 1, or 2) between a circle and a segment by projecting the center onto the supporting line and comparing endpoint distances to the radius. It relies on an epsilon-based sign function and a dot-product test to separate the tangent/one-crossing case from no crossing.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1027
+]
+},
+{
+"id": 1169,
+"core": "line-line-intersection",
+"names": [
+"line-line-intersection",
+"line intersection",
+"cross_point_ll",
+"intersection point of two lines",
+"line-line intersection point",
+"line crossing point"
+],
+"summary": "Returns the intersection point of two lines using 2D cross products of their direction vectors. When the lines are parallel or coincident (both cross products near zero) it falls back to returning one endpoint.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1169
+]
+},
+{
+"id": 1033,
+"core": "circle-polygon-intersection-area",
+"names": [
+"circle-polygon-intersection-area",
+"common_area_cp",
+"circle polygon intersection area",
+"area of intersection of circle and polygon",
+"circle-polygon common area",
+"circle polygon overlap area"
+],
+"summary": "Computes the area of intersection between a circle and a polygon by summing signed per-edge contributions. It recursively splits an edge at its circle-line intersection points and adds sector and triangle areas, using cross-product signs to handle partial overlap.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1032,
+1033
+]
+},
+{
+"id": 1032,
+"core": "circle-polygon-intersection-area",
+"names": [
+"circle-polygon-intersection-area",
+"circlePoly",
+"circle polygon intersection area",
+"area of intersection of circle and polygon",
+"circle-polygon common area",
+"circle polygon overlap area"
+],
+"summary": "Computes the area of the intersection of a circle with a counterclockwise polygon in O(n) by summing per-edge circular sectors and triangles. Each edge is reduced to a quadratic for the circle-line crossings, clipped to the segment, and its angular contribution accumulated with atan2.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1032,
+1033
+]
+},
+{
+"id": 1103,
+"core": "geometry-library",
+"names": [
+"geometry-library",
+"geometry library",
+"computational geometry",
+"2D geometry library",
+"geometry primitives",
+"computational geometry toolkit"
+],
+"summary": "A 2D computational geometry library defining Point/Vector/Segment/Line/Circle types together with dot/cross products, projection, reflection, CCW orientation, and segment-segment/segment-polygon intersection predicates. The shown code is a header-style fragment using double arithmetic with an EPS equality helper.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"orientation-test",
+"segment-segment-intersection",
+"segment-polygon-intersection",
+"point-projection",
+"point-reflection",
+"vector-parallel-test",
+"vector-orthogonal-test"
+],
+"same_as": [
+1103
+]
+},
+{
+"id": 1193,
+"core": "minimum-enclosing-circle",
+"names": [
+"minimum-enclosing-circle",
+"minimum enclosing circle",
+"smallest enclosing circle",
+"minimal enclosing circle",
+"MEC",
+"Welzl's algorithm"
+],
+"summary": "Computes the minimum enclosing circle of a point set in expected O(n) with the randomized incremental three-loop breakout algorithm. It assumes the input is already shuffled and computes pair/triple circumcenters inline.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1191,
+1192,
+1193
+]
+},
+{
+"id": 1247,
+"core": "convex-polygon-clipping",
+"names": [
+"convex-polygon-clipping",
+"convex polygon clipping",
+"Sutherland-Hodgman algorithm",
+"convex polygon cut",
+"clip convex polygon by line",
+"half-plane clipping"
+],
+"summary": "Cuts a convex polygon by a line and returns the portion on the left side as a new polygon. It keeps vertices with nonnegative signed cross product and inserts the exact line-edge intersection where the sign changes.",
+"scope": "specialized",
+"specialization": "convex polygons only",
+"also": [],
+"same_as": [
+1247
+]
+},
+{
+"id": 1192,
+"core": "minimum-enclosing-circle",
+"names": [
+"minimum-enclosing-circle",
+"minimum enclosing circle",
+"smallest enclosing circle",
+"minimal enclosing circle",
+"MEC",
+"Welzl's algorithm"
+],
+"summary": "Computes the smallest enclosing circle of a nonempty point set in expected O(n) using a randomized incremental algorithm that shuffles the input and uses three nested breakout loops. Its circumcircle helper is documented to require distinct, non-collinear points.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1191,
+1192,
+1193
+]
+},
+{
+"id": 1030,
+"core": "circle-geometry",
+"names": [
+"circle-geometry",
+"circle geometry",
+"circle.h",
+"circle utilities",
+"common tangents",
+"common circle area"
+],
+"summary": "A collection of circle primitives: area, sector and segment area formulas, common tangents of two circles, line-circle intersection, circle-circle intersection points and their overlap test, and the common area of two circles. It builds on a Circle type derived from Point and uses an epsilon-based comparison helper.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"common-tangents",
+"line-circle-intersection",
+"circle-circle-intersection",
+"circle-circle-intersection-area",
+"circle-sector-area",
+"circle-segment-area"
+],
+"same_as": [
+1030
+]
+},
+{
+"id": 1211,
+"core": "point-in-convex-polygon",
+"names": [
+"point-in-convex-polygon",
+"point in convex polygon",
+"convex_polygon_contains",
+"convex polygon point containment",
+"point inside convex polygon",
+"convex polygon contains test"
+],
+"summary": "Classifies a point as inside, on, or outside a convex polygon by binary-searching an angular fan around an interior reference point. The reference is the average of three vertices, and the final edge determines the result via a cross-product sign.",
+"scope": "specialized",
+"specialization": "convex polygons only",
+"also": [],
+"same_as": [
+1211
+]
+},
+{
+"id": 1191,
+"core": "minimum-enclosing-circle",
+"names": [
+"minimum-enclosing-circle",
+"minimum enclosing circle",
+"smallest enclosing circle",
+"minimal enclosing circle",
+"MEC",
+"Welzl's algorithm"
+],
+"summary": "Computes the minimum enclosing circle of a point set in expected O(n) via randomized incremental insertion with three nested breakout loops. It shuffles the input with a time-seeded generator and delegates circumcenter computation to an external ccCenter helper.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1191,
+1192,
+1193
+]
+}
+]

@@ -1,0 +1,62 @@
+[
+{
+"id": 2630,
+"file": "multilib/number-theory/stern-brocot/NyaanNyaan__stern-brocot-tree-binary-search.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3559,
+"file": "multilib/various/binary-search/other/indy256__BinarySearch.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 3728,
+"file": "multilib/various/parallel-binary-search/other/ShahjalalShohag__Parallel_Binary_Search.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3627,
+"file": "multilib/various/fibonacci-search/maspypy__fibonacci_search.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3783,
+"file": "multilib/various/ternary-search/other/bqi343__Ternary_Search__8.3_.cpp",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 3689,
+"file": "multilib/various/longest-increasing-subsequence/other/spaghetti-source__longest_increasing_subsequence.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 2889,
+"file": "multilib/numerical/golden-section-search/other/spaghetti-source__find_min_unimodal.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 3700,
+"file": "multilib/various/meet-in-the-middle/other/indy256__MeetInTheMiddle.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 3466,
+"file": "multilib/strings/suffix-array/NyaanNyaan__suffix-array.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2888,
+"file": "multilib/numerical/golden-section-search/other/bqi343__GoldenSectionSearch.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 3250,
+"file": "multilib/numerical/sum-over-subsets/other/bqi343__SOS__15.5_.cpp",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 2887,
+"file": "multilib/numerical/golden-section-search/other/bicsi__GoldenSectionSearch.h",
+"repo": "bicsi/kactl"
+}
+]

@@ -1,0 +1,62 @@
+[
+{
+"id": 2968,
+"file": "multilib/numerical/linear-system-solver/NyaanNyaan__gauss-elimination.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2982,
+"file": "multilib/numerical/linear-system-solver/other/indy256__gauss.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 3363,
+"file": "multilib/strings/lcp-array/ei1333__lcp-array.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 3491,
+"file": "multilib/strings/suffix-array/other/sharaelong__SuffixArray.h",
+"repo": "sharaelong/kactl"
+},
+{
+"id": 3679,
+"file": "multilib/various/longest-increasing-subsequence/maspypy__longest_increasing_subsequence.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3200,
+"file": "multilib/numerical/sherman-morrison/other/dacin21__markov_chain.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 3058,
+"file": "multilib/numerical/newton-method/other/SathvikKuthuru__NewtonsMethod.h",
+"repo": "SathvikKuthuru/CatalanHackpack"
+},
+{
+"id": 3199,
+"file": "multilib/numerical/sherman-morrison/other/bqi343__ShermanMorrison.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 3440,
+"file": "multilib/strings/sort-substrings/maspypy__sort_substrings.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3471,
+"file": "multilib/strings/suffix-array/maspypy__suffix_array.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3493,
+"file": "multilib/strings/suffix-automaton/NyaanNyaan__suffix-automaton.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3210,
+"file": "multilib/numerical/simplex/other/kmyk__simplex.inc.cpp",
+"repo": "kmyk/competitive-programming-library"
+}
+]

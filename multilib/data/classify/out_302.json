@@ -1,0 +1,286 @@
+[
+{
+"id": 2715,
+"core": "chirp-z-transform",
+"names": [
+"chirp-z-transform",
+"Chirp-Z transform",
+"chirp z-transform",
+"Bluestein's algorithm",
+"Bluestein FFT",
+"CZT"
+],
+"summary": "Computes f(A W^0), f(A W^1), ..., f(A W^{N-1}) for a formal power series f using Bluestein's algorithm with an arbitrary-order NTT for the convolution. It is templated on the series and coefficient types, special-cases W == 0 and A != 1, and defaults N to f.size() and A to 1.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2715
+]
+},
+{
+"id": 3530,
+"core": "z-algorithm",
+"names": [
+"z-algorithm",
+"Z-algorithm",
+"Z-function",
+"zfunc",
+"Z-array",
+"Z-values"
+],
+"summary": "Computes in O(n) time the length of the longest common prefix of s[i..] and s for every i, i.e. the Z-array, which supports linear-time pattern matching. It is templated over any string-like container such as std::string or vector, uses a half-open box, and finally sets z[0] = n.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3530,
+3537,
+3531,
+3527,
+3539,
+3532,
+3538,
+3533
+]
+},
+{
+"id": 3537,
+"core": "z-algorithm",
+"names": [
+"z-algorithm",
+"Z-function",
+"Z-algorithm",
+"zfunc",
+"Z-array",
+"Z-values"
+],
+"summary": "Computes in O(n) time the length of the longest common prefix of s[i..] and s for every i, i.e. the Z-array, which supports linear-time pattern matching. It uses an inclusive [l, r] box, leaves z[0] = 0, and includes a small main example that prints the Z-array of abcababc.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3530,
+3537,
+3531,
+3527,
+3539,
+3532,
+3538,
+3533
+]
+},
+{
+"id": 3531,
+"core": "z-algorithm",
+"names": [
+"z-algorithm",
+"Z-function",
+"Z Algorithm",
+"zfunc",
+"Z-array",
+"Z-values"
+],
+"summary": "Computes in O(n) time the length of the longest common prefix of s[i..] and s for every i, i.e. the Z-array, which supports linear-time pattern matching. It uses an inclusive [l, r] box, documents z[0] as meaningless and leaves it 0, and provides a main that reads the string from stdin.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3530,
+3537,
+3531,
+3527,
+3539,
+3532,
+3538,
+3533
+]
+},
+{
+"id": 3527,
+"core": "z-algorithm",
+"names": [
+"z-algorithm",
+"Zfunc",
+"Z-function",
+"zfunc",
+"Z-array",
+"Z-values"
+],
+"summary": "Computes in O(n) time the length of the longest common prefix of s[i..] and s for every i, i.e. the Z-array, which supports linear-time pattern matching. This KACTL-style version uses a half-open [l, r) box, leaves z[0] at 0, and relies on the vi, sz and rep convenience macros.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3530,
+3537,
+3531,
+3527,
+3539,
+3532,
+3538,
+3533
+]
+},
+{
+"id": 3539,
+"core": "z-algorithm",
+"names": [
+"z-algorithm",
+"Zfunc",
+"Z-function",
+"zfunc",
+"Z-array",
+"Z-values"
+],
+"summary": "Computes in O(n) time the length of the longest common prefix of s[i..] and s for every i, i.e. the Z-array, which supports linear-time pattern matching. It sets z[0] to s.size(), uses a half-open [l, r) box with a max(0, ...) clamp, and takes a non-const string reference.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3530,
+3537,
+3531,
+3527,
+3539,
+3532,
+3538,
+3533
+]
+},
+{
+"id": 3532,
+"core": "z-algorithm",
+"names": [
+"z-algorithm",
+"Zfunc",
+"Z-function",
+"zfunc",
+"Z-array",
+"Z-values"
+],
+"summary": "Computes in O(n) time the length of the longest common prefix of s[i..] and s for every i, i.e. the Z-array, which supports linear-time pattern matching. This KACTL-style version uses a half-open [l, r) box and sets z[0] to the string length only when the string is non-empty.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3530,
+3537,
+3531,
+3527,
+3539,
+3532,
+3538,
+3533
+]
+},
+{
+"id": 3538,
+"core": "z-algorithm",
+"names": [
+"z-algorithm",
+"zfunc",
+"Z-function",
+"Z Algorithm",
+"Z-array",
+"Z-values"
+],
+"summary": "Computes in O(n) time the length of the longest common prefix of s[i..] and s for every i, i.e. the Z-array, which supports linear-time pattern matching. It sets z[0] = n, uses an inclusive [l, r] box, and documents the pattern plus separator plus text trick for finding all pattern occurrences.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3530,
+3537,
+3531,
+3527,
+3539,
+3532,
+3538,
+3533
+]
+},
+{
+"id": 3124,
+"core": "formal-power-series-composition",
+"names": [
+"formal-power-series-composition",
+"FPS composition",
+"power series composition",
+"composition of formal power series",
+"polynomial composition",
+"compose"
+],
+"summary": "Computes outer(inner(x)) modulo x^deg in O(deg log^2 deg) using the transposed power-projection algorithm, keeping the two-dimensional transforms in NTT representation between recursive levels. It requires an NTT-friendly modulus and zero constant term for inner, and returns exactly deg coefficients while treating missing coefficients as zero.",
+"scope": "specialized",
+"specialization": "requires an NTT-friendly modulus and an inner series with zero constant term",
+"also": [],
+"same_as": [
+3124
+]
+},
+{
+"id": 3533,
+"core": "z-algorithm",
+"names": [
+"z-algorithm",
+"ZFunction",
+"Z-function",
+"zfunc",
+"Z-array",
+"Z-values"
+],
+"summary": "Computes in O(n) time the length of the longest common prefix of s[i..] and s for every i, i.e. the Z-array, which supports linear-time pattern matching. It follows the cp-algorithms formulation with an inclusive [l, r] box and leaves z[0] equal to 0.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3530,
+3537,
+3531,
+3527,
+3539,
+3532,
+3538,
+3533
+]
+},
+{
+"id": 2868,
+"core": "walsh-hadamard-transform",
+"names": [
+"walsh-hadamard-transform",
+"Walsh-Hadamard transform",
+"WHT",
+"FWHT",
+"fast Walsh-Hadamard transform",
+"Hadamard transform"
+],
+"summary": "Computes the in-place Walsh-Hadamard transform of a vector of length n in O(n log n), with an optional inverse that divides by n. It is templated over T and handles both integral types via exact division and modint-like types via multiplication by the inverse of n, using the usual butterfly over bit positions.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2868
+]
+},
+{
+"id": 3044,
+"core": "multipoint-evaluation",
+"names": [
+"multipoint-evaluation",
+"multipoint evaluation",
+"multi-point evaluation",
+"fast multipoint evaluation",
+"polynomial evaluation at many points",
+"subproduct tree evaluation"
+],
+"summary": "Evaluates a polynomial f at all points of xs in O((n + m) log^2 (n + m)) by building a subproduct tree and reducing f modulo each node polynomial. It is templated on the FPS and Mint types and reads the answers from the constant coefficients of the leaves, using zero for empty leaves.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3044
+]
+}
+]

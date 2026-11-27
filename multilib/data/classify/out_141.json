@@ -1,0 +1,242 @@
+[
+{
+"id": 711,
+"core": "implicit-treap",
+"names": [
+"implicit treap",
+"RBST",
+"randomized binary search tree",
+"randomized BST",
+"implicit-key treap",
+"rope"
+],
+"summary": "Wraps beet-aizu's randomized binary search tree into a sequence structure supporting split, merge, k-th element access, range queries and lazy propagation in expected O(log n) time. This file is a thin CRTP policy layer that delegates aggregate maintenance, lazy toggling and propagation, and value reflection to a user-supplied Data type with a fixed node-pool limit LIM.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+711
+]
+},
+{
+"id": 1834,
+"core": "link-cut-tree",
+"names": [
+"link-cut tree",
+"LCT",
+"link cut tree",
+"dynamic tree",
+"link-and-cut tree",
+"splay-based dynamic tree"
+],
+"summary": "Provides the CRTP base of a link-cut tree with splay rotations, expose/access, link, cut, evert, root, parent, connectivity and LCA queries in amortized O(log n) time. It is an abstract framework that delegates the hooks toggle, eval, pushup and expose to a derived Impl and allocates nodes from a static aligned pool bounded by LIM.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1834,
+1835,
+1837
+]
+},
+{
+"id": 1835,
+"core": "link-cut-tree",
+"names": [
+"link-cut tree",
+"LCT",
+"link cut tree",
+"dynamic tree",
+"link-and-cut tree",
+"splay-based dynamic tree"
+],
+"summary": "Supports dynamic weighted forests with link, edge-weight update and queries for the farthest or maximum-distance vertex from a node in amortized O(log n) time. It specializes the generic link-cut tree base by maintaining longest-downward-path aggregates plus a multiset of virtual-subtree contributions during expose, and is demonstrated on TKppc2015 J.",
+"scope": "specialized",
+"specialization": "limited to maximum-distance / farthest-node queries on weighted dynamic trees",
+"also": [],
+"same_as": [
+1834,
+1835,
+1837
+]
+},
+{
+"id": 802,
+"core": "segment-tree",
+"names": [
+"segment tree",
+"segtree",
+"iterative segment tree",
+"monoid segment tree",
+"range query tree",
+"RMQ tree"
+],
+"summary": "An iterative segment tree over an arbitrary monoid supporting point assignment, half-open range query and max-right boundary search in O(log n). It receives the merge function f and identity ti as constructor arguments, pads to a power of two, and exposes an AtCoder-style max_right with a predicate and accumulator.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+802
+]
+},
+{
+"id": 1712,
+"core": "tutte-matrix-matching",
+"names": [
+"Tutte matrix",
+"randomized maximum matching",
+"maximum matching",
+"general graph matching",
+"algebraic matching",
+"rank-based matching"
+],
+"summary": "Computes the size of a maximum matching in a general non-bipartite graph in expected O(n^3) time by building a random skew-symmetric Tutte matrix over a finite field and halving its rank. It performs Gaussian elimination with modular inverses on Mint entries with random nonzero edge weights, so the answer is randomized and gives only the matching cardinality.",
+"scope": "specialized",
+"specialization": "general graphs only; returns matching size only, randomized over a finite field (Mint)",
+"also": [],
+"same_as": [
+1712
+]
+},
+{
+"id": 1837,
+"core": "link-cut-tree",
+"names": [
+"link-cut tree",
+"LCT",
+"link cut tree",
+"dynamic tree",
+"link-and-cut tree",
+"splay-based dynamic tree"
+],
+"summary": "Supports dynamic rooted forests with subtree-aggregate queries and point value updates in amortized O(log n) time. It specializes the generic link-cut tree base by keeping a per-node dat accumulator of virtual-subtree sums adjusted during expose and a sum aggregate used by query and set_val, demonstrated on Codeforces 564E.",
+"scope": "specialized",
+"specialization": "limited to subtree-aggregate (sum) queries with point updates",
+"also": [],
+"same_as": [
+1834,
+1835,
+1837
+]
+},
+{
+"id": 2821,
+"core": "formal-power-series",
+"names": [
+"formal power series",
+"FPS",
+"formal power series integration",
+"power series integration",
+"formal integral",
+"FPS integral"
+],
+"summary": "Implements formal integration of a formal power series in O(n) time, setting coefficient i+1 to a_i divided by i+1 and the constant term to zero. It is a single out-of-class definition of FormalPowerSeries<M>::integral relying on the precomputed invs array and an external polynomial type, so this file is a fragment of the FPS class.",
+"scope": "specialized",
+"specialization": "formal integration operation only (FPS method fragment)",
+"also": [],
+"same_as": [
+2817,
+2816,
+2821
+]
+},
+{
+"id": 2921,
+"core": "polynomial-interpolation",
+"names": [
+"polynomial interpolation",
+"interpolation",
+"Lagrange interpolation",
+"fast interpolation",
+"divide-and-conquer interpolation",
+"multipoint interpolation"
+],
+"summary": "Builds the degree-less-than-n polynomial passing through given points (xs, ys) in O(n log^2 n) using a product tree and multi-evaluation. It extends MultiEval with a divide-and-conquer product tree, obtains barycentric weights via FPS differentiation and multi_eval, then combines subtrees by FPS multiplication and addition.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2921
+]
+},
+{
+"id": 2817,
+"core": "formal-power-series",
+"names": [
+"formal power series",
+"FPS",
+"power series",
+"formal series",
+"formal power series library",
+"FPS base"
+],
+"summary": "Defines the FormalPowerSeries<M> base class declaring addition, subtraction, multiplication, inversion, division, modulo, square root, logarithm, exponential, power, shift, differentiation and integration. It is parameterized by modulus type M, inherits factorials and inverses from Enumeration, and injects convolution as a std::function constructor argument, leaving implementations to other files.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2817,
+2816,
+2821
+]
+},
+{
+"id": 2743,
+"core": "convolution",
+"names": [
+"convolution",
+"polynomial multiplication",
+"naive convolution",
+"polynomial convolution",
+"Cauchy product",
+"O(NM) convolution"
+],
+"summary": "Returns a convolution callable that multiplies two polynomial vectors in O(NM) time with a double loop over coefficient pairs. It is a generic naive fallback templated on coefficient type T and returned as a lambda through unary plus, intended as a simple convolution backend.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2743
+]
+},
+{
+"id": 2816,
+"core": "formal-power-series",
+"names": [
+"formal power series",
+"FPS",
+"FPS modulo 998244353",
+"NTT-based formal power series",
+"polynomial arithmetic mod 998244353",
+"formal power series over 998244353"
+],
+"summary": "Instantiates the FormalPowerSeries framework for the fixed modulus 998244353 using an NTT<2> number-theoretic transform as the convolution backend. It defines namespace fps_998244353 with a global FPS object and a conv lambda, making all FPS operations available for that modulus with O(n log n) multiplication.",
+"scope": "specialized",
+"specialization": "fixed modulus 998244353 with NTT-based convolution",
+"also": [],
+"same_as": [
+2817,
+2816,
+2821
+]
+},
+{
+"id": 3285,
+"core": "fast-walsh-hadamard-transform",
+"names": [
+"fast Walsh-Hadamard transform",
+"FWHT",
+"Walsh-Hadamard transform",
+"XOR convolution",
+"fast zeta transform",
+"XOR zeta transform"
+],
+"summary": "Provides the butterfly operations of the XOR fast zeta (Walsh-Hadamard) transform and its inverse M\u00f6bius transform, mapping (lo, hi) to (lo+hi, lo-hi) and back via division by two. Defined as lambdas in namespace bitwise_xor, it is restricted to XOR transforms over additive types supporting addition, subtraction and division by two, and supplies only butterflies rather than a full convolution.",
+"scope": "specialized",
+"specialization": "XOR / bitwise XOR transforms only (butterfly over additive types with division by two)",
+"also": [],
+"same_as": [
+3285
+]
+}
+]

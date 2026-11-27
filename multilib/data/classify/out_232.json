@@ -1,0 +1,237 @@
+[
+{
+"id": 1580,
+"core": "dominator-tree",
+"names": [
+"dominator-tree",
+"Dominator Tree",
+"Lengauer-Tarjan",
+"immediate dominators",
+"idom",
+"Lengauer-Tarjan algorithm"
+],
+"summary": "Builds the dominator tree of a rooted directed graph with the Lengauer-Tarjan algorithm (DFS semi-dominators, buckets, union-find eval/link), giving each vertex's immediate dominator in near-linear time. Uses a recursive DFS and a custom UnionFind that keeps semi[] minima, exposes idom through operator[], and only processes vertices reachable from the given root.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1580,
+1587
+]
+},
+{
+"id": 1587,
+"core": "dominator-tree",
+"names": [
+"dominator-tree",
+"Dominator Tree",
+"Lengauer-Tarjan",
+"immediate dominators",
+"idom",
+"sdom dominance"
+],
+"summary": "Computes immediate dominators of a rooted directed graph with the Lengauer-Tarjan algorithm (DFS ranking, sdom, bucket processing, union-find), returning an array with -1 for the root. Works on adjacency lists with an assertion that the root reaches every vertex, and implements link/eval through a recursive find over min_sdom_index.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1580,
+1587
+]
+},
+{
+"id": 2060,
+"core": "semi-kernel",
+"names": [
+"semi-kernel",
+"semikernel",
+"SemiKernel",
+"semi-kernel of a DAG",
+"independent dominating set",
+"Sergey's problem"
+],
+"summary": "Greedily computes a semi-kernel (an independent dominating set) of a directed graph in one DFS-style scan over vertices 0..n-1, producing the vertex set used for Codeforces 1019C. Tracks already-used vertices and sets dp[v] only when no predecessor of v was chosen, and is written as a standalone main rather than a reusable library class.",
+"scope": "specialized",
+"specialization": "DAG with vertices already in topological order (an edge u->v implies u<v)",
+"also": [],
+"same_as": [
+2060
+]
+},
+{
+"id": 1826,
+"core": "level-ancestor",
+"names": [
+"level-ancestor",
+"Level Ancestor",
+"kth ancestor",
+"ancestor query",
+"long-path decomposition",
+"ladder decomposition"
+],
+"summary": "Supports static-tree ancestor queries: lca, distance, up(v,d) for the d-th ancestor, and next(u,v) for the next vertex on the path from u to v, using binary lifting plus long-path decomposition into ladders. Builds O(n log n) parent tables and ladder arrays with positions, so jumps after the initial binary-lift step take O(1); add_edge is undirected.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1826
+]
+},
+{
+"id": 3479,
+"core": "suffix-array",
+"names": [
+"suffix-array",
+"suffix array",
+"SA",
+"SA-IS",
+"SAIS",
+"suffix array induced sorting"
+],
+"summary": "Builds a suffix array in O(N) with SA-IS and additionally computes the Kasai LCP array with a min-RMQ table so get_lcp(i,j) is answered in O(1). Uses bit-packed L/S types and an accessor that handles both int and byte alphabets, with build() taking an alphabet-size parameter max_sigma (default 256).",
+"scope": "multi",
+"specialization": "",
+"also": [
+"lcp-array",
+"range-minimum-query"
+],
+"same_as": [
+3479,
+3486
+]
+},
+{
+"id": 1738,
+"core": "graph-isomorphism",
+"names": [
+"graph-isomorphism",
+"graph isomorphism",
+"isomorphism testing",
+"graph iso",
+"backtracking isomorphism",
+"get_isomo"
+],
+"summary": "Tests graph isomorphism between two undirected graphs by backtracking over a BFS vertex order, returning a vertex mapping or an empty vector if none exists. Starts BFS from a random vertex using a global rng, checks degrees and already-mapped neighbours incrementally, and is noted to work well on small-degree graphs up to about 50 nodes but only for connected graphs.",
+"scope": "specialized",
+"specialization": "connected undirected graphs only; exponential backtracking, practical only for small-degree graphs",
+"also": [],
+"same_as": [
+1738
+]
+},
+{
+"id": 3486,
+"core": "suffix-array",
+"names": [
+"suffix-array",
+"suffix array",
+"SA",
+"SA-IS",
+"SAIS",
+"induced sorting suffix array"
+],
+"summary": "Computes the suffix array of a string in O(n) using SA-IS induced sorting with a 0 sentinel and recursion on the reduced LMS subproblem. Provides a simple suffix_array(string) function with a main usage example and bit-packs the L/S type array to keep working space within 2.25n for constant alphabets.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3479,
+3486
+]
+},
+{
+"id": 1863,
+"core": "lca",
+"names": [
+"lca",
+"LCA",
+"lowest common ancestor",
+"least common ancestor",
+"Euler tour RMQ",
+"O(1) LCA"
+],
+"summary": "Answers LCA queries on an undirected tree in O(1) via Euler-tour RMQ, combining sparse-table block minima with bit-parallel masks for within-block minima. Hard-codes lg=12 (block size 12, at most 4096 vertices), uses a goto-based iterative DFS, and includes a comment on making ties return the leftmost index.",
+"scope": "specialized",
+"specialization": "at most 4096 vertices (hard-coded lg=12, block size 12)",
+"also": [],
+"same_as": [
+1863
+]
+},
+{
+"id": 3043,
+"core": "multipoint-evaluation",
+"names": [
+"multipoint-evaluation",
+"multipoint evaluation",
+"multi-point evaluation",
+"fast multipoint evaluation",
+"remainder tree",
+"polynomial evaluation at many points"
+],
+"summary": "Evaluates one polynomial at n points in O(N log^2 N) by building a segment-tree product tree of (x - cs[i]) and recursively taking the polynomial modulo each product. Is templated on the coefficient type and takes an external FormalPowerSeries convolution object, caching subtree products in a map keyed by (l,r) and relying on separately included FPS multiply/mod code.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3043
+]
+},
+{
+"id": 1767,
+"core": "hopcroft-karp",
+"names": [
+"hopcroft-karp",
+"Hopcroft-Karp",
+"Hopcroft Karp algorithm",
+"HK algorithm",
+"maximum bipartite matching",
+"bipartite matching"
+],
+"summary": "Finds a maximum bipartite matching in O(E sqrt V) with Hopcroft-Karp: BFS builds layers from free left vertices and DFS finds a maximal set of vertex-disjoint augmenting paths, returning the matching size. The constructor takes separate left and right sizes L,R and add_edge(u,v) shifts right vertices by L, with match[] and level[] arrays shared over all L+R vertices.",
+"scope": "specialized",
+"specialization": "bipartite graphs only (separate left/right partitions of sizes L and R)",
+"also": [],
+"same_as": [
+1767
+]
+},
+{
+"id": 3104,
+"core": "zeta-transform",
+"names": [
+"zeta-transform",
+"zeta transform",
+"fast zeta transform",
+"FZT",
+"Moebius transform",
+"OR convolution"
+],
+"summary": "Defines zeta and Moebius transforms for bitwise OR (the subset lattice) as the lambdas hi+=lo and hi-=lo, the building blocks for OR convolution in O(k 2^k). It is only a namespace fragment with no driver or convolution wrapper, meant to be inserted above a main by the surrounding library's cut-here convention.",
+"scope": "specialized",
+"specialization": "bitwise OR / subset lattice only; fragment with zeta and Moebius lambdas and no convolution driver",
+"also": [],
+"same_as": [
+3104
+]
+},
+{
+"id": 2089,
+"core": "strongly-connected-components",
+"names": [
+"strongly-connected-components",
+"strongly connected components",
+"SCC",
+"Kosaraju",
+"Kosaraju-Sharir",
+"SCC decomposition"
+],
+"summary": "Finds strongly connected components of a directed graph in O(V+E) with Kosaraju's two-pass DFS (forward on G, then reverse on the transpose) and also constructs the condensation graph with duplicate edges removed. Returns the component count, exposes component ids via operator[], and controls edge de-duplication with the uniq parameter.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2089
+]
+}
+]

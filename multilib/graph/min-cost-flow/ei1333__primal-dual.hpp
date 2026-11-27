@@ -1,0 +1,95 @@
+// Source: https://github.com/ei1333/library/blob/5b877b0d84925a027fafa142d3550f3b74efc0ea/graph/flow/primal-dual.hpp
+#pragma once
+
+#include <algorithm>
+#include <functional>
+#include <iostream>
+#include <limits>
+#include <queue>
+#include <utility>
+#include <vector>
+
+/**
+ * @brief Primal Dual(最小費用流)
+ *
+ */
+template <typename flow_t, typename cost_t>
+struct PrimalDual {
+  struct edge {
+    int to;
+    flow_t cap;
+    cost_t cost;
+    int rev;
+    bool isrev;
+  };
+
+  std::vector<std::vector<edge> > graph;
+  std::vector<cost_t> potential, min_cost;
+  std::vector<int> prevv, preve;
+  const cost_t INF;
+
+  PrimalDual(int V) : graph(V), INF(std::numeric_limits<cost_t>::max()) {}
+
+  void add_edge(int from, int to, flow_t cap, cost_t cost) {
+    graph[from].emplace_back(
+        (edge){to, cap, cost, (int)graph[to].size(), false});
+    graph[to].emplace_back(
+        (edge){from, 0, -cost, (int)graph[from].size() - 1, true});
+  }
+
+  cost_t min_cost_flow(int s, int t, flow_t f) {
+    int V = (int)graph.size();
+    cost_t ret = 0;
+    using Pi = std::pair<cost_t, int>;
+    std::priority_queue<Pi, std::vector<Pi>, std::greater<Pi> > que;
+    potential.assign(V, 0);
+    preve.assign(V, -1);
+    prevv.assign(V, -1);
+
+    while (f > 0) {
+      min_cost.assign(V, INF);
+      que.emplace(0, s);
+      min_cost[s] = 0;
+      while (!que.empty()) {
+        Pi p = que.top();
+        que.pop();
+        if (min_cost[p.second] < p.first) continue;
+        for (int i = 0; i < (int)graph[p.second].size(); i++) {
+          edge& e = graph[p.second][i];
+          cost_t nextCost = min_cost[p.second] + e.cost + potential[p.second] -
+                            potential[e.to];
+          if (e.cap > 0 && min_cost[e.to] > nextCost) {
+            min_cost[e.to] = nextCost;
+            prevv[e.to] = p.second, preve[e.to] = i;
+            que.emplace(min_cost[e.to], e.to);
+          }
+        }
+      }
+      if (min_cost[t] == INF) return -1;
+      for (int v = 0; v < V; v++) potential[v] += min_cost[v];
+      flow_t addflow = f;
+      for (int v = t; v != s; v = prevv[v]) {
+        addflow = std::min(addflow, graph[prevv[v]][preve[v]].cap);
+      }
+      f -= addflow;
+      ret += addflow * potential[t];
+      for (int v = t; v != s; v = prevv[v]) {
+        edge& e = graph[prevv[v]][preve[v]];
+        e.cap -= addflow;
+        graph[v][e.rev].cap += addflow;
+      }
+    }
+    return ret;
+  }
+
+  void output() {
+    for (int i = 0; i < graph.size(); i++) {
+      for (auto& e : graph[i]) {
+        if (e.isrev) continue;
+        auto& rev_e = graph[e.to][e.rev];
+        std::cout << i << "->" << e.to << " (flow: " << rev_e.cap << "/"
+                  << rev_e.cap + e.cap << ")" << std::endl;
+      }
+    }
+  }
+};

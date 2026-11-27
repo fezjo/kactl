@@ -1,0 +1,227 @@
+[
+{
+"id": 3308,
+"core": "aho-corasick",
+"names": [
+"Aho-Corasick",
+"Aho-Corasick algorithm",
+"AC automaton",
+"Aho-Corasick automaton",
+"failure links",
+"multi-pattern matching"
+],
+"summary": "Builds an automaton from a set of patterns and counts the total number of pattern occurrences, including duplicate and overlapping matches, in a target string in O(total pattern length + text length). This implementation uses raw-pointer trie nodes with a fixed 26-letter lowercase alphabet and folds accept counts into fail-link targets during BFS construction, with manual recursive deletion.",
+"scope": "specialized",
+"specialization": "fixed lowercase a-z alphabet (26-child nodes); counts pattern occurrences only",
+"also": [],
+"same_as": [
+3308
+]
+},
+{
+"id": 3358,
+"core": "knuth-morris-pratt",
+"names": [
+"KMP",
+"Knuth-Morris-Pratt",
+"Morris-Pratt",
+"prefix function",
+"failure function",
+"border array"
+],
+"summary": "Computes the border array, giving the length of the longest proper border of every prefix, in O(n), which is the prefix function used for Knuth-Morris-Pratt matching. Only the border-array routine is active and it is templated over iterators while actually indexing a global pattern; the fail-array builder and search routines appear solely as commented-out example code.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3355,
+3358
+]
+},
+{
+"id": 3687,
+"core": "longest-increasing-subsequence",
+"names": [
+"LIS",
+"longest increasing subsequence",
+"patience sorting",
+"strictly increasing subsequence",
+"non-decreasing subsequence"
+],
+"summary": "Computes either a longest strictly increasing or a longest weakly increasing subsequence in O(n log n) using binary search to maintain a tails array, and returns that tails vector rather than just its length. It is templated over any comparable value type with two variants distinguished by lower_bound versus upper_bound, and the strict variant assumes non-empty input because it seeds the array with the first element.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3687
+]
+},
+{
+"id": 3760,
+"core": "simulated-annealing",
+"names": [
+"simulated annealing",
+"SA",
+"simulated-annealing",
+"annealing",
+"stochastic local search"
+],
+"summary": "Implements a simulated annealing skeleton that repeatedly tweaks a state, accepts worse moves with probability exp((old-new)/temp) under a cooling schedule, and tracks the best value found within a time limit. It is a Python fragment relying on externally supplied random, neighbor, value, elapsed_time and time_limit plus tweakable temperature constants, and prints the best value at the end.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3760
+]
+},
+{
+"id": 3355,
+"core": "knuth-morris-pratt",
+"names": [
+"KMP",
+"Knuth-Morris-Pratt",
+"prefix function",
+"failure function",
+"pi function",
+"KMP automaton"
+],
+"summary": "Implements the Knuth-Morris-Pratt prefix function pi, uses it to find all occurrences of a pattern in a text via the pat-plus-sentinel-plus-text trick, and builds a KMP automaton over a given alphabet size in linear time. It is specialized to std::string inputs and characters, with the automaton builder taking an explicit character offset and alphabet size.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3355,
+3358
+]
+},
+{
+"id": 3432,
+"core": "run-length-encoding",
+"names": [
+"run-length encoding",
+"RLE",
+"run length encoding",
+"run-length encode",
+"run-length compression"
+],
+"summary": "Encodes a string as a vector of character and count pairs by collapsing each maximal run of equal elements, in O(n) time. It is templated over any string-like type and returns the pairs directly using the string's value_type and long long counts rather than producing a serialized string.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3432
+]
+},
+{
+"id": 3396,
+"core": "manacher",
+"names": [
+"Manacher",
+"Manacher's algorithm",
+"longest palindromic substring",
+"palindrome radii",
+"manacher algorithm"
+],
+"summary": "Implements Manacher's algorithm to compute in O(n) the radius of the longest palindrome centered at every position of the dot-interleaved string, where the maximum radius equals the longest palindromic substring length. It returns radii for the transformed string with single characters having radius zero, using an explicit center and right-bound mirror loop rather than separate even and odd passes.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3396
+]
+},
+{
+"id": 3407,
+"core": "minimal-string-rotation",
+"names": [
+"minimum rotation",
+"minimal rotation",
+"lexicographically smallest rotation",
+"min rotation",
+"Booth's algorithm",
+"minimal representation"
+],
+"summary": "Finds the starting index of the lexicographically smallest rotation of a string in linear time using a two-pointer comparison that skips already-equal prefixes. The routine treats the string circularly by wrapping indices, returns only the position so the caller must rotate manually, and includes a special case when all rotations are equal.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3401,
+3407
+]
+},
+{
+"id": 3546,
+"core": "alpha-beta-pruning",
+"names": [
+"alpha-beta pruning",
+"alpha-beta",
+"alphabeta",
+"minimax with alpha-beta pruning",
+"alpha beta search"
+],
+"summary": "Implements alpha-beta pruning for minimax game-tree search, returning the score of a state while cutting off branches that cannot improve the current alpha and beta window. It is a generic recursive template parameterized by a State type providing done, score and next methods, and explores children in the given order so effectiveness depends on move ordering.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3546
+]
+},
+{
+"id": 3313,
+"core": "longest-common-subsequence",
+"names": [
+"LCS",
+"longest common subsequence",
+"all substring LCS",
+"dynamic programming LCS",
+"LCS DP"
+],
+"summary": "Computes in O(nm) the LCS length of string s with every substring t[i..j] using DP tables f and g, storing the resulting counts in an ans table. It is specialized to this all-substrings variant with hard-coded static array size N=2002 and assumes one-indexed strings after prepending a sentinel character.",
+"scope": "specialized",
+"specialization": "LCS of s against all substrings of t only; fixed maximum length 2002 via static arrays",
+"also": [],
+"same_as": [
+3313
+]
+},
+{
+"id": 3401,
+"core": "minimal-string-rotation",
+"names": [
+"minimum rotation",
+"minimal rotation",
+"lexicographically smallest rotation",
+"min rotation",
+"Booth's algorithm",
+"minimal representation"
+],
+"summary": "Finds the starting index of the lexicographically smallest rotation of a string in O(n) by comparing the doubled string against candidate start positions and advancing the candidate pointer. It returns the index so the caller rotates the original string as shown in the usage note, and uses the nested-loop min-rotation routine adapted from stjepang's snippets.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3401,
+3407
+]
+},
+{
+"id": 3325,
+"core": "count-distinct-subsequences",
+"names": [
+"distinct subsequences",
+"number of distinct subsequences",
+"count distinct subsequences",
+"distinct subsequence DP",
+"distinct subseq"
+],
+"summary": "Counts the number of distinct non-empty subsequences of a sequence in linear time after compression, using the recurrence f[i+1] = 2*f[i] - f[last[a[i]]] with a generic output type such as ModInt. It compresses input elements internally with CompressorBuilder, is templated over both input and output types, and returns f.back() minus one to exclude the empty subsequence.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3325
+]
+}
+]

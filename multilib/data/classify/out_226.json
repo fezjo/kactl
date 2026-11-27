@@ -1,0 +1,256 @@
+[
+{
+"id": 1514,
+"core": "dijkstra",
+"names": [
+"dijkstra",
+"Dijkstra",
+"Dijkstra's algorithm",
+"single-source shortest path",
+"SSSP",
+"abstract-graph Dijkstra"
+],
+"summary": "Provides Dijkstra's algorithm through an abstract callback interface where f(v, distance, add) discovers outgoing edges on demand, with arbitrary index and cost types, support for one or several goals given as a predicate or value, and a result that stores distances, predecessors, reachability and the reconstructed path. The distinctive parts are the graph-free function-based interface, the has_goal flag that can disable early termination, and a DijkstraResult constructor that rebuilds the path from the predecessor map.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1514,
+1529,
+1535,
+1540,
+1541
+]
+},
+{
+"id": 1541,
+"core": "dijkstra",
+"names": [
+"dijkstra",
+"Dijkstra",
+"Dijkstra's algorithm",
+"single-source shortest path",
+"SSSP",
+"shortest path with path reconstruction"
+],
+"summary": "Standard adjacency-list Dijkstra that returns all distances and a predecessor array, with an overload that reconstructs the path from start to a target and returns INF plus an empty path when the target is unreachable. It uses long long distances and a binary heap of distance-vertex pairs with 0-based indexing, and its INF must be larger than any possible path length.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1514,
+1529,
+1535,
+1540,
+1541
+]
+},
+{
+"id": 1540,
+"core": "dijkstra",
+"names": [
+"dijkstra",
+"Dijkstra",
+"Dijkstra's algorithm",
+"single-source shortest path",
+"SSSP",
+"generic Dijkstra"
+],
+"summary": "Bundles several Dijkstra variants: a heap-based shortest-path function, an O(V^2) original_dijkstra, a generic run_dijkstra that explores neighbours through a callback, and reconstruct_edges_dijkstra which recovers the edge indices of a shortest path. The heap versions push negated distances into a max-heap, reconstruct_dijkstra is left as an empty stub, and the callback style gives an abstract-graph interface.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1514,
+1529,
+1535,
+1540,
+1541
+]
+},
+{
+"id": 1529,
+"core": "dijkstra",
+"names": [
+"dijkstra",
+"Dijkstra",
+"Dijkstra's algorithm",
+"single-source shortest path",
+"SSSP",
+"array-based Dijkstra"
+],
+"summary": "Solves single-source shortest paths by repeatedly popping the smallest negated distance from a priority queue and relaxing outgoing edges of an adjacency list with integer weights. The implementation is tied to global fixed-size arrays g[MAX] and d[MAX], a global vertex count n, long long distances and a LINF sentinel instead of a reusable templated interface.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1514,
+1529,
+1535,
+1540,
+1541
+]
+},
+{
+"id": 1527,
+"core": "dial-algorithm",
+"names": [
+"dial-algorithm",
+"Dial's algorithm",
+"bucket Dijkstra",
+"bucket-queue Dijkstra",
+"Dijkstra with small integer weights",
+"0-1 BFS"
+],
+"summary": "Runs Dijkstra with lim circular buckets indexed by distance modulo lim, giving O(V + E + maxd) shortest paths on graphs whose integer edge costs lie in [0, lim), also known as Dial's algorithm. It accesses the graph through a generic container using structured bindings, marks unreachable vertices with -1, and is designed for tiny cost ranges such as lim=2 where it becomes linear 0-1 BFS.",
+"scope": "specialized",
+"specialization": "non-negative integer edge costs in [0..lim); bucket queue indexed by distance modulo lim; also usable as 0-1 BFS",
+"also": [],
+"same_as": [
+1527
+]
+},
+{
+"id": 1958,
+"core": "min-cost-flow",
+"names": [
+"min-cost-flow",
+"minimum cost flow",
+"MCMF",
+"min cost max flow",
+"primal-dual min cost flow",
+"successive shortest augmenting path"
+],
+"summary": "Computes the minimum cost of routing a requested amount of flow from src to dst by repeatedly sending a full shortest augmenting path, using potentials with Dijkstra on reduced costs in roughly O(V^2 U C) time. Potentials are initialized by Bellman-Ford so negative costs are allowed, the routine returns -1 if the flow cannot be delivered, and the graph is mutated destructively by the saturations.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1938,
+1943,
+1958
+]
+},
+{
+"id": 1804,
+"core": "k-shortest-paths",
+"names": [
+"k-shortest-paths",
+"K shortest paths",
+"Eppstein's algorithm",
+"K shortest walks",
+"k-best paths",
+"Eppstein k-shortest-paths"
+],
+"summary": "Computes the lengths of the K shortest walks from s to t in a non-negative directed graph in O((M+K) log N) by running Dijkstra on the reversed graph, building a shortest-path tree and expanding alternatives with a persistent heap. The heap nodes are copied during insertion so subtrees share state, the graph is taken by value, and repetitions of vertices are allowed because the result concerns walks rather than simple paths.",
+"scope": "specialized",
+"specialization": "non-negative edge weights; K shortest walks (vertices may repeat) from s to t, lengths only",
+"also": [],
+"same_as": [
+1804
+]
+},
+{
+"id": 3708,
+"core": "monge-d-edge-shortest-path",
+"names": [
+"monge-d-edge-shortest-path",
+"D-edge shortest path",
+"Monge shortest path",
+"Aliens trick",
+"Lagrangian relaxation",
+"WQS binary search"
+],
+"summary": "Finds the minimum cost of a path from 0 to N with exactly D edges in a DAG with Monge edge costs by adding a per-edge penalty x, solving the Monge shortest path for that penalty and maximizing the adjusted result with golden-section search, the Aliens trick. The search runs over [-upper, upper] with __int128 intermediate arithmetic so upper may reach 1e18, and the heavy lifting is delegated to monge_shortest_path and golden_section_search headers.",
+"scope": "specialized",
+"specialization": "DAGs with Monge edge costs; paths with exactly D edges; long long costs",
+"also": [],
+"same_as": [
+3708
+]
+},
+{
+"id": 1535,
+"core": "dijkstra",
+"names": [
+"dijkstra",
+"Dijkstra",
+"Dijkstra's algorithm",
+"single-source shortest path",
+"SSSP",
+"set-based Dijkstra"
+],
+"summary": "Provides two single-source shortest-path routines returning priority and predecessor vectors, one using a binary heap and one using an ordered set that erases stale entries before relaxing. Both are written for int edge weights with a greater-than comparator, the set version is documented as using O(V) memory, and the sample main exercises them on a tiny graph that includes a negative edge.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1514,
+1529,
+1535,
+1540,
+1541
+]
+},
+{
+"id": 3635,
+"core": "ida-star",
+"names": [
+"ida-star",
+"IDA*",
+"Iterative Deepening A*",
+"IDDFS with heuristic",
+"A* iterative deepening",
+"IDA star"
+],
+"summary": "Searches an implicit state graph with iterative-deepening A*, repeating depth-first searches with a growing bound on g+h to obtain the optimal cost to a goal using only O(depth) memory. The templated interface accepts a start state, an admissible heuristic, a successor generator with costs of at least one and a goal predicate, returns -1 if no goal exists in the finite state space, and reduces to plain IDDFS when h is zero.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3635
+]
+},
+{
+"id": 1938,
+"core": "min-cost-flow",
+"names": [
+"min-cost-flow",
+"minimum cost flow",
+"MCMF",
+"primal-dual",
+"PrimalDual",
+"successive shortest path"
+],
+"summary": "Implements min-cost flow by the primal-dual successive shortest path method, running Dijkstra on reduced costs cost + h[from] - h[to], updating potentials after each phase, and augmenting until the demanded flow is sent in O(F E log V). Potentials default to zero, which assumes non-negative initial costs unless a custom initializer is supplied, and build reports whether the whole flow was deliverable while get_cost returns the accumulated cost.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1938,
+1943,
+1958
+]
+},
+{
+"id": 1943,
+"core": "min-cost-flow",
+"names": [
+"min-cost-flow",
+"minimum cost flow",
+"MCMF",
+"min cost max flow",
+"potentials method",
+"successive shortest path"
+],
+"summary": "Implements min-cost max-flow with potentials: each phase runs Dijkstra on reduced costs, saturates the predecessor path, and accumulates both flow and cost in O(F E log E). Costs are int, predecessor entries are reversed edge indices, SetPi performs a Bellman-Ford-like initialization when costs can be negative provided there is no negative cycle, and the actual flow is read from positive flow values.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1938,
+1943,
+1958
+]
+}
+]

@@ -1,0 +1,246 @@
+[
+{
+"id": 1844,
+"core": "link-cut-tree",
+"names": [
+"Link-Cut Tree",
+"LCT",
+"link cut tree",
+"dynamic tree",
+"link-cut tree"
+],
+"summary": "Implements offline dynamic connectivity with link-cut trees, supporting weighted link/cut, connectivity tests and path-minimum queries in O(n log n). Distinctive points: edge nodes are keyed by endpoint pairs in a map, and a pairing array resolves add/remove intervals so edges exist only while active.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1844
+]
+},
+{
+"id": 3796,
+"core": "weighted-interval-scheduling",
+"names": [
+"Weighted Interval Scheduling",
+"maximum weight independent set in interval graph",
+"interval scheduling",
+"MWIS on interval graphs",
+"weighted interval scheduling"
+],
+"summary": "Computes a maximum-weight independent set of an interval graph (weighted interval scheduling) in O(n log n) using sorted endpoints and dynamic programming over next non-overlapping interval pointers. Distinctive points: weight ties are broken by minimizing total interval length, and the result is returned as sorted interval indices.",
+"scope": "specialized",
+"specialization": "interval graphs only; maximum weight with tie-break minimizing total interval length",
+"also": [],
+"same_as": [
+3796
+]
+},
+{
+"id": 3416,
+"core": "palindromic-factorization",
+"names": [
+"Palindromic Factorization",
+"palindromic decomposition",
+"palindrome partitioning count",
+"pal factorization",
+"number of palindromic partitions"
+],
+"summary": "Counts the number of palindromic factorizations of every prefix of a string modulo a fixed modulus in O(n log n) using the series links of an eertree. Distinctive points: it relies on an externally supplied eertree (elided in this file) and returns only the single count for the full string.",
+"scope": "specialized",
+"specialization": "counts palindromic factorizations of prefixes modulo a fixed modulus; requires an external eertree",
+"also": [],
+"same_as": [
+3416
+]
+},
+{
+"id": 3427,
+"core": "eertree",
+"names": [
+"Eertree",
+"eertree",
+"Palindromic Tree",
+"palindrome tree",
+"palindromic-tree",
+"Palindromic Automaton"
+],
+"summary": "Builds an eertree incrementally in amortized O(n), exposing size() for the number of distinct palindromic substrings and propagate() for occurrence counts and the total palindrome count. Distinctive points: transitions are a fixed 26-letter lowercase array and occurrence propagation is folded into propagate(), which returns the with-repetition total.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3423,
+3426,
+3427
+]
+},
+{
+"id": 3619,
+"core": "shunting-yard-algorithm",
+"names": [
+"Shunting-yard algorithm",
+"expression parser",
+"operator precedence parsing",
+"infix expression evaluation",
+"infix-to-postfix"
+],
+"summary": "Evaluates infix integer arithmetic expressions with +, -, *, /, parentheses and unary sign operators using the shunting-yard algorithm with precedence and associativity handling. Distinctive points: unary operators are encoded as negated character codes with top precedence and right associativity, and numbers are read digit by digit.",
+"scope": "specialized",
+"specialization": "integer arithmetic expressions only (+ - * /, parentheses, unary +/-)",
+"also": [],
+"same_as": [
+3619
+]
+},
+{
+"id": 3502,
+"core": "suffix-automaton",
+"names": [
+"Suffix Automaton",
+"SAM",
+"suffix automaton",
+"DAWG",
+"minimal substring DFA"
+],
+"summary": "Implements an online suffix automaton in linear time with helpers for distinct-substring counting, longest common substring and lexicographic k-th substring via path counting. Distinctive points: it uses a fixed 26-letter alphabet in a global namespace of arrays and bundles all helpers into the sam namespace struct.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3497,
+3502,
+3507,
+3508,
+3509
+]
+},
+{
+"id": 3497,
+"core": "suffix-automaton",
+"names": [
+"Suffix Automaton",
+"SAM",
+"suffix automaton",
+"DAWG",
+"minimal substring DFA"
+],
+"summary": "Builds a suffix automaton in linear time and computes distinct-substring counts and per-state occurrence counts by propagating terminal marks through a suffix-link tree. Distinctive points: transitions use map<char,int> for an arbitrary alphabet and the file includes a main() that counts unique substrings.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3497,
+3502,
+3507,
+3508,
+3509
+]
+},
+{
+"id": 3423,
+"core": "eertree",
+"names": [
+"Palindromic Tree",
+"Eertree",
+"palindrome tree",
+"eertree",
+"palindromic-tree",
+"Palindromic Automaton"
+],
+"summary": "Builds a palindromic tree (eertree) online in amortized O(n), tracking occurrences and the number of palindromic suffixes of each node. Distinctive points: it uses a fixed 26-letter alphabet, stores each palindrome's start and end positions, and includes a main() printing the total palindrome count.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3423,
+3426,
+3427
+]
+},
+{
+"id": 3507,
+"core": "suffix-automaton",
+"names": [
+"Suffix Automaton",
+"SAM",
+"suffix automaton",
+"DAWG",
+"minimal substring DFA"
+],
+"summary": "Provides an online suffix automaton with amortized O(1) extend() and a length-ordered set of states to support topological processing. Distinctive points: transitions are int next[33] and the file is mostly comments listing application recipes such as distinct substrings, occurrences and smallest cyclic shift.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3497,
+3502,
+3507,
+3508,
+3509
+]
+},
+{
+"id": 3426,
+"core": "eertree",
+"names": [
+"Palindromic Tree",
+"Eertree",
+"palindromic tree",
+"eertree",
+"palTree"
+],
+"summary": "A simplified palindromic tree (eertree) that adds letters online in amortized O(n) and propagates occurrence counts by sorting states by length. Distinctive points: it uses a fixed 26-letter alphabet with only len/link/to/oc arrays and is noted as a simpler version for the APIO palindrome problem.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3423,
+3426,
+3427
+]
+},
+{
+"id": 3508,
+"core": "suffix-automaton",
+"names": [
+"Suffix Automaton",
+"SAM",
+"suffix automaton",
+"DAWG",
+"minimal substring DFA"
+],
+"summary": "A minimal online suffix automaton built in O(26N) where each state holds an array<int,26> of transitions, a suffix link and its maximum length. Distinctive points: the struct implements only node() and add(), leaving distinct-substring and occurrence-count formulas documented in the header comment rather than coded.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3497,
+3502,
+3507,
+3508,
+3509
+]
+},
+{
+"id": 3509,
+"core": "suffix-automaton",
+"names": [
+"Suffix Automaton",
+"SAM",
+"suffix automaton",
+"DAWG",
+"minimal substring DFA"
+],
+"summary": "Builds a suffix automaton online with amortized O(1) add() and provides topo() to traverse transitions in topological order while invoking a callback on each edge. Distinctive points: the alphabet size is a template parameter MAXN with transitions initialized to -1, and the most recent state is held in a root variable.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3497,
+3502,
+3507,
+3508,
+3509
+]
+}
+]

@@ -1,0 +1,243 @@
+[
+{
+"id": 1020,
+"core": "circle-circle-intersection",
+"names": [
+"circle-circle-intersection",
+"circle-circle intersection",
+"circle intersection",
+"intersection of two circles",
+"two-circle intersection",
+"circle circle isect"
+],
+"summary": "Computes the zero, one, or two intersection points of two circles in O(1) time using a radical-line projection. Results are appended to a caller-supplied vector<Point> and degeneracy or disjointness decisions use sgn-tested tolerances.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1020,
+1021,
+1022
+]
+},
+{
+"id": 1022,
+"core": "circle-circle-intersection",
+"names": [
+"circle-circle-intersection",
+"circle-circle intersection",
+"circle intersection",
+"intersection of two circles",
+"circleInter",
+"two-circle intersection"
+],
+"summary": "Computes the pair of points where two circles intersect in O(1) time, returning false when they do not intersect. It uses a Point<double> typedef with an output parameter pair<P,P>* and rejects disjoint or contained circles via squared-distance inequalities.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1020,
+1021,
+1022
+]
+},
+{
+"id": 1028,
+"core": "circle",
+"names": [
+"circle",
+"circ",
+"circle representation",
+"center-radius pair",
+"circle primitive",
+"circle struct"
+],
+"summary": "Defines a circle as a center-radius pair (Circ = pair<P,T>) with helpers for inside/on-circle classification (in) and arc length between two points on the circle. This is a header fragment rather than a standalone algorithm, and arcLength requires both input points to lie on the circle.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1028
+]
+},
+{
+"id": 1021,
+"core": "circle-circle-intersection",
+"names": [
+"circle-circle-intersection",
+"circle-circle intersection",
+"circle intersection",
+"intersection of two circles",
+"isect",
+"circle-circle isect"
+],
+"summary": "Computes circle-circle intersection points, circle-line intersection points, and the intersection area of two circles, each in O(1) time. Tangent cases are returned twice by the intersection routines and the area routine is explicitly marked as not thoroughly tested.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"circle-line-intersection",
+"circle-circle-intersection-area"
+],
+"same_as": [
+1020,
+1021,
+1022
+]
+},
+{
+"id": 1171,
+"core": "line-intersection",
+"names": [
+"line-intersection",
+"line intersection",
+"line-line intersection",
+"LineIntersection",
+"intersection of two lines",
+"line intersect"
+],
+"summary": "Returns the intersection of two non-parallel lines in O(1) time, accepting either four points or two (a,b,c) line coefficients. The coefficient variant returns a rational triple (x,y,d) denoting (x/d, y/d) and uses wider integer products to reduce overflow.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1171
+]
+},
+{
+"id": 1189,
+"core": "minimum-enclosing-circle",
+"names": [
+"minimum-enclosing-circle",
+"minimum enclosing circle",
+"smallest enclosing circle",
+"MEC",
+"minimum covering circle",
+"Welzl's algorithm"
+],
+"summary": "Computes the minimum enclosing circle of a point set in expected O(n) time via randomized incremental construction. Points are shuffled with a global RNG and the three nested loops build circles determined by one, two, or three boundary points.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1189,
+1190
+]
+},
+{
+"id": 1042,
+"core": "circumcircle",
+"names": [
+"circumcircle",
+"circumcenter",
+"circumradius",
+"circumcircle of a triangle",
+"triangle circumcircle",
+"inside circumcircle"
+],
+"summary": "Computes properties of the circumcircle of a triangle in O(1) time: CircumRadius, CircumCenter, CircumCircle, and an InsideCircum point-in-circle test. The inside test uses an exact __int128 determinant sign for robustness while the other routines operate on double-precision points.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1042
+]
+},
+{
+"id": 1036,
+"core": "circle-tangents",
+"names": [
+"circle-tangents",
+"circle tangents",
+"common tangents",
+"external tangents",
+"internal tangents",
+"bitangent"
+],
+"summary": "Computes the internal and external common tangents between two circles in O(1) time. Internal tangents are obtained by reusing the external-tangent routine with a negated radius, and results are returned as vectors of tangent endpoint pairs.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1036
+]
+},
+{
+"id": 1157,
+"core": "circle-line-intersection",
+"names": [
+"circle-line-intersection",
+"circle-line intersection",
+"line-circle intersection",
+"circleLine",
+"intersection of circle and line",
+"cross point circle line"
+],
+"summary": "Finds the zero, one, or two intersection points of a circle and a line in O(1) time, templated over a point type P. It projects the circle center onto the line and offsets along the line direction by sqrt(r^2 - h^2), returning a vector of the resulting points.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1157,
+1158
+]
+},
+{
+"id": 1158,
+"core": "circle-line-intersection",
+"names": [
+"circle-line-intersection",
+"circle-line intersection",
+"line-circle intersection",
+"cross_point_cl",
+"intersection of circle and line",
+"cross point circle line"
+],
+"summary": "Computes the intersection points of a circle and a line (CGL_7_D) in O(1) time. It projects the center onto the line, handles the single tangent point separately, and uses complex-number arithmetic through the Point type for the offsets.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1157,
+1158
+]
+},
+{
+"id": 1190,
+"core": "minimum-enclosing-circle",
+"names": [
+"minimum-enclosing-circle",
+"minimum enclosing circle",
+"smallest enclosing circle",
+"MEC",
+"minimum covering circle",
+"Welzl's algorithm"
+],
+"summary": "Computes the minimum enclosing circle of a set of 2D points in expected O(n) time using randomized incremental construction. It is fully self-contained with its own point and circle structs and a chrono-seeded mt19937, using three nested loops rather than recursion.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1189,
+1190
+]
+},
+{
+"id": 1296,
+"core": "segment-intersection",
+"names": [
+"segment-intersection",
+"segment intersection",
+"line segment intersection",
+"segInter",
+"intersection of two segments",
+"segments intersection"
+],
+"summary": "Returns the unique intersection point of two segments, an empty vector if none, or two endpoints of the common overlap, in O(1) time. It combines orientation cross products with onSegment checks and warns that Point<ll> can give wrong positions for non-integer intersections and that triple products may overflow.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1296
+]
+}
+]

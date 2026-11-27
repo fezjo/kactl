@@ -1,0 +1,62 @@
+[
+{
+"id": 2572,
+"file": "multilib/number-theory/prime-counting/other/ngthanhtrung23__PrimePi.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 2607,
+"file": "multilib/number-theory/segmented-sieve/other/ngthanhtrung23__SieveFast.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 3365,
+"file": "multilib/strings/letter-position-lists/other/kmyk__string-skip-list.inc.cpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 2796,
+"file": "multilib/numerical/fft/other/ngthanhtrung23__FFT.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 3490,
+"file": "multilib/strings/suffix-array/other/ngthanhtrung23__SuffixArray.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 3521,
+"file": "multilib/strings/sunday-algorithm/other/spaghetti-source__sunday.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 3317,
+"file": "multilib/strings/boyer-moore/other/kmyk__boyer-moore.inc.cpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 2838,
+"file": "multilib/numerical/formal-power-series/other/bqi343__PolyInvSimpler.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 3084,
+"file": "multilib/numerical/ntt/other/kmyk__number_theoretic_transformation.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 2912,
+"file": "multilib/numerical/karatsuba/other/ngthanhtrung23__Karatsuba.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 3318,
+"file": "multilib/strings/boyer-moore/other/spaghetti-source__boyer_moore.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 3608,
+"file": "multilib/various/divide-and-conquer-dp/other/ngthanhtrung23__divide_conquer.cpp",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+}
+]

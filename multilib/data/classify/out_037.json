@@ -1,0 +1,232 @@
+[
+{
+"id": 106,
+"core": "nimber",
+"names": [
+"nimber",
+"nim product",
+"nim multiplication",
+"nimber arithmetic",
+"Conway nimber",
+"nim-sum and nim-product"
+],
+"summary": "Implements arithmetic in the field of nimbers (nim multiplication) for 16-, 32-, and 64-bit values, where addition is xor and multiplication is the nim product, with powering by exponentiation by squaring. Distinctive: builds constexpr exponent/log tables from a primitive root for 16-bit nimbers and lifts them to 32 and 64 bits through the recursive decomposition, exposing a NimberBase<uint, prod> wrapper.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+106,
+108
+]
+},
+{
+"id": 108,
+"core": "nimber",
+"names": [
+"nimber",
+"nim product",
+"nim multiplication",
+"nimber arithmetic",
+"nimber inverse",
+"Conway nimber"
+],
+"summary": "Provides nimber multiplication (nim product), squaring, square root, and multiplicative inverse for 16-, 32-, and 64-bit nimbers using precomputed primitive-root exponent and log tables. Distinctive: all tables are initialised in a GNU constructor function, and it additionally exposes sqrt and inverse beyond the plain product operation.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+106,
+108
+]
+},
+{
+"id": 3060,
+"core": "discrete-logarithm",
+"names": [
+"discrete logarithm",
+"nimber log",
+"nimber discrete logarithm",
+"discrete log",
+"index",
+"Pohlig-Hellman"
+],
+"summary": "Computes the discrete logarithm of a nonzero nimber in the multiplicative group of the 16-, 32-, and 64-bit nimber fields and can solve x*n=y for the minimal n. Distinctive: uses a Pohlig-Hellman style decomposition with baby-step giant-step hash maps and CRT2 recombination, plus a small constant table for the 16-bit case.",
+"scope": "specialized",
+"specialization": "nimber field (Nimber16, Nimber32, Nimber64)",
+"also": [],
+"same_as": [
+3060
+]
+},
+{
+"id": 3220,
+"core": "quadratic-equation",
+"names": [
+"quadratic equation",
+"solve quadratic",
+"quadratic solver",
+"quadratic formula",
+"nimber quadratic",
+"solve_quadratic"
+],
+"summary": "Solves the quadratic equation x^2 + a*x = b over nimbers, returning all roots, or just sqrt(b) when a is zero. Distinctive: reduces the general case to x^2 + x = t by scaling with the inverse square of a and uses a precomputed XOR linear-basis table that maps trace-zero nimbers to solutions.",
+"scope": "specialized",
+"specialization": "nimber field",
+"also": [],
+"same_as": [
+3220
+]
+},
+{
+"id": 3059,
+"core": "nimber-field-isomorphism",
+"names": [
+"nimber-field-isomorphism",
+"nimber to field",
+"field isomorphism",
+"basis conversion",
+"nimber to polynomial",
+"isomorphism"
+],
+"summary": "Provides an isomorphism between the nimber field and the polynomial GF(2^n) representation, converting in either direction with nimber2field and field2nimber in linear time in the number of machine words. Distinctive: it builds basis tables by taking powers of a chosen primitive nimber and inverting the resulting linear map with a sweep-restore routine.",
+"scope": "specialized",
+"specialization": "nimber to GF(2^n) polynomial representation",
+"also": [],
+"same_as": [
+3059
+]
+},
+{
+"id": 2475,
+"core": "fast-modular-arithmetic",
+"names": [
+"fast modular arithmetic",
+"modfast",
+"modular exponentiation",
+"discrete logarithm table",
+"modular inverse table",
+"primitive root table"
+],
+"summary": "A prime-modulus arithmetic helper providing fast modular exponentiation, discrete logarithm to a primitive root, modular inverse, and logarithm tables through precomputed power, log, and inverse tables. Distinctive: representing elements by their primitive-root exponent makes pow a single table multiplication, with a DIRECT mode for small moduli and a fractional table for larger ones.",
+"scope": "specialized",
+"specialization": "prime modulus with p < 2^30",
+"also": [],
+"same_as": [
+2475
+]
+},
+{
+"id": 2270,
+"core": "garner-algorithm",
+"names": [
+"garner-algorithm",
+"Garner's algorithm",
+"CRT",
+"Chinese remainder theorem",
+"garner",
+"non-coprime CRT"
+],
+"summary": "Implements Garner's algorithm to reconstruct an integer from residues modulo arbitrary, not necessarily coprime moduli, returning the pair {0,0} when no solution exists. Distinctive: it contains a gcd_inv helper for the non-coprime merge step and accumulates results in unsigned 64-bit values while accepting arbitrary integral residue and modulus types.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2270
+]
+},
+{
+"id": 874,
+"core": "static-rmq",
+"names": [
+"static RMQ",
+"static-rmq",
+"static range minimum query",
+"O(1) RMQ",
+"static range product",
+"block sparse table"
+],
+"summary": "A static range-query structure over an arbitrary monoid supporting O(N) build time and O(1) range-product queries. Distinctive: it splits the array into 16-element blocks, combining a sparse table over block boundary values with a bitmask precomputation that answers queries of length at most 16 directly.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+874
+]
+},
+{
+"id": 2585,
+"core": "primitive-root",
+"names": [
+"primitive root",
+"primitive_root",
+"generator",
+"primitive root modulo prime",
+"find primitive root",
+"constexpr primitive root"
+],
+"summary": "Returns the smallest primitive root modulo a given modulus by factoring mod-1 and testing candidates with modular exponentiation. Distinctive: the routine is constexpr so the primitive root can be computed at compile time, and it special-cases mod equal to 2.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2585
+]
+},
+{
+"id": 210,
+"core": "binary-trie",
+"names": [
+"binary trie",
+"xor trie",
+"binary trie with xor",
+"persistent binary trie",
+"bit trie",
+"trie"
+],
+"summary": "A binary trie storing counts of unsigned values, supporting add, enumerate, kth/min/max under an xor mask, and prefix or range counting in O(LOG) per operation. Distinctive: it is templated on LOG, the unsigned value type, and a PERSISTENT flag that switches updates to path cloning, with storage in a Node_Pool.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+210
+]
+},
+{
+"id": 2461,
+"core": "montgomery-multiplication",
+"names": [
+"montgomery multiplication",
+"lazy Montgomery",
+"Montgomery reduction",
+"montgomery modint",
+"arbitrary modulus Montgomery",
+"MODINT"
+],
+"summary": "A modint class implementing modular arithmetic with lazy Montgomery reduction under an odd modulus that is configured at runtime. Distinctive: set_mod computes the Montgomery constants dynamically, id-template aliases select 32-bit or 64-bit word sizes, and inverse is computed by extended Euclid.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2461
+]
+},
+{
+"id": 2509,
+"core": "modular-inverse",
+"names": [
+"modular inverse",
+"fast modular inverse",
+"inverse modulo",
+"modinv",
+"multiplicative inverse",
+"inv"
+],
+"summary": "Computes modular inverses modulo a fixed odd compile-time modulus using a table of small inverses, powers of the inverse of two, and a binary extended-Euclid-like loop. Distinctive: the class is fully constexpr with MOD below 2^30, and it includes a faster branch when the modulus is prime.",
+"scope": "specialized",
+"specialization": "fixed odd compile-time modulus < 2^30 with existing inverse",
+"also": [],
+"same_as": [
+2509
+]
+}
+]

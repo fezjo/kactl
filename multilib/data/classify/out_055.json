@@ -1,0 +1,238 @@
+[
+{
+"id": 197,
+"core": "min-queue",
+"names": [
+"min-queue",
+"min queue",
+"queue with minimum",
+"two-stack min queue",
+"monotonic queue",
+"minqueue"
+],
+"summary": "A queue supporting push, pop, front, size and min in amortized O(1) time. It is built from two min-stacks that each store a per-element running minimum, transferring elements only when the output stack empties.",
+"scope": "specialized",
+"specialization": "minimum only",
+"also": [],
+"same_as": [
+197,
+590
+]
+},
+{
+"id": 590,
+"core": "min-queue",
+"names": [
+"min-queue",
+"min queue",
+"queue with minimum",
+"monotonic queue",
+"deque min queue",
+"minqueue"
+],
+"summary": "A queue with push, pop and min in amortized O(1) time. It keeps a monotonic deque of (value, count) pairs, discarding dominated values at the front and decrementing counts at the back so that the minimum is always at the back.",
+"scope": "specialized",
+"specialization": "minimum only",
+"also": [],
+"same_as": [
+197,
+590
+]
+},
+{
+"id": 879,
+"core": "sparse-table",
+"names": [
+"sparse table",
+"sparse-table",
+"sparse table RMQ",
+"ST",
+"static RMQ table",
+"doubling table"
+],
+"summary": "Builds a static range-minimum query table in O(n log n) and answers queries in O(1) by combining two overlapping power-of-two blocks. It is hard-wired to the min operation over int arrays with compile-time fixed MAX2/MAX dimensions.",
+"scope": "specialized",
+"specialization": "static range minimum queries over fixed-size int arrays only",
+"also": [],
+"same_as": [
+879
+]
+},
+{
+"id": 402,
+"core": "fenwick-tree",
+"names": [
+"Fenwick tree",
+"fenwick-tree",
+"BIT",
+"binary indexed tree",
+"binary-indexed-tree",
+"prefix sum tree"
+],
+"summary": "A 0-based Fenwick tree over ll values providing point add, prefix and range sum queries, and a binary-lifting upper_bound in O(log n), with an O(n) build. It is hard-wired to additive sums and uses __lg to seed the bound search.",
+"scope": "specialized",
+"specialization": "point updates and range-sum queries with ll values, 0-based indexing",
+"also": [],
+"same_as": [
+402,
+384
+]
+},
+{
+"id": 384,
+"core": "fenwick-tree",
+"names": [
+"Fenwick tree",
+"fenwick-tree",
+"BIT",
+"binary indexed tree",
+"range-update range-query BIT",
+"two BITs"
+],
+"summary": "Supports range add and range sum queries in O(log n) with an O(n) build, using two Fenwick trees and 0-based indexing. The second tree carries the -x*l and x*(r+1) correction terms so that range updates reduce to point additions.",
+"scope": "specialized",
+"specialization": "range add and range sum only, with two BITs over ll values",
+"also": [],
+"same_as": [
+402,
+384
+]
+},
+{
+"id": 540,
+"core": "range-minimum-query",
+"names": [
+"RMQ",
+"range minimum query",
+"range-minimum-query",
+"Cartesian tree RMQ",
+"block decomposition RMQ",
+"sparse table RMQ"
+],
+"summary": "A static RMQ structure with O(n) build and O(1) queries that returns the index of the minimum, breaking ties toward the smaller index. It scans small blocks of size 30 with a sliding bitmask and uses a sparse table over block minima to bridge larger ranges.",
+"scope": "specialized",
+"specialization": "static range minimum queries returning the index, fixed block size 30",
+"also": [],
+"same_as": [
+540
+]
+},
+{
+"id": 546,
+"core": "merge-sort-tree",
+"names": [
+"merge sort tree",
+"merge-sort-tree",
+"BIT sort tree",
+"BIT-sort tree",
+"range tree",
+"sorted segment tree"
+],
+"summary": "Answers the number of elements below a threshold k in [l, r] in O(log^2 n) using O(n log n) memory, with an O(n log^2 n) build. It stores sorted values in Fenwick-tree nodes instead of segment-tree nodes, summing lower_bound counts over prefix nodes.",
+"scope": "specialized",
+"specialization": "range counting of values below a threshold only",
+"also": [],
+"same_as": [
+546
+]
+},
+{
+"id": 658,
+"core": "persistent-leftist-heap",
+"names": [
+"persistent leftist heap",
+"persistent-leftist-heap",
+"leftist heap",
+"weight-biased leftist heap",
+"persistent heap",
+"mergeable heap"
+],
+"summary": "A persistent min-heap supporting merge, top, push and pop, with merge in O(log n + log m) and push/pop in O(log n). It enforces the weight-biased leftist invariant that the left subtree is at least as large as the right and allocates a fresh node on every merge, leaving earlier versions intact.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+658
+]
+},
+{
+"id": 255,
+"core": "convex-hull-trick",
+"names": [
+"convex hull trick",
+"convex-hull-trick",
+"CHT",
+"static convex hull trick",
+"line hull",
+"maximum line query"
+],
+"summary": "A static convex hull trick over lines ax + b supporting add and maximum-value queries in amortized O(1). Lines must be added in nondecreasing slope order and queried in increasing x order, using a moving pointer and a uselessness test that removes the middle line.",
+"scope": "specialized",
+"specialization": "static lines added in slope order, queried in x order, maximum of ll lines only",
+"also": [],
+"same_as": [
+255
+]
+},
+{
+"id": 535,
+"core": "li-chao-tree",
+"names": [
+"Li Chao tree",
+"li-chao-tree",
+"Li Chao segment tree",
+"LCT",
+"dynamic convex hull trick",
+"lazy Li Chao tree"
+],
+"summary": "A Li Chao tree over a fixed integer domain supporting insertion of a line, optionally on a range, lazy range shifts of a line, and point queries in O(log N) or O(log^2 N). Lines are stored at implicit segment-tree nodes, all values start at LINF, and queries take minima of ax+b.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+535
+]
+},
+{
+"id": 696,
+"core": "priority-queue",
+"names": [
+"priority queue",
+"priority-queue",
+"priority queue DS",
+"rollback priority queue",
+"priority queue with rollback",
+"max-priority update queue"
+],
+"summary": "Wraps a rollback-capable data structure so that update adds a priority-tagged update, query delegates to find, and pop discards the highest-priority update in O(log n * T(n)) amortized time. It assumes all priorities are distinct and all updates commute, rolling back a batch and reapplying the remaining updates.",
+"scope": "specialized",
+"specialization": "priority queue of commutative updates over a rollback-capable DS, distinct priorities only",
+"also": [],
+"same_as": [
+696
+]
+},
+{
+"id": 321,
+"core": "disjoint-set-union",
+"names": [
+"DSU",
+"disjoint set union",
+"disjoint-set-union",
+"union-find",
+"union find",
+"merge-find"
+],
+"summary": "Provides union and find with path compression and union by size in near-constant amortized time, together with bipartite, partially persistent and rollback variants. The variants add parity colors for bipartiteness, a time parameter for partial persistence, and checkpoint/rollback stacks, with find costing O(log n) instead of O(1).",
+"scope": "multi",
+"specialization": "",
+"also": [
+"bipartite-dsu",
+"persistent-dsu",
+"rollback-dsu"
+],
+"same_as": [
+321
+]
+}
+]

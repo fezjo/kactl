@@ -1,0 +1,240 @@
+[
+{
+"id": 355,
+"core": "erasable-priority-queue",
+"names": [
+"erasable-priority-queue",
+"erasable priority queue",
+"erasable heap",
+"lazy deletion priority queue",
+"two-heap lazy deletion",
+"priority queue with erase"
+],
+"summary": "Supports push, top, pop and erase of a single element on a priority queue in amortized O(log n) time. Distinctive: it keeps two std::priority_queue instances (Q and lazily-erased Q2) and cancels matching tops in normalize(), with a Minimize flag selecting min- or max-heap; erase does not verify the element is present.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+355,
+356
+]
+},
+{
+"id": 356,
+"core": "erasable-priority-queue",
+"names": [
+"erasable-priority-queue",
+"erasable priority queue",
+"erasable heap",
+"lazy deletion priority queue",
+"two-heap lazy deletion",
+"priority queue with erase"
+],
+"summary": "Supports push, emplace, pop, top, empty and erase of one element with amortized O(log n) time per operation. Distinctive: it uses a base heap plus an erased heap with lazy cancellation in normalize(), is templated over Container and Compare, and calls normalize() on every mutating operation.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+355,
+356
+]
+},
+{
+"id": 700,
+"core": "priority-sum-structure",
+"names": [
+"priority-sum-structure",
+"priority sum structure",
+"sum of k smallest elements",
+"k-smallest sum",
+"top-k sum",
+"k-th order statistic sum"
+],
+"summary": "Maintains the sum of the k smallest elements, or the k largest via the MaximumSum alias, under insert, erase and set_k in O(log n) time, and can query the sum and the k-th element. Distinctive: it keeps two heaps in/out plus lazy-deletion heaps d_in/d_out rebalanced by modify(), and kth_element requires 0 < k <= size().",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+700
+]
+},
+{
+"id": 553,
+"core": "min-max-heap",
+"names": [
+"min-max-heap",
+"min-max heap",
+"minmax heap",
+"four heaps technique",
+"min-map heap",
+"double-ended priority queue"
+],
+"summary": "Supports push, min, max, pop_min and pop_max on a multiset, with amortized O(1) push and top and O(log n) per pop. Distinctive: it implements the four-heaps technique using two min-heaps and two max-heaps with lazy deletion, treating the live elements as minh/maxh minus minp/maxp.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+553
+]
+},
+{
+"id": 857,
+"core": "slope-trick",
+"names": [
+"slope-trick",
+"slope trick",
+"slope trick DP",
+"convex piecewise-linear function container",
+"two-heap slope trick",
+"slope trick with priority queues"
+],
+"summary": "Maintains a convex piecewise-linear function under adding max(a-x,0), max(x-a,0), abs(x-a), constant shifts, left/right truncation, interval shifts and merge, answering the minimum value and argmin interval in O(log n) amortized time. Distinctive: it stores breakpoints in two priority queues L and R with lazy offsets add_l and add_r, and offers a destructive get(x) evaluation that pops from both heaps.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+853,
+854,
+857
+]
+},
+{
+"id": 851,
+"core": "skew-heap",
+"names": [
+"skew-heap",
+"skew heap",
+"self-adjusting heap",
+"meldable skew heap",
+"skew heap with lazy propagation",
+"amortized meldable heap"
+],
+"summary": "Provides an int-keyed min skew heap with push, pop, top, merge and add-to-all, taking amortized O(log n) per structural operation and O(1) for add. Distinctive: meld() recursively merges right children then swaps them, add() stores a lazy delta on the root that propagate() pushes down, and merge takes the source heap by value and destroys it.",
+"scope": "specialized",
+"specialization": "int keys only, min-heap only, with add-to-all lazy delta",
+"also": [],
+"same_as": [
+848,
+851
+]
+},
+{
+"id": 660,
+"core": "persistent-queue",
+"names": [
+"persistent-queue",
+"persistent queue",
+"fully persistent queue",
+"versioned queue",
+"functional FIFO queue",
+"immutable queue"
+],
+"summary": "Implements a fully persistent FIFO queue where push and pop take a version id defaulting to the latest, return a new version and leave all older versions usable, with O(1) push and O(log n) pop. Distinctive: it stores front/back node pairs in a roots vector and uses binary-lifting par vectors on nodes to walk back efficiently during pop.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+660
+]
+},
+{
+"id": 1488,
+"core": "cost-scaling-matching",
+"names": [
+"cost-scaling-matching",
+"cost scaling",
+"cost-scaling algorithm",
+"max weight perfect matching via cost scaling",
+"scaling algorithm for MWPM",
+"minimum cost perfect matching scaling"
+],
+"summary": "Computes a maximum-weight perfect matching using the cost-scaling primal-dual scaling algorithm in O(n m log(nC) log n) time. Distinctive: it is a single-file implementation credited to Min_25 that pairs a custom indexable binary heap with a collection of pairing heaps as auxiliary priority queues for the scaling phases.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1488
+]
+},
+{
+"id": 853,
+"core": "slope-trick",
+"names": [
+"slope-trick",
+"slope trick",
+"slope trick DP",
+"convex piecewise-linear function container",
+"multiplicity slope trick",
+"two-heap slope trick"
+],
+"summary": "Maintains a convex piecewise-linear function supporting add_xma, add_amx and add_abs_xma with arbitrary slope multiplicity, shifts, chmin_left/chmin_right, destructive merge, get_min and eval. Distinctive: each heap element is an (x, c) breakpoint carrying a slope count, so partially consumed breakpoints are split between L and R, and eval() copies the heaps while merge() destroys the source.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+853,
+854,
+857
+]
+},
+{
+"id": 854,
+"core": "slope-trick",
+"names": [
+"slope-trick",
+"slope trick",
+"slope trick DP",
+"convex piecewise-linear function container",
+"KACTL slope trick",
+"two-heap slope trick"
+],
+"summary": "A KACTL-style slope trick container for long long values that supports adding max(a-x,0), max(x-a,0) and abs(x-a), shifts, clear_left/clear_right, merge, and querying the minimum with its argmin interval. Distinctive: it is a direct port of the ei1333 implementation using the SZ macro and INF = 3e18, is hard-coded to ll with unit slopes, and is marked as not tested.",
+"scope": "specialized",
+"specialization": "long long values only, unit slopes only",
+"also": [],
+"same_as": [
+853,
+854,
+857
+]
+},
+{
+"id": 518,
+"core": "leftist-heap",
+"names": [
+"leftist-heap",
+"leftist heap",
+"leftist tree",
+"meldable leftist heap",
+"min-max leftist heap",
+"leftist priority queue"
+],
+"summary": "Implements a node-based meldable leftist heap with meld, push and pop in O(log n) worst-case time per operation. Distinctive: meld(), push() and pop() return the new root pointer, a virtual clone() hook allows persistent variants, the isMin flag toggles min versus max ordering, and nodes carry an idx field for indexed use.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+518
+]
+},
+{
+"id": 848,
+"core": "skew-heap",
+"names": [
+"skew-heap",
+"skew heap",
+"self-adjusting heap",
+"meldable skew heap",
+"skew heap with lazy propagation",
+"amortized meldable heap"
+],
+"summary": "Provides a templated meldable skew heap with meld, push, pop and add-to-all lazy propagation in amortized O(log n) time per structural operation. Distinctive: meld(), push(), pop() and add() return the new root pointer rather than mutating in place, the isMin flag selects min or max orientation, and each node carries an idx field for indexed heaps.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+848,
+851
+]
+}
+]

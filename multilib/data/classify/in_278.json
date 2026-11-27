@@ -1,0 +1,62 @@
+[
+{
+"id": 2325,
+"file": "multilib/number-theory/egz-theorem/maspypy__EGZ.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2641,
+"file": "multilib/number-theory/three-square-theorem/maspypy__three_square.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2383,
+"file": "multilib/number-theory/four-square-theorem/maspypy__four_square.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2639,
+"file": "multilib/number-theory/sum-of-two-squares/other/ShahjalalShohag__Fermats_Theorem_on_Sum_of_Two_Squares.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2421,
+"file": "multilib/number-theory/lucas-theorem/other/hockyy__ShortLucas.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 3575,
+"file": "multilib/various/branch-and-bound/maspypy__knapsack_branch_bound.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2764,
+"file": "multilib/numerical/dihedral-group/maspypy__dihedral.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2518,
+"file": "multilib/number-theory/modular-multiplication/other/bicsi__ModMulLL.h",
+"repo": "bicsi/kactl"
+},
+{
+"id": 2520,
+"file": "multilib/number-theory/modular-multiplication/other/hockyy__ModMulLL.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 3226,
+"file": "multilib/numerical/subset-convolution/FastSubsetTransform.h",
+"repo": "kth/kactl"
+},
+{
+"id": 2769,
+"file": "multilib/numerical/egf/maspypy__egf_convolution.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2637,
+"file": "multilib/number-theory/sum-of-two-squares/NyaanNyaan__two-square.hpp",
+"repo": "NyaanNyaan/library"
+}
+]

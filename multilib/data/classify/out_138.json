@@ -1,0 +1,236 @@
+[
+{
+"id": 688,
+"core": "prefix-add-append-get-max",
+"names": [
+"prefix add append get max",
+"prefix-add-append-max",
+"monotone prefix add queue",
+"DSU prefix-add-max",
+"prefix add and append maximum",
+"prefix-add-append-get-max"
+],
+"summary": "Supports appending a value to the end of a sequence, adding a nonnegative x to a prefix [0,i), and querying the global maximum, each in amortized near-constant time. Distinctive for using a union-find to merge runs of positions whose increment has been fully consumed by later dominated appends, retaining only increasing maxima in dat[].",
+"scope": "specialized",
+"specialization": "prefix additions must be nonnegative; appends must be sequential from index 0; integer values",
+"also": [],
+"same_as": [
+688
+]
+},
+{
+"id": 3714,
+"core": "monotone-minima",
+"names": [
+"monotone minima",
+"monotone-minima",
+"divide-and-conquer optimization",
+"divide and conquer DP optimization",
+"monotone argmin",
+"monotonic minima"
+],
+"summary": "Computes for each row the argmin column of a matrix whose optimal column is monotone, in O(N log M) comparisons using recursive divide and conquer. Offers two overloads: one taking a comparison f(i,j,k) and one taking a direct matrix accessor A(i,j).",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3714,
+3716,
+3717
+]
+},
+{
+"id": 3717,
+"core": "monotone-minima",
+"names": [
+"monotone minima",
+"monotone-minima",
+"iterative monotone minima",
+"divide-and-conquer optimization",
+"monotone argmin",
+"divide and conquer DP"
+],
+"summary": "Computes the monotone argmin column for every row of a matrix in O(H log W) using an iterative bottom-up doubling divide-and-conquer schedule. Distinctive for its non-recursive implementation with an idx[] array, a generic better(i,j,k) predicate, and pre-seeded boundary rows.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3714,
+3716,
+3717
+]
+},
+{
+"id": 3716,
+"core": "monotone-minima",
+"names": [
+"monotone minima",
+"monotone-minima",
+"monotone_minima_select",
+"divide-and-conquer optimization",
+"monotone argmin",
+"divide and conquer DP optimization"
+],
+"summary": "Computes per-row monotone argmin columns via recursive divide and conquer, accepting either a select(row,left,right) routine or a pairwise comparison comp. Distinctive for exposing the lower-level monotone_minima_select entry point so a custom range-optimum routine can be supplied directly.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3714,
+3716,
+3717
+]
+},
+{
+"id": 692,
+"core": "prefix-sum",
+"names": [
+"prefix sum",
+"prefix sums",
+"cumulative sum",
+"prefix-sum array",
+"range sum query",
+"static prefix sum"
+],
+"summary": "Builds a 1-indexed prefix-sum array of an input sequence and answers static range-sum queries [l,r] in O(1) each. It is a standalone CSES program with a fixed maximum array size rather than a reusable class, and it supports no updates.",
+"scope": "specialized",
+"specialization": "static range sum only (no updates), fixed array size, standalone program",
+"also": [],
+"same_as": [
+692
+]
+},
+{
+"id": 3746,
+"core": "persistent-segment-tree",
+"names": [
+"persistent segment tree",
+"partially persistent segment tree",
+"range weighted LIS",
+"range weighted longest increasing subsequence",
+"weighted LIS",
+"persistent-segment-tree"
+],
+"summary": "Computes the weighted longest increasing subsequence over arbitrary subarrays by maintaining a persistent segment tree of value-ranked envelope functions with one root per prefix. Distinctive for a View/materialize scheme with node storage in deques that delays copying until a version is retained, and for comparing functions by endpoint value to recurse into only one child.",
+"scope": "specialized",
+"specialization": "range weighted LIS by value with strictly increasing elements and positive integer weights",
+"also": [],
+"same_as": [
+3746
+]
+},
+{
+"id": 3367,
+"core": "lex-max-suffix",
+"names": [
+"lexicographically maximum suffix",
+"lex max suffix",
+"maximum suffix",
+"lexicographically maximal suffix",
+"maximal suffix",
+"lex-max-suffix"
+],
+"summary": "Returns for every prefix S[0,i) the length of its lexicographically maximum suffix, in O(N) total after building a suffix array. Distinctive for walking the suffix array and LCP with a monotonic stack of suffixes, marking overtaken suffixes via rm[] so each is discarded once.",
+"scope": "specialized",
+"specialization": "computes only lexicographically maximum suffix for each prefix; requires a suffix array with LCP",
+"also": [],
+"same_as": [
+3367
+]
+},
+{
+"id": 3368,
+"core": "lex-min-suffix",
+"names": [
+"lexicographically minimum suffix",
+"lex min suffix",
+"minimum suffix",
+"lexicographically minimal suffix",
+"minimal suffix",
+"lex-min-suffix"
+],
+"summary": "Returns for every prefix S[0,i) the length of its lexicographically minimum suffix by incrementally feeding characters into an incremental Lyndon factorization. Distinctive for being a thin wrapper over Incremental_Lyndon_Factorization<char> that simply returns its minimum_suffix_len array.",
+"scope": "specialized",
+"specialization": "computes only lexicographically minimum suffix for each prefix; built on incremental Lyndon factorization",
+"also": [],
+"same_as": [
+3368
+]
+},
+{
+"id": 1178,
+"core": "manhattan-mst",
+"names": [
+"Manhattan MST",
+"Manhattan minimum spanning tree",
+"L1 MST",
+"taxicab MST",
+"rectilinear MST",
+"manhattan-mst"
+],
+"summary": "Computes a minimum spanning tree of points under Manhattan (L1) distance by enumerating neighbor candidates over four coordinate transforms and joining them with Kruskal union-find. Distinctive for generating at most 4N candidate edges via a sweep with an ordered map keyed by -y, then returning a built Graph<T,0>.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1178
+]
+},
+{
+"id": 3430,
+"core": "kmp",
+"names": [
+"KMP",
+"Knuth-Morris-Pratt",
+"prefix function",
+"failure function",
+"prefix automaton",
+"KMP automaton"
+],
+"summary": "Builds a KMP prefix function and a 26-letter prefix automaton, then uses memoized DP to choose letters replacing '?' so as to maximize occurrences of a pattern. Distinctive for being a standalone program that hard-wires lowercase a-z, appends a '#' sentinel, and works modulo 1e9+7.",
+"scope": "specialized",
+"specialization": "lowercase a-z only, single pattern, '?' wildcards, mod 1e9+7, standalone program",
+"also": [],
+"same_as": [
+3430
+]
+},
+{
+"id": 3168,
+"core": "polynomial-prefix-product",
+"names": [
+"prefix product of polynomials",
+"polynomial prefix product",
+"prefix-product-of-polynomials",
+"polynomial matrix prefix product",
+"prefix product of polynomial matrix",
+"product of first k polynomials"
+],
+"summary": "Computes the product f[k-1]...f[0] of the first k polynomials, or of a matrix of polynomials, using multipoint evaluation, Lagrange interpolation and doubling. Distinctive for the generic prefix_product_of_poly_matrix routine that shifts and interpolates whole matrices, plus a wrapper returning a single polynomial.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3168
+]
+},
+{
+"id": 3398,
+"core": "ecottea-matrix-dp",
+"names": [
+"Ecottea DP",
+"Ecottea matrix DP",
+"ecottea-matrix-dp",
+"linear representation",
+"matrix representation of string function",
+"automaton by Gaussian elimination"
+],
+"summary": "Builds a finite-dimensional linear matrix representation of a string function given by a naive oracle, using Gaussian elimination over a breadth-first enumeration of short strings to derive per-character transition matrices. Distinctive for the build routine that discovers a basis of strings up to max_append and for solve treating '?' as the superposition of all character matrices.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3398
+]
+}
+]

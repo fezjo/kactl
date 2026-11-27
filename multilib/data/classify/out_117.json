@@ -1,0 +1,246 @@
+[
+{
+"id": 520,
+"core": "persistent-leftist-heap",
+"names": [
+"persistent leftist heap",
+"leftist heap",
+"leftist tree",
+"meldable heap",
+"mergeable heap",
+"persistent meldable heap"
+],
+"summary": "A persistent min meldable priority queue based on a leftist tree, with meld, insert and pop running in O(log N) time and allocating O(log N) fresh nodes. Distinctive: existing nodes are never mutated (each meld clones the traversed path), values are hard-wired to pair<ll,int>, and the interface is free functions over raw heap pointers.",
+"scope": "specialized",
+"specialization": "min-heap with values fixed to pair<ll,int>; persistent via node cloning",
+"also": [],
+"same_as": [
+520,
+656,
+657
+]
+},
+{
+"id": 656,
+"core": "persistent-leftist-heap",
+"names": [
+"persistent leftist heap",
+"leftist heap",
+"leftist tree",
+"meldable heap",
+"mergeable heap",
+"persistent meldable heap"
+],
+"summary": "A persistent meldable heap obtained by subclassing the library's LeftistHeap and overriding clone() to copy each visited node, giving O(log N) per meld. Distinctive: it inherits all operations without adding new ones, and is templated on the value type with an isMin flag controlling min/max orientation.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+520,
+656,
+657
+]
+},
+{
+"id": 657,
+"core": "persistent-leftist-heap",
+"names": [
+"persistent leftist heap",
+"leftist heap",
+"leftist tree",
+"meldable heap",
+"mergeable heap",
+"persistent meldable heap"
+],
+"summary": "A persistent leftist-tree min-heap whose meld, insert, pop and top return a new heap version in O(log N) time with O(log N) newly copied nodes. Distinctive: every recursive meld copies both argument nodes, stores a leftist rank (sz) alongside the templated value, and uses T(-1) as the empty-heap sentinel in top().",
+"scope": "specialized",
+"specialization": "min-heap only; requires T constructible from -1 as an empty sentinel",
+"also": [],
+"same_as": [
+520,
+656,
+657
+]
+},
+{
+"id": 1803,
+"core": "k-shortest-paths",
+"names": [
+"K shortest paths",
+"K shortest walk",
+"Eppstein's algorithm",
+"Eppstein algorithm",
+"k shortest routes",
+"k-shortest-walk"
+],
+"summary": "Computes the k cheapest walks from s to t in a directed graph via Eppstein's method: a reverse Dijkstra, per-vertex replacement heaps of reduced-cost sidetrack edges, and a priority queue over heap nodes. Distinctive: it uses a persistent leftist heap from the library to build and pop the replacement heaps, and returns only a vector of costs without reconstructing paths.",
+"scope": "specialized",
+"specialization": "directed graphs with non-negative costs (Dijkstra); returns costs only, not paths",
+"also": [],
+"same_as": [
+1631,
+1803,
+1806
+]
+},
+{
+"id": 849,
+"core": "skew-heap",
+"names": [
+"skew heap",
+"min skew heap",
+"self-adjusting heap",
+"meldable heap",
+"mergeable heap",
+"skew heap with lazy propagation"
+],
+"summary": "A min skew heap with O(log N) amortized meld, insertion and pop, extended with a lazy offset applied to a whole heap. Distinctive: nodes live in a vector and are referenced by indices with -1 as null, merge always swaps the two children, and Add propagates a bulk increment through lazy/key fields instead of visiting every node.",
+"scope": "specialized",
+"specialization": "min-heap over ll keys; array-indexed nodes; supports lazy whole-heap addition only",
+"also": [],
+"same_as": [
+849
+]
+},
+{
+"id": 1517,
+"core": "dijkstra",
+"names": [
+"Dijkstra's algorithm",
+"Dijkstra",
+"single-source shortest paths",
+"SSSP",
+"Dijkstra with skew heap",
+"shortest path tree"
+],
+"summary": "Single-source shortest paths with predecessor reconstruction, using an indexed skew heap whose nodes carry parent pointers so a vertex's key can be decreased in place (O((V+E) log V)). Distinctive: the heap preallocates one node per vertex and supports update (decrease-key) instead of duplicate insertions, and dijkstra_restore returns (distance, predecessor) pairs.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1517,
+1521
+]
+},
+{
+"id": 1567,
+"core": "directed-mst",
+"names": [
+"directed MST",
+"directed minimum spanning tree",
+"minimum arborescence",
+"minimum spanning arborescence",
+"Edmonds' algorithm",
+"Chu-Liu/Edmonds"
+],
+"summary": "Finds a minimum-cost arborescence rooted at a given vertex of a directed graph in O(M log N), using a skew heap to pick each component's cheapest incoming edge and link compression to contract cycles. Distinctive: costs are templated, both the total cost and the selected edges are returned, and zero-cost edges into the root are added to guarantee a spanning solution.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1567,
+1570
+]
+},
+{
+"id": 548,
+"core": "randomized-meldable-heap",
+"names": [
+"randomized meldable heap",
+"randomized mergeable heap",
+"random heap",
+"randomized leftist heap",
+"meldable heap",
+"mergeable heap"
+],
+"summary": "A min meldable heap whose merge randomly swaps the two children of the smaller root before recursing, giving expected O(log N) meld, add and removeMin. Distinctive: it uses raw node pointers and java.util.Random instead of a stored rank field, and removeMin returns a HeapAndResult holding both the extracted minimum and the remaining heap.",
+"scope": "specialized",
+"specialization": "min-heap with int values; randomized child swaps; Java static utility class",
+"also": [],
+"same_as": [
+548
+]
+},
+{
+"id": 1631,
+"core": "k-shortest-paths",
+"names": [
+"K shortest paths",
+"K shortest walk",
+"Eppstein's algorithm",
+"Eppstein algorithm",
+"k shortest routes",
+"k-shortest-walk"
+],
+"summary": "Implements Eppstein's algorithm for the k cheapest walks from src to dest in a directed graph using a reverse Dijkstra, per-vertex replacement heaps of reduced-cost edges and a k-item traversal of heap nodes. Distinctive: the persistent leftist heap is defined inline with per-node from/to edge labels, and a main() reads the graph from stdin and pads short answer lists with -1.",
+"scope": "specialized",
+"specialization": "directed graph read from stdin; non-negative costs (Dijkstra); output padded to k with -1",
+"also": [],
+"same_as": [
+1631,
+1803,
+1806
+]
+},
+{
+"id": 1806,
+"core": "k-shortest-paths",
+"names": [
+"K shortest paths",
+"K shortest walk",
+"Eppstein's algorithm",
+"Eppstein algorithm",
+"k shortest routes",
+"k-shortest-walk"
+],
+"summary": "K shortest walks in a directed graph via Eppstein's method: a reverse Dijkstra builds the shortest-path tree, meldable heaps of reduced-cost sidetrack edges are attached to vertices, and k heap nodes are extracted from a priority queue. Distinctive: it statically requires a directed graph, builds on maspypy's Meldable_Heap and dijkstra helpers, and pads the returned vector to exactly K with infty<T>.",
+"scope": "specialized",
+"specialization": "directed graphs only (static_assert GT::is_directed); padded to length K with infty<T>",
+"also": [],
+"same_as": [
+1631,
+1803,
+1806
+]
+},
+{
+"id": 1570,
+"core": "directed-mst",
+"names": [
+"directed MST",
+"directed minimum spanning tree",
+"minimum arborescence",
+"minimum spanning arborescence",
+"Edmonds' algorithm",
+"Chu-Liu/Edmonds"
+],
+"summary": "Computes a minimum directed spanning tree rooted at src in O(M log N) using a skew heap to maintain cheapest incoming edges and DSU for cycle contraction. Distinctive: the input graph is assumed strongly connected and loopless, and the function returns the total cost together with the indices of the chosen edges.",
+"scope": "specialized",
+"specialization": "input must be strongly connected and have no loops; returns selected edge indices",
+"also": [],
+"same_as": [
+1567,
+1570
+]
+},
+{
+"id": 1521,
+"core": "dijkstra",
+"names": [
+"Dijkstra's algorithm",
+"Dijkstra",
+"single-source shortest paths",
+"SSSP",
+"Dijkstra with Fibonacci heap",
+"shortest path tree"
+],
+"summary": "Single-source shortest paths using a Fibonacci heap priority queue with explicit decrease_key to exploit its amortized O(1) key reduction. Distinctive: it keeps a keep[] array of node handles and lowers keys in place rather than inserting duplicate entries, returns only the distance vector, and skips stale popped entries.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1517,
+1521
+]
+}
+]

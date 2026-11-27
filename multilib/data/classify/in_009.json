@@ -1,0 +1,62 @@
+[
+{
+"id": 33,
+"file": "multilib/combinatorial/combinations-with-repetition/maspypy__multiset.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 141,
+"file": "multilib/combinatorial/product-enumeration/maspypy__product.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 620,
+"file": "multilib/data-structures/order-statistic-tree/maspypy__my_multiset.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 780,
+"file": "multilib/data-structures/segment-tree-beats/maspypy__beats_multiset_chmin.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3289,
+"file": "multilib/numerical/xor-range/maspypy__xor_range.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2415,
+"file": "multilib/number-theory/linear-sieve/NyaanNyaan__factor-enumerate.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 172,
+"file": "multilib/combinatorial/subset-enumeration/NyaanNyaan__enumerate-set.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 309,
+"file": "multilib/data-structures/dsu/NyaanNyaan__union-find-enumerate.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3434,
+"file": "multilib/strings/runs/NyaanNyaan__run-enumerate.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 111,
+"file": "multilib/combinatorial/partition-enumeration/maspypy__partition.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2206,
+"file": "multilib/graph/triangle-counting/maspypy__triangle.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2327,
+"file": "multilib/number-theory/enumerate-quotients/ei1333__enumerate-quotients.hpp",
+"repo": "ei1333/library"
+}
+]

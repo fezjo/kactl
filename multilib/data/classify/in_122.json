@@ -1,0 +1,62 @@
+[
+{
+"id": 572,
+"file": "multilib/data-structures/mo-algorithm/NyaanNyaan__mo-fast.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 560,
+"file": "multilib/data-structures/mo-algorithm-rollback/ei1333__mo-rollback.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 1985,
+"file": "multilib/graph/mo-algorithm-on-tree/maspypy__mo_on_tree.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1983,
+"file": "multilib/graph/mo-algorithm-on-tree/beet-aizu__mo_on_tree.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2984,
+"file": "multilib/numerical/matrix-arithmetic/NyaanNyaan__matrix-fast.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 1986,
+"file": "multilib/graph/mo-algorithm-on-tree/other/ShahjalalShohag__MOs_on_tree.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 592,
+"file": "multilib/data-structures/monotonic-queue/other/ngthanhtrung23__mink.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 1911,
+"file": "multilib/graph/maximum-clique/ei1333__maximum-clique.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 567,
+"file": "multilib/data-structures/mo-algorithm-with-updates/other/ShahjalalShohag__MOs_with_Update.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3041,
+"file": "multilib/numerical/multipoint-evaluation/NyaanNyaan__fast-multieval.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2797,
+"file": "multilib/numerical/fft/other/spaghetti-source__fast_fourier_transform.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 3134,
+"file": "multilib/numerical/polynomial-division/other/bicsi__PolyDivRem.h",
+"repo": "bicsi/kactl"
+}
+]

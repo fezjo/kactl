@@ -1,0 +1,245 @@
+[
+{
+"id": 2468,
+"core": "modint",
+"names": [
+"modint",
+"modular arithmetic",
+"modular integer",
+"static modint",
+"dynamic modint",
+"residue class"
+],
+"summary": "Implements modular integer types with a compile-time modulus (static_modint) and a runtime modulus (dynamic_modint, set via set_mod), supporting O(1) addition, subtraction, multiplication, division by inverse, exponentiation and comparison. Inversion uses Fermat's little theorem when the modulus is prime and extended gcd otherwise, while dynamic_modint uses Barrett reduction; this is an excerpt of AtCoder's modint header cut off inside dynamic_modint.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2468,
+2492,
+2487,
+2485
+]
+},
+{
+"id": 2492,
+"core": "modint",
+"names": [
+"modint",
+"modular arithmetic",
+"modular integer",
+"static modint",
+"dynamic modint",
+"Z/mZ"
+],
+"summary": "Implements modular integers with a compile-time modulus (static_modint) and a runtime modulus (dynamic_modint, set via set_mod), with O(1) arithmetic, inversion, exponentiation and comparison. It is a near-verbatim copy of AtCoder's modint header using .hpp include names and returning unsigned int from val(); inversion uses Fermat or extended gcd and dynamic_modint uses Barrett reduction.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2468,
+2492,
+2487,
+2485
+]
+},
+{
+"id": 2487,
+"core": "modint",
+"names": [
+"modint",
+"modular arithmetic",
+"modular integer",
+"modint class",
+"modulo type",
+"residue arithmetic"
+],
+"summary": "Provides a single-parameter modint<mod> type with O(1) addition, subtraction, multiplication, unary negation, comparison and division implemented through an extended-Euclid inverse. Normalization accepts arbitrary signed or large inputs and folds them into range, conversion to int is explicit, and inversion works for non-prime moduli since no Fermat shortcut is used.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2468,
+2492,
+2487,
+2485
+]
+},
+{
+"id": 2860,
+"core": "rational",
+"names": [
+"rational",
+"fraction",
+"rational number",
+"fraction class",
+"reduced fraction",
+"rational arithmetic"
+],
+"summary": "Implements a templated rational number as numerator a and denominator b with automatic gcd normalization, cross-multiplication comparisons, and arithmetic operators including abs and negation. It keeps the fraction reduced with a positive denominator, performs no overflow protection, and requires the type T to support gcd and abs.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2860
+]
+},
+{
+"id": 2660,
+"core": "quadratic-field-extension",
+"names": [
+"quadratic-field-extension",
+"adjunction",
+"quadratic field extension",
+"quadratic extension",
+"a + b sqrt(B)",
+"sqrt adjunction"
+],
+"summary": "Implements arithmetic in the quadratic extension a + b sqrt(B) over an underlying modint, with addition, subtraction, multiplication, a norm-based inverse (a^2 - b^2 B) and exponentiation using a 128-bit exponent. The class is parameterized by the base field mint and the long long constant B, inversion assumes the norm is nonzero and invertible, and it supplies equality, unary operators and stream output.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2660
+]
+},
+{
+"id": 3054,
+"core": "multivariate-formal-power-series",
+"names": [
+"multivariate-formal-power-series",
+"multivariate formal power series",
+"multivariate FPS",
+"MFPS",
+"multivariate power series",
+"multivariate polynomial series"
+],
+"summary": "Implements a multivariate formal power series backed by a flat coefficient array and a base vector, with indexed access, addition, subtraction, multiplication via multivariate multiplication, division, diff, integral and inv. Binary operations require equal bases and equal sizes, an NTT-friendly modulus is needed, inversion uses a multidimensional Hadamard style transform and integral relies on a binomial table.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3054
+]
+},
+{
+"id": 2631,
+"core": "stern-brocot-tree",
+"names": [
+"stern-brocot-tree",
+"Stern-Brocot tree",
+"Stern-Brocot",
+"Stern Brocot tree",
+"SBT",
+"SB tree"
+],
+"summary": "Implements a navigable node of the Stern-Brocot tree representing a reduced fraction x/y together with its interval bounds, path sequence, depth and LCA computation. Moves are run-length encoded in seq with positive entries for right and negative for left, construction from a fraction reduces by gcd, and navigation supports batched go_left, go_right and go_parent steps.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2631
+]
+},
+{
+"id": 3090,
+"core": "online-formal-power-series",
+"names": [
+"online-formal-power-series",
+"online FPS",
+"online formal power series",
+"lazy FPS",
+"on-the-fly FPS",
+"OFPS"
+],
+"summary": "Implements an on-demand formal power series whose coefficients are produced by a callback and cached, supporting integral, diff, shifts, addition, scalar multiplication and lazy product, inverse and exponential in O(M(n)) using NTT. It is hard-wired to LazyMontgomeryModInt<998244353>, copy operations are deleted so expressions hold references to operands, and coefficients are materialized one at a time through get().",
+"scope": "specialized",
+"specialization": "fixed modulus 998244353 with LazyMontgomeryModInt and NTT-friendly requirement",
+"also": [],
+"same_as": [
+3090
+]
+},
+{
+"id": 2485,
+"core": "modint",
+"names": [
+"modint",
+"modular arithmetic",
+"modular integer",
+"traits modint",
+"Z/mZ",
+"residue class"
+],
+"summary": "Defines a traits-driven modular integer type with O(1) arithmetic, inversion from a precomputed cached table, and a nested Summer helper that accumulates products modulo mod^2 before reducing. The traits supply integer types, modulus and inverse-cache size, a mod()==0 mode treats values formally with inv() asserting the square equals one, and the excerpt shows only the modular integer type and its traits.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2468,
+2492,
+2487,
+2485
+]
+},
+{
+"id": 2672,
+"core": "berlekamp-massey",
+"names": [
+"berlekamp-massey",
+"Berlekamp-Massey",
+"Berlekamp Massey",
+"BM algorithm",
+"BM",
+"minimal linear recurrence"
+],
+"summary": "Implements Berlekamp-Massey to recover the minimal linear recurrence of a sequence over a finite field in O(n^2), together with a Kitamasa style LinearRecurrence routine returning the k-th term in O(n^2 log k). The file also embeds a modint<1000000007> type and a problem specific main that builds the sequence by DP over small primes for SPOJ ITRIX12E, so the modulus is fixed.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"modint",
+"linear-recurrence"
+],
+"same_as": [
+2672
+]
+},
+{
+"id": 3710,
+"core": "monge-property-check",
+"names": [
+"monge-property-check",
+"check Monge",
+"Monge property check",
+"Monge check",
+"Monge condition check",
+"monge checker"
+],
+"summary": "Checks whether a binary function f on the integer range [0,N] satisfies the Monge inequality f(a,d)+f(b,c) >= f(a,c)+f(b,d) by testing all quadruples a<b<c<d in O(N^4). It is a verification utility rather than a data structure: on the first violation it prints the offending quadruple and the four involved function values and returns false.",
+"scope": "specialized",
+"specialization": "brute-force O(N^4) Monge inequality check over [0,N] for one binary function",
+"also": [],
+"same_as": [
+3710
+]
+},
+{
+"id": 2874,
+"core": "ternary-fwht",
+"names": [
+"ternary-fwht",
+"ternary FWHT",
+"FWHT",
+"fast Walsh-Hadamard transform",
+"ternary Walsh-Hadamard transform",
+"Walsh transform in ternary base"
+],
+"summary": "Implements the Fast Walsh-Hadamard Transform in ternary base using a cube root of unity over a finite field, providing forward and inverse transforms plus ternary convolution multiply and pointwise power in O(M log_3 M) with M = 3^11. It is hard-coded to modulus 1000000007 with BIT=11 and M=177147, requires the modulus plus one to be divisible by 3, converts binary indices to ternary via tobase3, and embeds a custom complex-like type and a modint.",
+"scope": "specialized",
+"specialization": "fixed modulus 1000000007, fixed dimension BIT=11 (M=177147), requires mod+1 divisible by 3",
+"also": [],
+"same_as": [
+2874
+]
+}
+]

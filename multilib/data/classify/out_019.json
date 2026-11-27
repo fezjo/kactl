@@ -1,0 +1,246 @@
+[
+{
+"id": 52,
+"core": "factoradic",
+"names": [
+"factoradic",
+"factorial number system",
+"Lehmer code",
+"factorial digit system",
+"inversion vector",
+"permutation ranking"
+],
+"summary": "Converts a permutation of [0,N) into its Lehmer-code (factorial-digit) representation, the count of smaller elements to the right of each position, and back in O(N log N). Both directions use a Fenwick tree and assert that input values lie in [0,N).",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+52,
+53,
+54
+]
+},
+{
+"id": 2361,
+"core": "factorial-modulo-prime",
+"names": [
+"factorial-modulo-prime",
+"factorial modulo prime",
+"factorial mod p",
+"n! mod p",
+"modular factorial",
+"factmod"
+],
+"summary": "Computes n! modulo a prime p with all factors of p removed in O(p log_p n) time. This is a compact iterative Wilson-theorem-style routine taking plain int arguments with no template or modular-integer abstraction.",
+"scope": "specialized",
+"specialization": "factorial of a non-negative integer modulo a prime p, excluding powers of p",
+"also": [],
+"same_as": [
+2356,
+2361
+]
+},
+{
+"id": 2356,
+"core": "factorial-modulo-prime",
+"names": [
+"factorial-modulo-prime",
+"factorial modulo prime",
+"factorial mod p",
+"n! mod p",
+"modular factorial",
+"fast factorial via product tree"
+],
+"summary": "Computes n! modulo a prime in roughly O(sqrt(n) log^2 n) operations by building a formal-power-series product tree and evaluating it with sample point shifts. The implementation is templated on the modular integer type mint and depends on FormalPowerSeries and SamplePointShift rather than a simple loop.",
+"scope": "specialized",
+"specialization": "factorial modulo a prime (mint must be invertible; n bounded by the modulus)",
+"also": [],
+"same_as": [
+2356,
+2361
+]
+},
+{
+"id": 3647,
+"core": "inversion-count",
+"names": [
+"inversion-count",
+"inversion count",
+"inversion number",
+"count inversions",
+"inversion counting",
+"number of inversions"
+],
+"summary": "Counts inversions of an array in O(N log N) with a Fenwick tree, and additionally provides per-rotation inversion counts, an (N+1)x(N+1) range inversion table, and inversions between two arrays. Elements only need to be comparable, and inversion_between returns -1 when the second array cannot form the first.",
+"scope": "specialized",
+"specialization": "counts inversions over arrays of comparable elements (plus rotate, range and between variants)",
+"also": [],
+"same_as": [
+3647
+]
+},
+{
+"id": 3595,
+"core": "digit-dp",
+"names": [
+"digit-dp",
+"digit DP",
+"digit dynamic programming",
+"digit DP counting",
+"position-wise digit DP",
+"digit-DP counting"
+],
+"summary": "Counts integers in [0,n] whose digits are all nonzero and that are divisible by each of their digits, using digit DP over a digit bitmask and a remainder modulo 2520. It is hard-wired to base 10, modulus 1e9+7 and lcm(1..10)=2520, with memoization keyed by position, mask, remainder and tight flag.",
+"scope": "specialized",
+"specialization": "counts numbers divisible by each of their own digits (base 10, remainder mod 2520, answers mod 1e9+7)",
+"also": [],
+"same_as": [
+3595,
+3597
+]
+},
+{
+"id": 396,
+"core": "fenwick-tree",
+"names": [
+"fenwick-tree",
+"Fenwick tree",
+"binary indexed tree",
+"BIT",
+"bit-packed Fenwick tree",
+"prefix sum tree"
+],
+"summary": "A Fenwick tree for 0/1 arrays that bit-packs values into 64-bit words and keeps a second Fenwick tree over word popcounts, supporting toggles, prefix/range sums, kth, next and prev queries in O(log N). It is restricted to binary values (add only +1/-1) and asserts whenever that invariant is violated.",
+"scope": "specialized",
+"specialization": "binary (0/1) values only, stored bit-packed in 64-bit words",
+"also": [],
+"same_as": [
+390,
+391,
+396
+]
+},
+{
+"id": 54,
+"core": "factoradic",
+"names": [
+"factoradic",
+"factorial number system",
+"Lehmer code",
+"factorial digit system",
+"inversion vector",
+"permutation encoding"
+],
+"summary": "Encodes a permutation into a 64-bit factoradic (Lehmer-code) integer by counting preceding larger elements and decodes it back via factorial place values in O(N^2). The encode routine returns uint64_t, limiting it to permutations whose factoradic representation fits in 64 bits.",
+"scope": "specialized",
+"specialization": "factoradic encoded as uint64_t (permutations of roughly 20 elements or fewer), O(N^2) time",
+"also": [],
+"same_as": [
+52,
+53,
+54
+]
+},
+{
+"id": 53,
+"core": "factoradic",
+"names": [
+"factoradic",
+"factorial number system",
+"Lehmer code",
+"factorial digit system",
+"inversion vector",
+"permutation unranking"
+],
+"summary": "Converts between integers and factoradic digits and uses them to unrank or rank permutations, yielding the k-th lexicographically smallest permutation or a permutation's lexicographic order. It uses a GNU PBDS order-statistics tree and includes a main that adds two factoradic representations digit-wise for Codeforces 501D.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+52,
+53,
+54
+]
+},
+{
+"id": 390,
+"core": "fenwick-tree",
+"names": [
+"fenwick-tree",
+"Fenwick tree",
+"binary indexed tree",
+"BIT",
+"prefix sum tree",
+"Fenwick tree (AtCoder)"
+],
+"summary": "A standard Fenwick tree (binary indexed tree) supporting point add and range sum in O(log n) with unsigned internal accumulation. This AtCoder-style template exposes only add and sum(l,r), with no build or order-statistics operations.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+390,
+391,
+396
+]
+},
+{
+"id": 3597,
+"core": "digit-dp",
+"names": [
+"digit-dp",
+"digit DP",
+"digit dynamic programming",
+"digit DP counting",
+"position-wise digit DP",
+"digit-DP counting"
+],
+"summary": "For a decimal string s, computes a table giving, for each residue modulo a and each subset of digits from b, how many numbers t <= s have that residue and contain that digit subset. This digit-DP routine is specialized to that single counting query and returns counts modulo m.",
+"scope": "specialized",
+"specialization": "counts numbers <= s with a given residue mod a and a specified digit subset, modulo m",
+"also": [],
+"same_as": [
+3595,
+3597
+]
+},
+{
+"id": 380,
+"core": "dual-fenwick-tree",
+"names": [
+"dual-fenwick-tree",
+"dual Fenwick tree",
+"range-add point-query Fenwick tree",
+"range update point query BIT",
+"Fenwick tree dual form",
+"difference Fenwick tree"
+],
+"summary": "A dual Fenwick tree supporting range application of a monoid element (range add) and point get in O(log n), parameterized by a Monoid that provides an inverse. It also exposes get_all to materialize every point value and handles overlapping range updates by applying the inverse on the backward walk.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+380
+]
+},
+{
+"id": 391,
+"core": "fenwick-tree",
+"names": [
+"fenwick-tree",
+"Fenwick tree",
+"binary indexed tree",
+"BIT",
+"prefix sum tree",
+"Fenwick tree (ACL)"
+],
+"summary": "The AtCoder Library Fenwick tree providing point add and range sum in O(log n), accumulating in the unsigned counterpart of the value type. It is essentially identical to the Nyaan copy, differing only by an explicit constructor and the include path.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+390,
+391,
+396
+]
+}
+]

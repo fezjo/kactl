@@ -1,0 +1,231 @@
+[
+{
+"id": 59,
+"core": "greedy-coin-counterexample",
+"names": [
+"greedy coin counterexample",
+"greedy coin change counterexample",
+"minimal coin counterexample",
+"coin system greedy failure",
+"canonical coin system test",
+"greedy coin counter example"
+],
+"summary": "Finds the smallest amount that is a counterexample to the greedy coin-change algorithm (where greedy uses more coins than the optimum) for a given coin set, or -1 if none exists, in O(N^3) time by enumerating O(N^2) candidate amounts from greedy representations and verifying each. Distinctive: it assumes coins are distinct, sorted descending, include 1 and are below 2^30, and compares against a lexicographically-minimal optimum as described in the cited paper.",
+"scope": "specialized",
+"specialization": "distinct coin denominations in descending order, must include 1, each < 2^30; greedy versus lexicographically-minimal optimum",
+"also": [],
+"same_as": [
+59
+]
+},
+{
+"id": 3581,
+"core": "coin-change-counting",
+"names": [
+"coin change counting",
+"coin change ways",
+"number of ways to make change",
+"coin exchange",
+"unbounded knapsack counting",
+"combination sum counting"
+],
+"summary": "Counts the number of ways (combinations, order irrelevant) to make the amount k with an unlimited supply of the given coin denominations using unbounded-knapsack DP in O(k times #coins) time and O(k) space. Distinctive: the result type is a template parameter T, and coins are looped outermost so different orderings of the same multiset are not counted separately.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3581,
+3705
+]
+},
+{
+"id": 415,
+"core": "greedy-subtract-segment-tree",
+"names": [
+"greedy subtract segment tree",
+"greedy subtraction segment tree",
+"cost-constrained greedy segment tree",
+"monoid greedy subtract segtree",
+"segment tree greedy subtract"
+],
+"summary": "A segment tree that, starting from money x, greedily takes items in index order [l,r) by their cost and returns the leftover money together with the monoid product of the taken items' values, in O(LOG times log N). Distinctive: it is parameterized by a Monoid and a compile-time LOG bound with cost_i < 2^LOG, keeps per-node arrays of sums and products split by cost buckets, and offers point set() updates plus subrange and full-range queries.",
+"scope": "specialized",
+"specialization": "compile-time LOG bound with cost_i < 2^LOG; greedy subtraction over a monoid with point updates and range queries",
+"also": [],
+"same_as": [
+415
+]
+},
+{
+"id": 3582,
+"core": "minimum-coin-change",
+"names": [
+"minimum coin change",
+"min coins",
+"fewest coins to make change",
+"coin change minimum",
+"minimum number of coins",
+"coin change DP"
+],
+"summary": "Computes the minimum number of coins needed to form a target amount with an unlimited coin supply via O(money times #coins) DP, and prints a witness reconstruction of the chosen coins. Distinctive: it uses a plain C-style array interface with an explicit coin count and writes the selected coins to stdout rather than returning them.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3582
+]
+},
+{
+"id": 1469,
+"core": "dsatur",
+"names": [
+"DSatur",
+"greedy graph coloring",
+"saturation degree coloring",
+"DSATUR algorithm",
+"degree of saturation ordering",
+"graph coloring greedy"
+],
+"summary": "Greedily colors an undirected graph in a DSatur-like manner, repeatedly selecting the uncolored vertex of highest saturation degree via a priority queue, and returns an array of assigned color indices. Distinctive: it is a heuristic that need not achieve the chromatic number, tracks neighbor-used colors with BitSets and breaks ties by vertex index, taking the graph as an adjacency list of lists.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1469
+]
+},
+{
+"id": 3570,
+"core": "bounded-knapsack",
+"names": [
+"bounded knapsack",
+"knapsack with multiplicities",
+"multiplicity knapsack",
+"bounded knapsack feasibility",
+"counted knapsack"
+],
+"summary": "Solves bounded knapsack feasibility: given item weights with multiplicities, it returns a vector<bool> marking every total weight up to W that can be formed, using residue-class sliding windows in O(W) per distinct weight value. Distinctive: it compresses equal weights into counts and uses the sliding-counter trick per residue class modulo v, returning only achievability rather than an optimal value.",
+"scope": "specialized",
+"specialization": "feasibility only (which weights up to W are achievable), integer weights with multiplicities, returned as vector<bool>",
+"also": [],
+"same_as": [
+3570
+]
+},
+{
+"id": 3661,
+"core": "zero-one-knapsack",
+"names": [
+"0/1 knapsack",
+"zero-one knapsack",
+"knapsack branch and bound",
+"binary knapsack",
+"0-1 knapsack"
+],
+"summary": "Solves the 0/1 knapsack maximum-value problem under a weight limit using branch-and-bound: items are sorted by value-to-weight ratio and a fractional linear-relaxation bound prunes unpromising branches. Distinctive: it is a recursive search with a greedy early accept when the remaining items fit exactly, relying on a running best answer to cut off subtrees whose relaxation cannot improve it.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3661
+]
+},
+{
+"id": 3638,
+"core": "interval-cover",
+"names": [
+"interval cover",
+"minimum interval cover",
+"interval covering",
+"covering intervals greedily",
+"interval scheduling cover"
+],
+"summary": "Greedily covers a target interval [A,B] with the fewest intervals from a given list by sorting by start point and repeatedly extending coverage to the farthest reachable endpoint, returning the chosen interval indices or an empty list if impossible. Distinctive: it uses double endpoints (the source notes epsilon handling is needed when A equals B) and a single forward scan maintaining a running maximum endpoint.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3638
+]
+},
+{
+"id": 725,
+"core": "range-count-distinct",
+"names": [
+"range count distinct",
+"count distinct in range",
+"distinct query",
+"number of distinct elements in subarray",
+"offline distinct counting",
+"static range distinct count"
+],
+"summary": "Answers offline queries counting the number of distinct values in subarrays of a static array, using a left-to-right sweep with a Fenwick (binary indexed) tree over last-occurrence positions in O((n+q) log n). Distinctive: queries are registered first via add_query(l,r), the sweep updates the BIT at mirrored indices n-i-1, and all answers are returned by the calclate_queries() method, whose name is misspelled in the file.",
+"scope": "specialized",
+"specialization": "offline queries on a static array; distinct-count of subarrays only",
+"also": [],
+"same_as": [
+725
+]
+},
+{
+"id": 3727,
+"core": "parallel-binary-search",
+"names": [
+"parallel binary search",
+"PBS",
+"offline parallel binary search",
+"batch binary search",
+"parallel binary search offline queries"
+],
+"summary": "Parallel binary search: for Q monotone predicates over an update sequence, it finds for each query the largest number of updates for which its check still holds, reevaluating all queries at midpoint times in rounds. Distinctive: it takes init/upd/check callbacks, groups queries by their tested time into a CSR-style index array so updates are applied only once per round, and returns the array of OK boundaries.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3727
+]
+},
+{
+"id": 2234,
+"core": "biconnected-components",
+"names": [
+"biconnected components",
+"biconnected component",
+"edge-biconnected components",
+"biconnected components by edges",
+"Tarjan biconnected components",
+"blocks of a graph"
+],
+"summary": "Decomposes an undirected graph into biconnected components using Tarjan-style DFS with lowlink values and a stack of edges, exposing the components as a vector of vertex lists. Distinctive: it computes edge-biconnected components rather than vertex-biconnected ones, treats isolated vertices as singleton components, and relies on global n and adjacency g with 0-indexed vertices.",
+"scope": "specialized",
+"specialization": "edge-biconnected components only (not vertex-biconnected); uses global n and g, 0-indexed vertices",
+"also": [],
+"same_as": [
+2234
+]
+},
+{
+"id": 3705,
+"core": "coin-change-counting",
+"names": [
+"coin change counting",
+"coin change ways",
+"number of ways to make change",
+"coinWays",
+"unbounded knapsack counting"
+],
+"summary": "A collection of classic DP templates: coin-change combination counting modulo a parameter, minimum coin count, longest common subsequence, longest palindromic subsequence, and interval-DP stone merging for the cheapest merge of adjacent piles. Distinctive: it is a multi-algorithm header of standalone free functions with no shared class, the coin-count routine uses coins-outermost ordering for combination counting, and mergeCost notes O(n^3) with Knuth and Hu-Tucker optimizations.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"minimum-coin-change",
+"lcs",
+"longest-palindromic-subsequence",
+"stone-merging"
+],
+"same_as": [
+3581,
+3705
+]
+}
+]

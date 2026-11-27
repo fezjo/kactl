@@ -1,0 +1,1 @@
+{"gid": "p877s0", "outliers": [{"id": 588, "what_it_is": "max queue (maximum-only monotonic queue)"}, {"id": 591, "what_it_is": "sliding window minimum (monotonic deque with caller-managed indices)"}]}

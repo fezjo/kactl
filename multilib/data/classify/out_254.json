@@ -1,0 +1,250 @@
+[
+{
+"id": 1936,
+"core": "capacity-scaling-min-cost-flow",
+"names": [
+"capacity-scaling-min-cost-flow",
+"capacity scaling min cost flow",
+"capacity scaling algorithm",
+"min cost flow with capacity scaling",
+"min cost circulation capacity scaling",
+"minimum cost flow",
+"MCMF"
+],
+"summary": "Computes a minimum-cost flow/circulation with lower and upper edge capacities, node supplies/demands and an optional MAXIMIZE objective in O(m^2 log m log U) using capacity scaling with potentials. Distinctive: exposes add_edge with lower/upper bounds, add_supply/add_demand, a dual/primal phase structure driven by a shrinking delta, and an EdgePtr-based edge interface rather than a simple s-t flow call.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1936
+]
+},
+{
+"id": 1939,
+"core": "primal-dual-min-cost-flow",
+"names": [
+"primal-dual-min-cost-flow",
+"primal dual",
+"primal-dual",
+"successive shortest path",
+"SSP",
+"min cost flow with potentials",
+"Dijkstra with potentials",
+"minimum cost flow"
+],
+"summary": "Sends f units of minimum-cost flow from s to t using repeated Dijkstra shortest paths with potentials, returning -1 if the requested flow cannot be sent. Distinctive: a compact templated PrimalDual class with an explicit s, t, f interface, a single min_cost_flow() entry point and an output() helper for the resulting flows.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1939
+]
+},
+{
+"id": 1959,
+"core": "cost-scaling-push-relabel",
+"names": [
+"cost-scaling-push-relabel",
+"cost scaling push relabel",
+"push-relabel min cost flow",
+"Goldberg cost scaling",
+"min cost circulation push relabel",
+"cost scaling algorithm",
+"MCMF push relabel"
+],
+"summary": "A rebranded copy of dacin21's cost-scaling push-relabel min-cost flow: it first computes a max-flow with push-relabel, then repeatedly refines feasibility by epsilon-scaling pushes along negative reduced-cost arcs. Distinctive: class MinCostFlow with addEdge(cap, cost), getFlow(Edge), a fixed S/T constructor, integer costs multiplied by N internally, and minCostMaxFlow() returning (flow, cost).",
+"scope": "specialized",
+"specialization": "integer-only costs and flows; costs multiplied by N internally; epsilon/cost scaling; no floating point",
+"also": [],
+"same_as": [
+1948,
+1949,
+1959
+]
+},
+{
+"id": 1948,
+"core": "cost-scaling-push-relabel",
+"names": [
+"cost-scaling-push-relabel",
+"cost scaling push relabel",
+"push-relabel min cost flow",
+"Goldberg cost scaling",
+"min cost circulation push relabel",
+"cost scaling algorithm",
+"MCMF push relabel"
+],
+"summary": "Computes minimum-cost flow with a push-relabel implementation of the cost-scaling algorithm in O(maxflow \u00b7 log(V\u00b7C)), using a highest-label max-flow phase and epsilon scaling with relabel/push on negative reduced-cost arcs. Distinctive: integer-only costs multiplied by N internally, a fixed S/T constructor, a getFlow(Edge) accessor, and simultaneous return of (flow, cost).",
+"scope": "specialized",
+"specialization": "integer-only costs and flows; costs multiplied by N internally; epsilon/cost scaling; no floating point",
+"also": [],
+"same_as": [
+1948,
+1949,
+1959
+]
+},
+{
+"id": 1949,
+"core": "cost-scaling-push-relabel",
+"names": [
+"cost-scaling-push-relabel",
+"cost scaling push relabel",
+"push-relabel min cost flow",
+"Goldberg cost scaling",
+"min cost circulation push relabel",
+"cost scaling algorithm",
+"MCMF push relabel"
+],
+"summary": "The same cost-scaling push-relabel min-cost flow as the base version, adding the look-ahead relabel heuristic of Goldberg (1992) and a stack-based active queue, with stated complexity O(V^2 E log(VC)) and typically O(V\u00b7E) behavior. Distinctive: templated minCostMaxFlow<use_look_ahead>(), add_edge returns an Edge handle, the max_flow() call can be removed for circulation, and costs are again scaled by N.",
+"scope": "specialized",
+"specialization": "integer-only costs and flows; costs multiplied by N internally; epsilon/cost scaling; no floating point",
+"also": [],
+"same_as": [
+1948,
+1949,
+1959
+]
+},
+{
+"id": 2765,
+"core": "dual-number",
+"names": [
+"dual-number",
+"dual number",
+"dual numbers",
+"dual-fps",
+"dual number FPS",
+"automatic differentiation",
+"infinitesimal"
+],
+"summary": "Implements a dual-number-style formal power series type whose polynomial part is stored in the NTT domain with a separate top coefficient, supporting O(n log n) multiplication plus addition/subtraction and scalar operations. Distinctive: special-cases degree \u2264 1 and deg = 2^b + 1 to keep the representation compact, requires an NTT-friendly modulus with a constexpr primitive root, and enables AVX2/O3 pragmas.",
+"scope": "specialized",
+"specialization": "formal power series over an NTT-friendly modulus; dual numbers with \u03b5\u00b2 = 0 stored in the NTT domain",
+"also": [],
+"same_as": [
+2765
+]
+},
+{
+"id": 1991,
+"core": "network-simplex",
+"names": [
+"network-simplex",
+"network simplex",
+"network simplex algorithm",
+"minimum cost circulation",
+"min cost circulation",
+"network-simplex method",
+"min cost flow via network simplex"
+],
+"summary": "Computes a minimum-cost circulation, including negative cycles and node demands/lower bounds, with the network simplex pivot algorithm over a spanning tree in expected O(poly(E) \u00b7 V). Distinctive: integer capacities/costs (ll aliased to int), AddEdge adds a forward/backward edge pair, round-robin negative-cycle detection, and a single Compute() returning the total cost.",
+"scope": "specialized",
+"specialization": "integer costs and capacities; minimum-cost circulation form with node demands rather than an explicit s-t flow",
+"also": [],
+"same_as": [
+1991
+]
+},
+{
+"id": 2033,
+"core": "push-relabel",
+"names": [
+"push-relabel",
+"push relabel",
+"highest-label push relabel",
+"gap heuristic push relabel",
+"maximum flow",
+"maxflow",
+"Goldberg-Tarjan push relabel"
+],
+"summary": "Computes a single-source single-sink maximum flow with push-relabel and the gap/relabel heuristic in O(V^2 sqrt(E)), using a highest-label active vertex stack. Distinctive: templated flow type, add_edge permits an initial reverse capacity, max_flow(s,t) is explicit, and a bundled main() parses stdin through a custom input buffer and prints the flow.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2033
+]
+},
+{
+"id": 3665,
+"core": "knuth-yao-optimization",
+"names": [
+"knuth-yao-optimization",
+"Knuth-Yao optimization",
+"Knuth optimization",
+"Knuth-Yao DP optimization",
+"Knuth's optimization",
+"quadrangle inequality DP optimization",
+"interval DP optimization"
+],
+"summary": "Computes an interval DP dp[i][j] = min_k dp[i][k] + dp[k+1][j] + cost(i,k,j) in O(n^2) using Knuth optimization, restricting the optimal split to ar[i][j-1]..ar[i+1][j] when the quadrangle inequality holds. Distinctive: a standalone function taking n and a cost functor, a templated result type, split points stored in ar[][], and only dp[0][n-1] returned.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3665
+]
+},
+{
+"id": 1964,
+"core": "graph-cut",
+"names": [
+"graph-cut",
+"graph cut",
+"min cut",
+"minimum cut",
+"max-flow min-cut",
+"submodular minimization via graph cut",
+"binary optimization",
+"energy minimization"
+],
+"summary": "Minimizes a pseudo-boolean function over n binary variables by reducing unary, pairwise and third-order submodular terms to a minimum s-t cut solved by an external max-flow class, returning the optimal value and assignment. Distinctive: add_1/add_2/add_3 enforce submodularity (e.g. x00 + x11 \u2264 x01 + x10), a MINIMIZE/MAXIMIZE template flips costs, and auxiliary nodes are allocated through nxt for triple terms.",
+"scope": "specialized",
+"specialization": "binary variables with submodular pseudo-boolean terms of order at most 3",
+"also": [],
+"same_as": [
+1964
+]
+},
+{
+"id": 3576,
+"core": "branch-and-bound",
+"names": [
+"branch-and-bound",
+"branch and bound",
+"Balas additive algorithm",
+"implicit enumeration",
+"0-1 IP solver",
+"zero-one integer programming",
+"binary integer programming"
+],
+"summary": "Solves min c'x subject to Ax \u2264 b, x in {0,1}^n by Balas's additive branch-and-bound / implicit-enumeration algorithm without solving any LP relaxation; it scales to about n \u2264 30. Distinctive: double-valued data, normalization of negative costs via a gauge term, feasibility and bound tests that fix variables, and recursive explore() with a best-objective incumbent.",
+"scope": "specialized",
+"specialization": "0-1 integer linear programs with Ax \u2264 b and double coefficients; practical only for roughly n \u2264 30",
+"also": [],
+"same_as": [
+3576
+]
+},
+{
+"id": 3722,
+"core": "divide-and-conquer-dp-optimization",
+"names": [
+"divide-and-conquer-dp-optimization",
+"divide and conquer DP optimization",
+"D&C DP optimization",
+"offline-online DP optimization",
+"monotone DP optimization",
+"SMAWK-like optimization",
+"divide-and-conquer optimization"
+],
+"summary": "Computes dp[i] = min_{i<j} dist(i,j) + dp[j] in O(n log n) by divide-and-conquer, using monotonicity of the optimal split to narrow candidate ranges in induce() while solving right-half dp values first. Distinctive: an OfflineOnline namespace with an update() that fixes each dp value once, a generic dist functor, and a requirement that the argmin be monotone (quadrangle-like inequality).",
+"scope": "specialized",
+"specialization": "recurrence dp[i] = min_{i<j} dist(i,j) + dp[j] with a monotone optimal j",
+"also": [],
+"same_as": [
+3722
+]
+}
+]

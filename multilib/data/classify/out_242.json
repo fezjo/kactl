@@ -1,0 +1,243 @@
+[
+{
+"id": 1703,
+"core": "stable-marriage",
+"names": [
+"stable marriage",
+"stable-marriage",
+"Gale-Shapley",
+"stable matching",
+"deferred acceptance",
+"men-proposing deferred acceptance"
+],
+"summary": "Computes a men-optimal stable matching between n men and n women with complete strict preference lists in O(n^2) using the men-proposing Gale-Shapley algorithm. Distinctive: uses global 1-indexed arrays (N=1010), precomputes inverse preference ranks for O(1) comparison, and exposes SM(n) which writes the result to marry[].",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1703,
+1705,
+1706,
+1707
+]
+},
+{
+"id": 1707,
+"core": "stable-marriage",
+"names": [
+"stable marriage",
+"stable-marriage",
+"Gale-Shapley",
+"stable matching",
+"deferred acceptance",
+"GS algorithm"
+],
+"summary": "Returns the men-optimal stable matching for n men and n women with complete preference lists in O(n^2) via the Gale-Shapley proposal algorithm. Distinctive: a stateless function stableMarriage(pm, pw) taking preference vectors in decreasing order and returning wife[m], using a stack of free men rather than a queue.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1703,
+1705,
+1706,
+1707
+]
+},
+{
+"id": 1706,
+"core": "stable-marriage",
+"names": [
+"stable marriage",
+"stable-marriage",
+"Gale-Shapley",
+"stable matching",
+"deferred acceptance",
+"men-proposing algorithm"
+],
+"summary": "Computes the men-optimal stable matching for equal numbers of men and women with complete preference lists in O(n^2) using Gale-Shapley proposals. Distinctive: global fixed-size arrays (MAXM/MAXW=1024) hold men's lists L and women's rank matrix R, and each rejected man is immediately reprocessed in an inner loop until everyone is matched.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1703,
+1705,
+1706,
+1707
+]
+},
+{
+"id": 1705,
+"core": "stable-marriage",
+"names": [
+"stable marriage",
+"stable-marriage",
+"Gale-Shapley",
+"stable matching",
+"deferred acceptance",
+"GS algorithm"
+],
+"summary": "Returns the men-optimal stable matching as pair_m via Gale-Shapley in O(n^2), with zero-indexed preference lists where smaller rank means more preferred. Distinctive: a self-contained function stable_matching(prefer_m, prefer_w) that loops each free man through proposals and rewinds i to the dumped man, with no global state.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1703,
+1705,
+1706,
+1707
+]
+},
+{
+"id": 2073,
+"core": "stable-roommates",
+"names": [
+"stable roommates",
+"stable-roommates",
+"stable roommates problem",
+"roommate matching",
+"non-bipartite stable matching",
+"Irving's algorithm"
+],
+"summary": "Finds a stable matching among a single set of participants with complete strict preference lists in O(n^2), or reports that none exists. Distinctive: implements phase-1 proposal clipping plus phase-2 rotation elimination over doubly truncated lists, returning matched pairs as a vector and an empty vector on failure.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2073
+]
+},
+{
+"id": 2532,
+"core": "multiplicative-order",
+"names": [
+"multiplicative order",
+"multiplicative-order",
+"order of an element",
+"order modulo n",
+"ord_n(a)",
+"subgroup order",
+"element order"
+],
+"summary": "Returns the smallest positive k with a^k congruent to 1 modulo mod, or -1 when a and mod are not coprime, in O(sqrt(mod) + log^2 mod). Distinctive: computes Euler's totient by trial division, factors phi(mod), then divides out prime factors that still satisfy a^(p/x) = 1, using __int128 for intermediate products.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2532
+]
+},
+{
+"id": 2439,
+"core": "min-25-sieve",
+"names": [
+"Min_25 sieve",
+"Min25 sieve",
+"Min-25 sieve",
+"min_25_sieve",
+"Min_25",
+"sieve of Min_25"
+],
+"summary": "Computes the prefix sum of a multiplicative function up to n in O(n^(3/4)/log n) by combining a prime sieve with the Min_25 recurrence over floor(n/i) values. Distinctive: templated modint with fixed modulus 1000000007, degree at most 3 polynomial representation of f(p), and f(p^k) hard-wired to p^k(p^k-1).",
+"scope": "specialized",
+"specialization": "fixed modulus 1000000007, polynomial degree at most 3, f(p^k) hard-wired to p^k(p^k-1), array size N=2e5+9",
+"also": [],
+"same_as": [
+2439
+]
+},
+{
+"id": 3424,
+"core": "palindromic-tree",
+"names": [
+"palindromic tree",
+"palindromic-tree",
+"eertree",
+"Eertree",
+"palindromic trie",
+"palindromic automaton"
+],
+"summary": "Maintains a palindromic tree (eertree) under append and undo-last operations, reporting the length of the longest palindromic suffix in O(1) amortized per operation. Distinctive: restricted to a binary alphabet, uses smart links to jump to palindromic suffixes with a given preceding character, and rolls back the most recent insertion via a change log.",
+"scope": "specialized",
+"specialization": "binary alphabet (A=2); only append and undo-last are supported, and the query is the longest palindromic suffix length",
+"also": [],
+"same_as": [
+3424
+]
+},
+{
+"id": 2457,
+"core": "mobius-function",
+"names": [
+"Mobius function",
+"M\u00f6bius function",
+"mobius",
+"mu function",
+"Mobius sieve",
+"Moebius function"
+],
+"summary": "Computes the Mobius function up to N by a sieve and maintains the count of coprime pairs among a toggled multiset of values using Mobius inversion over precomputed square-free divisors. Distinctive: preprocessing is O(N log N) with N=5e5, each update costs O(2^omega(x)), and divisor lists are built only for d with nonzero mu(d).",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2457
+]
+},
+{
+"id": 3792,
+"core": "two-pointers",
+"names": [
+"two pointers",
+"two-pointers",
+"sliding window",
+"sliding-window",
+"two pointer technique",
+"moving window"
+],
+"summary": "Counts the number of contiguous subarrays whose sum is at most s in O(n) using a two-pointer sliding window over an array of positive integers. Distinctive: hard-wired to this single counting query with a fixed global array of size 1e5 and 1-based indexing, relying on positivity for monotone window sums.",
+"scope": "specialized",
+"specialization": "positive integer array; counts only subarrays with sum <= s",
+"also": [],
+"same_as": [
+3792
+]
+},
+{
+"id": 2634,
+"core": "floor-sum",
+"names": [
+"sum of floors",
+"floor sum",
+"floor-sum",
+"sum of floor divisions",
+"floor division sum",
+"floor_sum"
+],
+"summary": "Computes sum_{i=1}^n floor(n/i) in O(sqrt n) by grouping consecutive i that share the same quotient n/i. Distinctive: a minimal standalone floor_sum(ll n) function with no modulus or general AtCoder-style parameters, and an empty main that only sets up fast I/O.",
+"scope": "specialized",
+"specialization": "only sum_{i=1}^n floor(n/i) for one n; no general floor-sum parameters or modulus",
+"also": [],
+"same_as": [
+2634
+]
+},
+{
+"id": 2602,
+"core": "continued-fraction",
+"names": [
+"continued fraction",
+"continued-fraction",
+"rational approximation",
+"best rational approximation",
+"closest rational",
+"Stern-Brocot approximation"
+],
+"summary": "Finds p/q minimizing |p/q - x| subject to p, q <= n in O(log n) by expanding x as a continued fraction and checking semi-convergents. Distinctive: takes a long double x and bound n, clamps partial quotients to (n-LP)/P and (n-LQ)/Q, and early-exits when the next partial quotient exceeds 3n.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2602
+]
+}
+]

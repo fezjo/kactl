@@ -1,0 +1,62 @@
+[
+{
+"id": 1998,
+"file": "multilib/graph/offline-dynamic-bridges/other/dacin21__dynamic_bridges.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 2191,
+"file": "multilib/graph/tree-isomorphism/other/dacin21__tree_isomorphism.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 2223,
+"file": "multilib/graph/two-sat/other/dacin21__2sat.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 2299,
+"file": "multilib/number-theory/dirichlet-prefix-sum/other/dacin21__sieve_dirichlet_sum.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 3702,
+"file": "multilib/various/merge-insertion-sort/other/dacin21__merge_insertion_sort.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 3299,
+"file": "multilib/strings/aho-corasick/other/ShahjalalShohag__Aho_Corasick_Dynamic.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3624,
+"file": "multilib/various/expression-parser/other/indy256__expression_parser_shunting_yard.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 2789,
+"file": "multilib/numerical/fft/other/dacin21__polynomial_mod.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 2052,
+"file": "multilib/graph/rerooting-dp/maspypy__dynamic_rerooting_tree_dp.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3631,
+"file": "multilib/various/genetic-algorithm/other/indy256__GeneticAlgorithm.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 3472,
+"file": "multilib/strings/suffix-array/other/ShahjalalShohag__Suffix_Array.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3609,
+"file": "multilib/various/dp-on-convex-hulls/other/ShahjalalShohag__DP_on_Convex_Hulls.cpp",
+"repo": "ShahjalalShohag/code-library"
+}
+]

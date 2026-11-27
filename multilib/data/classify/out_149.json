@@ -1,0 +1,237 @@
+[
+{
+"id": 786,
+"core": "segment-tree-beats",
+"names": [
+"segment-tree-beats",
+"Segment Tree Beats",
+"segTreeBeats",
+"chmin-chmax segment tree",
+"range chmin-chmax segment tree",
+"SGTBeats"
+],
+"summary": "Maintains an array under range chmin and chmax updates, also exposing range add and range assignment, while tracking sum, maximum, second maximum, minimum and second minimum per segment for O(log\u00b2 n) amortized updates. The implementation is a long-long, fixed-capacity (N=2e5+9) 4*N-array `SGTBeats` struct with explicit `lval`/`ladd` lazy tags; the supplied file cuts off inside `updateall`, so no query method is shown.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+786,
+788
+]
+},
+{
+"id": 788,
+"core": "segment-tree-beats",
+"names": [
+"segment-tree-beats",
+"SegTree Beats",
+"segTreeBeats",
+"chmin chmax segment tree",
+"range min-max update segment tree",
+"Segment Tree Beats with range add"
+],
+"summary": "Supports range chmin, chmax, range add and range queries returning {{min,max}, sum}, with O(log n) queries and O(log\u00b2 n) amortized updates (O(log n) when range add is unused). The code is a recursive `beats::node` struct with second min/max values and counts, a `seg[4*MAX]` array and a Portuguese-commented `build`/`query`/`updatemin`/`updatemax`/`updatesum` API working on `int*` arrays.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+786,
+788
+]
+},
+{
+"id": 910,
+"core": "sqrt-decomposition",
+"names": [
+"sqrt-decomposition",
+"square root decomposition",
+"sqrt decomposition",
+"sqrt-decomp",
+"block decomposition",
+"square-root decomposition"
+],
+"summary": "A square-root-decomposed dynamic sequence of integers supporting insertion, deletion, range assignment, range reversal and `get(l,r,x)` counting values \u2265 x in a range in roughly O(\u221an) per operation. Blocks of size B=330 keep a sorted copy plus `assigned` and `rev` lazy state, split on demand, and the backing array is periodically flattened from the blocks every 600 operations; the supplied file is truncated mid-`main`.",
+"scope": "specialized",
+"specialization": "integer sequence only; range assign, reverse, insert/erase and count-of-values-\u2265-x queries; block size B=330",
+"also": [],
+"same_as": [
+910
+]
+},
+{
+"id": 1233,
+"core": "segment-distance",
+"names": [
+"segment-distance",
+"segment distance",
+"distance between two segments",
+"segment-to-segment distance",
+"line segment distance",
+"minimum distance between segments"
+],
+"summary": "Computes the minimum Euclidean distance between two 2D line segments by taking the minimum of all four endpoint-to-endpoint distances and the four perpendicular projection heights. The helper `proj_height` returns 1e18 when the projection falls outside the other segment, and `segment_dist` relies on externally provided `Point`, `ld`, `sgn`, `abs` and `norm`.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1233
+]
+},
+{
+"id": 921,
+"core": "static-to-dynamic-trick",
+"names": [
+"static-to-dynamic-trick",
+"static to dynamic trick",
+"static-to-dynamic",
+"logarithmic method",
+"binary counter trick",
+"dynamic static trick"
+],
+"summary": "Turns a batch-oriented static order-statistic structure (sorted vector answering count of values \u2264 x) into a dynamic one by keeping O(log n) increasingly sized levels, adding only a logarithmic factor to insert and query. The code hard-codes LG=20 and `int` values, defines a concrete `ds_static`/`ds_dynamic` pair with `insert`/`process`/`query`/`clear`, and ends with a `main` that benchmarks random inserts and queries.",
+"scope": "specialized",
+"specialization": "integer order-statistic base DS (count \u2264 x); LG=20 fixed",
+"also": [],
+"same_as": [
+921
+]
+},
+{
+"id": 2127,
+"core": "top-tree",
+"names": [
+"top-tree",
+"Top Tree",
+"top trees",
+"self-adjusting top tree",
+"ecnerwala top tree",
+"dynamic top tree"
+],
+"summary": "An ecnerwala-style top tree that represents a dynamic forest with binary path nodes and attachment nodes, supporting subtree and path increments while maintaining subtree/path sizes and aggregates in logarithmic time. The supplied fragment contains only the `top_tree_node` struct with `flip_path`, `subtree_lazy` and `path_lazy` tags plus `do_flip_path`, `do_subtree_increment`, `do_path_increment`, `downdate` and `update`; the aggregates `tot_A`, `tot_sub_d` and `tot_ans` are hard-wired to increment-style queries and no link/cut interface is shown.",
+"scope": "specialized",
+"specialization": "increment-style subtree/path aggregates only; fragment (top_tree_node struct only)",
+"also": [],
+"same_as": [
+2127
+]
+},
+{
+"id": 3519,
+"core": "suffix-tree",
+"names": [
+"suffix-tree",
+"Suffix Tree",
+"Ukkonen's algorithm",
+"Ukkonen suffix tree",
+"suffix tree ukkonen",
+"compressed suffix trie"
+],
+"summary": "Builds a suffix tree online with Ukkonen's algorithm over a character alphabet and uses it to compute the total length of all distinct substrings of a string in linear time. The implementation stores transitions in `unordered_map<char,int> to[]`, tracks `len`, `f_pos` and suffix links, advances with `go_edge`, and is a standalone `main` fixed to the string \"abracadabra\".",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3519
+]
+},
+{
+"id": 935,
+"core": "treap",
+"names": [
+"treap",
+"Treap",
+"randomized binary search tree",
+"randomized BST",
+"split-merge treap",
+"heap-ordered BST"
+],
+"summary": "A randomized-priority treap providing split by key and merge, plus `splitsz` by subtree size and a lazy reverse flip, with subtree size and sum aggregates for O(log n) insert, delete and sequence operations. The header is pointer-based, draws priorities from `rng()`, implements `ins`/`del` via `split(x,v)` and `split(x,v+1)`, and therefore supports both keyed (ORDERSET-style) and implicit-sequence usage.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"implicit-treap"
+],
+"same_as": [
+935
+]
+},
+{
+"id": 1757,
+"core": "heavy-light-decomposition",
+"names": [
+"heavy-light-decomposition",
+"Heavy-Light Decomposition",
+"HLD",
+"heavy light decomposition",
+"path decomposition",
+"HLD with segment tree"
+],
+"summary": "Heavy-light decomposition of a weighted tree answering the minimum edge weight on a path in O(log n), with no update operations. The code assigns contiguous positions to heavy paths, stores minima of light edges in `men[]`, builds an iterative min segment tree over `seg[2*MAX]`, and recurses through head/parent pointers in `query_path`.",
+"scope": "specialized",
+"specialization": "path minimum queries only, no updates; weighted trees",
+"also": [],
+"same_as": [
+1757
+]
+},
+{
+"id": 904,
+"core": "splay-tree",
+"names": [
+"splay-tree",
+"Splay Tree",
+"splay tree",
+"self-adjusting binary search tree",
+"implicit splay tree",
+"splay"
+],
+"summary": "An implicit (sequence) splay tree supporting `kth`, `interval`, `insert` and `remove` with lazy additive tags and subtree aggregates for O(log n) amortized operations. The header is 1-indexed with sentinel nodes at both ends, hard-wires content/aggregate/lazy types to `ll` with `combine` as addition (range add, sum query), and exposes `rotate` and `splay` helpers.",
+"scope": "specialized",
+"specialization": "sequence (implicit) splay only; ll content, range-add lazy, sum aggregation",
+"also": [],
+"same_as": [
+904
+]
+},
+{
+"id": 1838,
+"core": "link-cut-tree",
+"names": [
+"link-cut-tree",
+"Link-Cut Tree",
+"LCT",
+"link cut tree",
+"lazy link-cut tree",
+"dynamic tree (Sleator-Tarjan)"
+],
+"summary": "A generic lazy link-cut tree parameterized by `TreeDPInfo`, supporting splay-based path exposure, eager reversal and lazy propagation over vertex/edge aggregates for dynamic-forest path queries in amortized logarithmic time. Nodes hold `sum` and `mus` path aggregates, `is_root` distinguishes auxiliary-tree parents from path parents, and the supplied fragment defines `toggle`, rotations, `propagate`, `update`, `splay` and an `expose` that is cut off.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1838
+]
+},
+{
+"id": 3017,
+"core": "woodbury-matrix-identity",
+"names": [
+"woodbury-matrix-identity",
+"Woodbury matrix identity",
+"Woodbury formula",
+"Sherman-Morrison-Woodbury formula",
+"low-rank matrix update",
+"rank-one matrix update"
+],
+"summary": "Maintains a matrix inverse under rank-one and low-rank updates using the Woodbury/Sherman-Morrison identity in O(n\u00b2) per rank-one update, and additionally maintains matrix rank under rank-one updates by random low-rank padding. `Lowrank_Update` stores both `A` and `IA` and refuses updates making the matrix singular, while `Matrix_Rank_Lowrank_Update` adds random rank-one terms and rolls them back to report the rank; the code is templated over a field or modint type.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"sherman-morrison-formula",
+"matrix-rank-under-rank-one-updates"
+],
+"same_as": [
+3017
+]
+}
+]

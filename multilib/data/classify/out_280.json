@@ -1,0 +1,244 @@
+[
+{
+"id": 2366,
+"core": "floor-sum",
+"names": [
+"floor-sum",
+"floor sum",
+"floor_sum",
+"floor division sum",
+"sum of floored divisions",
+"modsum"
+],
+"summary": "Computes divsum(to,c,k,m) = sum_{i=0}^{to-1} floor((k*i+c)/m) and modsum = sum_{i=0}^{to-1} (k*i+c) mod m in O(log m) time via a Euclidean-style recursion. Distinctive: uses unsigned long long throughout, an overflow-safe sumsq helper, normalizes negative k and c, and exposes only three flat functions with no class or templates.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2366,
+2379,
+2380
+]
+},
+{
+"id": 2380,
+"core": "floor-sum",
+"names": [
+"floor-sum",
+"floor sum",
+"floor_sum",
+"floor division sum",
+"sum of floored divisions",
+"modsum"
+],
+"summary": "Computes divsum(to,c,k,m) = sum_{i=0}^{to-1} floor((k*i+c)/m) and modsum = sum_{i=0}^{to-1} (k*i+c) mod m in O(log m) time via an Euclidean-style recursion. Distinctive: a verbatim copy of the KACTL ModSum file, with unsigned long long arithmetic, an overflow-safe sumsq, and normalization of negative k and c.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2366,
+2379,
+2380
+]
+},
+{
+"id": 2379,
+"core": "floor-sum",
+"names": [
+"floor-sum",
+"floor sum",
+"floor_sum",
+"AtCoder floor sum",
+"floor division sum",
+"sum of floored divisions"
+],
+"summary": "Computes floor_sum(N,p,q) = sum_{k=1}^{N} floor(k*p/q) in O(log) time by an Euclidean-style recursive reduction, and also counts integer lattice points in the triangle a*x+b*y<=c with x,y>0. Distinctive: two flat self-contained functions with no dependencies, an alternating sign factor z in the recursion, and a separate recursive count_triangle helper.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"lattice-point-count-in-triangle"
+],
+"same_as": [
+2366,
+2379,
+2380
+]
+},
+{
+"id": 2423,
+"core": "miller-rabin",
+"names": [
+"Miller-Rabin",
+"Miller Rabin",
+"miller-rabin",
+"Rabin-Miller",
+"deterministic Miller-Rabin",
+"MR primality test"
+],
+"summary": "Deterministic Miller-Rabin primality test for unsigned long long n up to 7*10^18 using the fixed witnesses 2, 325, 9375, 28178, 450775, 9780504, 1795265022 and about seven modular exponentiations. Distinctive: depends on ModMulLL for 128-bit-safe modmul and modpow, rejects most composites with n%6%4 != 1, and names the entry point isPrime.",
+"scope": "specialized",
+"specialization": "unsigned 64-bit integers up to 7*10^18 via a fixed seven-witness set",
+"also": [],
+"same_as": [
+2423,
+2429,
+2432
+]
+},
+{
+"id": 2432,
+"core": "miller-rabin",
+"names": [
+"Miller-Rabin",
+"Miller Rabin",
+"miller-rabin",
+"Rabin-Miller",
+"deterministic Miller-Rabin",
+"MR primality test"
+],
+"summary": "Deterministic Miller-Rabin primality test for unsigned long long n up to 7*10^18 with the same seven fixed witnesses as the KACTL original. Distinctive: builds on ModMulLL and keeps the isPrime interface and the (n|1)==3 base-case trick of the upstream KACTL implementation.",
+"scope": "specialized",
+"specialization": "unsigned 64-bit integers up to 7*10^18 via a fixed seven-witness set",
+"also": [],
+"same_as": [
+2423,
+2429,
+2432
+]
+},
+{
+"id": 2429,
+"core": "miller-rabin",
+"names": [
+"Miller-Rabin",
+"Miller Rabin",
+"miller-rabin",
+"Rabin-Miller",
+"deterministic Miller-Rabin",
+"MR primality test"
+],
+"summary": "Deterministic Miller-Rabin primality test for unsigned long long n up to 7*10^18 using the seven fixed KACTL witnesses and modmul/modpow from ModMulLL. Distinctive: exports IsPrime with a capital I and writes the small-number shortcut as n == 2 || n == 3 instead of the (n|1)==3 trick used in the other copies.",
+"scope": "specialized",
+"specialization": "unsigned 64-bit integers up to 7*10^18 via a fixed seven-witness set",
+"also": [],
+"same_as": [
+2423,
+2429,
+2432
+]
+},
+{
+"id": 2527,
+"core": "multiplicative-prefix-sum",
+"names": [
+"multiplicative prefix sum",
+"multiplicative-prefix-sum",
+"prefix sum of multiplicative function",
+"Min_25 sieve",
+"sum of multiplicative function",
+"Lucy Hedgehog sieve"
+],
+"summary": "Computes sum_{i=1}^{N} f(i) in O(sqrt N) for a multiplicative function whose value on p^e is val[e] with val[1]=1, by recursively stripping prime powers. Distinctive: a single get_prefix function driven by a global val vector and primes from Sieve, which also covers f(p)=p^k through the choice of val.",
+"scope": "specialized",
+"specialization": "multiplicative functions with f(p^e)=val[e] and val[1]=1, including f(p)=p^k",
+"also": [],
+"same_as": [
+2527
+]
+},
+{
+"id": 2649,
+"core": "tonelli-shanks",
+"names": [
+"Tonelli-Shanks",
+"tonelli-shanks",
+"Tonelli-Shanks algorithm",
+"modular square root",
+"sqrt mod p",
+"quadratic residue square root"
+],
+"summary": "Tonelli-Shanks computes x with x^2 = a mod p for an odd prime p, returning -1 when no square root exists, in O(log^2 p) worst-case time. Distinctive: shortcuts p%4==3 and the p%8==5 case, finds a non-residue by incrementing n from 2, and calls modpow and modmul from ModMulLL.",
+"scope": "specialized",
+"specialization": "odd prime modulus only, with Legendre-test rejection of non-residues",
+"also": [],
+"same_as": [
+2649
+]
+},
+{
+"id": 2440,
+"core": "prime-counting",
+"names": [
+"prime counting",
+"prime-counting",
+"prime-counting function",
+"pi(N)",
+"Min_25 sieve",
+"Lucy Hedgehog prime counting"
+],
+"summary": "Counts the number of primes up to N in O(N^{3/4}/log N) time with a Min_25-style sieve over rough numbers below sqrt(N) that subtracts two-factor and three-factor composites. Distinctive: one self-contained prime_cnt function with no sieve dependency, using double-based division and hand-enumerated correction cases for a*b and a*b*c, then adding one for the prime 2.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2440
+]
+},
+{
+"id": 2540,
+"core": "pollard-rho",
+"names": [
+"Pollard's rho",
+"Pollard rho",
+"pollard-rho",
+"Pollard-rho factorization",
+"rho method factorization",
+"randomized factorization"
+],
+"summary": "Factorizes an unsigned long long into prime factors with randomized Pollard's rho and a recursive factor function that calls isPrime, in expected O(n^{1/4}) time. Distinctive: accumulates 40 gcd checks into prd, changes the polynomial constant i on each restart to avoid fixed cycle-size failures, and relies on ModMulLL for the f(x)=x^2+i steps.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2540
+]
+},
+{
+"id": 3135,
+"core": "polynomial-division",
+"names": [
+"polynomial division",
+"polynomial-division",
+"poly divmod",
+"FFT polynomial division",
+"polynomial remainder",
+"polynomial mod"
+],
+"summary": "Implements FFT-based polynomial division a /= b and remainder a %= b by reversing both polynomials, multiplying by the power-series inverse of b, and reversing the result. Distinctive: only adds these operators on top of PolyBase and PolyInverse, returning an empty polynomial for division and leaving a unchanged for remainder when deg(a) is less than deg(b).",
+"scope": "specialized",
+"specialization": "polynomials over a modular type using FFT via PolyBase and PolyInverse, with an invertible divisor",
+"also": [],
+"same_as": [
+3135
+]
+},
+{
+"id": 2600,
+"core": "range-frequency-of-linear",
+"names": [
+"range frequency of linear",
+"range-frequency-of-linear",
+"linear residue frequency",
+"count ax+b mod m in range",
+"linear modular range count",
+"range freq of linear function"
+],
+"summary": "Counts x in [L,R) satisfying lo <= (a*x+b) mod mod < hi by subtracting two floor_sum_of_linear evaluations, taking O(log mod) time. Distinctive: a small templated wrapper with output type defaulting to i128 to avoid overflow, which includes floor_sum_of_linear and asserts 0 <= lo < hi <= mod.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2600
+]
+}
+]

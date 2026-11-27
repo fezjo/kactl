@@ -1,0 +1,62 @@
+[
+{
+"id": 2229,
+"file": "multilib/graph/two-sat/other/spaghetti-source__satisfiability_twosat.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 3634,
+"file": "multilib/various/horn-sat/other/spaghetti-source__satisfiability_hornsat.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 3752,
+"file": "multilib/various/sat-solver/other/spaghetti-source__satisfiability.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 3786,
+"file": "multilib/various/three-sat/other/ShahjalalShohag__3_SAT.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3751,
+"file": "multilib/various/sat-solver/NyaanNyaan__sat-solver.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2939,
+"file": "multilib/numerical/lagrange-interpolation/other/ngthanhtrung23__lagrange.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 3571,
+"file": "multilib/various/bounded-knapsack/other/spaghetti-source__bounded_knapsack.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 3212,
+"file": "multilib/numerical/simplex/other/spaghetti-source__SimplexMethodLP.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 2865,
+"file": "multilib/numerical/fraction/other/spaghetti-source__rational.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 3790,
+"file": "multilib/various/traveling-salesman-problem/other/spaghetti-source__traveling_salesman.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 3729,
+"file": "multilib/various/parallel-binary-search/other/spaghetti-source__parallel_binary_search.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 2855,
+"file": "multilib/numerical/fraction/maspypy__rational.hpp",
+"repo": "maspypy/library"
+}
+]

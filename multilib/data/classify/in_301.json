@@ -1,0 +1,62 @@
+[
+{
+"id": 2704,
+"file": "multilib/numerical/bostan-mori/beet-aizu__bostanmori.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 3233,
+"file": "multilib/numerical/subset-convolution/other/bicsi__SubsetConv.h",
+"repo": "bicsi/kactl"
+},
+{
+"id": 3028,
+"file": "multilib/numerical/min-plus-convolution/maspypy__minplus_convolution.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3160,
+"file": "multilib/numerical/polynomial/other/hockyy__PolyIntegDeriv.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 2933,
+"file": "multilib/numerical/lagrange-interpolation/other/bicsi__PolyInterpolate.h",
+"repo": "bicsi/kactl"
+},
+{
+"id": 2936,
+"file": "multilib/numerical/lagrange-interpolation/other/hockyy__PolyInterpolate.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 2844,
+"file": "multilib/numerical/formal-power-series/other/ngthanhtrung23__FormalPowerSeries.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 2926,
+"file": "multilib/numerical/lagrange-interpolation/ei1333__polynomial-interpolation.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 3662,
+"file": "multilib/various/knapsack/other/ngthanhtrung23__knapsack.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 2920,
+"file": "multilib/numerical/lagrange-interpolation/PolyInterpolate.h",
+"repo": "kth/kactl"
+},
+{
+"id": 2941,
+"file": "multilib/numerical/large-convolution/maspypy__convolution_huge.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2729,
+"file": "multilib/numerical/convolution-2d/maspypy__convolution2d.hpp",
+"repo": "maspypy/library"
+}
+]

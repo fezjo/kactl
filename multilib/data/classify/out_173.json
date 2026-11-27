@@ -1,0 +1,250 @@
+[
+{
+"id": 1040,
+"core": "circumcircle",
+"names": [
+"circumcircle",
+"circumcenter",
+"circumscribed circle",
+"circle through three points",
+"triangle circumcircle",
+"ccRadius/ccCenter"
+],
+"summary": "Computes the circumcircle of a triangle: ccRadius returns the radius of the circle through A, B, C and ccCenter returns its center, both in O(1). It is hard-wired to Point<double> and uses cross-product and distance formulas from Wikipedia.",
+"scope": "specialized",
+"specialization": "double precision points only",
+"also": [],
+"same_as": [
+1040,
+1041
+]
+},
+{
+"id": 1246,
+"core": "polygon-clipping",
+"names": [
+"polygon clipping",
+"polygon cut",
+"clip polygon by half-plane",
+"half-plane clipping",
+"PolygonCut",
+"Sutherland-Hodgman polygon clipping"
+],
+"summary": "Returns the vertices of a polygon after cutting away everything to the left of the directed line from s to e, running in O(n). It uses the Point<double> typedef and computes each edge crossing by linear interpolation on signed cross products.",
+"scope": "specialized",
+"specialization": "double precision points only",
+"also": [],
+"same_as": [
+1246,
+1248,
+1249
+]
+},
+{
+"id": 1249,
+"core": "polygon-clipping",
+"names": [
+"polygon clipping",
+"polygon cut",
+"clip polygon by half-plane",
+"half-plane clipping",
+"PolygonCut",
+"Sutherland-Hodgman polygon clipping"
+],
+"summary": "Returns the vertices of a polygon with the region left of the directed line s to e removed, in O(n). Unlike KACTL's original it delegates the crossing computation to lineInter from lineIntersection.h and uses Point<double>.",
+"scope": "specialized",
+"specialization": "double precision points only",
+"also": [],
+"same_as": [
+1246,
+1248,
+1249
+]
+},
+{
+"id": 1248,
+"core": "polygon-clipping",
+"names": [
+"polygon clipping",
+"polygon cut",
+"clip polygon by half-plane",
+"half-plane clipping",
+"PolygonCut",
+"Sutherland-Hodgman polygon clipping"
+],
+"summary": "Returns the vertices of a polygon clipped to the right of the directed line s to e in O(n), inserting the intersection where the signs of det(s, e, point) differ. It uses bicsi's Point type with sgn and LineIntersection, and warns that concave inputs may produce degenerations.",
+"scope": "specialized",
+"specialization": "floating-point Point coordinates only",
+"also": [],
+"same_as": [
+1246,
+1248,
+1249
+]
+},
+{
+"id": 1242,
+"core": "polygon-centroid",
+"names": [
+"polygon centroid",
+"center of mass of polygon",
+"geometric centroid",
+"polygon center",
+"area centroid",
+"centroid of a polygon"
+],
+"summary": "Returns the center of mass of a polygon in O(n), obtained from cross-product weighted vertex sums divided by three times the signed area. It uses the Point<double> typedef P and a previous-vertex loop.",
+"scope": "specialized",
+"specialization": "double precision points only",
+"also": [],
+"same_as": [
+1242,
+1243,
+1245
+]
+},
+{
+"id": 1245,
+"core": "polygon-centroid",
+"names": [
+"polygon centroid",
+"center of mass of polygon",
+"geometric centroid",
+"polygon center",
+"area centroid",
+"centroid of a polygon"
+],
+"summary": "Returns the center of mass of a polygon in O(n) via cross-product weighted vertex sums divided by three times the signed area. This is an unmodified copy of KACTL's Point<double>-based implementation.",
+"scope": "specialized",
+"specialization": "double precision points only",
+"also": [],
+"same_as": [
+1242,
+1243,
+1245
+]
+},
+{
+"id": 1243,
+"core": "polygon-centroid",
+"names": [
+"polygon centroid",
+"center of mass of polygon",
+"geometric centroid",
+"polygon center",
+"area centroid",
+"centroid of a polygon"
+],
+"summary": "Computes the center of mass of a polygon in O(n) using cross-product weighted sums divided by three times the signed area, accumulating the area in long double. It takes the polygon by value as bicsi's Point type and uses ld for the area accumulator.",
+"scope": "specialized",
+"specialization": "floating-point Point coordinates only",
+"also": [],
+"same_as": [
+1242,
+1243,
+1245
+]
+},
+{
+"id": 1041,
+"core": "circumcircle",
+"names": [
+"circumcircle",
+"circumcenter",
+"circumscribed circle",
+"circle through three points",
+"triangle circumcircle",
+"outcircle"
+],
+"summary": "Computes the circumcircle (center and radius) of three points with a templated O(1) formula, and also provides outcircle_side, a determinant predicate returning 1, 0 or -1 for inside, on, or outside. It templates on both coordinate type T and result type REAL and notes avoiding overflow of fourth powers.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1040,
+1041
+]
+},
+{
+"id": 1077,
+"core": "delaunay-triangulation",
+"names": [
+"Delaunay triangulation",
+"DT",
+"Delaunay tessellation",
+"Delaunay triangulation via lifting",
+"Delaunay triangulation via 3D convex hull",
+"delaunay"
+],
+"summary": "Computes the Delaunay triangulation of a set of 2D points in O(n^2) by lifting each point (x, y) to (x, y, x^2+y^2), taking a 3D convex hull, and reporting downward-facing facets through a callback. The templated interface works with any point type P and triangle callback F, with a special case for three points, and is undefined for collinear triples or cocircular quadruples.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1077,
+1083,
+1091
+]
+},
+{
+"id": 1083,
+"core": "delaunay-triangulation",
+"names": [
+"Delaunay triangulation",
+"DT",
+"Delaunay tessellation",
+"divide-and-conquer Delaunay triangulation",
+"quad-edge Delaunay triangulation",
+"delaunay"
+],
+"summary": "Computes the Delaunay triangulation of a point set in O(n log n) worst case using divide-and-conquer over a quad-edge structure, returning triangles in CCW order as a flat vector. It is written for long long integer coordinates with an __int128 in-circle test, requires distinct points, and includes a separate circumradius helper plus a main driver.",
+"scope": "specialized",
+"specialization": "integer (long long) point coordinates only; no duplicate points",
+"also": [],
+"same_as": [
+1077,
+1083,
+1091
+]
+},
+{
+"id": 1091,
+"core": "delaunay-triangulation",
+"names": [
+"Delaunay triangulation",
+"DT",
+"Delaunay tessellation",
+"Delaunay triangulation via lifting",
+"Delaunay triangulation via 3D convex hull",
+"delaunay"
+],
+"summary": "Computes the Delaunay triangulation of 2D points in O(n^2) by lifting to the paraboloid in 3D, taking the convex hull, and emitting downward facets via a callback. This hockyy copy is identical to KACTL's templated implementation and shares its undefined behavior for collinear triples or cocircular quadruples.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1077,
+1083,
+1091
+]
+},
+{
+"id": 2155,
+"core": "tree-center",
+"names": [
+"tree center",
+"center of a tree",
+"tree centre",
+"tree center via diameter",
+"diameter midpoint",
+"center of weighted tree"
+],
+"summary": "Finds a center of a weighted tree by running 0-1 BFS from vertex 0 and then from the farthest vertex to obtain the diameter, and returns its midpoint as a, b, d. It assumes a prepared graph and an even diameter length, returning v, v, 0 when the center is a vertex and a fractional offset otherwise.",
+"scope": "specialized",
+"specialization": "trees only; requires even diameter length, doubling weights if necessary",
+"also": [],
+"same_as": [
+2155
+]
+}
+]

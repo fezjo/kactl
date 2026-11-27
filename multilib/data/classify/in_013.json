@@ -1,0 +1,62 @@
+[
+{
+"id": 37,
+"file": "multilib/combinatorial/count-sequences-fixed-xor/maspypy__count_seq_with_fixed_xor_value.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 163,
+"file": "multilib/combinatorial/stirling-numbers/maspypy__stirling_number_2.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 71,
+"file": "multilib/combinatorial/labeled-tree-counting/maspypy__count_labeled_tree.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 177,
+"file": "multilib/combinatorial/surjection-count/maspypy__surjection.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 72,
+"file": "multilib/combinatorial/labeled-unicyclic-graph-counting/maspypy__count_labeled_unicyclic.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 831,
+"file": "multilib/data-structures/segment-tree/maspypy__xor.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3023,
+"file": "multilib/numerical/maximum-weight-xor-basis/maspypy__xor__maximum_weighted_basis.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 989,
+"file": "multilib/data-structures/xor-segment-tree/maspypy__xor_segtree.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 129,
+"file": "multilib/combinatorial/permutation-group/maspypy__permutation_group_basis.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 694,
+"file": "multilib/data-structures/prefix-xor/other/ShahjalalShohag__Prefix_Xor.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 211,
+"file": "multilib/data-structures/binary-trie/maspypy__binary_trie_compressed.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2488,
+"file": "multilib/number-theory/modint/other/kmyk__mint.hpp",
+"repo": "kmyk/competitive-programming-library"
+}
+]

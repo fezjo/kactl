@@ -1,0 +1,62 @@
+[
+{
+"id": 786,
+"file": "multilib/data-structures/segment-tree-beats/other/ShahjalalShohag__Segment_Tree_Beats.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 788,
+"file": "multilib/data-structures/segment-tree-beats/other/brunomaletta__segTreeBeats.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 910,
+"file": "multilib/data-structures/sqrt-decomposition/other/ShahjalalShohag__Square_Root_Decomposition_With_Reverse_Update.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1233,
+"file": "multilib/geometry/point-segment-distance/other/sharaelong__SegmentDistance.h",
+"repo": "sharaelong/kactl"
+},
+{
+"id": 921,
+"file": "multilib/data-structures/static-to-dynamic-trick/other/ShahjalalShohag__Static_to_Dynamic_Trick.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2127,
+"file": "multilib/graph/top-tree/other/ShahjalalShohag__Top_Tree.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3519,
+"file": "multilib/strings/suffix-tree/other/indy256__suffix_tree_ukkonen.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 935,
+"file": "multilib/data-structures/treap/other/bqi343__Treap__15.3_.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 1757,
+"file": "multilib/graph/heavy-light-decomposition/other/brunomaletta__hldSemUpdate.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 904,
+"file": "multilib/data-structures/splay-tree/other/sharaelong__SplayTree.h",
+"repo": "sharaelong/kactl"
+},
+{
+"id": 1838,
+"file": "multilib/graph/link-cut-tree/ei1333__lazy-link-cut-tree.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 3017,
+"file": "multilib/numerical/matrix-lowrank-update/maspypy__matrix_lowrank_update.hpp",
+"repo": "maspypy/library"
+}
+]

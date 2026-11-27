@@ -1,0 +1,62 @@
+[
+{
+"id": 207,
+"file": "multilib/data-structures/binary-trie/NyaanNyaan__binary-trie.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 209,
+"file": "multilib/data-structures/binary-trie/ei1333__binary-trie.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 668,
+"file": "multilib/data-structures/persistent-segment-tree/NyaanNyaan__persistent-segment-tree.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 946,
+"file": "multilib/data-structures/trie/ei1333__trie.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 641,
+"file": "multilib/data-structures/persistent-binary-trie/ei1333__persistent-binary-trie.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 214,
+"file": "multilib/data-structures/binary-trie/other/ngthanhtrung23__BinaryTrie.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 1568,
+"file": "multilib/graph/directed-mst/maspypy__directed_mst.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 944,
+"file": "multilib/data-structures/trie/NyaanNyaan__trie.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 616,
+"file": "multilib/data-structures/order-statistic-tree/NyaanNyaan__rbst-ordered-map.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 948,
+"file": "multilib/data-structures/trie/maspypy__trie_map.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 945,
+"file": "multilib/data-structures/trie/beet-aizu__trie.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 947,
+"file": "multilib/data-structures/trie/maspypy__trie.hpp",
+"repo": "maspypy/library"
+}
+]

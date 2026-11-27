@@ -1,0 +1,62 @@
+[
+{
+"id": 2468,
+"file": "multilib/number-theory/modint/atcoder__modint.hpp",
+"repo": "atcoder/ac-library"
+},
+{
+"id": 2492,
+"file": "multilib/number-theory/modint/other/ngthanhtrung23__modint.hpp",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 2487,
+"file": "multilib/number-theory/modint/other/indy256__modint.h",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 2860,
+"file": "multilib/numerical/fraction/other/indy256__rational.h",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 2660,
+"file": "multilib/numerical/adjunction-modint/NyaanNyaan__adjunction-modint.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3054,
+"file": "multilib/numerical/multivariate-fps/NyaanNyaan__multivariate-fps.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2631,
+"file": "multilib/number-theory/stern-brocot/NyaanNyaan__stern-brocot-tree.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3090,
+"file": "multilib/numerical/online-convolution/NyaanNyaan__online-fps.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2485,
+"file": "multilib/number-theory/modint/other/dacin21__mod_int_and_matrix.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 2672,
+"file": "multilib/numerical/berlekamp-massey/other/ShahjalalShohag__BerleKamp_Massey.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3710,
+"file": "multilib/various/monge-property-check/maspypy__check_monge.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2874,
+"file": "multilib/numerical/fwht/other/ShahjalalShohag__FWHT_in_Ternary_Base.cpp",
+"repo": "ShahjalalShohag/code-library"
+}
+]

@@ -1,0 +1,62 @@
+[
+{
+"id": 153,
+"file": "multilib/combinatorial/sprague-grundy/NyaanNyaan__grundy-number.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 154,
+"file": "multilib/combinatorial/sprague-grundy/NyaanNyaan__impartial-game.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2146,
+"file": "multilib/graph/topological-sort/other/ngthanhtrung23__topo_sort.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 2132,
+"file": "multilib/graph/topological-sort/TopoSort.h",
+"repo": "kth/kactl"
+},
+{
+"id": 2139,
+"file": "multilib/graph/topological-sort/other/brunomaletta__topoSort.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 2140,
+"file": "multilib/graph/topological-sort/other/hockyy__TopoSort.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 2138,
+"file": "multilib/graph/topological-sort/other/bqi343__TopoSort__7.4_.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 1744,
+"file": "multilib/graph/green-hackenbush/other/spaghetti-source__green_hackenbush.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 1743,
+"file": "multilib/graph/green-hackenbush/other/ShahjalalShohag__Green_Hackenbush.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2134,
+"file": "multilib/graph/topological-sort/ei1333__topological-sort.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 2143,
+"file": "multilib/graph/topological-sort/other/indy256__topological_sort.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 2131,
+"file": "multilib/graph/topological-sort/NyaanNyaan__topological-sort.hpp",
+"repo": "NyaanNyaan/library"
+}
+]

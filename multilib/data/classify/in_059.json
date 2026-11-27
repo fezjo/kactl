@@ -1,0 +1,62 @@
+[
+{
+"id": 213,
+"file": "multilib/data-structures/binary-trie/other/bqi343__Trie__14.1_.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 949,
+"file": "multilib/data-structures/trie/other/bqi343__TrieAlpha.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 951,
+"file": "multilib/data-structures/trie/other/indy256__Trie.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 3320,
+"file": "multilib/strings/burrows-wheeler-transform/other/bqi343__ReverseBW__14.4_.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 680,
+"file": "multilib/data-structures/persistent-trie/other/ShahjalalShohag__Persistent_Trie.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3402,
+"file": "multilib/strings/minimum-rotation/other/bqi343__MinRotation.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 3353,
+"file": "multilib/strings/kmp/other/bqi343__KMP.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 3534,
+"file": "multilib/strings/z-function/other/bqi343__Z__14.3_.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 950,
+"file": "multilib/data-structures/trie/other/brunomaletta__trie.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 3388,
+"file": "multilib/strings/manacher/other/bqi343__Manacher.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 3302,
+"file": "multilib/strings/aho-corasick/other/bqi343__AhoCorasickUnfixed.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 952,
+"file": "multilib/data-structures/trie/other/kmyk__trie-tree.inc.cpp",
+"repo": "kmyk/competitive-programming-library"
+}
+]

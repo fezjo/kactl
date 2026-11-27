@@ -1,0 +1,1 @@
+{"gid": "p263s3", "outliers": [{"id": 3279, "what_it_is": "graph cycle basis \u2014 maximum XOR of a subset of fundamental-cycle XOR values in an undirected weighted graph (DSU spanning forest + DFS), using a 64-bit XOR basis only as a helper"}]}

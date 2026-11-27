@@ -1,0 +1,62 @@
+[
+{
+"id": 815,
+"file": "multilib/data-structures/segment-tree/maspypy__max2.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 818,
+"file": "multilib/data-structures/segment-tree/maspypy__min2.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 790,
+"file": "multilib/data-structures/segment-tree-beats/other/ngthanhtrung23__SegmentTreeBeats.cpp",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 785,
+"file": "multilib/data-structures/segment-tree-beats/other/SathvikKuthuru__MinMaxSumTree.h",
+"repo": "SathvikKuthuru/CatalanHackpack"
+},
+{
+"id": 781,
+"file": "multilib/data-structures/segment-tree-beats/maspypy__beats_summax_chmin.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 777,
+"file": "multilib/data-structures/segment-tree-beats/maspypy__add_chmin_chmax.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 783,
+"file": "multilib/data-structures/segment-tree-beats/maspypy__beats_summinmax_chminchmax.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 829,
+"file": "multilib/data-structures/segment-tree/maspypy__summax.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 830,
+"file": "multilib/data-structures/segment-tree/maspypy__summin.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 779,
+"file": "multilib/data-structures/segment-tree-beats/maspypy__add_divide.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 819,
+"file": "multilib/data-structures/segment-tree/maspypy__minidx.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 816,
+"file": "multilib/data-structures/segment-tree/maspypy__maxidx.hpp",
+"repo": "maspypy/library"
+}
+]

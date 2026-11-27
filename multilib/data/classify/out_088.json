@@ -1,0 +1,236 @@
+[
+{
+"id": 341,
+"core": "dynamic-point-add-rectangle-sum",
+"names": [
+"dynamic-point-add-rectangle-sum",
+"DynamicPointAddRectangleSum",
+"dynamic point add rectangle sum",
+"CDQ divide and conquer point add rectangle sum",
+"offline dynamic rectangle sum query",
+"time-indexed point add rectangle sum"
+],
+"summary": "Given a time-ordered batch of weighted point insertions and half-open rectangle-sum queries, it returns for each query the total weight of points inserted earlier that lie inside the query rectangle, in O(N log^2 N) offline time. Distinctively it applies iterative divide-and-conquer over the operation timeline and reduces every left-to-right cross step to the bundled static point-add-rectangle-sum solver, requiring integral coordinates and all operations known in advance.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+341
+]
+},
+{
+"id": 343,
+"core": "dynamic-rectangle-add-point-sum",
+"names": [
+"dynamic-rectangle-add-point-sum",
+"DynamicRectangleAddPointGet",
+"dynamic rectangle add point get",
+"CDQ divide and conquer rectangle add point get",
+"offline dynamic rectangle add point query",
+"time-indexed rectangle add point sum"
+],
+"summary": "Offline solver for a time-ordered batch of weighted axis-aligned rectangle additions and point queries, returning the accumulated weight covering each queried point in O(N log^2 N). It performs the same iterative divide-and-conquer over time as the point-add variant but invokes the bundled static rectangle-add-point-get sweep for cross contributions, with integral coordinates and a fully known operation sequence.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+343
+]
+},
+{
+"id": 916,
+"core": "point-add-rectangle-sum",
+"names": [
+"point-add-rectangle-sum",
+"StaticPointAddRectangleSum",
+"point add rectangle sum",
+"static point add rectangle sum",
+"offline point add rectangle query",
+"sweep line BIT rectangle sum"
+],
+"summary": "Answers a batch of half-open rectangle-sum queries over weighted points in O((n+q) log n) by sorting points and query boundaries by x and sweeping a BIT over compressed y-coordinates. It exposes a simple add_point/add_query/calculate_queries interface, requires integral coordinates via a static_assert, and treats each rectangle as the difference of two x-prefix events.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+687,
+916
+]
+},
+{
+"id": 919,
+"core": "rectangle-add-point-sum",
+"names": [
+"rectangle-add-point-sum",
+"StaticRectangleAddPointGet",
+"rectangle add point get",
+"rectangle add point sum",
+"offline rectangle add point query",
+"2D range add point query"
+],
+"summary": "Computes the total weight of all added axis-aligned rectangles covering each queried point in O((n+q) log q) via an x-sweep with a BIT doing range add / point query over compressed query y-coordinates. Each rectangle is decomposed into two signed x-events with plus/minus weight at its y boundaries, the interface is add_rectangle/add_query/calculate_queries, and coordinates must be integral.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+738,
+919
+]
+},
+{
+"id": 920,
+"core": "rectangle-add-rectangle-sum",
+"names": [
+"rectangle-add-rectangle-sum",
+"StaticRectangleAddRectangleSum",
+"rectangle add rectangle sum",
+"offline rectangle add rectangle sum",
+"2D range add range sum",
+"hikari moment rectangle sum"
+],
+"summary": "Answers rectangle-sum queries over a set of weighted rectangle additions in O((n+q) log n) by sweeping x and maintaining polynomial moment coefficients in a BIT that let an added rectangle be integrated over a query window. Its distinctive device is the Hikari array of four coefficients used to evaluate prefix moments in x and y, so it requires an arithmetic weight type and integral coordinates.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+739,
+920
+]
+},
+{
+"id": 738,
+"core": "rectangle-add-point-sum",
+"names": [
+"rectangle-add-point-sum",
+"Rectangle_Add_Point_Sum",
+"rectangle add point sum",
+"rectangle add point query",
+"offline rectangle add point sum",
+"maspypy rectangle add point sum"
+],
+"summary": "Offline batch solver that, for each queried point, returns the sum of weights of all rectangles covering it in O((n+q) log q) using a Fenwick tree over compressed query y-coordinates. It works over a generic AbelianGroup with a SMALL_X option for dense x-values, sweeps x while applying a signed weight pair at each rectangle boundary, and uses the maspypy add_query/sum_query/calc interface.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+738,
+919
+]
+},
+{
+"id": 1274,
+"core": "union-rectangle",
+"names": [
+"union-rectangle",
+"UnionRectangle",
+"union rectangle",
+"online union of rectangles",
+"origin anchored rectangle union area",
+"skyline rectangle union area"
+],
+"summary": "Maintains the area of the union of rectangles anchored at the origin under incremental add_point(x,y) updates, with amortized O(log n) ordered-map operations and O(1) retrieval via get(). It stores a monotone skyline as a map from x to the maximum covered y, merging dominated entries and updating the running area on the fly, but is restricted to origin-anchored rectangles added online rather than arbitrary rectangles.",
+"scope": "specialized",
+"specialization": "rectangles anchored at the origin (lower-left corner at (0,0)), online monotone additions only, area stored as std::int64_t",
+"also": [],
+"same_as": [
+1274
+]
+},
+{
+"id": 687,
+"core": "point-add-rectangle-sum",
+"names": [
+"point-add-rectangle-sum",
+"Point_Add_Rectangle_Sum",
+"point add rectangle sum",
+"offline point add rectangle sum",
+"maspypy point add rectangle sum",
+"2D weighted rectangle sum query"
+],
+"summary": "Offline batch solver that sums the weights of points inside queried axis-aligned rectangles in O((n+q) log n) using coordinate compression and a Fenwick tree over a generic AbelianGroup. Distinctive features are the SMALL_X template flag, which replaces compression with a shifted dense x-index when x values are near-contiguous, and the maspypy add_query/sum_query/calc interface.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+687,
+916
+]
+},
+{
+"id": 739,
+"core": "rectangle-add-rectangle-sum",
+"names": [
+"rectangle-add-rectangle-sum",
+"RectangleAddRectangleSum",
+"rectangle add rectangle sum",
+"offline rectangle add rectangle sum",
+"2D rectangle add rectangle sum",
+"four BIT moment rectangle sum"
+],
+"summary": "Solves offline rectangle-add/rectangle-sum queries in O((n+q) log n) by sweeping merged add and sum events in x and using four BITs that store the constant, x, y and xy moment coefficients of added rectangles. It differs from the single-array formulation by keeping the four moments in separate trees and merging all events into one sorted list, and is restricted to arithmetic value types.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+739,
+920
+]
+},
+{
+"id": 741,
+"core": "persistent-segment-tree-rectangle-sum",
+"names": [
+"persistent-segment-tree-rectangle-sum",
+"RectangleSum",
+"rectangle sum",
+"persistent segment tree rectangle sum",
+"static 2D rectangle sum",
+"weighted wavelet tree range sum"
+],
+"summary": "Builds a static weighted point set into persistent segment-tree versions ordered by y, then answers half-open 2D rectangle-sum queries in O(log n) by subtracting two versions and range-querying over x. Distinctively it uses an arbitrary monoid F and weights U through the persistent segment tree instead of a sweep or Fenwick tree, sorts the points by x and y at construction, and supports both prefix-in-y and full rectangle queries.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+741
+]
+},
+{
+"id": 1273,
+"core": "area-of-union-of-rectangles",
+"names": [
+"area-of-union-of-rectangles",
+"AreaOfUnionOfRectangles",
+"area of union of rectangles",
+"union of rectangles area",
+"Klee's measure 2D",
+"sweep line lazy segment tree union area"
+],
+"summary": "Computes the total area covered by the union of n axis-aligned rectangles in O(n log n) with a sweep line over x and a lazy segment tree over compressed y-intervals. The lazy tree stores a pair of minimum coverage depth and covered length under an acted-monoid setup, so range plus/minus-one coverage updates and a global covered-length query yield the swept area, with a templated return type T2.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1273
+]
+},
+{
+"id": 454,
+"core": "largest-rectangle",
+"names": [
+"largest-rectangle",
+"largest rectangle",
+"largest rectangle in histogram",
+"maximum rectangle in histogram",
+"histogram largest rectangle",
+"monotonic stack largest rectangle"
+],
+"summary": "Returns the area of the largest rectangle contained in a histogram in O(n) time using a monotonic stack that tracks each bar's left boundary and resolves bars when a shorter one is reached. It appends a zero sentinel to flush the stack, computes each candidate as height times width directly, and returns a std::int64_t value templated over the height type T.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+454
+]
+}
+]

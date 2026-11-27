@@ -1,0 +1,62 @@
+[
+{
+"id": 2320,
+"file": "multilib/number-theory/divisor-count/other/ShahjalalShohag__Harmonic_Number_Example.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2500,
+"file": "multilib/number-theory/modular-exponentiation/other/ShahjalalShohag__Binary_Exponentiation.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2453,
+"file": "multilib/number-theory/misc-number-theory/other/indy256__primes_and_divisors.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 2552,
+"file": "multilib/number-theory/pollard-rho/other/ngthanhtrung23__factorize_brent.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 2539,
+"file": "multilib/number-theory/pisano-period/other/ShahjalalShohag__Pisano_Period.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3648,
+"file": "multilib/various/inversion-count/other/ShahjalalShohag__Inversions.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2604,
+"file": "multilib/number-theory/segmented-sieve/other/ShahjalalShohag__Segmented_Sieve.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3461,
+"file": "multilib/strings/string-periods/maspypy__periods.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2376,
+"file": "multilib/number-theory/floor-sum/other/ShahjalalShohag__Sum_of_Arithmetic_Progression_Modular_and_Divided.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2452,
+"file": "multilib/number-theory/misc-number-theory/other/indy256__PrimesAndDivisors.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 2866,
+"file": "multilib/numerical/freivalds-algorithm/other/ShahjalalShohag__Freivalds_Algorithm.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3666,
+"file": "multilib/various/knuth-optimization/other/ShahjalalShohag__Knuth_Optimization.cpp",
+"repo": "ShahjalalShohag/code-library"
+}
+]

@@ -1,0 +1,248 @@
+[
+{
+"id": 204,
+"core": "binary-search-tree",
+"names": [
+"binary search tree",
+"BST",
+"unbalanced binary search tree",
+"ordered binary tree",
+"plain BST",
+"Programiz BST"
+],
+"summary": "Implements a basic binary search tree with recursive insertion, deletion using the inorder successor, and inorder traversal, taking O(h) time per operation where h is the tree height. It is a direct port of the Programiz example using malloc-allocated nodes with int keys and a hard-coded demonstration main.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+204,
+205,
+206
+]
+},
+{
+"id": 205,
+"core": "binary-search-tree",
+"names": [
+"binary search tree",
+"BST",
+"BST construction from insertion sequence",
+"ordered binary tree",
+"BST shape from set",
+"binary search tree"
+],
+"summary": "Constructs the shape of the binary search tree obtained by inserting a given sequence of distinct int keys one by one, then prints each node's left and right child in O(n log n) time. It uses std::set upper_bound plus maps keyed by node value to find each new key's parent instead of materializing tree nodes.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+204,
+205,
+206
+]
+},
+{
+"id": 206,
+"core": "binary-search-tree",
+"names": [
+"binary search tree",
+"BST",
+"key-value binary search tree",
+"ordered binary tree",
+"unbalanced BST",
+"binary search tree with parent pointers"
+],
+"summary": "Provides a binary search tree storing int key/value pairs with search, insert, remove via the inorder successor, and inorder printing, all in O(h) time. Each node keeps a parent pointer and removal uses a replace helper, with a main method demonstrating the operations.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+204,
+205,
+206
+]
+},
+{
+"id": 721,
+"core": "randomized-binary-search-tree",
+"names": [
+"randomized binary search tree",
+"RBST",
+"merge-split randomized BST",
+"randomized BST",
+"randomized binary search tree (merge-split)",
+"size-weighted randomized BST"
+],
+"summary": "Implements a randomized binary search tree using size-weighted merge and key-based split, supporting insert, remove, and find in expected O(log n) time. It is templated over a comparable type T, uses rand() for the merge coin flip, and includes a test harness comparing it against std::multiset.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+721
+]
+},
+{
+"id": 940,
+"core": "treap",
+"names": [
+"treap",
+"treap BST",
+"randomized binary search tree",
+"priority search tree",
+"Treap (cp-algorithms)",
+"keyed treap"
+],
+"summary": "Implements a keyed treap with random priorities providing split, merge, insert, erase, unite, kth order statistic, and printing in expected O(log n) time. Nodes store subtree sizes and use raw pointers with explicit delete and clear, following the cp-algorithms interface.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+938,
+940,
+941,
+942
+]
+},
+{
+"id": 521,
+"core": "leftist-heap",
+"names": [
+"leftist heap",
+"leftist tree",
+"mergeable heap",
+"min leftist heap",
+"leftist heap with meld",
+"persistent leftist heap"
+],
+"summary": "Implements a templated min leftist heap with O(1) top and O(log n) push, pop, and meld, using a null-path-length field (dist) to maintain the leftist property. It additionally provides a PersistentLeftistHeap variant that copy-constructs nodes during merge so copied heaps can be modified independently.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+521
+]
+},
+{
+"id": 941,
+"core": "treap",
+"names": [
+"treap",
+"treap BST",
+"randomized binary search tree",
+"priority search tree",
+"Python treap",
+"keyed treap"
+],
+"summary": "Implements a keyed treap in Python with random priorities providing split, merge, insert, remove, kth order statistic, and inorder printing in expected O(log n) time. A test loop drives it against a Python set with up to 100000 random operations, checking size and kth-query correctness.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+938,
+940,
+941,
+942
+]
+},
+{
+"id": 942,
+"core": "treap",
+"names": [
+"treap",
+"treap BST",
+"randomized binary search tree",
+"priority search tree",
+"shared_ptr treap",
+"keyed treap"
+],
+"summary": "Implements a keyed treap with random priorities providing split, merge, insert, erase, kth order statistic, and printing in expected O(log n) time. Nodes are managed with std::shared_ptr rather than raw pointers, so there is no explicit delete or clear and merge takes pointer arguments by shared_ptr reference.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+938,
+940,
+941,
+942
+]
+},
+{
+"id": 212,
+"core": "binary-trie",
+"names": [
+"binary trie",
+"xor trie",
+"bitwise trie",
+"max xor trie",
+"binary trie for XOR",
+"trie over bits"
+],
+"summary": "Implements a binary trie over 31-bit integers storing subtree counts to support insert, count of inserted values with val XOR x less than k, maximum XOR, and minimum XOR in O(31) time per operation. The main program inserts prefix XORs of an array and uses the count query to compute the number of subarrays meeting an XOR threshold.",
+"scope": "specialized",
+"specialization": "31-bit int values only; XOR-based max/min and count-less-than queries",
+"also": [],
+"same_as": [
+212
+]
+},
+{
+"id": 716,
+"core": "implicit-treap",
+"names": [
+"implicit treap",
+"implicit randomized binary search tree",
+"implicit RBST",
+"RBST sequence",
+"randomized sequence tree",
+"rope (implicit treap)"
+],
+"summary": "Implements an implicit randomized binary search tree over a sequence of stored S values with O(log n) merge, split-by-index, set, get, range reverse, and split_max_right, with an optional PERSISTENT template flag. It uses a xor128 size-weighted merge, a lazy reversal flag, and a custom node pool, cloning nodes on push when persistence is enabled.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+716
+]
+},
+{
+"id": 413,
+"core": "fibonacci-heap",
+"names": [
+"Fibonacci heap",
+"Fibonacchi heap",
+"fib heap",
+"Fibonacci heap with decrease-key",
+"mergeable Fibonacci heap",
+"Fibonacci-Heap"
+],
+"summary": "Implements a Fibonacci heap with templated key/value nodes supporting push, pop with consolidate, and decrease-key via marking and cascading cuts, giving O(1) amortized push and O(log n) amortized pop. It maintains a circular doubly-linked root list, a rank-indexed consolidation vector, child counts, and node marks.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+413
+]
+},
+{
+"id": 938,
+"core": "treap",
+"names": [
+"treap",
+"lazy treap",
+"treap with range updates",
+"randomized binary search tree",
+"range-add treap",
+"Treap"
+],
+"summary": "Implements a keyed treap augmented with lazy range-add propagation, maintaining subtree sum, maximum, and size to support range modify and range query in expected O(log n) time. Keys must be unique and are longs, and the split/merge structure follows the cp-algorithms treap pattern.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+938,
+940,
+941,
+942
+]
+}
+]

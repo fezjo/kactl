@@ -1,1 +1,0 @@
-../../../content/strings/Hashing-codeforces.h

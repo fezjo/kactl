@@ -1,0 +1,249 @@
+[
+{
+"id": 1139,
+"core": "lazy-kd-tree",
+"names": [
+"lazy KD-tree",
+"dual KD-tree",
+"KD-tree with lazy propagation",
+"range-update KD-tree",
+"KD-tree monoid",
+"k-d tree"
+],
+"summary": "Applies a monoid element to all points inside an axis-aligned rectangle [xl,xr)\u00d7[yl,yr) in expected O(sqrt n) time and returns the accumulated value at one point via get() in O(log n) time. This dual lazy KD-tree is built with alternating x/y nth_element splits, stores only per-node lazy monoid values, and pushes them down the root-to-leaf path during get().",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1139,
+1141
+]
+},
+{
+"id": 1142,
+"core": "kd-tree",
+"names": [
+"KD-tree",
+"k-d tree",
+"k-dimensional tree",
+"KD tree monoid",
+"2D range KD-tree",
+"kd-tree range query"
+],
+"summary": "Builds a 2D KD-tree over (x, y, value) points and answers rectangle [xl,xr)\u00d7[yl,yr) monoid-product queries in expected O(sqrt n) time plus point multiplication in O(log n) time. Each node stores the aggregate of its subtree, queries combine fully covered nodes recursively, and the value monoid must be commutative.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1142,
+1144,
+1151,
+1152
+]
+},
+{
+"id": 1141,
+"core": "lazy-kd-tree",
+"names": [
+"lazy KD-tree",
+"KD-tree with lazy propagation",
+"acted KD-tree monoid",
+"range-update range-query KD-tree",
+"k-d tree",
+"KD-tree monoid"
+],
+"summary": "Supports rectangle monoid-product queries and rectangle range-apply in expected O(sqrt n) time, plus point set/multiply by original index in O(log n) time. This acted-monoid KD-tree keeps both node aggregates and lazy actions with pushdown, maps each input index to its leaf, and requires the value monoid to be commutative.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1139,
+1141
+]
+},
+{
+"id": 1152,
+"core": "kd-tree",
+"names": [
+"KD-tree",
+"k-d tree",
+"k-dimensional tree",
+"nearest-neighbor KD-tree",
+"KD tree nearest neighbor",
+"kd tree"
+],
+"summary": "Builds a static 2D KD-tree with alternating nth_element splits and bounding boxes, then returns the index of the nearest distinct point to a query point using squared Euclidean distance. It prunes with bounding-box distance and a naive-scan threshold of 16, and explicitly does not support duplicate points.",
+"scope": "specialized",
+"specialization": "2D points, nearest-neighbor search by squared Euclidean distance only; duplicates unsupported",
+"also": [],
+"same_as": [
+1142,
+1144,
+1151,
+1152
+]
+},
+{
+"id": 1144,
+"core": "kd-tree",
+"names": [
+"KD-tree",
+"k-d tree",
+"k-dimensional tree",
+"nearest-neighbor KD-tree",
+"KD tree nearest point",
+"kd tree"
+],
+"summary": "Builds a 2D KD-tree by median nth_element splits on alternating coordinates and answers nearest-point queries with branch-and-bound using splitting-plane distance. The traversal is a recursive lambda using a y-combinator-style self call for speed, and an optional exclude_me flag skips an exact match.",
+"scope": "specialized",
+"specialization": "2D integer points, nearest-neighbor queries by squared Euclidean distance only",
+"also": [],
+"same_as": [
+1142,
+1144,
+1151,
+1152
+]
+},
+{
+"id": 3146,
+"core": "polynomial-root-finding",
+"names": [
+"polyRoots",
+"polynomial roots",
+"root finding",
+"real root finding",
+"polynomial root finder",
+"bisection root finding"
+],
+"summary": "Finds all real roots of a polynomial inside [xmin,xmax] in O(n^2 log(1/epsilon)) time by recursively locating derivative roots and bisecting sign changes between consecutive critical points. This is a single recursive polyRoots function over the KACTL Poly type using 60 fixed bisection iterations per bracket.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3146,
+3149,
+3150
+]
+},
+{
+"id": 3150,
+"core": "polynomial-root-finding",
+"names": [
+"polyRoots",
+"polynomial roots",
+"root finding",
+"real root finding",
+"polynomial root finder",
+"bisection root finding"
+],
+"summary": "Finds all real roots of a polynomial inside [xmin,xmax] in O(n^2 log(1/epsilon)) time by recursively locating derivative roots and bisecting sign changes between consecutive critical points. This is a single recursive polyRoots function over the KACTL Poly type using 60 fixed bisection iterations per bracket.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3146,
+3149,
+3150
+]
+},
+{
+"id": 3149,
+"core": "polynomial-root-finding",
+"names": [
+"polyRoots",
+"polynomial roots",
+"root finding",
+"real root finding",
+"polynomial root finder",
+"bisection root finding"
+],
+"summary": "Finds all real roots of a polynomial inside [xmin,xmax] in O(n^2 log(1/epsilon)) time by recursively locating derivative roots and bisecting sign changes between consecutive critical points. This is a single recursive polyRoots function over the bqi343 poly type using 60 fixed bisection iterations per bracket.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3146,
+3149,
+3150
+]
+},
+{
+"id": 3549,
+"core": "tree-knapsack",
+"names": [
+"tree knapsack",
+"tree-dependent knapsack",
+"dependent knapsack",
+"knapsack on tree",
+"ancestor-closed knapsack",
+"tree DP knapsack"
+],
+"summary": "Computes for every capacity up to LIM the maximum value of an ancestor-closed subset of tree nodes with given weights and values in O(LIM n) time. The implementation uses heavy-child decomposition so heavy chains are processed linearly and light children are merged as grouped knapsack items, with infeasible states reset to negative infinity.",
+"scope": "specialized",
+"specialization": "tree knapsack with ancestor-closed (parent-implies-child) selection constraint only",
+"also": [],
+"same_as": [
+3549
+]
+},
+{
+"id": 1151,
+"core": "kd-tree",
+"names": [
+"KD-tree",
+"k-d tree",
+"k-dimensional tree",
+"nearest-neighbor KD-tree",
+"KD tree nearest neighbor",
+"kd tree"
+],
+"summary": "Builds a pointer-based 2D KD-tree by recursively sorting on the wider-spread coordinate and answers nearest-neighbor queries by visiting the child whose bounding box is closer first. Each node stores a bounding box and uses squared distance to it for pruning, and the code notes that duplicate points must be handled separately.",
+"scope": "specialized",
+"specialization": "2D points, squared-distance nearest-neighbor queries only",
+"also": [],
+"same_as": [
+1142,
+1144,
+1151,
+1152
+]
+},
+{
+"id": 1599,
+"core": "link-cut-tree",
+"names": [
+"link-cut tree",
+"LCT",
+"link cut tree",
+"dynamic tree",
+"link-cut tree with path aggregates"
+],
+"summary": "Implements a link-cut tree with path aggregates tracking covered and deleted edges so bridges can be maintained under link and cut operations for offline dynamic bridges in O(n + q log n) time. The code is a hand-written Node and Agg structure with splay rotations, reverse and cover lazy flags, and a self-driving cover-removal routine.",
+"scope": "specialized",
+"specialization": "link-cut tree specialized for offline dynamic bridge detection with edge cover/deletion aggregates",
+"also": [],
+"same_as": [
+1599
+]
+},
+{
+"id": 1512,
+"core": "difference-constraints",
+"names": [
+"difference constraints",
+"system of difference constraints",
+"dual of shortest path",
+"ushi game",
+"shortest-path dual",
+"Bellman-Ford difference constraints"
+],
+"summary": "Solves a system of difference constraints f(j) <= f(i) + w, optionally maximizing f(t) - f(s) from a start node, with up to N Bellman-Ford relaxation passes in O(NM) time and an empty result when infeasible. The implementation is a compact generic class that stores only constraint edges and declares infeasibility when an update still occurs on the N-th pass.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1512
+]
+}
+]

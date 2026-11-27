@@ -1,0 +1,62 @@
+[
+{
+"id": 323,
+"file": "multilib/data-structures/dsu/other/indy256__DisjointSets.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 325,
+"file": "multilib/data-structures/dsu/other/indy256__DisjointSetsRank.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 324,
+"file": "multilib/data-structures/dsu/other/indy256__DisjointSets.kt",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 327,
+"file": "multilib/data-structures/dsu/other/indy256__disjoint_sets_ranked.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 404,
+"file": "multilib/data-structures/fenwick-tree/other/indy256__FenwickTree.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 508,
+"file": "multilib/data-structures/lazy-segment-tree/other/indy256__SegmentTree.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 841,
+"file": "multilib/data-structures/segment-tree/other/indy256__SegmentTreeWithoutRecursion.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 374,
+"file": "multilib/data-structures/fenwick-tree-2d/other/indy256__FenwickTree2D.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 1592,
+"file": "multilib/graph/dsu-on-tree/ei1333__disjoint-set-union-on-tree.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 329,
+"file": "multilib/data-structures/dsu/other/kmyk__union_find_tree_with_monoid.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 1220,
+"file": "multilib/geometry/point-in-polygon/other/indy256__PointInPolygon.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 2857,
+"file": "multilib/numerical/fraction/other/indy256__Fraction.java",
+"repo": "indy256/codelibrary"
+}
+]

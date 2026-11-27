@@ -1,0 +1,62 @@
+[
+{
+"id": 679,
+"file": "multilib/data-structures/persistent-treap/other/kmyk__persistent-randomized-binary-search-tree.inc.cpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 943,
+"file": "multilib/data-structures/treap/other/kmyk__treap.inc.cpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 999,
+"file": "multilib/geometry/3d-convex-hull/other/dacin21__convex_hull3d_merge.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 998,
+"file": "multilib/geometry/3d-convex-hull/other/dacin21__convex_hull3d.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 1358,
+"file": "multilib/graph/bfs/other/kmyk__breadth-first-search.inc.cpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 2353,
+"file": "multilib/number-theory/extended-euclid/other/kmyk__extgcd.inc.cpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 3785,
+"file": "multilib/various/ternary-search/other/kmyk__ternary-search.inc.cpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 3562,
+"file": "multilib/various/binary-search/other/kmyk__binary_search.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 850,
+"file": "multilib/data-structures/skew-heap/other/kmyk__skew-heap.inc.cpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 3558,
+"file": "multilib/various/binary-search/other/ShahjalalShohag__Binary_Search.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3628,
+"file": "multilib/various/fraction-binary-search/maspypy__rational_binary_search.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3556,
+"file": "multilib/various/binary-search-real/other/kmyk__binary_search_float.hpp",
+"repo": "kmyk/competitive-programming-library"
+}
+]

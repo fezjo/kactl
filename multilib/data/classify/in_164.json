@@ -1,0 +1,62 @@
+[
+{
+"id": 1003,
+"file": "multilib/geometry/angle-sort/beet-aizu__argsort.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 1004,
+"file": "multilib/geometry/angle-sort/maspypy__angle_sort.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1006,
+"file": "multilib/geometry/angle-sort/other/ahsoltan__AngleCmp.h",
+"repo": "ahsoltan/kactl2"
+},
+{
+"id": 1005,
+"file": "multilib/geometry/angle-sort/other/SathvikKuthuru__AngleSort.h",
+"repo": "SathvikKuthuru/CatalanHackpack"
+},
+{
+"id": 1007,
+"file": "multilib/geometry/angle-sort/other/sharaelong__AngleSort.h",
+"repo": "sharaelong/kactl"
+},
+{
+"id": 1104,
+"file": "multilib/geometry/geometry-primitives/ei1333__angle.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 1116,
+"file": "multilib/geometry/geometry-primitives/other/indy256__angle_area_orientation_sort_rotation_perpendicular.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 3383,
+"file": "multilib/strings/manacher/beet-aizu__manacher.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2574,
+"file": "multilib/number-theory/prime-factorization/beet-aizu__factorize.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2823,
+"file": "multilib/numerical/formal-power-series/beet-aizu__log.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2664,
+"file": "multilib/numerical/and-convolution/beet-aizu__and.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2822,
+"file": "multilib/numerical/formal-power-series/beet-aizu__inv.cpp",
+"repo": "beet-aizu/library"
+}
+]

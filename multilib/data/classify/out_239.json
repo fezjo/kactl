@@ -1,0 +1,230 @@
+[
+{
+"id": 1640,
+"core": "euler-tour",
+"names": [
+"Euler tour",
+"Euler tour technique",
+"Euler tour for edges",
+"tree flattening",
+"DFS entry/exit times",
+"Euler traversal"
+],
+"summary": "Builds a 2n Euler-tour array of a tree with entry and exit indices plus depths, supporting O(1) edge-oriented range queries and vertex-subtree range updates through caller-supplied callbacks. Distinctively it is a static, non-dynamic tour whose query(u,v) assumes one endpoint is the lowest common ancestor, and it exposes no link or cut operations.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1640
+]
+},
+{
+"id": 2181,
+"core": "tree-reconstruction-from-distances",
+"names": [
+"tree reconstruction from distances",
+"construct tree from distances to farthest vertex",
+"eccentricity-based tree construction",
+"distance-based tree reconstruction",
+"TreeDistanceConstruction",
+"tree from eccentricities"
+],
+"summary": "Reconstructs a tree on n labeled vertices from an array giving each vertex's distance to some farthest vertex, or returns an empty graph when the data is infeasible. Distinctively it validates the counting constraints on the distance multiplicities and builds the tree by pairing vertices level by level downward from the maximum distance, attaching unused vertices as leaves.",
+"scope": "specialized",
+"specialization": "trees reconstructed only from distances to a single farthest vertex (eccentricities)",
+"also": [],
+"same_as": [
+2181
+]
+},
+{
+"id": 1887,
+"core": "lowest-common-ancestor",
+"names": [
+"LCA",
+"lowest common ancestor",
+"least common ancestor",
+"nearest common ancestor",
+"NCA",
+"LCA via Euler tour RMQ"
+],
+"summary": "Answers lowest-common-ancestor queries in O(1) after O(N) preprocessing by flattening a rooted tree into a depth Euler tour and using a sparse-table RMQ that returns the minimum-depth vertex index, also providing depth and tree-distance queries. Distinctively it takes an explicit root and adjacency list, is documented as rooted-tree only rather than forests, and delegates the RMQ to a separately included sparse table with a min-index monoid.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1887
+]
+},
+{
+"id": 1937,
+"core": "min-cost-flow",
+"names": [
+"min cost flow",
+"minimum cost flow",
+"min-cost max-flow",
+"successive shortest augmenting path",
+"primal-dual",
+"min cost flow with negative edges"
+],
+"summary": "Computes a minimum-cost flow in a network that may have negative-cost edges by converting those edges into super-source and super-sink demands and solving the remaining nonnegative-cost graph with a primal-dual successive-shortest-path solver. Distinctively it wraps a PrimalDual instance with an O((F+F') E log V) bound, accepts an optional required s-t flow, and adds the fixed cost of the negative edges back into the reported answer.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1937
+]
+},
+{
+"id": 2632,
+"core": "stern-brocot-tree",
+"names": [
+"Stern-Brocot tree",
+"Stern Brocot tree",
+"SB tree",
+"fraction tree",
+"Stern-Brocot fraction tree",
+"Stern-Brocot tree with LCA and level ancestor"
+],
+"summary": "Represents positive rational numbers as integer numerator/denominator pairs and computes their path encoding, bounding interval, subtree containment, children, lowest common ancestor and level-ancestor within the Stern-Brocot tree. Distinctively all operations are static batch computations driven by determinant and quotient stepping along the path, with no mutable tree object or node storage.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2632
+]
+},
+{
+"id": 1645,
+"core": "euler-tour-tree",
+"names": [
+"Euler tour tree",
+"ETT",
+"unrooted Euler tour tree",
+"dynamic Euler tour tree",
+"treap-based Euler tour tree",
+"dynamic forest with ETT"
+],
+"summary": "Maintains a dynamic unrooted forest supporting link and cut and O(log n) expected component and branch aggregate queries and updates by representing each Euler tour as a randomized implicit treap with lazy propagation. Distinctively it stores separate vertex and directed-edge nodes, forbids copying, and implements branch operations by temporarily cutting an edge, applying the operation to one component, and relinking.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1645
+]
+},
+{
+"id": 2425,
+"core": "trial-division",
+"names": [
+"trial division",
+"trial division primality test",
+"naive primality test",
+"brute-force primality test",
+"isprime",
+"sqrt divisibility test"
+],
+"summary": "Tests whether a number is prime by trying every integer divisor up to sqrt(x), returning 0 for x <= 1 or as soon as a divisor is found. Distinctively it is a templated, dependency-free single function taking O(sqrt x) time with no sieve, Miller-Rabin, or other optimization.",
+"scope": "specialized",
+"specialization": "integers only; O(sqrt x) exhaustive trial division",
+"also": [],
+"same_as": [
+2425
+]
+},
+{
+"id": 3772,
+"core": "subset-sum",
+"names": [
+"subset sum",
+"subset-sum bitset DP",
+"bitset subset sum",
+"0/1 knapsack decision",
+"reachable sums",
+"subset sum via bitset shifts"
+],
+"summary": "Computes the bitset of all achievable subset sums of a list of positive integers using a bitset-shift dynamic program accelerated by folding duplicate weights into powers-of-two groups. Distinctively it requires the total sum to fit the compile-time bitset size N and asserts this bound, yielding the stated O(n sqrt(n) / w) time and a decision-only result with no reconstruction.",
+"scope": "specialized",
+"specialization": "positive integer weights with total sum bounded by bitset size N; reachability only",
+"also": [],
+"same_as": [
+3772
+]
+},
+{
+"id": 1671,
+"core": "lower-bound-flow",
+"names": [
+"lower bound flow",
+"lower-bound flow",
+"minimum flow with lower bounds",
+"least flow",
+"feasible flow with lower bounds",
+"lower-bounded circulation"
+],
+"summary": "Finds the least feasible flow between s and t in a network with lower and upper edge capacities by reducing the lower bounds to super-source and super-sink demands and running a sequence of Dinic flows. Distinctively it reuses one Dinic instance with an edge-cumulative template parameter and returns -1 when the feasibility condition on the computed flows is violated.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1671
+]
+},
+{
+"id": 2211,
+"core": "two-commodity-flow",
+"names": [
+"two-commodity flow",
+"2-commodity flow",
+"two commodity max flow",
+"two-commodity flow by two max flows",
+"Hu's two-commodity flow",
+"multicommodity flow with two commodities"
+],
+"summary": "Maximizes the sum of two simultaneous flows, one from s to t and one from u to v, by computing maximum flow in two cross-wired networks and returning the smaller of the two values. Distinctively it is restricted to exactly two commodities, uses two Dinic instances with swapped source/sink pairings, and is parameterized by a directed flag.",
+"scope": "specialized",
+"specialization": "exactly two commodities (s to t and u to v), with a directed/undirected template flag",
+"also": [],
+"same_as": [
+2211
+]
+},
+{
+"id": 3726,
+"core": "parallel-binary-search",
+"names": [
+"parallel binary search",
+"batch binary search",
+"divide-and-conquer binary search",
+"offline binary search",
+"parallel binary search with incremental apply",
+"simultaneous binary search"
+],
+"summary": "Answers n offline ordered-search questions by repeatedly grouping all questions whose answer brackets the current midpoint and applying a monotone sequence of q operations to them in one pass. Distinctively it is purely callback-based through init, apply and check functions, rebuilds state from scratch on every round, and returns the array of upper-bound positions.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3726
+]
+},
+{
+"id": 3615,
+"core": "recursive-descent-parser",
+"names": [
+"recursive descent parser",
+"expression parser",
+"arithmetic expression parser",
+"LL parser",
+"recursive descent expression evaluation",
+"top-down parser"
+],
+"summary": "Parses and evaluates an integer arithmetic expression string with mutually recursive functions for expression, term, factor and number, supporting addition, subtraction, multiplication, division and parentheses. Distinctively it advances an explicit position index, reports division by zero through a global flag, and skips neither whitespace nor unary operators.",
+"scope": "specialized",
+"specialization": "integer arithmetic expressions with +, -, *, / and parentheses only; no whitespace or unary operators",
+"also": [],
+"same_as": [
+3615
+]
+}
+]

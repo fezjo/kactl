@@ -1,0 +1,239 @@
+[
+{
+"id": 1474,
+"core": "clique-counting",
+"names": [
+"clique-counting",
+"clique counting",
+"count cliques",
+"number of cliques",
+"all cliques count",
+"meet-in-the-middle clique counting"
+],
+"summary": "Counts all cliques of an undirected graph including the empty clique using meet-in-the-middle subset DP over the two vertex halves in O((n/2) * 2^(n/2)) time. Distinctive: stand-alone program hard-wired to at most 42 vertices, reading 0-indexed edges from stdin and printing one integer total with int DP counts.",
+"scope": "specialized",
+"specialization": "n <= 42 (hard-coded M=42), int counts, counts every clique including the empty one",
+"also": [],
+"same_as": [
+1474
+]
+},
+{
+"id": 1904,
+"core": "clique-enumeration",
+"names": [
+"clique-enumeration",
+"enumerate cliques",
+"all cliques enumeration",
+"Chiba-Nishizeki clique enumeration",
+"degeneracy clique enumeration",
+"enumerate_clique"
+],
+"summary": "Enumerates all cliques of an undirected graph by repeatedly choosing a minimum-degree remaining vertex and DFS-extending over its neighbors, calling a callback for each clique that can request early termination. Distinctive: templated graph interface and O(N * 2^sqrt(2M)) time, with callback-driven output instead of returning a vector.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1904,
+1903
+]
+},
+{
+"id": 1903,
+"core": "clique-enumeration",
+"names": [
+"clique-enumeration",
+"enumerate cliques",
+"all cliques enumeration",
+"enumerate_cliques",
+"degeneracy clique enumeration",
+"complete subgraph enumeration"
+],
+"summary": "Enumerates every clique of an undirected graph using a degeneracy-style ordering (low-degree vertices handled by a queue, the remaining core by a bitmask) and bitmask subset expansion over remaining neighbors. Distinctive: returns a vector of clique vectors, takes a symmetric adjacency matrix by reference and destroys edges of processed vertices as it goes.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1904,
+1903
+]
+},
+{
+"id": 1902,
+"core": "bron-kerbosch",
+"names": [
+"bron-kerbosch",
+"Bron-Kerbosch",
+"maximal clique enumeration",
+"enumerate maximal cliques",
+"BK algorithm",
+"maximal cliques callback"
+],
+"summary": "Runs a callback for every maximal clique of an undirected graph given as a symmetric bitset adjacency matrix, in O(3^(n/3)) time and faster on sparse graphs. Distinctive: kactl pivot-based Bron-Kerbosch recursion with bitset<128> (at most 128 vertices, no self-edges), passing each clique as a bitset rather than returning a list.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1902
+]
+},
+{
+"id": 1915,
+"core": "maximum-clique",
+"names": [
+"maximum-clique",
+"maximum clique",
+"max clique",
+"largest clique",
+"find_clique",
+"maximum complete subgraph"
+],
+"summary": "Finds a maximum clique of an undirected graph with recursive Bron-Kerbosch-style branch and bound over bitsets, returning the largest clique found as a bitset. Distinctive: header-only class template parameterized by max_n with static singleton find_clique overloads for pointer, vector and array adjacency, practical up to about n=53.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1915,
+1913
+]
+},
+{
+"id": 1913,
+"core": "maximum-clique",
+"names": [
+"maximum-clique",
+"maximum clique",
+"max clique",
+"largest clique",
+"maximum independent set via complement",
+"Tomita branch-and-bound max clique"
+],
+"summary": "Finds a maximum clique (also usable for maximum independent set via the complement) with Tomita-style branch and bound, greedy coloring bounds and degree ordering on a bitset graph. Distinctive: stand-alone program with a hard cap of 105 vertices and a tunable coloring threshold, whose main builds the graph from points within squared distance d^2 (Kattis sensor).",
+"scope": "specialized",
+"specialization": "n <= 105 via bitset<105>; stand-alone program for the points-within-distance graph (Kattis sensor)",
+"also": [],
+"same_as": [
+1915,
+1913
+]
+},
+{
+"id": 2566,
+"core": "prime-counting-function",
+"names": [
+"prime-counting-function",
+"prime counting function",
+"pi(x)",
+"Legendre prime counting",
+"Lucy Hedgehog",
+"count primes up to n"
+],
+"summary": "Precomputes Legendre-style values pi(floor(n/i)) in O(n^(3/4)) so that query(d) returns the number of primes at most d for any divisor d of a fixed n. Distinctive: the constructor builds the divisor list and sieve-like DP for that n, and query asserts divisibility, so arbitrary arguments are not supported.",
+"scope": "specialized",
+"specialization": "queries restricted to divisors of the fixed n supplied to the constructor",
+"also": [],
+"same_as": [
+2566,
+2569
+]
+},
+{
+"id": 2569,
+"core": "prime-counting-function",
+"names": [
+"prime-counting-function",
+"prime counting function",
+"count_primes",
+"Legendre prime counting",
+"Lucy Hedgehog",
+"pi(N)"
+],
+"summary": "Counts the number of primes up to a 64-bit N in O(N^(3/4)/log N) using a Legendre/Lucy-Hedgehog-style sieve over odd values with separate small and large answer arrays. Distinctive: a single standalone count_primes function handling N<=1 and noted in the header as adaptable to also sum primes, with no query interface.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2566,
+2569
+]
+},
+{
+"id": 2078,
+"core": "steiner-tree",
+"names": [
+"steiner-tree",
+"Steiner tree",
+"minimum Steiner tree",
+"Dreyfus-Wagner",
+"Steiner tree DP",
+"subset DP Steiner tree"
+],
+"summary": "Computes the minimum-cost connected subgraph spanning k designated terminals in a weighted undirected graph using subset DP plus Dijkstra per mask, in O(3^k * n + 2^k * m log m). Distinctive: stand-alone program limited to k <= 31 by a d[32][N] table, 1-indexed input, returning only the minimum cost.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2078
+]
+},
+{
+"id": 2450,
+"core": "prime-factorization-representation",
+"names": [
+"prime-factorization-representation",
+"prime number system",
+"prime factorization representation",
+"prime exponent vector",
+"factorization-based arithmetic",
+"prime-based integer representation"
+],
+"summary": "Represents positive integers as maps from prime to exponent and supports multiplication, division, integer powers, square roots and modular evaluation through val(). Distinctive: the base struct explicitly does not support zero, sqrt requires even exponents, values are reduced modulo the fixed 1e9+7, and a hard-coded linear sieve supplies smallest prime factors.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"linear-sieve",
+"modular-exponentiation"
+],
+"same_as": [
+2450
+]
+},
+{
+"id": 3116,
+"core": "permanent",
+"names": [
+"permanent",
+"matrix permanent",
+"permanent of a matrix",
+"Ryser's formula",
+"Ryser algorithm",
+"subset DP permanent"
+],
+"summary": "Computes the permanent of an n by n integer matrix in O(n * 2^n) with Ryser-style subset DP over rows. Distinctive: stand-alone program handling multiple test cases, hard-wired to n <= 20 and unmodulated long long arithmetic.",
+"scope": "specialized",
+"specialization": "n <= 20, integer entries, no modulus (long long)",
+"also": [],
+"same_as": [
+3116
+]
+},
+{
+"id": 2558,
+"core": "power-tower",
+"names": [
+"power-tower",
+"power tower",
+"tetration",
+"iterated exponentiation",
+"power tower modulo",
+"exponential tower"
+],
+"summary": "Evaluates iterated power towers a_l^(a_{l+1}^(...^a_r)) modulo m for range queries by recursively reducing the modulus with Euler's totient and mapping residues x to x mod m + m when x >= m. Distinctive: memoized totient by trial division, a 1-indexed base array, and no explicit tower-height cutoff (Codeforces 906D).",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2558
+]
+}
+]

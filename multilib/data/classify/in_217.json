@@ -1,0 +1,62 @@
+[
+{
+"id": 1472,
+"file": "multilib/graph/claw-free-check/other/spaghetti-source__is_claw_free.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 1739,
+"file": "multilib/graph/graph-isomorphism/other/spaghetti-source__isomorphism.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 2628,
+"file": "multilib/number-theory/square-free-counting/NyaanNyaan__count-square-free.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2208,
+"file": "multilib/graph/triangle-counting/other/ngthanhtrung23__find_triangles.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 1624,
+"file": "multilib/graph/edge-coloring/other/bqi343__EdgeColor.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 1799,
+"file": "multilib/graph/k-core-decomposition/other/spaghetti-source__kcore.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 1617,
+"file": "multilib/graph/edge-coloring/EdgeColoring.h",
+"repo": "kth/kactl"
+},
+{
+"id": 1893,
+"file": "multilib/graph/lowest-common-ancestor/other/spaghetti-source__least_common_ancestor_tarjan.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 1746,
+"file": "multilib/graph/hamiltonian-cycle/other/spaghetti-source__hamilton_cycle_ore.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 1969,
+"file": "multilib/graph/minimum-feedback-arc-set/other/spaghetti-source__minimum_feedback_arc_set.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 1588,
+"file": "multilib/graph/dominator-tree/other/spaghetti-source__dominator_tree.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 2205,
+"file": "multilib/graph/triangle-counting/ei1333__enumerate-triangles.hpp",
+"repo": "ei1333/library"
+}
+]

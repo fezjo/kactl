@@ -1,0 +1,62 @@
+[
+{
+"id": 0,
+"file": "multilib/combinatorial/bell-numbers/beet-aizu__bell.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 1,
+"file": "multilib/combinatorial/bell-numbers/ei1333__bell-number.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 2,
+"file": "multilib/combinatorial/bell-numbers/ei1333__bell.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 3,
+"file": "multilib/combinatorial/bell-numbers/maspypy__bell_number.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 14,
+"file": "multilib/combinatorial/binomial-coefficients/beet-aizu__enumeration.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 4,
+"file": "multilib/combinatorial/bell-numbers/maspypy__bell_number_large.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 115,
+"file": "multilib/combinatorial/partition-numbers/beet-aizu__partitiontable.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 175,
+"file": "multilib/combinatorial/surjection-count/beet-aizu__surjection.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 6,
+"file": "multilib/combinatorial/bell-numbers/other/kmyk__bell_number.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 2677,
+"file": "multilib/numerical/bernoulli-numbers/beet-aizu__bernoulli.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 114,
+"file": "multilib/combinatorial/partition-numbers/beet-aizu__partition.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 158,
+"file": "multilib/combinatorial/stirling-numbers/beet-aizu__stirling2nd.cpp",
+"repo": "beet-aizu/library"
+}
+]

@@ -1,0 +1,244 @@
+[
+{
+"id": 679,
+"core": "persistent-implicit-treap",
+"names": [
+"persistent implicit treap",
+"persistent randomized binary search tree",
+"PRBST",
+"persistent treap",
+"functional treap",
+"persistent rope"
+],
+"summary": "Provides a persistent sequence structure with split/merge, insert-at-index and erase-by-index in expected O(log n) time, keeping every version immutable through shared_ptr nodes. Distinctive: it is an implicit (index-ordered) randomized tree whose priorities come from comparing subtree sizes with a Bernoulli distribution, rather than from a stored key or priority field.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+679
+]
+},
+{
+"id": 943,
+"core": "implicit-treap",
+"names": [
+"implicit treap",
+"treap",
+"randomized binary search tree",
+"RBST",
+"rope",
+"sequence treap"
+],
+"summary": "Implements a meldable sequence treap with split by position, merge, insert-at-index and erase-by-index in expected O(log n) time, using subtree sizes for index navigation. Distinctive: merge, split, insert and erase mutate nodes in place, and random double priorities stored as k make the tree ordered by implicit position instead of an external key.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+943
+]
+},
+{
+"id": 999,
+"core": "convex-hull-trick-3d",
+"names": [
+"3D convex hull trick",
+"convex hull trick in 3D",
+"CHT 3D",
+"dynamic 3D convex hull",
+"extreme point query in 3D",
+"3D CHT"
+],
+"summary": "Maintains a dynamic set of 3D points under insert/delete and answers extreme-point queries for a direction vector in O(log^2 n) using a persistent treap ordered by x-coordinate. Distinctive: it requires distinct monotone x-coordinates and augments treap nodes with successor vectors (d_next) so queries navigate the hull chain by dot-product comparisons instead of scanning all points.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"persistent-treap"
+],
+"same_as": [
+998,
+999
+]
+},
+{
+"id": 998,
+"core": "convex-hull-trick-3d",
+"names": [
+"3D convex hull trick",
+"convex hull trick in 3D",
+"CHT 3D",
+"dynamic 3D convex hull",
+"extreme point query in 3D",
+"3D CHT"
+],
+"summary": "Maintains a dynamic set of 3D points under insert/delete keyed by x-coordinate and answers extreme-point queries for a direction vector, advertised as O(log^2 n) per operation. Distinctive: it uses a persistent treap with no successor links, so the shown query traverses the whole tree, and it requires distinct x-coordinates plus monotone x-coordinates on updates.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"persistent-treap"
+],
+"same_as": [
+998,
+999
+]
+},
+{
+"id": 1358,
+"core": "breadth-first-search",
+"names": [
+"breadth-first search",
+"BFS",
+"BFS distances",
+"unweighted shortest path",
+"queue-based graph traversal",
+"level-order search"
+],
+"summary": "Computes shortest distances from a source in an unweighted directed graph in O(n+m), and additionally provides a 0-1 BFS variant for edges of cost 0 or 1 using a deque in O(n+m). Distinctive: both routines take adjacency lists, tolerate loops and parallel edges, and report unreachable vertices as INT_MAX.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"0-1-bfs"
+],
+"same_as": [
+1358
+]
+},
+{
+"id": 2353,
+"core": "extended-euclidean-algorithm",
+"names": [
+"extended Euclidean algorithm",
+"extended gcd",
+"extgcd",
+"Bezout coefficients",
+"extended Euclid",
+"egcd"
+],
+"summary": "Finds Bezout coefficients x, y and gcd(a,b) with ax+by=gcd(a,b) in O(log n) using an iterative coefficient-update loop. Distinctive: this is a number-theory bundle that also includes a slower recursive extgcd, modular inverse, two overloaded crt implementations (the second using overflow-safe repeated-doubling multmod), and randomized unittests.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"modular-inverse",
+"chinese-remainder-theorem",
+"modular-multiplication"
+],
+"same_as": [
+2353
+]
+},
+{
+"id": 3785,
+"core": "golden-section-search",
+"names": [
+"golden section search",
+"golden-section search",
+"golden ratio search",
+"unimodal function minimization",
+"continuous ternary search",
+"argmin search"
+],
+"summary": "Minimizes a downward-convex (unimodal) function on a real interval by golden-section search, making exactly iteration+1 function calls and returning the midpoint of the final bracket. Distinctive: despite the ternary-search file name it places probes at golden-ratio points rather than one-third points, and it is restricted to doubles with a caller-supplied iteration count.",
+"scope": "specialized",
+"specialization": "double-valued unimodal (downward-convex) objective on a real interval, fixed iteration count",
+"also": [],
+"same_as": [
+3785
+]
+},
+{
+"id": 3562,
+"core": "binary-search",
+"names": [
+"binary search",
+"binsearch",
+"monotone predicate search",
+"first-true binary search",
+"lower bound on predicate",
+"bisection on integers"
+],
+"summary": "Returns the smallest x in [l,r) for which a monotone predicate p(x) is true, or r if no such x exists, using O(log(r-l)) predicate evaluations. Distinctive: it is a minimal generic int64_t helper built around the (p(m) ? r : l) = m idiom, asserting l <= r and working on a predicate rather than a container.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3558,
+3562
+]
+},
+{
+"id": 850,
+"core": "skew-heap",
+"names": [
+"skew heap",
+"skewheap",
+"self-adjusting heap",
+"meldable heap",
+"mergeable priority queue",
+"amortized meld heap"
+],
+"summary": "Implements a meldable min-heap with push, get_min, pop and merge, using a recursive merge that swaps children to give amortized O(log n) updates and amortized O(1) meld. Distinctive: nodes store only a comparable value with no keys or priorities, memory uses raw pointers with a recursive destructor, and a unittest checks behavior against std::priority_queue.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+850
+]
+},
+{
+"id": 3558,
+"core": "binary-search",
+"names": [
+"binary search",
+"array binary search",
+"binary search on sorted array",
+"membership query",
+"bisection lookup",
+"YES/NO binary search"
+],
+"summary": "Answers q membership queries against a sorted integer array by classic comparison-based binary search, printing YES or NO in O(log n) per query. Distinctive: it is a standalone main() that reads input from stdin with 1-indexed storage and exposes no reusable function or template, taken from a Codeforces tutorial practice problem.",
+"scope": "specialized",
+"specialization": "sorted static int array, existence (YES/NO) queries only, standalone stdin/stdout program",
+"also": [],
+"same_as": [
+3558,
+3562
+]
+},
+{
+"id": 3628,
+"core": "rational-binary-search",
+"names": [
+"rational binary search",
+"Stern-Brocot search",
+"Stern-Brocot tree search",
+"fractional binary search",
+"mediant search",
+"rational bisection"
+],
+"summary": "Finds neighboring fractions a/b (OK) and c/d (NG) that bracket a rational threshold under a monotone 0/1 predicate, with numerator and denominator bounded by N. Distinctive: it uses a Stern-Brocot-style recursive doubling search, works with unsigned integer types, assumes check(0,1) is true and check(1,0) is false, and requires 3N not to overflow.",
+"scope": "specialized",
+"specialization": "unsigned integer arithmetic, monotone 0/1 predicate on fractions with numerator and denominator bounded by N and no 3N overflow",
+"also": [],
+"same_as": [
+3628
+]
+},
+{
+"id": 3556,
+"core": "binary-search-float",
+"names": [
+"binary search on floating point",
+"float binary search",
+"real-valued binary search",
+"bisection method",
+"floating-point parametric search",
+"binary search on doubles"
+],
+"summary": "Narrows a double interval for a monotone predicate over a fixed number of iterations (default 64) and returns the final right endpoint. Distinctive: the iteration count is a template parameter, the predicate is generic, and the result is r rather than a midpoint, suiting fixed-precision floating-point parametric search.",
+"scope": "specialized",
+"specialization": "double interval, monotone predicate, fixed iteration count, returns the right endpoint",
+"also": [],
+"same_as": [
+3556
+]
+}
+]

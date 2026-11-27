@@ -1,0 +1,62 @@
+[
+{
+"id": 5,
+"file": "multilib/combinatorial/bell-numbers/other/ShahjalalShohag__Bell_Number.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3156,
+"file": "multilib/numerical/polynomial/other/ShahjalalShohag__Polynomial.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 167,
+"file": "multilib/combinatorial/stirling-numbers/other/ShahjalalShohag__Stirling_Number_of_the_Second_Kind_for_Fixed_k.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3774,
+"file": "multilib/various/subset-sum/other/ShahjalalShohag__Subset_Sum_Problem.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2736,
+"file": "multilib/numerical/convolution-arbitrary-mod/other/ShahjalalShohag__NTT_With_Any_Prime_MOD.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2773,
+"file": "multilib/numerical/faulhaber-sums/other/ShahjalalShohag__Faulhaber_Formula_Fastest.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2931,
+"file": "multilib/numerical/lagrange-interpolation/other/ShahjalalShohag__Lagrange_Interpolation_with_Polynomial_Extraction.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3096,
+"file": "multilib/numerical/online-convolution/other/ShahjalalShohag__NTT_Online__D_C_.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 8,
+"file": "multilib/combinatorial/binomial-coefficient-sum/other/ShahjalalShohag__Sum_of_C_a_i___k__for_each_k_from_1_to_n.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2955,
+"file": "multilib/numerical/linear-recurrence/other/ShahjalalShohag__Linear_Recurrence_Fastest.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3119,
+"file": "multilib/numerical/polynomial-binomial-basis/other/ShahjalalShohag__Polynomial_with_Binomial_Coefficients.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 119,
+"file": "multilib/combinatorial/partition-numbers/other/ShahjalalShohag__Partition_Function.cpp",
+"repo": "ShahjalalShohag/code-library"
+}
+]

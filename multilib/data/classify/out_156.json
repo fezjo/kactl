@@ -1,0 +1,260 @@
+[
+{
+"id": 953,
+"core": "trie",
+"names": [
+"trie",
+"prefix tree",
+"prefix-tree",
+"digital tree",
+"Trie",
+"forward trie"
+],
+"summary": "Stores a set of strings as a tree of shared prefixes, supporting insertion and lookup of a string in O(length) time with integer-indexed nodes. This implementation is parameterized by alphabet size and character offset, keeps children in a vector of vectors, returns node IDs from add/get, and leaves DP hooks commented out.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+953
+]
+},
+{
+"id": 3294,
+"core": "aho-corasick",
+"names": [
+"Aho-Corasick",
+"aho-corasick",
+"AC automaton",
+"Aho-Corasick algorithm",
+"multi-pattern matching",
+"suffix links"
+],
+"summary": "Computes the Aho-Corasick suffix (failure) links for a rooted tree with integer-labeled edges in O(n) time after label compression. The function takes a general trie as an explicit graph rather than building it from strings, uses To_Small_Key for label compression and a Dynamic_Array for node transitions, and returns the link array.",
+"scope": "specialized",
+"specialization": "general trie supplied as an integer-labeled rooted tree; requires N < 2^20",
+"also": [],
+"same_as": [
+3291,
+3293,
+3294,
+3300,
+3309,
+3310
+]
+},
+{
+"id": 3494,
+"core": "generalized-suffix-automaton",
+"names": [
+"generalized suffix automaton",
+"generalized-suffix-automaton",
+"GSA",
+"trie suffix automaton",
+"multi-string suffix automaton",
+"SAM on trie"
+],
+"summary": "Builds a generalized suffix automaton representing all substrings of a set of strings (or of a trie) in O(|trie nodes| * sigma) time, supporting longest-suffix transitions and suffix-link tree construction. This implementation processes a trie in BFS order with a generalized extension that reuses or splits states, and renumbers states topologically.",
+"scope": "specialized",
+"specialization": "fixed alphabet sigma (template default 26); built from a trie or multiple strings rather than online single-string extension",
+"also": [],
+"same_as": [
+3494
+]
+},
+{
+"id": 2192,
+"core": "tree-isomorphism",
+"names": [
+"tree isomorphism",
+"tree-isomorphism",
+"AHU algorithm",
+"AHU",
+"rooted tree isomorphism",
+"canonical tree labeling"
+],
+"summary": "Tests whether two unrooted trees are isomorphic by finding their centers and computing canonical bottom-up subtree labels, and can emit an explicit vertex mapping. This implementation stores both trees in one adjacency array with offset node IDs and relies on global state plus a leaf-peeling center finder.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2192
+]
+},
+{
+"id": 3310,
+"core": "aho-corasick",
+"names": [
+"Aho-Corasick",
+"aho-corasick",
+"AC automaton",
+"Aho-Corasick algorithm",
+"multi-pattern matching",
+"failure link automaton"
+],
+"summary": "Builds an Aho-Corasick automaton over lowercase a-z patterns in O(26n) time and checks in O(n) time whether any pattern occurs in a text. This implementation uses heap-allocated nodes with raw go/fail pointers and destructor cleanup, and its find routine only reports a boolean existence of a match.",
+"scope": "specialized",
+"specialization": "lowercase letters a-z only; boolean any-pattern-found query only",
+"also": [],
+"same_as": [
+3291,
+3293,
+3294,
+3300,
+3309,
+3310
+]
+},
+{
+"id": 3517,
+"core": "suffix-tree",
+"names": [
+"suffix tree",
+"suffix-tree",
+"Ukkonen's algorithm",
+"Ukkonen suffix tree",
+"compressed suffix trie",
+"Ukkonen"
+],
+"summary": "Builds a compressed suffix tree of a string in linear time using Ukkonen's algorithm, with nodes holding edge ranges, depth, children and suffix links. This Java implementation fixes an explicit alphabet of lowercase letters, digits and two sentinels, and adds a traversal that finds the longest common substring of two strings via a generalized suffix tree.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3517
+]
+},
+{
+"id": 3295,
+"core": "multiple-pattern-matching",
+"names": [
+"multiple pattern matching",
+"multiple-pattern-matching",
+"enumerate occurrences",
+"pattern occurrence enumeration",
+"multi-pattern search",
+"Aho-Corasick occurrence enumeration"
+],
+"summary": "Enumerates in ascending order all positions where each of several distinct patterns occurs in a text in O(T + S log^2 S + S sqrt(T)) time through a callback. The implementation builds a trie with Aho-Corasick suffix links, then traverses the suffix-link tree by heavy-path decomposition with a FastSet to merge occurrence positions.",
+"scope": "specialized",
+"specialization": "patterns must be distinct; alphabet sigma=26 with 'a' offset; callback-based with the end flag unsupported",
+"also": [],
+"same_as": [
+3295
+]
+},
+{
+"id": 3500,
+"core": "suffix-automaton",
+"names": [
+"suffix automaton",
+"suffix-automaton",
+"SAM",
+"DAWG",
+"deterministic acyclic word graph",
+"minimal DFA of suffixes"
+],
+"summary": "Builds a suffix automaton online from left to right, extending it with a character and returning the new last state in amortized O(1) per character (O(log sigma) with map transitions). This implementation keeps transitions in a std::map, takes the last state as an explicit parameter, and notes that feeding characters in trie BFS order yields a generalized automaton.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3500
+]
+},
+{
+"id": 3309,
+"core": "aho-corasick",
+"names": [
+"Aho-Corasick",
+"aho-corasick",
+"AC automaton",
+"Aho-Corasick algorithm",
+"multi-pattern matching",
+"failure link automaton"
+],
+"summary": "Builds an Aho-Corasick automaton over an integer alphabet and supports trie insertion, failure-link construction and automaton transitions in O(total pattern length). This implementation attaches a linked list of query IDs to each node so multiple patterns ending at one node are reported together, using static arrays with MN=1000111 and MC=26 and a global singleton.",
+"scope": "specialized",
+"specialization": "hard-coded bounds MN=1000111 and MC=26; characters normalized to [0, MC-1]; global singleton automaton",
+"also": [],
+"same_as": [
+3291,
+3293,
+3294,
+3300,
+3309,
+3310
+]
+},
+{
+"id": 3291,
+"core": "aho-corasick",
+"names": [
+"Aho-Corasick",
+"aho-corasick",
+"AC automaton",
+"Aho-Corasick algorithm",
+"multi-pattern matching",
+"failure link automaton"
+],
+"summary": "Aho-Corasick automaton extending a trie that counts how many patterns match a text in O(|text|) after O(total length) construction, optionally reporting counts per pattern. This implementation is templated on alphabet size, margin and a heavy flag, stores the fail link in an extra trie column, and merges accept lists with set_union when heavy.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3291,
+3293,
+3294,
+3300,
+3309,
+3310
+]
+},
+{
+"id": 3293,
+"core": "aho-corasick",
+"names": [
+"Aho-Corasick",
+"aho-corasick",
+"AC automaton",
+"Aho-Corasick algorithm",
+"multi-pattern matching",
+"failure link automaton"
+],
+"summary": "Aho-Corasick automaton extending a trie that computes how many patterns match a text in O(total length + |text|), either per pattern or in aggregate. This implementation is templated on alphabet size and margin, stores failure links in an extra nxt slot, optionally merges accept lists with set_union when heavy is true, and exposes match and move methods.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3291,
+3293,
+3294,
+3300,
+3309,
+3310
+]
+},
+{
+"id": 3300,
+"core": "aho-corasick",
+"names": [
+"Aho-Corasick",
+"aho-corasick",
+"AC automaton",
+"Aho-Corasick algorithm",
+"multi-pattern matching",
+"failure link automaton"
+],
+"summary": "Builds an Aho-Corasick automaton for multiple strings, inserting words into a trie, computing failure links by BFS and providing a Go transition in O(N log sigma) time. This implementation stores transitions in std::map and tracks an explicit node count, and it omits pattern end markers so it supports navigation but does not report which patterns matched.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3291,
+3293,
+3294,
+3300,
+3309,
+3310
+]
+}
+]

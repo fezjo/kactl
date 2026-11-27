@@ -1,0 +1,62 @@
+[
+{
+"id": 559,
+"file": "multilib/data-structures/misof-tree/MisofTree.h",
+"repo": "this repo"
+},
+{
+"id": 3776,
+"file": "multilib/various/subset-sum/other/ahsoltan__SubsetSum.h",
+"repo": "ahsoltan/kactl2"
+},
+{
+"id": 3721,
+"file": "multilib/various/nth-element-from-sorted-matrix/maspypy__nth_element_from_sorted_matrix.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3612,
+"file": "multilib/various/dynamic-submask-count/other/ShahjalalShohag__Dynamic_Submask_Count.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 702,
+"file": "multilib/data-structures/quadtree/other/potatoesandfrenchfries__Quadtree.h",
+"repo": "potatoesandfrenchfries/kactl"
+},
+{
+"id": 627,
+"file": "multilib/data-structures/order-statistic-tree/other/sharaelong__PBDS.h",
+"repo": "sharaelong/kactl"
+},
+{
+"id": 3720,
+"file": "multilib/various/nth-element-from-sorted-lists/maspypy__nth_element_from_sorted_lists.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3467,
+"file": "multilib/strings/suffix-array/SuffixArray.h",
+"repo": "kth/kactl"
+},
+{
+"id": 3366,
+"file": "multilib/strings/letter-position-lists/other/potatoesandfrenchfries__LetterPositions.h",
+"repo": "potatoesandfrenchfries/kactl"
+},
+{
+"id": 3480,
+"file": "multilib/strings/suffix-array/other/hockyy__SuffixArray.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 3475,
+"file": "multilib/strings/suffix-array/other/bqi343__SuffixArray__14.4_.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 571,
+"file": "multilib/data-structures/mo-algorithm/MoQueries.h",
+"repo": "kth/kactl"
+}
+]

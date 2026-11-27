@@ -1,0 +1,46 @@
+// Source: https://github.com/ei1333/library/blob/5b877b0d84925a027fafa142d3550f3b74efc0ea/graph/mst/boruvka.hpp
+#pragma once
+
+#include <algorithm>
+#include <cstddef>
+#include <limits>
+#include <utility>
+#include <vector>
+
+#include "../../structure/union-find/union-find.hpp"
+
+/**
+ * @brief Boruvka(最小全域木)
+ *
+ */
+template <typename T>
+struct Boruvka {
+ private:
+  std::size_t V;
+  UnionFind uf;
+  const T INF;
+
+ public:
+  explicit Boruvka(std::size_t V, T INF = std::numeric_limits<T>::max())
+      : V(V), uf(V), INF(INF) {}
+
+  inline int find(int k) { return uf.find(k); }
+
+  template <typename F>
+  T build(const F& update) {
+    T ret = T();
+    while (uf.size(0) < (int)V) {
+      std::vector<std::pair<T, int> > v(V, std::make_pair(INF, -1));
+      update(v);
+      bool con = false;
+      for (int i = 0; i < (int)V; i++) {
+        if (v[i].second >= 0 && uf.unite(i, v[i].second)) {
+          ret += v[i].first;
+          con = true;
+        }
+      }
+      if (!con) return INF;
+    }
+    return ret;
+  }
+};

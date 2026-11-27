@@ -1,0 +1,62 @@
+[
+{
+"id": 2285,
+"file": "multilib/number-theory/continued-fractions/other/ShahjalalShohag__Continued_Fractions.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2286,
+"file": "multilib/number-theory/continued-fractions/other/spaghetti-source__continued_fraction.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 2537,
+"file": "multilib/number-theory/pell-equation/other/ShahjalalShohag__Pells_Equation.py",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2633,
+"file": "multilib/number-theory/stern-brocot/other/bqi343__FracInterval.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 3179,
+"file": "multilib/numerical/rational-gcd/other/kmyk__rational-gcd.py",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 2799,
+"file": "multilib/numerical/fibonacci/other/ShahjalalShohag__Fibonacci_Number_Faster.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2307,
+"file": "multilib/number-theory/discrete-logarithm/other/ShahjalalShohag__Discrete_Log.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2375,
+"file": "multilib/number-theory/floor-sum/other/ShahjalalShohag__Floor_Sum_of__Arithmetic_Progressions.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2399,
+"file": "multilib/number-theory/kth-powers-modulo-n/other/ShahjalalShohag__Number_of_Distinct_Kth_Powers_Modulo_n.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2625,
+"file": "multilib/number-theory/smallest-number-with-k-divisors/other/ShahjalalShohag__Smallest_Number_Having_Exactly_K_Divisors.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2523,
+"file": "multilib/number-theory/modular-range-count/other/ShahjalalShohag__Number_of_ax_p_in_a_Range.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2686,
+"file": "multilib/numerical/big-integer/other/ShahjalalShohag__Trygub_Num.cpp",
+"repo": "ShahjalalShohag/code-library"
+}
+]

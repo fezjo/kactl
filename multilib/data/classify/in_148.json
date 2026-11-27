@@ -1,0 +1,62 @@
+[
+{
+"id": 778,
+"file": "multilib/data-structures/segment-tree-beats/maspypy__add_chmin_chmax_with_cost.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 782,
+"file": "multilib/data-structures/segment-tree-beats/maspypy__beats_summin_chmax.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2172,
+"file": "multilib/graph/tree-diameter/maspypy__diameter.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2373,
+"file": "multilib/number-theory/floor-sum/maspypy__monoid_for_floor_sum.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2374,
+"file": "multilib/number-theory/floor-sum/maspypy__monoid_for_floor_sum_pq.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3031,
+"file": "multilib/numerical/min-plus-matrix-exponentiation/maspypy__minplus_matrix.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3768,
+"file": "multilib/various/sorting-algorithms/other/indy256__sort.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 3021,
+"file": "multilib/numerical/max-plus-matrix-exponentiation/maspypy__maxplus_matrix.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1930,
+"file": "multilib/graph/min-cost-flow-on-line/maspypy__dynamic_mcf_on_line.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3035,
+"file": "multilib/numerical/monoid-exponentiation/maspypy__monoid_pow.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3616,
+"file": "multilib/various/expression-parser/maspypy__arithmetic_expression.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1524,
+"file": "multilib/graph/dijkstra/maspypy__dijkstra.hpp",
+"repo": "maspypy/library"
+}
+]

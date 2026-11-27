@@ -1,0 +1,39 @@
+// Source: https://github.com/ei1333/library/blob/5b877b0d84925a027fafa142d3550f3b74efc0ea/geometry/convex_polygon_diameter.hpp
+#pragma once
+
+#include <algorithm>
+#include <complex>
+#include <utility>
+
+#include "point.hpp"
+#include "polygon.hpp"
+
+namespace geometry {
+// http://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=CGL_4_B
+std::pair<int, int> convex_polygon_diameter(const Polygon& p) {
+  int N = (int)p.size();
+  int is = 0, js = 0;
+  for (int i = 1; i < N; i++) {
+    if (std::imag(p[i]) > std::imag(p[is])) is = i;
+    if (std::imag(p[i]) < std::imag(p[js])) js = i;
+  }
+  Real maxdis = std::norm(p[is] - p[js]);
+
+  int maxi, maxj, i, j;
+  i = maxi = is;
+  j = maxj = js;
+  do {
+    if (cross(p[(i + 1) % N] - p[i], p[(j + 1) % N] - p[j]) >= 0) {
+      j = (j + 1) % N;
+    } else {
+      i = (i + 1) % N;
+    }
+    if (std::norm(p[i] - p[j]) > maxdis) {
+      maxdis = std::norm(p[i] - p[j]);
+      maxi = i;
+      maxj = j;
+    }
+  } while (i != is || j != js);
+  return std::minmax(maxi, maxj);
+}
+}  // namespace geometry

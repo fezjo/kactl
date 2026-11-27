@@ -1,0 +1,243 @@
+[
+{
+"id": 2229,
+"core": "two-sat",
+"names": [
+"two-sat",
+"2-SAT",
+"2SAT",
+"two-satisfiability",
+"binary satisfiability",
+"implication graph SCC"
+],
+"summary": "Decides 2-SAT satisfiability in O(n+m) by building the implication graph over literals and their negations, computing strongly connected components, and rejecting when a variable and its negation share a component. The file also contains a separate DPLL `satisfiability` solver with unit propagation, pure-literal elimination and branching; literals are encoded as x in [0,n) and ~x in [-n,0), and trivial or pure clauses are handled specially.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"dpll-algorithm"
+],
+"same_as": [
+2229
+]
+},
+{
+"id": 3634,
+"core": "horn-sat",
+"names": [
+"horn-sat",
+"Horn-SAT",
+"Horn satisfiability",
+"Horn clause satisfiability",
+"Dowling-Gallier algorithm",
+"HornSAT"
+],
+"summary": "Decides Horn-SAT in O(n+m) by seeding a queue with unit clauses, forcing their positive variables to true and propagating through clauses as their negative-literal count drops to zero. The file also includes a full DPLL `satisfiability` solver, and the Horn routine stores each clause as a count of negative literals plus its positive variable (or a sentinel for none), reporting false on an empty clause.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"dpll-algorithm"
+],
+"same_as": [
+3634
+]
+},
+{
+"id": 3752,
+"core": "dpll-algorithm",
+"names": [
+"dpll-algorithm",
+"DPLL",
+"Davis-Putnam-Logemann-Loveland algorithm",
+"DPLL SAT solver",
+"boolean satisfiability solver",
+"unit propagation plus pure literal elimination"
+],
+"summary": "Decides general CNF satisfiability with DPLL, applying unit propagation, pure-literal elimination and branching with backtracking in O(2^n) worst case (stated practical for n about 100). The `satisfiability` class uses x/[0,n) and ~x/[-n,0) literal encodings with occurrence arrays, push/pop and a decision stack, and `main` contains a DIMACS-style stdin parser.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3752,
+3786
+]
+},
+{
+"id": 3786,
+"core": "dpll-algorithm",
+"names": [
+"dpll-algorithm",
+"DPLL",
+"Davis-Putnam-Logemann-Loveland algorithm",
+"SAT solver",
+"3-SAT solver",
+"DPLL with unit propagation"
+],
+"summary": "Decides CNF satisfiability with the same DPLL algorithm: unit propagation, pure-literal elimination and depth-first branching with backtracking, O(2^n) worst case. The `SAT_GOD` class uses 0-indexed literals, names the entry point `ok`, and adds an `add()` helper that builds clauses of up to three literals from per-literal polarity flags, demonstrated by a 3-SAT example in `main`.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3786,
+3752
+]
+},
+{
+"id": 3751,
+"core": "cdcl",
+"names": [
+"cdcl",
+"CDCL",
+"conflict-driven clause learning",
+"CDCL SAT solver",
+"modern SAT solver",
+"1-UIP clause learning"
+],
+"summary": "Implements a conflict-driven clause learning SAT solver with two watched literals, conflict analysis that derives learnt clauses, backjumping to the learned level, and activity-based variable selection. It exposes `add_clause`, `set_val` and `if_then`, and its `solve` loop alternates `propagate` and `analyze`, decays activities by 1.05, and returns a satisfying assignment in `assigns`.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3751
+]
+},
+{
+"id": 2939,
+"core": "lagrange-interpolation",
+"names": [
+"lagrange-interpolation",
+"Lagrange interpolation",
+"Lagrange polynomial interpolation",
+"polynomial interpolation",
+"Lagrange basis",
+"interpolating polynomial"
+],
+"summary": "Evaluates a polynomial P of degree n-1 at a point x from n known values y[1..n] using Lagrange interpolation in O(n), via prefix and suffix products of (x-j) and precomputed inverse factorials under a modulus. This is a bare code fragment rather than a self-contained function: it relies on external `MOD`, `inv_gt` and `FOR`/`FORD` macros, fixes the nodes to 1..n, and omits the inverse preprocessing.",
+"scope": "specialized",
+"specialization": "fixed modulus, nodes fixed to 1..n, single-point evaluation, assumes precomputed inverse factorials",
+"also": [],
+"same_as": [
+2939
+]
+},
+{
+"id": 3571,
+"core": "bounded-knapsack",
+"names": [
+"bounded-knapsack",
+"bounded knapsack problem",
+"BKP",
+"bounded knapsack DP",
+"multiplicity knapsack",
+"knapsack with item counts"
+],
+"summary": "Computes the maximum profit bounded knapsack value in O(nW) by processing each weight residue class with a monotone queue that acts as a sliding-window maximum of adjusted DP values, accounting for accumulated profit and the item's count limit. It also supplies an O(n*m*W) `boundedKnapsackDPNaive` reference and a randomized `main` that prints both answers, with profits, weights and multiplicities passed as parallel int vectors.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3571
+]
+},
+{
+"id": 3212,
+"core": "simplex-method",
+"names": [
+"simplex-method",
+"simplex method",
+"simplex algorithm",
+"parametric self-dual simplex",
+"Dantzig simplex",
+"linear programming simplex"
+],
+"summary": "Solves the canonical LP min c*x subject to A*x <= b, x >= 0 by the parametric self-dual simplex method, described as O(n+m) iterations on average. The single `simplexMethodPD` function builds a tableau, chooses primal or dual pivot updates, detects primal/dual infeasibility, returns only the optimal objective value or +/-INF, and uses a fixed double EPS of 1e-6.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3212
+]
+},
+{
+"id": 2865,
+"core": "rational-number",
+"names": [
+"rational-number",
+"Rational",
+"rational number",
+"fraction",
+"rational arithmetic",
+"exact fraction"
+],
+"summary": "This is a numeric utility rather than an algorithm: it defines a `Rational` type over `long long` numerator/denominator with the four arithmetic operations, sign, reciprocal, infinity and ordering. Exact comparison uses a continued-fraction-style loop that avoids cross-product overflow, construction optionally normalizes by gcd, and `toRational` reconstructs a fraction from a double with a 1e9 overflow guard.",
+"scope": "specialized",
+"specialization": "hard-wired to long long numerator/denominator; normalization optional via constructor flag",
+"also": [],
+"same_as": [
+2865,
+2855
+]
+},
+{
+"id": 3790,
+"core": "branch-and-bound-tsp",
+"names": [
+"branch-and-bound-tsp",
+"TSP branch and bound",
+"Little's algorithm",
+"Little-Murty-Sweeney-Karel algorithm",
+"traveling salesman problem",
+"reduced cost matrix bound"
+],
+"summary": "Solves TSP exactly with Little et al.'s branch-and-bound, using row and column reduction of the cost matrix as a lower bound and branching on zero-cost entries chosen by the largest penalty, stated to scale to about 40 vertices. The same struct also implements an O(n^2 * 2^n) Held-Karp bitmask DP and a `next_permutation` brute force, and the distance matrix may contain infinity entries.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"held-karp-dp",
+"brute-force-tsp"
+],
+"same_as": [
+3790
+]
+},
+{
+"id": 3729,
+"core": "parallel-binary-search",
+"names": [
+"parallel-binary-search",
+"parallel binary search",
+"PBS",
+"offline parallel binary search",
+"simultaneous binary search",
+"divide and conquer on answers"
+],
+"summary": "Finds, for n agents, the first time a monotone condition holds by running all binary searches together and rebuilding the time-dependent structure only once per midpoint, in O(M(T log T) + n Q log T). It handles both incremental and decremental reconstruction and additionally defines a templated range-update/point-query Fenwick tree, used in a SPOJ METEORS example with circular range adds.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"fenwick-tree"
+],
+"same_as": [
+3729
+]
+},
+{
+"id": 2855,
+"core": "rational-number",
+"names": [
+"rational-number",
+"Rational",
+"rational number",
+"fraction",
+"rational arithmetic",
+"exact fraction"
+],
+"summary": "Provides a templated `Rational<T, REDUCE>` numeric utility with gcd reduction, the four arithmetic operators, cross-multiplication comparisons and conversion helpers. It is a general reusable header whose `REDUCE` flag can turn normalization off, whose `gcd` handles negative operands, and which is parameterized by the underlying integer type rather than being a solver.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2855,
+2865
+]
+}
+]

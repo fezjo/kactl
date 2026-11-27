@@ -1,0 +1,1 @@
+{"gid": "p553", "outliers": [{"id": 123, "what_it_is": "permutation enumeration (enumerates all permutations via a callback using std next_permutation; function misnamed enumerate_partition)"}]}

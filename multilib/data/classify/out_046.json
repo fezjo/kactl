@@ -1,0 +1,232 @@
+[
+{
+"id": 150,
+"core": "sidon-sequence",
+"names": [
+"sidon-sequence",
+"Sidon sequence",
+"Sidon set",
+"B_2 sequence",
+"B2 set",
+"Sidon sequence construction"
+],
+"summary": "Constructs a Sidon sequence of length N (all pairwise sums a[i]+a[j] distinct) inside [0,p(p-1)) using a prime p and its primitive root, and provides reverse lookup of the pair summing to a given value. Distinctive: precomputes exp/log tables modulo p for O(1) construction and query, returning {-1,-1} when no valid pair exists.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+150
+]
+},
+{
+"id": 2882,
+"core": "geometric-series-sum",
+"names": [
+"geometric-series-sum",
+"geometric series sum",
+"geometric sequence sum",
+"sum of geometric progression",
+"geometric progression sum",
+"geometric sum"
+],
+"summary": "Computes sum_{i=0}^{n-1} r^i for arbitrary type T in O(log n), plus a K-parameter variant computing all sums sum i^k r^i for k=0..K. Distinctive: recursive halving and binary exponentiation over a custom (n, r^n, sums) monoid avoid division, so it works over any ring-like T.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2882,
+2880
+]
+},
+{
+"id": 3342,
+"core": "periodic-sequence-interpolation",
+"names": [
+"periodic-sequence-interpolation",
+"periodic sequence interpolation",
+"eventually periodic sequence",
+"periodic sequence extrapolation",
+"sequence interpolation",
+"periodic tail interpolation"
+],
+"summary": "Extrapolates an eventually periodic sequence (a prefix followed by a repeating block) to return its n-th term in O(1) after linear preprocessing, with a variant for sequences whose differences are eventually periodic. Distinctive: detects the period with the Z-algorithm on the reversed input, and the difference variant adds a linear drift k*d beyond the prefix.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3342
+]
+},
+{
+"id": 2306,
+"core": "discrete-logarithm",
+"names": [
+"discrete-logarithm",
+"discrete log",
+"dlog",
+"modular logarithm",
+"index",
+"discrete logarithm mod 2^64"
+],
+"summary": "Finds the smallest n with a^n = b modulo 2^64, or -1 if none exists, by expressing odd units as plus or minus a power of 5. Distinctive: it is specialized entirely to u64 arithmetic, brute-forces even bases, and solves the resulting congruences with lowbit and modular inverse.",
+"scope": "specialized",
+"specialization": "modulus 2^64 (u64 arithmetic only)",
+"also": [],
+"same_as": [
+2306
+]
+},
+{
+"id": 2587,
+"core": "primitive-root",
+"names": [
+"primitive-root",
+"primitive root",
+"generator",
+"primitive root modulo p",
+"primitive root of prime power",
+"generator of the multiplicative group"
+],
+"summary": "Finds a primitive root modulo a prime p (32-bit or 64-bit) and can lift a 64-bit primitive root to a prime power p^e. Distinctive: it factors p-1 to test candidates by modular exponentiation and offers either the minimal root or a randomized search.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2587
+]
+},
+{
+"id": 2601,
+"core": "farey-sequence",
+"names": [
+"farey-sequence",
+"Farey sequence",
+"Farey sequence counting",
+"reduced fractions",
+"Farey rank/select",
+"counting reduced rationals"
+],
+"summary": "Counts reduced fractions in [0,a/b) with denominator at most N and supports selecting the k-th such fraction in [0,1). Distinctive: it combines a Mertens function with floor_sum_of_linear for counting, then uses Stern-Brocot-style doubling and binary search with memoized counts for selection.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2601
+]
+},
+{
+"id": 2499,
+"core": "modular-exponentiation",
+"names": [
+"modular-exponentiation",
+"modular exponentiation",
+"modular power",
+"binary exponentiation",
+"fast pow",
+"exponentiation by squaring"
+],
+"summary": "Computes a^n under unsigned 64-bit arithmetic, i.e. modulo 2^64, in O(log n) by binary exponentiation. Distinctive: it is a single free function with no explicit modulus parameter that relies entirely on natural u64 overflow.",
+"scope": "specialized",
+"specialization": "unsigned 64-bit arithmetic (modulo 2^64), no explicit modulus",
+"also": [],
+"same_as": [
+2499
+]
+},
+{
+"id": 2294,
+"core": "multiplicative-convolution",
+"names": [
+"multiplicative-convolution",
+"multiplicative convolution",
+"multiplicative convolution mod p",
+"cyclic convolution over multiplicative group",
+"group convolution mod p",
+"F_p^* convolution"
+],
+"summary": "Computes C[k] = sum over i*j = k mod p of A[i]*B[j] over the multiplicative group of a prime field in O(p log p). Distinctive: it reindexes nonzero elements by discrete logs via a primitive root, runs an ordinary NTT convolution, folds the cyclic wraparound, and patches the zero element separately.",
+"scope": "specialized",
+"specialization": "prime modulus p, cyclic convolution over the multiplicative group (Z/pZ)^* with arrays of length p",
+"also": [],
+"same_as": [
+2294
+]
+},
+{
+"id": 2742,
+"core": "polynomial-convolution",
+"names": [
+"polynomial-convolution",
+"polynomial convolution",
+"convolution",
+"NTT convolution",
+"fast convolution",
+"CRT convolution"
+],
+"summary": "Computes the convolution of two u64 vectors, returning u64 or u128 coefficients, exactly. Distinctive: it uses five fixed NTT-friendly primes plus CRT5 for large inputs and falls back to Karatsuba convolution when the smaller input has at most 12500 elements.",
+"scope": "specialized",
+"specialization": "u64 coefficients; five fixed NTT primes with CRT5; Karatsuba for small inputs",
+"also": [],
+"same_as": [
+2742
+]
+},
+{
+"id": 2259,
+"core": "floor-array",
+"names": [
+"floor-array",
+"array on floor",
+"floor array",
+"floor-division array",
+"array indexed by floor(N/i)",
+"distinct floor values array"
+],
+"summary": "Stores values of type T indexed by the O(sqrt N) distinct values of floor(N/d), providing O(1) access and enumeration of all stored floors. Distinctive: it uses a compact flat array with a closed-form floor-to-index mapping instead of a hash map and asserts N at most 2^50.",
+"scope": "specialized",
+"specialization": "keys restricted to distinct values of floor(N/d) for d>0, with N at most 2^50",
+"also": [],
+"same_as": [
+2259
+]
+},
+{
+"id": 3098,
+"core": "online-formal-power-series-exp",
+"names": [
+"online-formal-power-series-exp",
+"online exp",
+"online FPS exp",
+"formal power series exponential (online)",
+"online power series exponential",
+"incremental FPS exp"
+],
+"summary": "Computes the exponential of a formal power series incrementally: query(i, f_i) returns coefficient i of exp(f), using the relation i*exp(f)' = f'*exp(f). Distinctive: it enforces strictly sequential queries with zero constant term and relies on an Online_Convolution structure for amortized efficient updates.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3098
+]
+},
+{
+"id": 2880,
+"core": "geometric-series-sum",
+"names": [
+"geometric-series-sum",
+"geometric series sum",
+"geometric sequence sum",
+"sum of geometric progression",
+"geometric progression sum",
+"geometric sum"
+],
+"summary": "Computes sum_{i=0}^{n-1} r^i for arbitrary type T in O(log n) and also returns r^n from the same recursion. Distinctive: a compact divide-and-conquer helper uses the identities for the sum of two halves, requiring only multiplication and addition on T. ",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2880,
+2882
+]
+}
+]

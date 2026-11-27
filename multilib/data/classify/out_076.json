@@ -1,0 +1,234 @@
+[
+{
+"id": 277,
+"core": "interval-heap",
+"names": [
+"interval heap",
+"double-ended priority queue",
+"min-max heap",
+"DEPQ",
+"double-ended queue",
+"min-max priority queue"
+],
+"summary": "An interval heap providing a double-ended priority queue with O(1) min/max queries and O(log n) push, pop_min, pop_max, plus O(n) build from a vector. Distinctive: it stores elements pairwise so each node holds a min/max interval, relies only on operator<, and keeps all data in one contiguous array rather than using indexed handles.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+277,
+278
+]
+},
+{
+"id": 278,
+"core": "interval-heap",
+"names": [
+"interval heap",
+"double-ended priority queue with lazy add",
+"min-max heap",
+"DEPQ",
+"interval heap with offset",
+"double ended queue"
+],
+"summary": "An interval heap double-ended priority queue that additionally supports a global lazy additive offset, with O(1) min/max and O(log n) push/pop. Distinctive: it is parameterized by an additive monoid so stored values are kept relative to a running add, and enumerate_all exposes the effective values with an early-stop callback.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+277,
+278
+]
+},
+{
+"id": 290,
+"core": "double-ended-priority-queue",
+"names": [
+"double-ended priority queue",
+"DEPQ",
+"min-max priority queue",
+"dual heap with lazy deletion",
+"double ended queue",
+"min-max heap"
+],
+"summary": "A double-ended priority queue supporting push, get_min/get_max, pop_min/pop_max and empty in O(log n), implemented with a min-heap and max-heap plus two lazy-deletion heaps. Distinctive: it uses paired heaps with removal markers instead of a true min-max heap, and the note claims roughly 7x speed over multiset for ten million mixed operations.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+290
+]
+},
+{
+"id": 3421,
+"core": "palindromic-tree",
+"names": [
+"palindromic tree",
+"eertree",
+"palindromic automaton",
+"double-ended palindromic tree",
+"palindromic suffix tree",
+"tree of palindromes"
+],
+"summary": "A dynamic palindromic tree over a deque supporting push and pop at both ends, maintaining distinct palindromic substrings with suffix links, occurrence counts, and longest palindromic prefix/suffix nodes. Distinctive: it implements the double-ended palindromic tree construction using a power-of-two circular buffer, memoized direct links, and recycling of deleted nodes over a fixed alphabet.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3421
+]
+},
+{
+"id": 3442,
+"core": "rolling-hash",
+"names": [
+"rolling hash",
+"polynomial rolling hash",
+"Rabin-Karp hash",
+"deque rolling hash",
+"substring hash",
+"polynomial hash"
+],
+"summary": "A rolling hash of a character deque supporting add and pop at both ends in amortized O(1) and substring hash queries get(l, r) in O(1) via a prefix-hash representation. Distinctive: it is hard-wired to modint61 with modulus 2^61-1, grows its power table on demand, and the source explicitly notes that pop operations are not well tested.",
+"scope": "specialized",
+"specialization": "fixed modulus 2^61-1 (modint61)",
+"also": [],
+"same_as": [
+3442
+]
+},
+{
+"id": 697,
+"core": "indexed-binary-heap",
+"names": [
+"indexed binary heap",
+"indexed priority queue",
+"binary heap with decrease-key",
+"indexed heap",
+"handle-based heap",
+"position-indexed heap"
+],
+"summary": "An array-based binary min-heap with an index map supporting add, removeMin, remove(id), and changeValue(id, value) in O(log n), maintaining a bidirectional id-to-position mapping on every swap. Distinctive: the Java implementation fixes keys to int in preallocated arrays sized n and performs no capacity growth checks, and it includes a main usage example.",
+"scope": "specialized",
+"specialization": "int keys only (Java int arrays)",
+"also": [],
+"same_as": [
+697,
+698
+]
+},
+{
+"id": 698,
+"core": "indexed-binary-heap",
+"names": [
+"indexed binary heap",
+"indexed priority queue",
+"binary heap with decrease-key",
+"indexed heap",
+"handle-based heap",
+"position-indexed heap"
+],
+"summary": "A templated binary min-heap with an index map supporting add, remove_min, remove(id), and change_value(id, value) in O(log n), with id-to-position arrays kept consistent on every exchange. Distinctive: it is generic over value type T and can be constructed either empty or preallocated to size n, mirroring the indexed Java version in C++ form.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+697,
+698
+]
+},
+{
+"id": 2006,
+"core": "path-matching",
+"names": [
+"path matching",
+"matching on a path",
+"maximum weight matching on path",
+"weighted path matching",
+"path graph matching",
+"k best path matching"
+],
+"summary": "Computes for a vertex-weighted path the sequence of (total weight, i, j) pairs representing optimal disjoint pairings of increasing size, returned sorted by value, with O(n log n) time dominated by the final sort. Distinctive: it uses a monotonic stack with a look-ahead condition and a MINIMIZE template flag that negates weights to switch between maximizing and minimizing.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2006
+]
+},
+{
+"id": 859,
+"core": "slope-trick",
+"names": [
+"slope trick",
+"slope trick DP",
+"convex piecewise linear function merging",
+"slope trick optimization",
+"1D slope trick",
+"slope trick with priority queues"
+],
+"summary": "Implements one-dimensional slope trick for maintaining convex piecewise-linear functions made of hinge and absolute-value terms, supporting evaluation, domain restriction, adding linear or hinge functions, merging, and clearing in amortized O(log n) per breakpoint. Distinctive: each function is represented by two interval-heap-backed deques of breakpoints plus a minimum value, reusing Double_Ended_Queue_Const_Add to handle lazy shifts.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+859
+]
+},
+{
+"id": 3167,
+"core": "fast-exponentiation",
+"names": [
+"fast exponentiation",
+"binary exponentiation",
+"exponentiation by squaring",
+"power query",
+"repeated squaring",
+"pow"
+],
+"summary": "Given a monoid element a, supports queries for a^n and get_list(n) returning the factors usable for matrix-vector products in O(log_B n) monoid operations using precomputed blocks a^(r times B^k). Distinctive: it uses base-B digit decomposition with default B = 1024 and lazily extends the precomputed table instead of doing a fresh exponentiation for every query.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3167
+]
+},
+{
+"id": 317,
+"core": "union-find",
+"names": [
+"union-find",
+"disjoint set union",
+"DSU",
+"disjoint-set",
+"merge-find",
+"union find"
+],
+"summary": "A union-find structure supporting find, merge by size, component size, component count, add_vertex, and listing all representatives in near O(alpha(n)) time. Distinctive: it encodes parent pointers and negative sizes in a single int vector and flattens paths by assigning a node directly to its grandparent during find.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+317
+]
+},
+{
+"id": 758,
+"core": "2d-segment-tree",
+"names": [
+"2d segment tree",
+"two-dimensional segment tree",
+"2d segtree",
+"segment tree 2d",
+"2d dense segment tree",
+"2d segment-tree"
+],
+"summary": "A dense 2D segment tree over a fixed H by W grid supporting point set and commutative-monoid rectangle product queries in O(log H times log W). Distinctive: it is parameterized by a monoid that must satisfy static_assert(MX::commute) and stores the two nested power-of-two padded trees in a flat vector of size 4*H*W.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+758
+]
+}
+]

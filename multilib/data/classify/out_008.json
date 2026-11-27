@@ -1,0 +1,233 @@
+[
+{
+"id": 30,
+"core": "combination-enumeration",
+"names": [
+"combination enumeration",
+"next combination",
+"all k-subsets",
+"Gosper's hack",
+"k-combinations",
+"rank k-subset iterator"
+],
+"summary": "Iterates over all size-k subsets (combinations) of a given bitmask s in amortized O(1) per item, using BMI2 pdep to map a rank to a mask plus a next-combination step. Distinctive: templated over an unsigned integer type with a range-based iterator, it requires the pdep instruction and asserts that s is not all-ones.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+30,
+31,
+32
+]
+},
+{
+"id": 31,
+"core": "combination-enumeration",
+"names": [
+"combination enumeration",
+"next combination",
+"k-combinations",
+"combinatorial number system",
+"combinations unranking",
+"combinations with repetition"
+],
+"summary": "Enumerates k-combinations of n in lexicographic order and adds ranking/unranking via the combinatorial number system (combinations in O(k) per step). Distinctive: Java static utilities that also provide next-combination-with-repetitions and binomial-based rank/unrank using long arithmetic.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+30,
+31,
+32
+]
+},
+{
+"id": 32,
+"core": "combination-enumeration",
+"names": [
+"combination enumeration",
+"next combination",
+"k-combinations",
+"lexicographic next combination",
+"enumerate combinations",
+"combinations"
+],
+"summary": "Generates all k-combinations of {0..n-1} in lexicographic order with an in-place next_combination step taking O(k) worst case per combination. Distinctive: minimal C++ implementation over vector<int> with a main() example printing 1-based combinations.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+30,
+31,
+32
+]
+},
+{
+"id": 173,
+"core": "subset-enumeration",
+"names": [
+"subset enumeration",
+"enumerate submasks",
+"enumerate set bits",
+"submask iteration",
+"bitmask enumeration",
+"SOS enumeration"
+],
+"summary": "Provides loops to visit the set bits of an unsigned mask or all of its subsets (optionally including the empty set), costing O(number of visited items) with early termination through an end flag. Distinctive: includes a bitset variant using _Find_next and a templated callback that can stop iteration early.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+173
+]
+},
+{
+"id": 3800,
+"core": "xor-submask-lower-bound",
+"names": [
+"xor submask lower bound",
+"submask lower bound",
+"min xor submask at least a",
+"xor submask minimum",
+"lower bound under xor-submask"
+],
+"summary": "Finds the minimum value of (b XOR t) over all submasks t of S such that the result is at least a, or UINT(-1) if none exists, using O(1) bit operations. Distinctive: a templated unsigned-integer bit trick built on topbit/lowbit/full_mask with no loops, restricted to xor-with-submask constraints.",
+"scope": "specialized",
+"specialization": "finds (b XOR submask of S) >= a on fixed-width unsigned bitmasks only",
+"also": [],
+"same_as": [
+3800
+]
+},
+{
+"id": 3230,
+"core": "subset-convolution",
+"names": [
+"subset convolution",
+"covered subset convolution",
+"ranked zeta subset convolution",
+"set convolution",
+"disjoint subset convolution"
+],
+"summary": "Computes C[S] = sum over disjoint T,U with T union U = S of A[T]*B[U] in O(n^2 * 2^n) via a ranked (size-indexed) zeta transform, per-subset polynomial multiplication, then a ranked Mobius transform. Distinctive: templated value type with a compile-time LIM and a separate optimized path used when A equals B.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3230
+]
+},
+{
+"id": 3107,
+"core": "or-convolution",
+"names": [
+"OR convolution",
+"bitwise OR convolution",
+"zeta transform convolution",
+"superset zeta convolution",
+"union convolution",
+"or-convolution"
+],
+"summary": "Computes C[i] = sum over j|k=i of A[j]*B[k] in O(n * 2^n) using subset (SOS) zeta transforms, a pointwise product, and Mobius inversion. Distinctive: a very short templated function built on an external zeta/mobius header that takes its vectors by value.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3107
+]
+},
+{
+"id": 3247,
+"core": "online-subset-zeta-transform",
+"names": [
+"online subset zeta",
+"online zeta transform",
+"incremental SOS DP",
+"online SOS DP",
+"streaming subset zeta",
+"online subset sum transform"
+],
+"summary": "Maintains the subset zeta transform of an array as entries a[0..p-1] are revealed in order, with set(i, a) and assume(i, a) returning zeta(a)[i] in O(number of set bits of i). Distinctive: an online/incremental interface enforcing i == p, implemented by keeping fully-read subtrees in zeta form in segment-tree style.",
+"scope": "specialized",
+"specialization": "additive values with operator+, entries must be supplied in increasing index order",
+"also": [],
+"same_as": [
+3247
+]
+},
+{
+"id": 3246,
+"core": "online-subset-mobius-transform",
+"names": [
+"online subset mobius",
+"online M\u00f6bius transform",
+"incremental subset mobius",
+"online subset mobius transform",
+"streaming M\u00f6bius transform"
+],
+"summary": "Maintains the subset Mobius transform of an array incrementally as entries are revealed in order, with set(i, a) and assume(i, a) returning the transformed value at i. Distinctive: mirror image of the online zeta structure using subtraction (so a group inverse is required), and it enforces i == p for every update.",
+"scope": "specialized",
+"specialization": "additive values with operator- (requires inverse), entries supplied in increasing index order",
+"also": [],
+"same_as": [
+3246
+]
+},
+{
+"id": 555,
+"core": "boolean-cube-range-add-point-get",
+"names": [
+"boolean cube range add point get",
+"cube range add point get",
+"subset range add point get",
+"hypercube range add",
+"boolean lattice range add",
+"cube RAPG"
+],
+"summary": "Supports range-add on subcubes [lo, hi] with lo subset of hi of a LOG-dimensional boolean cube and point-get at a vertex in O((4/3)^LOG), using a monoid with inverse. Distinctive: picks a 3-way random or query-driven partition of bits into masks so each update touches only 2^|s| cells, with MX::inverse supplying signed terms.",
+"scope": "specialized",
+"specialization": "updates restricted to subcubes [lo,hi] with lo subset of hi on LOG-bit masks; monoid must be a group with inverse",
+"also": [],
+"same_as": [
+555
+]
+},
+{
+"id": 123,
+"core": "permutation-enumeration",
+"names": [
+"permutation enumeration",
+"next permutation",
+"std::next_permutation",
+"generate permutations",
+"next_permutation",
+"all permutations"
+],
+"summary": "Enumerates all permutations of {0..N-1} by repeatedly calling next_permutation and invoking a callback with an end flag. Distinctive: a tiny utility wrapper whose function is misleadingly named enumerate_partition even though it enumerates permutations.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+123
+]
+},
+{
+"id": 810,
+"core": "bitwise-function-monoid",
+"names": [
+"bitwise function monoid",
+"bitwise function composition",
+"function composition monoid",
+"bitwise operation monoid",
+"bit-function monoid",
+"bitwise transform monoid"
+],
+"summary": "Defines a monoid whose elements are pairs of bitmasks representing functions mapping each input bit to a chosen output (0 -> a, 1 -> b), with op composing such functions. Distinctive: a monoid utility intended for segment trees rather than a standalone algorithm, restricted to u32/u64 and non-commutative, with factory helpers for or/and/xor functions.",
+"scope": "specialized",
+"specialization": "functions on u32/u64 machine words only; non-commutative monoid",
+"also": [],
+"same_as": [
+810
+]
+}
+]

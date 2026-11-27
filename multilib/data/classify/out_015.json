@@ -1,0 +1,260 @@
+[
+{
+"id": 40,
+"core": "de-bruijn-sequence",
+"names": [
+"de-bruijn-sequence",
+"De Bruijn sequence",
+"deBruijn",
+"de_bruijn",
+"FKM algorithm",
+"de Bruijn cyclic sequence"
+],
+"summary": "Generates a cyclic sequence of length k^n over the alphabet [0,k) that contains every length-n string exactly once as a substring, using the recursive FKM (Lyndon-word concatenation) construction in time proportional to the output size. This implementation returns a vector<int> from dseq(k, n), handles k == 1 specially, and is essentially the standard KACTL/koosaga recursive FKM routine.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+40,
+41,
+42,
+43,
+44
+]
+},
+{
+"id": 43,
+"core": "de-bruijn-sequence",
+"names": [
+"de-bruijn-sequence",
+"De Bruijn sequence",
+"deBruijnSeq",
+"de_bruijn",
+"FKM algorithm",
+"de Bruijn cyclic sequence"
+],
+"summary": "Generates a cyclic De Bruijn sequence of length k^n over [0,k) containing every length-n string as a substring exactly once, using the recursive FKM algorithm. This bqi343 cp-notebook version is nearly identical to the KACTL dseq routine, but names the function deBruijnSeq and writes the inner enumeration as while (++aux[t] < k).",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+40,
+41,
+42,
+43,
+44
+]
+},
+{
+"id": 42,
+"core": "de-bruijn-sequence",
+"names": [
+"de-bruijn-sequence",
+"De Bruijn sequence",
+"deBruijn",
+"de_bruijn",
+"FKM algorithm",
+"de Bruijn cyclic sequence"
+],
+"summary": "Generates a cyclic De Bruijn sequence of length k^n over alphabet [0,k) containing every length-n string exactly once, via the recursive FKM construction in O(k^n) time. This version writes into a global array ans[] declared for k^n <= 3e5, returns the produced length from de_bruijn(k, n), and includes a main() that reads k and n and prints the sequence.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+40,
+41,
+42,
+43,
+44
+]
+},
+{
+"id": 41,
+"core": "de-bruijn-sequence",
+"names": [
+"de-bruijn-sequence",
+"De Bruijn sequence",
+"deBruijn",
+"de_bruijn",
+"FKM algorithm",
+"de Bruijn cyclic sequence"
+],
+"summary": "Generates a binary De Bruijn sequence of length 2^n containing every binary string of length n exactly once, using the recursive FKM construction. This version hard-codes the alphabet to {0,1}, returns a std::string of '0' and '1' characters instead of integers, and has no special case for k == 1.",
+"scope": "specialized",
+"specialization": "binary alphabet only (k = 2); returns a string of '0'/'1' characters",
+"also": [],
+"same_as": [
+40,
+41,
+42,
+43,
+44
+]
+},
+{
+"id": 44,
+"core": "de-bruijn-sequence",
+"names": [
+"de-bruijn-sequence",
+"De Bruijn sequence",
+"deBruijn",
+"de_bruijn",
+"FKM algorithm",
+"de Bruijn cyclic sequence"
+],
+"summary": "Generates a De Bruijn sequence over [0,k) by concatenating Lyndon words (the FKM algorithm), optionally truncated so the result contains exactly lim distinct length-n substrings. Unlike the recursive variants, this implementation builds Lyndon words iteratively with a mutable prefix vector and returns the shortest valid vector when a limit is supplied.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+40,
+41,
+42,
+43,
+44
+]
+},
+{
+"id": 130,
+"core": "schreier-sims",
+"names": [
+"schreier-sims",
+"Schreier-Sims algorithm",
+"Schreier Sims",
+"permutation group order",
+"PermGroup",
+"membership test in permutation group"
+],
+"summary": "Implements the Schreier-Sims algorithm to build a permutation group from generators, test membership, and compute the group order as the product of Schreier-tree orbit sizes. This earlier bqi343 version hard-codes space for N = 15 groups, keeps n and the group table g[] as globals, and exposes order(vector<vi>) as a free function rather than packaging it in a struct.",
+"scope": "specialized",
+"specialization": "maximum of 15 permutation-group slots hard-coded (const int N = 15); state held in global variables",
+"also": [],
+"same_as": [
+128,
+130
+]
+},
+{
+"id": 128,
+"core": "schreier-sims",
+"names": [
+"schreier-sims",
+"Schreier-Sims algorithm",
+"Schreier Sims",
+"permutation group order",
+"PermGroup",
+"membership test in permutation group"
+],
+"summary": "Implements the Schreier-Sims algorithm to add permutations to a group, test membership, and compute the group order from Schreier-tree orbit sizes in about O(n^6) time. This is a self-contained C++ struct PermGroup with dynamically sized vectors, recommended for n <= 15, whose order() method takes a vector of permutations encoded as vector<int> and warns about overflow up to n!.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+128,
+130
+]
+},
+{
+"id": 3677,
+"core": "longest-increasing-sequence",
+"names": [
+"longest-increasing-sequence",
+"LIS",
+"Longest Increasing Subsequence",
+"longest_increasing_sequence",
+"patience sorting",
+"LIS indices"
+],
+"summary": "Computes the indices of a longest strictly increasing subsequence of a vector<T> using patience sorting with lower_bound on (value, -index) pairs, in O(n log n) time. This implementation reconstructs and returns the index list of the subsequence itself rather than only its length, using the negative index to break ties toward later occurrences.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3677
+]
+},
+{
+"id": 3372,
+"core": "lyndon-factorization",
+"names": [
+"lyndon-factorization",
+"Lyndon factorization",
+"Duval's algorithm",
+"Duval algorithm",
+"duval",
+"Lyndon word decomposition"
+],
+"summary": "Computes the unique Lyndon factorization of a string into non-increasing Lyndon words using Duval's algorithm in O(n) time. This KACTL function duval(const string&) returns the factors as a vector<string> of substring copies rather than printing them or returning only their lengths.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3372,
+3376
+]
+},
+{
+"id": 3376,
+"core": "lyndon-factorization",
+"names": [
+"lyndon-factorization",
+"Lyndon factorization",
+"Duval's algorithm",
+"Duval algorithm",
+"duval",
+"Lyndon word decomposition"
+],
+"summary": "Computes the Lyndon factorization of a string into non-increasing Lyndon words using Duval's algorithm in O(n) time. This version, lyndon(string s), takes the string by value and prints the factors space-separated to stdout instead of returning them as a collection.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3372,
+3376
+]
+},
+{
+"id": 87,
+"core": "combinatorial-enumeration",
+"names": [
+"combinatorial-enumeration",
+"combinatorial enumeration",
+"ranking and unranking",
+"combinatorial number system",
+"combinatorial generation",
+"enumerate permutations and combinations"
+],
+"summary": "Provides an abstract Java framework for ranking and unranking combinatorial objects (toNumber, fromNumber, next, totalCount, enumerate) given a count() function for prefixes, with concrete subclasses for arrangements, permutations, combinations, and correct bracket sequences. Counts are supplied per subclass and precomputed where useful, so the enumeration order and rank are defined by that count() function without materializing all objects.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"ranking-unranking",
+"permutation",
+"combination",
+"arrangement",
+"balanced-bracket-sequence"
+],
+"same_as": [
+87
+]
+},
+{
+"id": 134,
+"core": "permutation-ranking",
+"names": [
+"permutation-ranking",
+"permutation ranking",
+"permToInt",
+"permutation to integer",
+"Lehmer code",
+"factorial number system"
+],
+"summary": "Converts a permutation of 0..n-1 into an integer rank in O(n) time by accumulating, for each element, the number of previously seen smaller elements in a factorial-number-system-style expansion. The mapping is explicitly not order preserving and is one-way, with integer-to-permutation conversion left to an external lookup table.",
+"scope": "specialized",
+"specialization": "permutations of 0..n-1 only; one-way conversion to a non-order-preserving integer rank; inverse requires a lookup table",
+"also": [],
+"same_as": [
+134
+]
+}
+]

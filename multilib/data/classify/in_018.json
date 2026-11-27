@@ -1,0 +1,62 @@
+[
+{
+"id": 50,
+"file": "multilib/combinatorial/eulerian-numbers/ei1333__eulerian.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 67,
+"file": "multilib/combinatorial/labeled-eulerian-graph-counting/maspypy__count_labeled_eulerian.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 117,
+"file": "multilib/combinatorial/partition-numbers/ei1333__partition.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 161,
+"file": "multilib/combinatorial/stirling-numbers/ei1333__stirling-second.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 159,
+"file": "multilib/combinatorial/stirling-numbers/ei1333__stirling-first.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 2678,
+"file": "multilib/numerical/bernoulli-numbers/ei1333__bernoulli.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 1663,
+"file": "multilib/graph/eulerian-path/other/kmyk__euler_graph.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 3235,
+"file": "multilib/numerical/subset-sum-counting/ei1333__count-subset-sum.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 1653,
+"file": "multilib/graph/eulerian-path/ei1333__eulerian-trail.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 1666,
+"file": "multilib/graph/eulerian-path/other/spaghetti-source__eulerian_path_undirected.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 2679,
+"file": "multilib/numerical/bernoulli-numbers/maspypy__bernoulli.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3225,
+"file": "multilib/numerical/subproduct-tree/ei1333__subproduct-tree.hpp",
+"repo": "ei1333/library"
+}
+]

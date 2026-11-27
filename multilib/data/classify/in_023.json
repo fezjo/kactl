@@ -1,0 +1,62 @@
+[
+{
+"id": 62,
+"file": "multilib/combinatorial/indecomposable-permutations/maspypy__indecomposable_permutations.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 151,
+"file": "multilib/combinatorial/simple-permutations/maspypy__simple_permutations.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 118,
+"file": "multilib/combinatorial/partition-numbers/maspypy__partition_number.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 127,
+"file": "multilib/combinatorial/permutation-generation/other/indy256__permutations.py",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 126,
+"file": "multilib/combinatorial/permutation-generation/other/indy256__Permutations.kt",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 98,
+"file": "multilib/combinatorial/narayana-numbers/maspypy__narayana.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3184,
+"file": "multilib/numerical/riemann-zeta-even/maspypy__riemann_zeta_even.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2896,
+"file": "multilib/numerical/harmonic-number/maspypy__harmonic.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 164,
+"file": "multilib/combinatorial/stirling-numbers/maspypy__stirling_number_query.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 125,
+"file": "multilib/combinatorial/permutation-generation/other/indy256__Permutations.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 2772,
+"file": "multilib/numerical/faulhaber-sums/maspypy__sum_of_powers.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2832,
+"file": "multilib/numerical/formal-power-series/maspypy__fps_log.hpp",
+"repo": "maspypy/library"
+}
+]

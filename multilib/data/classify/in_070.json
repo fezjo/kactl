@@ -1,0 +1,62 @@
+[
+{
+"id": 238,
+"file": "multilib/data-structures/convex-hull-trick/LineContainer.h",
+"repo": "kth/kactl"
+},
+{
+"id": 258,
+"file": "multilib/data-structures/convex-hull-trick/other/hockyy__LineContainer.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 251,
+"file": "multilib/data-structures/convex-hull-trick/other/bicsi__LineContainer.h",
+"repo": "bicsi/kactl"
+},
+{
+"id": 1099,
+"file": "multilib/geometry/dynamic-convex-hull/other/indy256__dynamic_upper_envelope.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 240,
+"file": "multilib/data-structures/convex-hull-trick/NyaanNyaan__line-container.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 250,
+"file": "multilib/data-structures/convex-hull-trick/other/ShahjalalShohag__Dynamic_Convex_Hull_Trick.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 264,
+"file": "multilib/data-structures/convex-hull-trick/other/ngthanhtrung23__dynamic_hull.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 242,
+"file": "multilib/data-structures/convex-hull-trick/beet-aizu__linecontainer.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 239,
+"file": "multilib/data-structures/convex-hull-trick/NyaanNyaan__line-container-2d.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 244,
+"file": "multilib/data-structures/convex-hull-trick/ei1333__convex-hull-trick-add-monotone.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 263,
+"file": "multilib/data-structures/convex-hull-trick/other/ngthanhtrung23__convex_hull_2.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 245,
+"file": "multilib/data-structures/convex-hull-trick/maspypy__cht.hpp",
+"repo": "maspypy/library"
+}
+]

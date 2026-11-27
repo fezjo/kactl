@@ -1,0 +1,80 @@
+[
+{
+"id": 3567,
+"core": "bounded-knapsack",
+"names": [
+"bounded knapsack",
+"bounded-knapsack",
+"knapsack with limitations",
+"multiplicity knapsack",
+"bounded knapsack problem",
+"BKP"
+],
+"summary": "Computes the maximum total value obtainable with total weight at most W when each item has a weight, an integer value and a limited multiplicity, by splitting counts at the maximum value bound and combining a DP over values with a greedy fill. Distinctive for its hybrid strategy: a monotone-queue bounded knapsack on counts capped at max-value minus one is followed by greedily packing the remaining copies in decreasing value/weight ratio, and values must be integers.",
+"scope": "specialized",
+"specialization": "integer values only; counts capped at max-value minus one and remaining copies greedily packed by value/weight ratio",
+"also": [],
+"same_as": [
+3567,
+3568
+]
+},
+{
+"id": 3568,
+"core": "bounded-knapsack",
+"names": [
+"bounded knapsack",
+"bounded-knapsack",
+"knapsack with limitations",
+"multiplicity knapsack",
+"bounded knapsack problem",
+"BKP"
+],
+"summary": "Computes dp[j], the best total value achievable at total weight j when item i may be taken at most m[i] times, in O(N*W) time using a monotone deque over each residue class modulo w[i]. Distinctive for its templated value type and comparator (default std::greater, so minimisation is also possible), its explicit handling of zero-weight items, and returning the full dp array with an NG sentinel for unreachable capacities.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3567,
+3568
+]
+},
+{
+"id": 3656,
+"core": "0-1-knapsack",
+"names": [
+"0-1 knapsack",
+"0-1-knapsack",
+"zero-one knapsack",
+"01 knapsack",
+"binary knapsack",
+"knapsack-01"
+],
+"summary": "Computes dp[j], the best total value achievable with capacity j when each item may be used at most once, in O(N*W) time and O(W) memory using a descending loop over j. Distinctive for its templated value type and comparator (default std::greater for maximisation), the caller-supplied NG sentinel for unreachable states, and returning the entire dp array.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3656
+]
+},
+{
+"id": 3794,
+"core": "unbounded-knapsack",
+"names": [
+"unbounded knapsack",
+"unbounded-knapsack",
+"complete knapsack",
+"infinite knapsack",
+"unbounded knapsack problem",
+"complete knapsack problem"
+],
+"summary": "Computes dp[j], the best total value achievable with capacity j when each item may be used any number of times, in O(N*W) time using an ascending loop over j. Distinctive for its templated value type and comparator (default std::greater for maximisation), the NG sentinel for unreachable states, and returning the full dp array; it is the unbounded counterpart of the 0/1 version.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3794
+]
+}
+]

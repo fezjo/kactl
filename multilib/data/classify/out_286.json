@@ -1,0 +1,236 @@
+[
+{
+"id": 2438,
+"core": "min-25-sieve",
+"names": [
+"Min_25 sieve",
+"min-25-sieve",
+"min25 sieve",
+"Min_25's sieve",
+"sum of multiplicative function",
+"prefix sum of multiplicative function"
+],
+"summary": "The mf_prefix_sum struct computes the prefix sum sum_{i<=M} f(i) for a multiplicative function f supplied as f(p,c)=f(p^c), for M up to 1e15, in sublinear time via Min_25-style prime-counting and prime-sum tables. It exposes two constructions, the DFS-based 'black algorithm' run() and the table-based min_25_sieve(), and requires a modint-like T with inverse() plus an external prime_enumerate() sieve.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2438
+]
+},
+{
+"id": 2528,
+"core": "multiplicative-function-prefix-sum",
+"names": [
+"prefix sum of multiplicative function",
+"multiplicative function prefix sum",
+"square-free correction sieve",
+"multiplicative prefix sieve",
+"sum of multiplicative function",
+"recursive multiplicative prefix sum"
+],
+"summary": "pre0(N,i) and pre1(N,i) compute sum_{i=1}^N f(i) in O(sqrt N) time for multiplicative functions whose value on square-free numbers is x^e, by assuming all numbers square-free and recursively subtracting corrections over prime squares. The two hard-wired instances compute the sum of rad(n) (pre0) and of gcd(n, arithmetic derivative) (pre1), both relying on a global prime sieve S.",
+"scope": "specialized",
+"specialization": "restricted to multiplicative functions equal to x^e on square-free numbers; only two hard-wired instances (rad(n) and gcd with arithmetic derivative)",
+"also": [],
+"same_as": [
+2528
+]
+},
+{
+"id": 2447,
+"core": "multiplicative-function-enumeration",
+"names": [
+"multiplicative function enumeration",
+"linear sieve",
+"Euler sieve",
+"sieve of multiplicative functions",
+"enumerate multiplicative function",
+"famous multiplicative functions"
+],
+"summary": "This header returns the arrays of Moebius, sigma_0, sigma_1 and Euler totient values on [1,n] in O(n) time by feeding f(p,c) callbacks to enamurate_multiplicative_function and running its sieve. It is a thin wrapper containing no sieve of its own, and is templated only on the output type T.",
+"scope": "specialized",
+"specialization": "only four famous multiplicative functions (Moebius, sigma_0, sigma_1, totient) over an integer range [1,n]",
+"also": [],
+"same_as": [
+2447
+]
+},
+{
+"id": 2610,
+"core": "segmented-sieve",
+"names": [
+"segmented sieve",
+"segmented sieve of Eratosthenes",
+"fast Eratosthenes",
+"segmented prime sieve",
+"prime sieve",
+"Eratosthenes sieve"
+],
+"summary": "eratosthenes() returns all primes below the compile-time LIM using a segmented sieve of Eratosthenes that skips even numbers, with O(LIM log log LIM) time and O(sqrt LIM) working memory. It also fills a global bitset isPrime, and the fixed LIM constant makes the range non-parameterised at run time.",
+"scope": "specialized",
+"specialization": "all primes below a compile-time LIM (1e6); skips even numbers; also fills a global isPrime bitset",
+"also": [],
+"same_as": [
+2610,
+2618
+]
+},
+{
+"id": 2618,
+"core": "segmented-sieve",
+"names": [
+"segmented sieve",
+"segmented sieve of Eratosthenes",
+"fast Eratosthenes",
+"segmented prime sieve",
+"prime sieve",
+"Eratosthenes sieve"
+],
+"summary": "eratosthenes() returns all primes below LIM using a segmented sieve of Eratosthenes that skips even numbers, with O(LIM log log LIM) time and O(sqrt LIM) working memory. It also fills a global isPrime bitset, and expects LIM to be supplied by the including line instead of being defined in this file.",
+"scope": "specialized",
+"specialization": "all primes below a compile-time LIM supplied externally; skips even numbers; also fills a global isPrime bitset",
+"also": [],
+"same_as": [
+2610,
+2618
+]
+},
+{
+"id": 3238,
+"core": "sum-of-exponential-times-polynomial",
+"names": [
+"sum of exponential times polynomial",
+"sum-of-exp",
+"geometric times polynomial sum",
+"exponential polynomial sum",
+"Lagrange interpolation prefix sum",
+"a^i f(i) sum"
+],
+"summary": "sum_of_exp computes sum_{i=0}^{n-1} a^i f(i) for a degree-k polynomial f given by f(0..k) in O(k) time using Lagrange interpolation of an exponentially rescaled prefix-sum sequence, with closed forms for a=0 and a=1. It also provides the infinite-sum variant sum_of_exp_limit, a linear sieve exp_enamurate for i^p, and wrappers sum_of_exp2/sum_of_exp_limit2 that use f(i)=i^d.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"linear-sieve"
+],
+"same_as": [
+3238
+]
+},
+{
+"id": 2609,
+"core": "sieve-of-eratosthenes",
+"names": [
+"sieve of Eratosthenes",
+"Eratosthenes sieve",
+"prime sieve",
+"bitset sieve",
+"classic sieve",
+"eratosthenesSieve"
+],
+"summary": "eratosthenesSieve(lim) returns all primes below lim and fills the global isprime bitset using the classic sieve of Eratosthenes in O(lim log log lim) time. The bitset is fixed at MAX_PR=5e6 and even numbers are pre-cleared, so the sieve is tied to a static primality table rather than a dynamic range.",
+"scope": "specialized",
+"specialization": "fixed capacity MAX_PR=5e6; builds a full primality bitset over all integers below lim",
+"also": [],
+"same_as": [
+2609
+]
+},
+{
+"id": 3465,
+"core": "suffix-array",
+"names": [
+"suffix array",
+"SA-IS",
+"SAIS",
+"suffix array construction",
+"Nong-Zhang-Chan algorithm",
+"linear-time suffix array"
+],
+"summary": "This is a copy of AtCoder Library's string.hpp that builds the suffix array of a string or integer vector with the linear-time SA-IS algorithm, falling back to sa_naive and sa_doubling below template thresholds. It handles both std::string inputs with an implicit 255 alphabet and integer sequences with an explicit upper bound, and the shown portion contains only suffix-array construction.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3465,
+3468
+]
+},
+{
+"id": 3468,
+"core": "suffix-array",
+"names": [
+"suffix array",
+"SA-IS",
+"SAIS",
+"suffix array construction",
+"Nong-Zhang-Chan algorithm",
+"linear-time suffix array"
+],
+"summary": "This is AtCoder Library's string.hpp, which builds suffix arrays with the linear-time SA-IS algorithm and uses sa_naive and sa_doubling for short inputs. It accepts std::string or integer vectors with an explicit alphabet bound, and the shown portion contains only suffix-array construction.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3465,
+3468
+]
+},
+{
+"id": 2605,
+"core": "wheel-sieve",
+"names": [
+"wheel sieve",
+"wheel-sieve",
+"segmented wheel sieve",
+"wheel factorization sieve",
+"mod-30 wheel sieve",
+"fast prime sieve"
+],
+"summary": "sieve(N) returns all primes up to N in roughly 0.5s for N=1e9 by sieving a mod-30 wheel of eight coprime residue classes in segmented blocks with precomputed small-prime byte patterns. It sieves base primes only up to sqrt(N), carries each prime's residue positions across blocks, and is restricted to 32-bit int inputs with a fixed base-prime cutoff Q.",
+"scope": "specialized",
+"specialization": "mod-30 wheel with 8 coprime residues, segmented blocks, 32-bit int N, base primes up to sqrt(N)",
+"also": [],
+"same_as": [
+2605
+]
+},
+{
+"id": 3526,
+"core": "z-algorithm",
+"names": [
+"Z algorithm",
+"Z-function",
+"Z-array",
+"z_algorithm",
+"Gusfield algorithm",
+"prefix matching array"
+],
+"summary": "z_algorithm(s) returns the Z-array in O(n) time, where z[i] is the longest common prefix length between s and the suffix s[i..]. It works on any container of equality-comparable elements and uses Z-box window copying plus a k-extension loop instead of recomparing from scratch.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3526
+]
+},
+{
+"id": 2919,
+"core": "polynomial-interpolation",
+"names": [
+"Lagrange interpolation",
+"polynomial interpolation",
+"fast interpolation",
+"product tree interpolation",
+"barycentric interpolation",
+"multipoint interpolation"
+],
+"summary": "PolynomialInterpolation(xs,ys) returns the unique interpolating polynomial through n arbitrary distinct points in O(n log^2 n) time using a product tree, derivative-based barycentric weights from multipoint evaluation, and divide-and-conquer reconstruction. It relies on FormalPowerSeries and multipoint evaluation, so mint must support an NTT-friendly modulus.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2919
+]
+}
+]

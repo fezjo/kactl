@@ -1,0 +1,62 @@
+[
+{
+"id": 2086,
+"file": "multilib/graph/strongly-connected-components/SCCTarjan.h",
+"repo": "kth/kactl"
+},
+{
+"id": 2213,
+"file": "multilib/graph/two-sat/NyaanNyaan__two-sat.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2214,
+"file": "multilib/graph/two-sat/NyaanNyaan__twosat.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2215,
+"file": "multilib/graph/two-sat/atcoder__twosat.hpp",
+"repo": "atcoder/ac-library"
+},
+{
+"id": 2752,
+"file": "multilib/numerical/determinant/IntDeterminant.h",
+"repo": "kth/kactl"
+},
+{
+"id": 2667,
+"file": "multilib/numerical/berlekamp-massey/BerlekampMassey.h",
+"repo": "kth/kactl"
+},
+{
+"id": 2458,
+"file": "multilib/number-theory/mobius-function/other/spaghetti-source__mobius_mu.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 2945,
+"file": "multilib/numerical/linear-recurrence/LinearRecurrence.h",
+"repo": "kth/kactl"
+},
+{
+"id": 2216,
+"file": "multilib/graph/two-sat/beet-aizu__twosatisfiability.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 3735,
+"file": "multilib/various/quickselect/other/indy256__NthElement.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 2673,
+"file": "multilib/numerical/berlekamp-massey/other/bicsi__BerlekampMassey.h",
+"repo": "bicsi/kactl"
+},
+{
+"id": 2976,
+"file": "multilib/numerical/linear-system-solver/other/ahsoltan__SolveLinear.h",
+"repo": "ahsoltan/kactl2"
+}
+]

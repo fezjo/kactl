@@ -1,0 +1,232 @@
+[
+{
+"id": 63,
+"core": "count-labeled-biconnected-graphs",
+"names": [
+"count labeled biconnected graphs",
+"labeled biconnected graph count",
+"OEIS A013922",
+"biconnected labeled graph enumeration",
+"count labeled 2-vertex-connected graphs",
+"labeled 2-connected graph counting"
+],
+"summary": "Computes the number of labeled biconnected graphs on n vertices for n = 0..N (OEIS A013922) from labeled connected graph counts using formal-power-series logarithms, compositional inversion and composition in O(N log^2 N). It provides both a full-sequence routine and a single-value routine that extracts one coefficient via Lagrange inversion, templated on the modulus type and dependent on the connected-count helper.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+63
+]
+},
+{
+"id": 66,
+"core": "count-labeled-connected-graphs",
+"names": [
+"count labeled connected graphs",
+"number of connected labeled graphs",
+"connected labeled graph count",
+"OEIS A001187",
+"EGF log of labeled graphs",
+"labeled connected graph enumeration"
+],
+"summary": "Computes the number of connected labeled graphs on n vertices for n = 0..N (OEIS A001187) by taking the formal-power-series logarithm of the exponential generating function of all labeled undirected graphs in O(N log N). It is a single function templated on any modulus type mint and depends only on the labeled undirected graph counts and fps_log.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+66,
+1825
+]
+},
+{
+"id": 1822,
+"core": "count-labeled-dags",
+"names": [
+"count labeled DAGs",
+"number of labeled DAGs",
+"labeled DAG enumeration",
+"OEIS A003024",
+"count acyclic directed labeled graphs",
+"labeled DAG counting"
+],
+"summary": "Computes the number of labeled directed acyclic graphs on n vertices for n = 0..N (OEIS A003024) by inverting an exponential generating function with fps_inv in O(N log N). The single templated function needs no graph input, works over any modulus type and returns the whole sequence.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1822
+]
+},
+{
+"id": 65,
+"core": "count-labeled-bridgeless-graphs",
+"names": [
+"count labeled bridgeless graphs",
+"labeled bridgeless graph count",
+"OEIS A095983",
+"count connected labeled graphs without bridges",
+"bridgeless labeled graph enumeration",
+"2-edge-connected labeled graph counting"
+],
+"summary": "Computes the number of connected labeled graphs with no bridges on n vertices for n = 0..N (OEIS A095983) from connected graph counts via fps_exp, compositional inversion and composition in O(N log^2 N). It also provides a single-coefficient routine using Lagrange inversion in O(N log N), both templated on the modulus type.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+65
+]
+},
+{
+"id": 64,
+"core": "count-labeled-bipartite-graphs",
+"names": [
+"count labeled bipartite graphs",
+"number of labeled bipartite graphs",
+"labeled bipartite graph enumeration",
+"OEIS A047864",
+"OEIS A001832",
+"connected labeled bipartite graph count"
+],
+"summary": "Computes the number of labeled bipartite graphs on n vertices for n = 0..N, either all of them (OEIS A047864) or only the connected ones (OEIS A001832), selected by a boolean connected flag. It builds the colored-bipartite exponential generating function by a convolution and then applies fps_sqrt or fps_log, templated on any modulus type.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+64
+]
+},
+{
+"id": 68,
+"core": "count-labeled-forests",
+"names": [
+"count labeled forests",
+"number of labeled forests",
+"labeled forest enumeration",
+"OEIS A001858",
+"labeled forest counting",
+"count labeled acyclic undirected graphs"
+],
+"summary": "Computes the number of labeled forests on n vertices for n = 0..N (OEIS A001858) by exponentiating the exponential generating function of labeled trees with fps_exp. The single templated function delegates the tree counts to count_labeled_tree and works over any modulus type.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+68
+]
+},
+{
+"id": 1824,
+"core": "count-labeled-undirected-graphs",
+"names": [
+"count labeled undirected graphs",
+"number of labeled undirected graphs",
+"OEIS A006125",
+"labeled simple graph count",
+"2^(n choose 2) graph count",
+"labeled undirected graph enumeration"
+],
+"summary": "Computes the number of simple undirected graphs on n labeled vertices for n = 0..N (OEIS A006125), namely 2^(n(n-1)/2), by an O(N) recurrence on a modular power. It is a single self-contained function templated on any modulus type mint with no dependencies on other components.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1824
+]
+},
+{
+"id": 69,
+"core": "count-labeled-strong-digraphs",
+"names": [
+"count labeled strongly connected digraphs",
+"labeled strong digraph count",
+"OEIS A003030",
+"strongly connected labeled digraph enumeration",
+"count strongly connected directed graphs",
+"labeled strong digraph counting"
+],
+"summary": "Computes the number of strongly connected labeled directed graphs on n vertices for n = 0..N (OEIS A003030) using fps_inv and fps_log on the digraph exponential generating function in O(N log N). The single templated function works over any modulus type and returns the full sequence.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+69
+]
+},
+{
+"id": 70,
+"core": "count-labeled-strong-tournaments",
+"names": [
+"count labeled strong tournaments",
+"number of strongly connected labeled tournaments",
+"OEIS A054946",
+"labeled strongly connected tournament count",
+"strong tournament enumeration",
+"labeled strong tournament counting"
+],
+"summary": "Computes the number of strongly connected labeled tournaments on n vertices for n = 0..N (OEIS A054946) by inverting the tournament exponential generating function with fps_inv in O(N log N). The single templated function works over any modulus type, zeroes the constant term and returns the whole sequence.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+70
+]
+},
+{
+"id": 1361,
+"core": "count-biconnected-subgraphs",
+"names": [
+"count biconnected subgraphs",
+"biconnected subgraph counting",
+"subset DP biconnected subgraphs",
+"SPS log biconnected subgraphs",
+"count 2-vertex-connected subgraphs",
+"biconnected spanning subgraph count"
+],
+"summary": "Counts, for every vertex subset of an input graph G, the subgraphs on that vertex set that are biconnected, using a connected-subgraph DP refined by subset-log at each possible root in O(N^3 2^N). Unlike labeled-graph enumeration routines it takes an actual Graph object and returns an array indexed by bitmask, templated on the count type T and a LIM parameter.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1361
+]
+},
+{
+"id": 2725,
+"core": "compositional-inverse",
+"names": [
+"compositional inverse",
+"composition inverse",
+"series reversion",
+"reversion of series",
+"inverse under composition",
+"FPS compositional inverse"
+],
+"summary": "Computes the compositional inverse g of a formal power series f with zero constant term and nonzero linear coefficient, so that f(g(x)) = x, using Lagrange inversion via power projection. It also provides a Newton-iteration overload taking callbacks that compose f and its derivative, and asserts the required normalization while scaling by the inverse linear coefficient.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2725
+]
+},
+{
+"id": 1825,
+"core": "count-labeled-connected-graphs",
+"names": [
+"count labeled connected graphs",
+"number of connected labeled graphs",
+"labeled graphs by number of connected components",
+"Counting Labeled Graphs",
+"OEIS A001187",
+"connected labeled graph count"
+],
+"summary": "Computes the number of connected labeled graphs C[n] up to size 209 by the standard exponential-formula recurrence, and answers queries for the number of labeled graphs on n vertices with exactly k connected components via a memoized DP. It is a self-contained C++ file with a hard-coded modulus of 1000000007 and size limit of 210, using O(N^3) precomputation instead of formal power series.",
+"scope": "specialized",
+"specialization": "fixed modulus 1000000007 and maximum size 210",
+"also": [],
+"same_as": [
+66,
+1825
+]
+}
+]

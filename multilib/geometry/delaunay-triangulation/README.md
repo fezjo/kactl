@@ -1,0 +1,26 @@
+# delaunay-triangulation
+
+geometry · 5 at the top level (kactl / tier 1) · 11 in `other/` (tier 2)
+
+Computes the Delaunay triangulation of a set of 2D points, i.e. a triangulation in which no point lies inside any triangle's circumcircle. Used for mesh generation, nearest-neighbor structures and Voronoi diagrams; divide-and-conquer and randomized incremental implementations run in O(n log n), while paraboloid-lifting implementations that extract lower faces of a 3D convex hull run in O(n^2).
+
+Also called: delaunay, delaunay triangulation, delaunaytriangulation, voronoi diagram, DT, bowyer-watson, incremental delaunay, delaunay tessellation
+
+| file | source | scope | notes | original |
+|---|---|---|---|---|
+| [DelaunayTriangulation.h](DelaunayTriangulation.h) | kth/kactl | general |  | [content/geometry/DelaunayTriangulation.h](../../../content/geometry/DelaunayTriangulation.h) |
+| [FastDelaunay.h](FastDelaunay.h) | kth/kactl | general |  | [content/geometry/FastDelaunay.h](../../../content/geometry/FastDelaunay.h) |
+| [functional__DelaunayTriangulation.h](functional__DelaunayTriangulation.h) | kth/kactl | general |  | [content/geometry/functional/DelaunayTriangulation.h](../../../content/geometry/functional/DelaunayTriangulation.h) |
+| [functional__FastDelaunay.h](functional__FastDelaunay.h) | kth/kactl | general |  | [content/geometry/functional/FastDelaunay.h](../../../content/geometry/functional/FastDelaunay.h) |
+| [maspypy__delaunay_triangulation.hpp](maspypy__delaunay_triangulation.hpp) | maspypy/library | general |  | [geo/delaunay_triangulation.hpp](https://github.com/maspypy/library/blob/107abac23c1bf6037ce592f882b79fbb564a1c2a/geo/delaunay_triangulation.hpp) |
+| [other/ShahjalalShohag__Delaunay_Triangulation.cpp](other/ShahjalalShohag__Delaunay_Triangulation.cpp) | ShahjalalShohag/code-library | specialized: integer (long long) point coordinates only; no duplicate points |  | [Geometry/Delaunay Triangulation.cpp](https://github.com/ShahjalalShohag/code-library/blob/0884be6ab81fce26b8bba76d6013b3fcaadd92fd/Geometry/Delaunay%20Triangulation.cpp) |
+| [other/ShahjalalShohag__Voronoi_Diagram.cpp](other/ShahjalalShohag__Voronoi_Diagram.cpp) | ShahjalalShohag/code-library | general |  | [Geometry/Voronoi Diagram.cpp](https://github.com/ShahjalalShohag/code-library/blob/0884be6ab81fce26b8bba76d6013b3fcaadd92fd/Geometry/Voronoi%20Diagram.cpp) |
+| [other/bicsi__Delaunay.h](other/bicsi__Delaunay.h) | bicsi/kactl (replaces a kactl file it removed) | general |  | [content/geometry/Delaunay.h](https://github.com/bicsi/kactl/blob/eed10bfe157207e25ae22d6a2830044dda8d4073/content/geometry/Delaunay.h) |
+| [other/bicsi__FastDelaunay.h](other/bicsi__FastDelaunay.h) | bicsi/kactl (rewrite of the kactl file) | general |  | [content/geometry/FastDelaunay.h](https://github.com/bicsi/kactl/blob/eed10bfe157207e25ae22d6a2830044dda8d4073/content/geometry/FastDelaunay.h) |
+| [other/bqi343__Delaunay3.h](other/bqi343__Delaunay3.h) | bqi343/cp-notebook | general |  | [Implementations/content/geometry (13)/Misc/Delaunay3.h](https://github.com/bqi343/cp-notebook/blob/292c614b7b83c355b188234966b3b336bc009f16/Implementations/content/geometry%20(13)/Misc/Delaunay3.h) |
+| [other/bqi343__DelaunayFast.h](other/bqi343__DelaunayFast.h) | bqi343/cp-notebook | general |  | [Implementations/content/geometry (13)/Misc/DelaunayFast.h](https://github.com/bqi343/cp-notebook/blob/292c614b7b83c355b188234966b3b336bc009f16/Implementations/content/geometry%20(13)/Misc/DelaunayFast.h) |
+| [other/bqi343__DelaunayIncremental.h](other/bqi343__DelaunayIncremental.h) | bqi343/cp-notebook | specialized: input not all collinear; coordinates around 1e4 with small final circumradii |  | [Implementations/content/geometry (13)/Misc/DelaunayIncremental.h](https://github.com/bqi343/cp-notebook/blob/292c614b7b83c355b188234966b3b336bc009f16/Implementations/content/geometry%20(13)/Misc/DelaunayIncremental.h) |
+| [other/brunomaletta__delaunay.cpp](other/brunomaletta__delaunay.cpp) | brunomaletta/Biblioteca | general |  | [Codigo/Problemas/delaunay.cpp](https://github.com/brunomaletta/Biblioteca/blob/967190dc9973782e9feb3328691ead3168b47f87/Codigo/Problemas/delaunay.cpp) |
+| [other/dacin21__delaunay_randomized_incremental.cpp](other/dacin21__delaunay_randomized_incremental.cpp) | dacin21/dacin21_codebook | specialized: 2D integer (long long) coordinates; circumcircle test uses double arithmetic; includes offline point-location buckets |  | [geometry/delaunay_randomized_incremental.cpp](https://github.com/dacin21/dacin21_codebook/blob/87ebbeddab3f09fbfe8e52366458ffbc1b342da4/geometry/delaunay_randomized_incremental.cpp) |
+| [other/hockyy__DelaunayTriangulation.h](other/hockyy__DelaunayTriangulation.h) | hockyy/kactl (modified kactl file) | general |  | [content/geometry/DelaunayTriangulation.h](https://github.com/hockyy/kactl/blob/79cb98d6b986692300778dbb82d0e4239ccbfbc5/content/geometry/DelaunayTriangulation.h) |
+| [other/sharaelong__FastDelaunay.h](other/sharaelong__FastDelaunay.h) | sharaelong/kactl (rewrite of the kactl file) | general |  | [content/geometry/FastDelaunay.h](https://github.com/sharaelong/kactl/blob/c1070b8644b4f6bdd0dc40b947b08de87c7c6064/content/geometry/FastDelaunay.h) |

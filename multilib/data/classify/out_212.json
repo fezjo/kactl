@@ -1,0 +1,234 @@
+[
+{
+"id": 1440,
+"core": "cactus-decomposition",
+"names": [
+"cactus-decomposition",
+"cactus graph",
+"cactus tree",
+"cycle-node tree",
+"block tree of cycles",
+"cycle contraction"
+],
+"summary": "Decomposes an edge-cactus graph into a cactus tree with one artificial node per cycle, then runs LCA preprocessing and tree DP over it to aggregate path counts/weights. Specialized to cactus graphs (each edge in at most one cycle) with no multi-edges or self-loops, N=2e5, mod 998244353, applied to subgraphs of edges whose weight is a multiple of d.",
+"scope": "specialized",
+"specialization": "cactus graphs only (edge in at most one cycle); no multi-edges/self-loops; fixed N=2e5 and mod 998244353",
+"also": [],
+"same_as": [
+1440
+]
+},
+{
+"id": 1496,
+"core": "cycle-detection",
+"names": [
+"cycle-detection",
+"cycle detection",
+"find cycle",
+"DFS cycle detection",
+"back-edge cycle",
+"simple cycle detection"
+],
+"summary": "Recursively DFSes an undirected graph and reconstructs the first simple cycle found from a back edge, outputting its edge ids (or -1 if the graph is acyclic) in O(n+m) time. Specialized to undirected graphs with 1-indexed edge ids and a fixed N=5e5, and stops at the first cycle found.",
+"scope": "specialized",
+"specialization": "undirected graphs only; returns edge ids of the first cycle; fixed N=5e5",
+"also": [],
+"same_as": [
+1496,
+1492
+]
+},
+{
+"id": 1491,
+"core": "triangle-counting",
+"names": [
+"triangle-counting",
+"triangle counting",
+"count triangles",
+"3-cycle counting",
+"triangle enumeration",
+"degeneracy-oriented triangle counting"
+],
+"summary": "Counts triangles (3-cycles) and 4-cycles in a simple undirected graph in O(m sqrt m) using degree-based orientation and a val[] marker array. Specialized to simple graphs with no self-loops or multi-edges, counting cycles by distinct edge collections, and prints both counts.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"four-cycle-counting"
+],
+"same_as": [
+1491
+]
+},
+{
+"id": 1698,
+"core": "unicyclic-graph-decomposition",
+"names": [
+"unicyclic-graph-decomposition",
+"namori",
+"namori decomposition",
+"unicyclic graph",
+"one-cycle graph decomposition",
+"loop-tree decomposition"
+],
+"summary": "Decomposes a connected unicyclic (namori) graph into its unique cycle plus attached trees, building a HeavyLightDecomposition for each tree and exposing vertex-to-(loop,index) mapping via idx()/root(). Specialized to weighted unicyclic graphs built by n add_edge calls, using UnionFind to detect the closing edge; HLD and union-find are helper components.",
+"scope": "specialized",
+"specialization": "connected unicyclic graphs only (namori: n vertices, n edges, exactly one cycle); weighted edges; requires HLD + union-find",
+"also": [],
+"same_as": [
+1698
+]
+},
+{
+"id": 2197,
+"core": "tree-path-intersection",
+"names": [
+"tree-path-intersection",
+"path intersection",
+"tree path intersection",
+"intersection of two tree paths",
+"common path",
+"LCA path intersection"
+],
+"summary": "Computes the intersection of two or more paths in a tree via LCA and binary lifting, reporting the length of the common path or 0 for a null intersection. Specialized to unweighted trees rooted at node 1, with a fixed depth limit of 15 and queries that iteratively intersect paths.",
+"scope": "specialized",
+"specialization": "trees only; LCA + binary lifting with depth limit 15; queries intersect paths given as node pairs",
+"also": [],
+"same_as": [
+2197
+]
+},
+{
+"id": 1667,
+"core": "even-cycle-detection",
+"names": [
+"even-cycle-detection",
+"find even cycle",
+"even cycle detection",
+"even cycle in undirected graph",
+"odd cycle XOR",
+"find_even_cycle"
+],
+"summary": "Finds an even-length simple cycle in an undirected graph by collecting DFS back-edge cycles and, if no single even cycle appears, taking the XOR (symmetric difference) of two odd cycles sharing edges; returns vertices and edge ids. Specialized to undirected graphs (static_assert !is_directed) using the GT graph template, returning empty lists when no even cycle exists.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1667
+]
+},
+{
+"id": 2069,
+"core": "shortest-path-faster-algorithm",
+"names": [
+"shortest-path-faster-algorithm",
+"SPFA",
+"Shortest Path Faster Algorithm",
+"DFS-based SPFA",
+"Bellman-Ford optimization",
+"negative-cycle detection with SPFA"
+],
+"summary": "Runs a DFS-based SPFA relaxation from a virtual source to compute shortest paths with negative weights and reports -inf when a negative cycle is reachable. Specialized to the given problem (N=5050, virtual source 0 connected to all nodes, minimum over distances 1..n), using recursive DFS rather than a queue.",
+"scope": "specialized",
+"specialization": "single-source shortest paths / negative-cycle detection via recursive DFS relaxation; fixed N=5050 and virtual-source construction",
+"also": [],
+"same_as": [
+2069
+]
+},
+{
+"id": 2560,
+"core": "powerful-number-sieve",
+"names": [
+"powerful-number-sieve",
+"powerful number sieve",
+"PN sieve",
+"powerful numbers",
+"multiplicative-function prefix sum sieve",
+"Dirichlet convolution powerful number sieve"
+],
+"summary": "Computes the prefix sum of a multiplicative function by decomposing it as a Dirichlet convolution f = g * h with g(n)=n, then enumerating only powerful numbers to evaluate the sum in O(sqrt n) recursive calls. Specialized to fixed modulus 4179340454199820289, h(p^k) = -p^k/(k(k-1)), and the specific function solved by the problem (answer = prefix/n).",
+"scope": "specialized",
+"specialization": "fixed modulus 4179340454199820289; hard-wired g(x)=x and h(p^k)=-p^k/(k(k-1)); computes one specific multiplicative prefix sum",
+"also": [],
+"same_as": [
+2560
+]
+},
+{
+"id": 1990,
+"core": "bellman-ford",
+"names": [
+"bellman-ford",
+"Bellman-Ford",
+"Bellman-Ford-Moore",
+"BF",
+"negative cycle detection",
+"Bellman-Ford negative cycle"
+],
+"summary": "Performs N passes of Bellman-Ford relaxation over all edges; if an update still occurs, it follows parent pointers to extract and reverse a negative cycle, otherwise returning an empty vector. Specialized to negative-cycle detection/extraction only, with edges given as ((from,to),cost) triples and no shortest-path output.",
+"scope": "specialized",
+"specialization": "negative-cycle detection only; edges as ((from,to),cost); returns empty vector if none; O(NM)",
+"also": [],
+"same_as": [
+1990
+]
+},
+{
+"id": 1970,
+"core": "minimum-mean-cycle",
+"names": [
+"minimum-mean-cycle",
+"minimum mean cycle",
+"minimum mean weight cycle",
+"minimum cost-to-time ratio cycle",
+"maximum mean weight cycle",
+"binary search negative cycle"
+],
+"summary": "Binary searches a mean value and uses SPFA-based negative-cycle detection as the decision oracle to find the maximum mean-weight cycle, with 200 double-precision iterations. Specialized to the word-ring problem (nodes are two-letter pairs, weight = word length) with fixed search range [0,1010] and maximum rather than minimum mean.",
+"scope": "specialized",
+"specialization": "maximum mean weight cycle for word-ring graphs (26*26 two-letter states); fixed bound [0,1010]; SPFA negative-cycle oracle",
+"also": [],
+"same_as": [
+1970
+]
+},
+{
+"id": 1729,
+"core": "gomory-hu-tree",
+"names": [
+"gomory-hu-tree",
+"Gomory-Hu tree",
+"cut tree",
+"Gomory-Hu cut tree",
+"equivalent flow tree",
+"GH tree"
+],
+"summary": "Constructs a Gomory-Hu tree of an undirected weighted graph using n-1 Dinic max-flow computations so the minimum edge on a tree path equals the graph's min cut, then uses DSU to build a permutation maximizing the sum of adjacent max-flows. Nodes are numbered 1..n with bidirectional edges and long long capacities; Dinic and DSU are helper components.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1729
+]
+},
+{
+"id": 1492,
+"core": "cycle-detection",
+"names": [
+"cycle-detection",
+"CycleDetection",
+"cycle detection",
+"find cycle",
+"DFS cycle detection",
+"directed cycle detection"
+],
+"summary": "Generic DFS cycle detection that returns the cycle as directed vertex pairs, handling self-loops and supporting both directed (default) and undirected graphs through a flag in O(n+m). Parameterised by the adjacency-list graph type and a directed flag; returns an empty vector when the graph is acyclic.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1492,
+1496
+]
+}
+]

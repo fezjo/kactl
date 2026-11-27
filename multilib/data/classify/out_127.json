@@ -1,0 +1,236 @@
+[
+{
+"id": 610,
+"core": "offline-range-minimum-query",
+"names": [
+"offline-range-minimum-query",
+"offline RMQ",
+"offline range minimum query",
+"divide-and-conquer RMQ",
+"D&C RMQ",
+"static RMQ"
+],
+"summary": "Answers all offline static range-minimum queries over an array in O(n log n) time using divide and conquer: prefix and suffix minima are built around each midpoint and queries straddling it are answered directly. Distinctive: queries arrive as (l, r, id) triples in a separate array, answers are written into ans[], and this is a one-shot batch routine rather than an online structure.",
+"scope": "specialized",
+"specialization": "minimum only, over a static int array, answered offline in a single batch",
+"also": [],
+"same_as": [
+610
+]
+},
+{
+"id": 915,
+"core": "sqrt-tree",
+"names": [
+"sqrt-tree",
+"sqrt tree",
+"SQRT tree",
+"sqrt decomposition tree",
+"square-root tree",
+"RMQ sqrt tree"
+],
+"summary": "Builds a recursive sqrt-decomposed tree over an associative operation (here min), answering range-minimum queries in O(log log n) with O(n log log n) preprocessing and lower memory than a sparse table. Distinctive: the merge operation is an overridable op(int,int) function, the decomposition is capped at four levels with block size sqrt(n), and the query returns the extremum value rather than its index.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+915
+]
+},
+{
+"id": 3777,
+"core": "subset-sum",
+"names": [
+"subset-sum",
+"subset sum",
+"subset sum DP",
+"subset sum problem",
+"0/1 knapsack special case",
+"subset sum feasibility"
+],
+"summary": "Computes the largest subset sum not exceeding a target t in O(n * max(w)) time and O(max(w)) memory with a shifted dynamic program over reachable sums. Distinctive: it greedily takes all initial items that fit under t first, then uses a 2*W-sized dp array and a last-index copy trick to update the remaining sums.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3777
+]
+},
+{
+"id": 2935,
+"core": "lagrange-interpolation",
+"names": [
+"lagrange-interpolation",
+"Lagrange interpolation",
+"Lagrange interpolation evaluation",
+"polynomial interpolation",
+"interpolating polynomial evaluation",
+"Lagrange eval"
+],
+"summary": "Evaluates at a single point x the degree-(n-1) polynomial interpolating the points (i, y[i]) for i in [0, n), in O(n) time using the Lagrange formula with precomputed factorials and inverse factorials. Distinctive: the x-coordinates are hard-wired to consecutive integers starting at zero, all arithmetic requires a mint modular type, and only evaluation (not coefficient extraction) is provided.",
+"scope": "specialized",
+"specialization": "single-point evaluation only, x-coordinates fixed to 0..n-1, modular arithmetic via mint",
+"also": [],
+"same_as": [
+2935
+]
+},
+{
+"id": 1049,
+"core": "closest-pair-of-points",
+"names": [
+"closest-pair-of-points",
+"closest pair of points",
+"closest pair",
+"nearest pair of points",
+"minimum distance pair",
+"closest pair sweep line"
+],
+"summary": "Finds the closest pair of 2D points in O(n log n) with a sweep line ordered by y, checking a fixed small window of neighbors in a balanced set. Distinctive: it returns the two pt values directly, treats any duplicate point as an immediate answer, and uses a custom y-then-x comparator plus a magic = 5 neighbor limit.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1049
+]
+},
+{
+"id": 3606,
+"core": "divide-and-conquer-dp",
+"names": [
+"divide-and-conquer-dp",
+"divide and conquer DP",
+"D&C DP",
+"D&C DP optimization",
+"divide and conquer DP optimization",
+"DP divide and conquer"
+],
+"summary": "Computes the minimum cost of partitioning an array into k contiguous segments in O(k n log n), using divide-and-conquer DP optimization with an O(1) caller-supplied cost query(l, r). Distinctive: states are kept in a two-row dp[m][k&1] array initialized to LINF, and each recursive call scans candidate split points within a monotone window [lk, rk].",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3606
+]
+},
+{
+"id": 1200,
+"core": "minkowski-sum",
+"names": [
+"minkowski-sum",
+"Minkowski sum",
+"Minkowski addition",
+"convex polygon Minkowski sum",
+"polygon addition",
+"Minkowski sum of convex polygons"
+],
+"summary": "Computes the Minkowski sum of two convex polygons in O(|A|+|B|) by anchoring each polygon at its lowest vertex and merging their edge vectors while rotating. Distinctive: it additionally provides dist_convex, which negates one polygon and uses the Minkowski sum together with inpol and point-to-segment distance to compute the minimum distance between two convex polygons.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"convex-polygon-distance"
+],
+"same_as": [
+1200
+]
+},
+{
+"id": 1132,
+"core": "rotating-calipers",
+"names": [
+"rotating-calipers",
+"rotating calipers",
+"convex hull diameter",
+"diameter of point set",
+"max pairwise distance",
+"farthest pair of points"
+],
+"summary": "Computes the maximum pairwise squared Euclidean distance (diameter) of a point set in O(n log n) via convex hull plus rotating calipers, and the maximum Manhattan distance in O(n) via extremal x+y and x-y values. Distinctive: two different distance metrics are bundled in one file, and the Euclidean routine depends on external convex_hull, ccw, pt and dist2 helpers.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"maximum-manhattan-distance"
+],
+"same_as": [
+1132
+]
+},
+{
+"id": 3683,
+"core": "longest-increasing-subsequence",
+"names": [
+"longest-increasing-subsequence",
+"LIS",
+"longest increasing subsequence",
+"LIS length",
+"longest increasing subsequence length",
+"increasing subsequence"
+],
+"summary": "Returns the length of the longest strictly increasing subsequence of a vector in O(n log n) using patience sorting with lower_bound (upper_bound gives the non-decreasing variant). Distinctive: the routine is templated over the element type and returns only the length, with no reconstruction of the subsequence.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3683
+]
+},
+{
+"id": 1877,
+"core": "lowest-common-ancestor",
+"names": [
+"lowest-common-ancestor",
+"LCA",
+"lowest common ancestor",
+"least common ancestor",
+"LCA via RMQ",
+"Euler tour LCA"
+],
+"summary": "Builds an Euler tour of a rooted tree and answers lowest-common-ancestor queries in O(1) after O(n) preprocessing by applying a fast RMQ over the depths along the tour. Distinctive: the required RMQ is implemented inline as a bitmask-based structure with 30-element micro-blocks and msb operations, a vertex is its own ancestor, and dist(a,b) is also exposed.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"range-minimum-query"
+],
+"same_as": [
+1877
+]
+},
+{
+"id": 1795,
+"core": "interval-graph-coloring",
+"names": [
+"interval-graph-coloring",
+"interval graph coloring",
+"interval coloring",
+"interval partitioning",
+"minimum interval coloring",
+"coloring interval graph"
+],
+"summary": "Colors intervals with the minimum number of colors so that any two overlapping intervals differ, in O(n log n) via a sweep over sorted start and end events. Distinctive: it keeps a stack of free colors numbered 1..n and pops the smallest available one at each start event, returning it at the matching end event.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1795
+]
+},
+{
+"id": 2207,
+"core": "triangle-enumeration",
+"names": [
+"triangle-enumeration",
+"triangle enumeration",
+"enumerate triangles",
+"triangle listing",
+"find all triangles",
+"triangles in graph"
+],
+"summary": "Enumerates all triangles incident to a given vertex i in a weighted undirected graph, returning each triangle's total cost and the other two vertices. Distinctive: it orients edges from lower-degree to higher-degree endpoints and binary-searches adjacency lists, giving O(m sqrt(m) log(n)) when called for all vertices, and requires adjacency lists sorted by neighbor id.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2207
+]
+}
+]

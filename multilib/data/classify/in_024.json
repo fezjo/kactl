@@ -1,0 +1,62 @@
+[
+{
+"id": 63,
+"file": "multilib/combinatorial/labeled-biconnected-graph-counting/maspypy__count_labeled_biconnected.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 66,
+"file": "multilib/combinatorial/labeled-connected-graph-counting/maspypy__count_labeled_connected.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1822,
+"file": "multilib/graph/labeled-dag-counting/maspypy__count_labeled_dag.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 65,
+"file": "multilib/combinatorial/labeled-bridgeless-graph-counting/maspypy__count_labeled_bridgeless.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 64,
+"file": "multilib/combinatorial/labeled-bipartite-graph-counting/maspypy__count_labeled_bipartite.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 68,
+"file": "multilib/combinatorial/labeled-forest-counting/maspypy__count_labeled_forest.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1824,
+"file": "multilib/graph/labeled-undirected-graph-counting/maspypy__count_labeled_undirected.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 69,
+"file": "multilib/combinatorial/labeled-strong-digraph-counting/maspypy__count_labeled_strong_digraph.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 70,
+"file": "multilib/combinatorial/labeled-strong-tournament-counting/maspypy__count_labeled_strong_tournament.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1361,
+"file": "multilib/graph/biconnected-subgraph-counting/maspypy__count_biconnected_subgraph.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2725,
+"file": "multilib/numerical/compositional-inverse/maspypy__compositional_inverse.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1825,
+"file": "multilib/graph/labeled-undirected-graph-counting/other/ShahjalalShohag__Counting_Labeled_Graphs.cpp",
+"repo": "ShahjalalShohag/code-library"
+}
+]

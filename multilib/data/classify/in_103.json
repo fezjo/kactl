@@ -1,0 +1,62 @@
+[
+{
+"id": 427,
+"file": "multilib/data-structures/hash-map/other/dacin21__hash_table.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 557,
+"file": "multilib/data-structures/misc-data-structure/maspypy__dummy_data_structure.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 556,
+"file": "multilib/data-structures/misc-data-structure/maspypy__dummy.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1747,
+"file": "multilib/graph/heavy-light-decomposition/HLD.h",
+"repo": "kth/kactl"
+},
+{
+"id": 1760,
+"file": "multilib/graph/heavy-light-decomposition/other/hockyy__HLD.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 2553,
+"file": "multilib/number-theory/power-table/maspypy__power_table.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 955,
+"file": "multilib/data-structures/van-emde-boas-tree/NyaanNyaan__van-emde-boas-tree.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2626,
+"file": "multilib/number-theory/smallest-prime-factor-sieve/maspypy__spf_table.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2186,
+"file": "multilib/graph/tree-hashing/other/dacin21__tree_hash.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 2456,
+"file": "multilib/number-theory/mobius-function/maspypy__mobius_table.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 903,
+"file": "multilib/data-structures/splay-tree/other/ngthanhtrung23__splay_tree.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 3458,
+"file": "multilib/strings/string-hashing/other/kmyk__rolling-hash.inc.cpp",
+"repo": "kmyk/competitive-programming-library"
+}
+]

@@ -1,0 +1,240 @@
+[
+{
+"id": 1127,
+"core": "half-plane-intersection",
+"names": [
+"half-plane-intersection",
+"half-plane intersection",
+"halfplane intersection",
+"HPI",
+"online half-plane intersection",
+"half-plane set"
+],
+"summary": "Maintains the intersection of half-planes online using a multiset sorted by direction, supporting insertion of ax+by<=c with pruning of redundant constraints in O(log n) per operation plus Maximize, Area and emptiness queries. Distinctive for its dynamic wrap-around predecessor/successor traversal and its hard-wired integer types (int, long long, __int128) with a fixed +/-2e9 bounding box seeded by four axis-aligned half-planes; Maximize is marked untested.",
+"scope": "specialized",
+"specialization": "integer coordinates (int/long long/__int128) and a fixed +/-2e9 bounding box",
+"also": [],
+"same_as": [
+1127
+]
+},
+{
+"id": 2228,
+"core": "2-sat",
+"names": [
+"2-sat",
+"2-SAT",
+"TwoSAT",
+"two-satisfiability",
+"2-satisfiability",
+"boolean 2-SAT"
+],
+"summary": "Solves a 2-SAT instance by building the implication graph and computing strongly connected components with Kosaraju-style DFS, returning an assignment or an empty vector when unsatisfiable in O(V+E). Distinctive for its explicit 2i and 2i+1 literal encoding with xor-1 negation, dynamic new_node(), add_cnf(), and a sequential-counter at_most_one() encoding that requires a sorted list of unique literals.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2228,
+2221
+]
+},
+{
+"id": 1244,
+"core": "polygon-centroid",
+"names": [
+"polygon-centroid",
+"polygon centroid",
+"centroid of polygon",
+"center of mass of polygon",
+"polygon center of mass",
+"signed area and centroid"
+],
+"summary": "Computes the signed area and the centroid (center of mass at constant density) of a polygon in O(N) from a single loop of consecutive cross products. Distinctive for returning both the centroid point and the signed area (area/2) in one pair, asserting at least three vertices, and relying on point/vector types from an included Point.h header.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1244
+]
+},
+{
+"id": 1135,
+"core": "convex-polygon-tangents",
+"names": [
+"convex-polygon-tangents",
+"hull tangents",
+"tangents from point to convex polygon",
+"convex polygon tangents",
+"tangent lines to a convex hull",
+"external tangents"
+],
+"summary": "Finds the lower and upper tangent vertices of a convex polygon from a strictly external point by binary searching around the hull, taking O(log N) per tangent. Distinctive for its global lower flag that flips the orientation predicate in better(), its modulo-N index wrapping, and its assumptions of no three collinear vertices and a strictly outside query point.",
+"scope": "specialized",
+"specialization": "convex polygon with no three collinear points and a strictly external query point",
+"also": [],
+"same_as": [
+1135
+]
+},
+{
+"id": 1199,
+"core": "minkowski-sum",
+"names": [
+"minkowski-sum",
+"Minkowski sum",
+"Minkowski addition",
+"convex polygon Minkowski sum",
+"polygon Minkowski sum",
+"Minkowski sum of convex polygons"
+],
+"summary": "Computes the Minkowski sum of two CCW convex polygons in O(N) by rotating each to its lowest vertex and advancing along edges according to the cross product of consecutive edge vectors. Distinctive for its explicit empty and singleton cases and an included diameter2 example that sums a convex hull with its negation; hull() itself comes from an included ConvexHull.h.",
+"scope": "specialized",
+"specialization": "convex polygons given in CCW order",
+"also": [],
+"same_as": [
+1199
+]
+},
+{
+"id": 1183,
+"core": "maximum-collinear-points",
+"names": [
+"maximum-collinear-points",
+"max collinear points",
+"maximum points on a line",
+"most collinear points",
+"max collinear",
+"maximum collinear subset"
+],
+"summary": "Finds the maximum number of collinear points among N integer points in O(n^2 log n) by canonicalizing each pair direction with gcd and counting occurrences of each (normal, offset) line in a map. Distinctive for reducing the answer from the largest count of point pairs via i*(i-1)/2 instead of enumerating points on a line, and for its sign convention that identifies a line with its negated normal.",
+"scope": "specialized",
+"specialization": "integer point coordinates only (gcd-based line normalization)",
+"also": [],
+"same_as": [
+1183
+]
+},
+{
+"id": 2221,
+"core": "2-sat",
+"names": [
+"2-sat",
+"2-SAT",
+"TwoSAT",
+"two-satisfiability",
+"2-satisfiability",
+"boolean 2-SAT"
+],
+"summary": "Solves 2-SAT by recording both implications of every either/must clause and delegating to an external SCC routine, then reading a satisfying assignment off component order in O(V+E). Distinctive for KACTL's signed literal convention (2x for true, ~x for false) with xor-1 negation, init/addVar for dynamic variables, atMostOne with auxiliary variables, and solve(N) storing the result in ans[].",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2228,
+2221
+]
+},
+{
+"id": 3757,
+"core": "seidel-linear-programming",
+"names": [
+"seidel-linear-programming",
+"Seidel's LP",
+"Seidel linear programming",
+"randomized LP",
+"Seidel's randomized algorithm",
+"barrierless Seidel LP"
+],
+"summary": "Implements Seidel's randomized linear programming in expected O(d! 4^d n) with exact arithmetic, solving max c^T x subject to Ax <= b without needing a barrier bound for unboundedness. Distinctive for its Barrier_Int representation (a value plus a coefficient times symbolic infinity) that keeps unbounded solutions exact, and the file is marked TODO and appears unfinished.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3757,
+3756
+]
+},
+{
+"id": 1166,
+"core": "line-convex-polygon-intersection",
+"names": [
+"line-convex-polygon-intersection",
+"line hull intersection",
+"line-convex polygon intersection",
+"line-polygon intersection",
+"intersect line with convex polygon",
+"lineHull"
+],
+"summary": "Determines in O(log n) how a directed line a->b intersects a convex polygon, returning (-1,-1) for a miss, (i,-1) for a corner touch, (i,i) for lying along an edge, or the two crossed edge indices in hit order. Distinctive for first locating extreme vertices with extrVertex (maximum projection onto a direction) and then binary searching the chain between them, assuming a CCW polygon with no collinear points.",
+"scope": "specialized",
+"specialization": "convex polygon in CCW order with no collinear points",
+"also": [],
+"same_as": [
+1166
+]
+},
+{
+"id": 1781,
+"core": "assignment-problem",
+"names": [
+"assignment-problem",
+"assignment problem",
+"Hungarian algorithm",
+"Jonker-Volgenant algorithm",
+"minimum weight bipartite matching",
+"min-cost bipartite matching"
+],
+"summary": "Computes a minimum-cost perfect matching of rows to columns in a rectangular cost matrix using a simplified Jonker-Volgenant shortest augmenting path algorithm with dual potentials, in O(N^3). Distinctive for building the matching incrementally from row 0 to n-1, its compact reduce() routine over an ordered list of columns, and its n<=m requirement with maximization obtained by negating costs.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1781
+]
+},
+{
+"id": 1305,
+"core": "spherical-geometry",
+"names": [
+"spherical-geometry",
+"spherical geometry",
+"sphere geometry",
+"spherical utilities",
+"spherical polygon area",
+"3D sphere geometry"
+],
+"summary": "Provides spherical-geometry utilities: lat/lon to Cartesian conversion, sphere-line intersection, great-circle distance, great-circle segment intersection, spherical angles, spherical polygon area and a 3D winding-number test. Distinctive as a loose header of standalone double-precision functions built on a 3D point class using cross and dot products rather than one cohesive algorithm, and its status is marked untested.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"sphere-line-intersection",
+"great-circle-distance",
+"spherical-segment-intersection",
+"spherical-polygon-area",
+"3d-winding-number"
+],
+"same_as": [
+1305
+]
+},
+{
+"id": 3756,
+"core": "seidel-linear-programming",
+"names": [
+"seidel-linear-programming",
+"Seidel's LP",
+"Seidel linear programming",
+"randomized LP",
+"Seidel's randomized algorithm",
+"LP Seidel with barrier"
+],
+"summary": "Implements Seidel's randomized linear programming in expected O(d! 4^d n) with exact arithmetic, solving max c^T x subject to Ax <= b using a barrier point derived from a bound that defaults to 1e9. Distinctive for its recursive proj_down/proj_up dimensional projection, shuffling of violated constraints, single-variable base case, and dependence on a finite barrier bound.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3757,
+3756
+]
+}
+]

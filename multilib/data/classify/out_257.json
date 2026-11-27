@@ -1,0 +1,244 @@
+[
+{
+"id": 2004,
+"core": "path-counting",
+"names": [
+"path counting",
+"count paths",
+"P3 P4 P5 counting",
+"counting small paths",
+"subgraph counting",
+"counting paths in a graph"
+],
+"summary": "Counts, for every vertex of a simple undirected graph, the number of paths on 3, 4 and 5 vertices starting there, using degree-based recurrences with corrections from C3/C4 counts. Distinctive: assumes a simple undirected graph (skips self-loops), returns three per-vertex arrays, and relies on count_C3_C4_pointwise for triangle/4-cycle corrections.",
+"scope": "specialized",
+"specialization": "simple undirected graphs; paths of exactly 3, 4 and 5 vertices only",
+"also": [],
+"same_as": [
+2004
+]
+},
+{
+"id": 2565,
+"core": "prime-counting-function",
+"names": [
+"prime counting function",
+"prime counting",
+"pi(x)",
+"Meissel-Lehmer prime counting",
+"Lucy DP",
+"Min_25 prime counting"
+],
+"summary": "Computes the prime counting function for N in O(N^(3/4)/log N) by building the table of distinct floor(N/i) values and sieving over x up to sqrt(N) with the Meissel-Lehmer recurrence. Distinctive: pi_table returns both the breakpoint list ns and the h-value table, while prime_counting returns just the count for 64-bit N.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2565,
+2570
+]
+},
+{
+"id": 3152,
+"core": "formal-power-series-square-root",
+"names": [
+"FPS sqrt",
+"formal power series square root",
+"polynomial square root",
+"Newton iteration sqrt",
+"sqrt of power series",
+"power series square root"
+],
+"summary": "Computes the square root of a formal power series modulo a prime using Newton iteration with ret = (ret + f/ret)/2. Distinctive: handles f[0] = 0 by factoring out the lowest nonzero term (requiring even valuation), uses mod_sqrt for the constant term, and returns an empty series when no root exists.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3152
+]
+},
+{
+"id": 2570,
+"core": "prime-counting-function",
+"names": [
+"prime counting function",
+"prime counting",
+"pi(x)",
+"Legendre prime counting",
+"Meissel's method",
+"phi(n,k) counting"
+],
+"summary": "Counts primes up to n in O(n^(3/4)/log n) by sieving small primes and applying a memoized Legendre phi(n,k) recursion countNo(n,k) = countNo(n,k-1) - countNo(n/p,k-1). Distinctive: template parameter SZ controls the sieve size, and a uint16_t memo array of size 1e5 x 50 caches countNo results for small n and k.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2565,
+2570
+]
+},
+{
+"id": 2829,
+"core": "formal-power-series",
+"names": [
+"formal power series",
+"FPS",
+"polynomial",
+"power series",
+"polynomial arithmetic",
+"FormalPowerSeries"
+],
+"summary": "A formal power series class parameterized by coefficient type T, supporting addition, subtraction, multiplication via arbitrary-mod convolution, division, modulo, div_mod, differentiation, shifts, evaluation and dot product. Distinctive: inherits from std::vector<T>, uses ArbitraryModConvolution as its multiplication backend, and implements polynomial division through reversal and inversion.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2829,
+2828,
+2811
+]
+},
+{
+"id": 3142,
+"core": "polynomial-matrix-prefix-product",
+"names": [
+"polynomial matrix prefix product",
+"prefix product of polynomial matrix",
+"poly matrix prefix product",
+"product of polynomial matrices",
+"matrix polynomial prefix product",
+"polynomial matrix product"
+],
+"summary": "Computes M(k-1) * ... * M(1) * M(0) for a matrix whose entries are formal power series, using multipoint evaluation and sample point shifting. Distinctive: rounds the degree to a power of two, builds tables G[i] = M(x_i) at equally spaced points, combines them with a doubling scheme, and multiplies leftover terms directly.",
+"scope": "specialized",
+"specialization": "square polynomial matrices evaluated at integer points; prefix products only",
+"also": [],
+"same_as": [
+3142
+]
+},
+{
+"id": 2811,
+"core": "formal-power-series",
+"names": [
+"formal power series",
+"FPS",
+"arbitrary mod FPS",
+"NTT formal power series",
+"polynomial",
+"FormalPowerSeries"
+],
+"summary": "Extends Nyaan's FormalPowerSeries with an arbitrary-modulus NTT multiplication backend and provides Newton-iteration inverse and exponential for that backend. Distinctive: this is a partial extension that sets set_fft to null and stubs ntt/intt/ntt_pr with exit(1), so it only supplies multiplication, inverse and exponential for arbitrary-mod NTT.",
+"scope": "specialized",
+"specialization": "arbitrary-modulus NTT backend; only multiplication, inverse and exponential are provided",
+"also": [],
+"same_as": [
+2829,
+2828,
+2811
+]
+},
+{
+"id": 3222,
+"core": "sparse-formal-power-series",
+"names": [
+"sparse FPS",
+"sparse formal power series",
+"sparse polynomial operations",
+"sparse poly inverse",
+"sparse poly exp",
+"sparse polynomial log"
+],
+"summary": "Provides division, inverse, logarithm, exponential and integer power of a formal power series whose nonzero coefficients are stored as (index, value) pairs. Distinctive: each routine scans only the nonzero terms of the input, uses precomputed modular inverses, and assumes the usual normalization (g[0] != 0, f[0] = 1 for log, f[0] = 0 for exp).",
+"scope": "multi",
+"specialization": "",
+"also": [
+"polynomial-division",
+"polynomial-inversion",
+"polynomial-logarithm",
+"polynomial-exponential",
+"polynomial-power"
+],
+"same_as": [
+3222
+]
+},
+{
+"id": 3324,
+"core": "distinct-subsequence-counting",
+"names": [
+"count distinct subsequences",
+"distinct subsequence counting",
+"number of distinct subsequences",
+"distinct subsequences",
+"different subsequences",
+"subsequence counting"
+],
+"summary": "Counts the number of distinct subsequences (including the empty subsequence) of a string in O(n log sigma) using a map from character to its current count and a running total. Distinctive: returns a single modular value of template type mint and works for any character type with operator< via std::map.",
+"scope": "specialized",
+"specialization": "counts distinct subsequences of a string only",
+"also": [],
+"same_as": [
+3324
+]
+},
+{
+"id": 3140,
+"core": "polynomial-matrix-determinant",
+"names": [
+"polynomial matrix determinant",
+"determinant of polynomial matrix",
+"poly matrix det",
+"determinant of a matrix of polynomials",
+"matrix polynomial determinant",
+"polynomial determinant"
+],
+"summary": "Computes the determinant of a matrix whose entries are formal power series by evaluating at deg+1 integer points, taking each numeric determinant, and interpolating back with PolynomialInterpolation. Distinctive: the degree bound is the sum over diagonal entries of (size-1), the evaluation points are 0..deg, and it relies on a numeric Matrix::determinant.",
+"scope": "specialized",
+"specialization": "square matrices of formal power series; determinant only",
+"also": [],
+"same_as": [
+3140
+]
+},
+{
+"id": 2021,
+"core": "pruefer-code",
+"names": [
+"Pr\u00fcfer code",
+"Prufer code",
+"Pr\u00fcfer sequence",
+"Prufer sequence",
+"Pr\u00fcfer code to tree",
+"code to tree"
+],
+"summary": "Converts a Pr\u00fcfer code (a sequence of length n-2 with values in [0,n)) into the adjacency list of the corresponding labeled tree on n >= 3 vertices. Distinctive: uses a set of current leaves to reconstruct edges greedily, adds the final edge between the two remaining leaves, and also provides a random_tree(n) helper.",
+"scope": "specialized",
+"specialization": "decodes Pr\u00fcfer sequences for labeled trees with n >= 3",
+"also": [],
+"same_as": [
+2021
+]
+},
+{
+"id": 2828,
+"core": "formal-power-series",
+"names": [
+"formal power series",
+"FPS",
+"NTT-friendly FPS",
+"power series",
+"polynomial arithmetic",
+"FormalPowerSeriesFriendlyNTT"
+],
+"summary": "A formal power series class for NTT-friendly moduli, supporting addition, subtraction, multiplication via NTT, division, modulo, div_mod, differentiation, shifts, evaluation and dot product. Distinctive: nearly identical to ei1333's FormalPowerSeries but uses NumberTheoreticTransformFriendlyModInt as the convolution backend and shrinks trailing zeros after modulo/remainder.",
+"scope": "specialized",
+"specialization": "NTT-friendly modulus only",
+"also": [],
+"same_as": [
+2829,
+2828,
+2811
+]
+}
+]

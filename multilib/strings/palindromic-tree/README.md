@@ -1,0 +1,24 @@
+# palindromic-tree
+
+strings · 6 at the top level (kactl / tier 1) · 8 in `other/` (tier 2)
+
+A palindromic tree (eertree) represents every distinct palindromic substring of a string as a node connected by suffix links to its longest proper palindromic suffix. It supports online construction in amortized O(n) time, occurrence counting, and palindromic-series DP such as minimum palindrome factorization.
+
+Also called: eertree, palindrome tree, palindromic substring tree, palindromic automaton, palindrome factorization tree
+
+| file | source | scope | notes | original |
+|---|---|---|---|---|
+| [Eertree.h](Eertree.h) | kth/kactl | specialized: fixed alphabet of 26 lowercase letters and a fixed static node capacity of about 1e6 |  | [content/strings/Eertree.h](../../../content/strings/Eertree.h) |
+| [PalindromicTree.h](PalindromicTree.h) | kth/kactl | specialized: fixed alphabet of 26 lowercase letters; includes shortest-palindrome-decomposition DP |  | [content/strings/PalindromicTree.h](../../../content/strings/PalindromicTree.h) |
+| [beet-aizu__palindromictree.cpp](beet-aizu__palindromictree.cpp) | beet-aizu/library | general |  | [string/palindromictree.cpp](https://github.com/beet-aizu/library/blob/4f26a088ff995dd9fc2612dbbafef9b56bdb0c61/string/palindromictree.cpp) |
+| [ei1333__palindromic-tree.hpp](ei1333__palindromic-tree.hpp) | ei1333/library | general |  | [string/palindromic-tree.hpp](https://github.com/ei1333/library/blob/5b877b0d84925a027fafa142d3550f3b74efc0ea/string/palindromic-tree.hpp) |
+| [maspypy__double_ended_palindromic_tree.hpp](maspypy__double_ended_palindromic_tree.hpp) | maspypy/library | general |  | [string/double_ended_palindromic_tree.hpp](https://github.com/maspypy/library/blob/107abac23c1bf6037ce592f882b79fbb564a1c2a/string/double_ended_palindromic_tree.hpp) |
+| [maspypy__palindromic_tree.hpp](maspypy__palindromic_tree.hpp) | maspypy/library | general |  | [string/palindromic_tree.hpp](https://github.com/maspypy/library/blob/107abac23c1bf6037ce592f882b79fbb564a1c2a/string/palindromic_tree.hpp) |
+| [other/ShahjalalShohag__Minimum_Palindrome_Factorization.cpp](other/ShahjalalShohag__Minimum_Palindrome_Factorization.cpp) | ShahjalalShohag/code-library | specialized: fixed 26-letter lowercase alphabet (nxt[26]) |  | [Strings/Minimum Palindrome Factorization.cpp](https://github.com/ShahjalalShohag/code-library/blob/0884be6ab81fce26b8bba76d6013b3fcaadd92fd/Strings/Minimum%20Palindrome%20Factorization.cpp) |
+| [other/ShahjalalShohag__Palindromic_Tree.cpp](other/ShahjalalShohag__Palindromic_Tree.cpp) | ShahjalalShohag/code-library | general |  | [Strings/Palindromic Tree.cpp](https://github.com/ShahjalalShohag/code-library/blob/0884be6ab81fce26b8bba76d6013b3fcaadd92fd/Strings/Palindromic%20Tree.cpp) |
+| [other/ShahjalalShohag__Palindromic_Tree_Persistent.cpp](other/ShahjalalShohag__Palindromic_Tree_Persistent.cpp) | ShahjalalShohag/code-library | specialized: binary alphabet (A=2); only append and undo-last are supported, and the query is the longest palindromic suffix length |  | [Strings/Palindromic Tree Persistent.cpp](https://github.com/ShahjalalShohag/code-library/blob/0884be6ab81fce26b8bba76d6013b3fcaadd92fd/Strings/Palindromic%20Tree%20Persistent.cpp) |
+| [other/bqi343__PalTree.h](other/bqi343__PalTree.h) | bqi343/cp-notebook | specialized: fixed 26-letter lowercase alphabet (ASZ=26) |  | [Implementations/content/strings (14)/Heavy/PalTree.h](https://github.com/bqi343/cp-notebook/blob/292c614b7b83c355b188234966b3b336bc009f16/Implementations/content/strings%20(14)/Heavy/PalTree.h) |
+| [other/bqi343__paltree_old.h](other/bqi343__paltree_old.h) | bqi343/cp-notebook | general |  | [Implementations/content/strings (14)/Heavy/paltree_old.h](https://github.com/bqi343/cp-notebook/blob/292c614b7b83c355b188234966b3b336bc009f16/Implementations/content/strings%20(14)/Heavy/paltree_old.h) |
+| [other/brunomaletta__eertree.cpp](other/brunomaletta__eertree.cpp) | brunomaletta/Biblioteca | general |  | [Codigo/Strings/eertree.cpp](https://github.com/brunomaletta/Biblioteca/blob/967190dc9973782e9feb3328691ead3168b47f87/Codigo/Strings/eertree.cpp) |
+| [other/ngthanhtrung23__PalindromeTree_eertree.cpp](other/ngthanhtrung23__PalindromeTree_eertree.cpp) | ngthanhtrung23/ACM_Notebook_new | specialized: fixed alphabet size 26 (lowercase a-z), indexed by c -= 'a' |  | [String/PalindromeTree_eertree.cpp](https://github.com/ngthanhtrung23/ACM_Notebook_new/blob/4bd4c2e20d4504a5465c400c90861aed369f2c1c/String/PalindromeTree_eertree.cpp) |
+| [other/spaghetti-source__palindromic_tree.cc](other/spaghetti-source__palindromic_tree.cc) | spaghetti-source/algorithm | general |  | [string/palindromic_tree.cc](https://github.com/spaghetti-source/algorithm/blob/4fdac8202e26def25c1baf9127aaaed6a2c9f7c7/string/palindromic_tree.cc) |

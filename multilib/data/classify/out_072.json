@@ -1,0 +1,257 @@
+[
+{
+"id": 248,
+"core": "dynamic-convex-hull",
+"names": [
+"dynamic convex hull",
+"dynamic convex hull segment tree",
+"DynamicCHT",
+"segment tree convex hull",
+"dynamic lower hull",
+"dynamic hull"
+],
+"summary": "Maintains a dynamic lower convex hull of points in a segment tree, supporting point insertion/deletion, point-side queries, minimum dot-product queries over all or a subrange of points, and hull extraction. Distinctive: each node stores a bridge and max_x, the coordinate type is templated with an ALLOW_180 flag for collinear handling, and it exposes a range-restricted min_dot support-function query.",
+"scope": "specialized",
+"specialization": "lower hull only",
+"also": [],
+"same_as": [
+248,
+1096
+]
+},
+{
+"id": 1096,
+"core": "dynamic-convex-hull",
+"names": [
+"dynamic convex hull",
+"dynamic upper hull",
+"DynamicUpperHull",
+"segment tree convex hull",
+"dynamic hull",
+"DynamicCHT"
+],
+"summary": "Maintains a dynamic upper convex hull of x-sorted points in a segment tree, supporting point insert/erase and output-sensitive retrieval of hull vertices, documented as O(N log N) build and O(N log^2 N) update. Distinctive: each node stores hull endpoints and a bridge found by binary search over child bridges, assumes integer coordinates up to 1e9, and remaps original indices through sorting permutations.",
+"scope": "specialized",
+"specialization": "upper hull only, integer coordinates up to 1e9",
+"also": [],
+"same_as": [
+248,
+1096
+]
+},
+{
+"id": 1057,
+"core": "convex-hull",
+"names": [
+"convex hull",
+"convex_hull",
+"Andrew's monotone chain",
+"monotone chain",
+"ConvexHull",
+"convex hull algorithm"
+],
+"summary": "Computes the convex hull of a set of points in O(n log n), returning vertex indices for the full hull or just the lower or upper chain selected by a mode parameter. Distinctive: works on indices into the input array, accepts a presorted flag, and uses an allow_180 template flag to control collinear-point handling.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1057,
+1069,
+1068,
+1063,
+1102
+]
+},
+{
+"id": 1263,
+"core": "convex-polygon-union-area",
+"names": [
+"convex polygon union area",
+"union area of convex polygons",
+"polygon union area",
+"area of union of convex polygons",
+"convex polygon union",
+"union of convex polygons area"
+],
+"summary": "Computes the area of the union of several strict convex polygons in O(N^2 log N) by summing signed edge contributions minus portions lying inside other polygons via sweep events. Distinctive: requires strictly convex polygons in CCW order, applies careful tie-breaking for parallel and coincident edges using polygon indices, and returns the result in a caller-chosen real type.",
+"scope": "specialized",
+"specialization": "strict convex polygons in CCW order only",
+"also": [],
+"same_as": [
+1263
+]
+},
+{
+"id": 1069,
+"core": "convex-hull",
+"names": [
+"convex hull",
+"convex_hull",
+"Andrew's monotone chain",
+"monotone chain",
+"ConvexHull",
+"convex hull algorithm"
+],
+"summary": "Computes the convex hull of a vector of points in O(n log n) with a two-chain up/down sweep, returning hull vertices in counterclockwise order. Distinctive: keeps collinear points by default with a commented alternative to remove them, and sorts the input vector in place using the point ordering.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1057,
+1069,
+1068,
+1063,
+1102
+]
+},
+{
+"id": 1054,
+"core": "incremental-convex-hull",
+"names": [
+"incremental convex hull",
+"online convex hull",
+"IncrementalConvexHull",
+"online hull",
+"incremental hull",
+"insertion-only convex hull"
+],
+"summary": "Maintains a convex hull under online point insertions using an ordered set, removing vertices that cease to be extreme in O(log n) per affected vertex and invoking callbacks for vertex and edge changes. Distinctive: includes strict/non-strict collinear handling via a template flag, tracks doubled area and edge count, and forms the full hull from the lower hull of P and the lower hull of -P.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1054
+]
+},
+{
+"id": 1160,
+"core": "line-envelope",
+"names": [
+"line envelope",
+"lower envelope of lines",
+"upper envelope of lines",
+"convex hull trick",
+"envelope of linear functions",
+"piecewise linear envelope"
+],
+"summary": "Computes the lower or upper envelope of a set of linear functions, reporting for each line the interval [L,R] where it attains the minimum or maximum, using convex-hull construction for real coefficients and a slope-sorted stack for rational/integer coefficients. Distinctive: provides separate real, rational y=(ax+b)/c, and integer variants with i128 overflow-safe arithmetic, and returns the full piecewise envelope instead of answering point queries.",
+"scope": "specialized",
+"specialization": "full piecewise envelope as [L,R] intervals; real/rational/integer coefficient variants with integer evaluation points",
+"also": [],
+"same_as": [
+1160
+]
+},
+{
+"id": 1102,
+"core": "convex-hull",
+"names": [
+"convex hull",
+"convex_hull",
+"Andrew's monotone chain",
+"monotone chain",
+"ConvexHull",
+"convex hull algorithm"
+],
+"summary": "Provides integer geometry primitives using __int128: a Point type, dot/cross/ccw, argument-order sorting, and monotone-chain construction of the lower hull, upper hull, and full convex hull in O(n log n). Distinctive: it is a small geometry toolkit rather than a single algorithm, with exact integer arithmetic, an in-place argument sort, and separate LowerHull/UpperHull helpers that assume x-sorted input.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"lower-convex-hull",
+"upper-convex-hull",
+"argument-sort",
+"ccw-orientation-test"
+],
+"same_as": [
+1057,
+1069,
+1068,
+1063,
+1102
+]
+},
+{
+"id": 1068,
+"core": "convex-hull",
+"names": [
+"convex hull",
+"convex_hull",
+"Andrew's monotone chain",
+"monotone chain",
+"ConvexHull",
+"convex hull algorithm"
+],
+"summary": "Computes the convex hull of points represented as complex<double> in O(n log n) with Andrew's monotone chain, returning the hull vertices. Distinctive: uses explicit dot/cross helpers and a five-valued ccw that distinguishes collinear orderings, and sorts by (real, imag) pairs.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1057,
+1069,
+1068,
+1063,
+1102
+]
+},
+{
+"id": 1217,
+"core": "point-in-polygon",
+"names": [
+"point in polygon",
+"point-in-polygon",
+"inside polygon",
+"ray casting",
+"even-odd rule",
+"crossing number test"
+],
+"summary": "Tests whether a segment lies inside a polygon by counting edge crossings with an even-odd parity rule, tolerating polygon vertices or edges lying on the segment. Distinctive: takes a Segment and the polygon vertex list, resolves collinear and on-line cases with extra ccw and dot checks, and returns true only when the crossing count is odd.",
+"scope": "specialized",
+"specialization": "tests a segment via crossing parity rather than a single point; allows vertices/edges on the segment",
+"also": [],
+"same_as": [
+1217
+]
+},
+{
+"id": 1063,
+"core": "convex-hull",
+"names": [
+"convex hull",
+"convex_hull",
+"Andrew's monotone chain",
+"monotone chain",
+"ConvexHull",
+"convex hull algorithm"
+],
+"summary": "Computes the convex hull of an array of integer points in O(n log n) with Andrew's monotone chain using a combined forward and backward loop. Distinctive: Java implementation with a nested immutable Point class and an isNotRightTurn predicate that merges cross and dot signs to drop collinear points, returning the hull without the duplicated starting vertex.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1057,
+1069,
+1068,
+1063,
+1102
+]
+},
+{
+"id": 828,
+"core": "segment-tree",
+"names": [
+"segment tree",
+"segtree",
+"segment-tree",
+"monoid segment tree",
+"iterative segment tree",
+"range query segment tree"
+],
+"summary": "Implements a generic segment tree over an arbitrary monoid with point set/multiply, range product queries, max_right/min_left searches, all-product, and XOR-permuted queries in O(log n). Distinctive: fully parameterized by monoid op, id, value_type and a commute flag, using iterative array storage plus prod_ids to list covering nodes and set_many_sorted for batched updates.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+828
+]
+}
+]

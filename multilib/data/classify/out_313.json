@@ -1,0 +1,237 @@
+[
+{
+"id": 3192,
+"core": "matrix-exponentiation",
+"names": [
+"matrix exponentiation",
+"matrix-exponentiation",
+"fast matrix power",
+"binary exponentiation",
+"exponentiation by squaring",
+"semiring matrix"
+],
+"summary": "Defines a semiring adapter and a fixed-size square matrix type supporting addition, multiplication and exponentiation by squaring in O(N^3 log k) time over any user-supplied semiring. The semiring operations and identities are passed as function pointers to a template, and the matrix dimension N is a compile-time constant with identity and streaming support.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3192
+]
+},
+{
+"id": 3673,
+"core": "hirschberg-algorithm",
+"names": [
+"Hirschberg's algorithm",
+"hirschberg-algorithm",
+"Hirschberg",
+"linear-space LCS",
+"linear-space sequence alignment",
+"divide-and-conquer DP alignment"
+],
+"summary": "Computes a minimum-cost monotone path (an optimal alignment) between two integer sequences using Hirschberg divide-and-conquer DP in O(h*w) time and O(h) memory, then reconstructs the R/D move string. The cost is hard-wired to a XOR-based function of the two input arrays, and the program reads h and w from stdin and prints the path.",
+"scope": "specialized",
+"specialization": "fixed XOR-based cost function on two integer arrays; outputs an R/D grid path",
+"also": [],
+"same_as": [
+3673
+]
+},
+{
+"id": 3485,
+"core": "suffix-array",
+"names": [
+"suffix array",
+"suffix-array",
+"SA",
+"DC3",
+"skew algorithm",
+"linear-time suffix array construction"
+],
+"summary": "Constructs the suffix array of a string in linear time with the DC3/skew algorithm using three radix passes, recursive naming of mod-1 and mod-2 suffixes and a final merge. The low-level suffixArray routine is parameterised by alphabet size K and requires three zero sentinels, while the string wrapper fixes K=256 and returns a vector<int> of sorted starting indices.",
+"scope": "specialized",
+"specialization": "string wrapper fixes alphabet to bytes (K=256) and appends three zero sentinels",
+"also": [],
+"same_as": [
+3485
+]
+},
+{
+"id": 3431,
+"core": "run-length-encoding",
+"names": [
+"run-length encoding",
+"run-length-encoding",
+"RLE",
+"run length encoding",
+"run-length compression",
+"RLE compression"
+],
+"summary": "Encodes a sequence into a vector of (value, run-length) pairs by scanning once in O(n) time and grouping maximal runs of equal elements. The function is templated on any container with size() and operator[], and only encoding is provided, with no decoder.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3431
+]
+},
+{
+"id": 3552,
+"core": "beam-search",
+"names": [
+"beam search",
+"beam-search",
+"beam search algorithm",
+"limited-width search",
+"beam search with hashing",
+"best-first beam search"
+],
+"summary": "Expands states layer by layer, deduplicating generated successors by hash and keeping only the highest-scoring beam_width states per depth, then returns the best state and its action sequence in O(depth * beam_width * branching) time. States must supply score_type, action_type, hash(), is_terminal() and generate_next_states(callback), and the search is single-use via an assert(!finished) guard.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3552
+]
+},
+{
+"id": 3499,
+"core": "suffix-automaton",
+"names": [
+"suffix automaton",
+"suffix-automaton",
+"SAM",
+"DAWG",
+"directed acyclic word graph",
+"minimal DFA of all suffixes"
+],
+"summary": "Implements an online suffix automaton supporting add_letter in amortized O(1) (O(26) here) and substring membership queries is_inside in O(length). Transitions are a fixed array of 26 entries per state and links/lengths are vectors, with an is_inside helper but no occurrence or distinct-substring utilities.",
+"scope": "specialized",
+"specialization": "fixed 26-letter lowercase alphabet",
+"also": [],
+"same_as": [
+3499,
+3501,
+3504
+]
+},
+{
+"id": 3572,
+"core": "trueskill",
+"names": [
+"TrueSkill",
+"trueskill",
+"Bayesian Bradley-Terry",
+"Bayesian online ranking",
+"Weng-Lin ranking",
+"Bayesian skill rating"
+],
+"summary": "Maintains Gaussian skill beliefs (mu, sigma) for players and updates them from pairwise game results using the Bayesian Bradley-Terry approximation of Weng and Lin, exposing the pairwise win probability p(i,q). The update takes a dict mapping players to ranks (lower is better), treats ties as 0.5, uses hard-coded constants beta=25/6, mu=25, sigma=25/3, and includes a matplotlib simulation demo.",
+"scope": "specialized",
+"specialization": "two-player no-team comparisons with fixed constants (mu=25, sigma=25/3, beta=25/6)",
+"also": [],
+"same_as": [
+3572
+]
+},
+{
+"id": 3504,
+"core": "suffix-automaton",
+"names": [
+"suffix automaton",
+"suffix-automaton",
+"SAM",
+"DAWG",
+"directed acyclic word graph",
+"minimal DFA of all suffixes"
+],
+"summary": "Builds a suffix automaton online with the standard clone/suffix-link construction in O(26N) using global fixed-size arrays for transitions, links and maximum lengths. The single ins(x, w) routine assumes alphabet size 26 and preallocated arrays of 200069/400069, with no class wrapper or query helpers.",
+"scope": "specialized",
+"specialization": "fixed 26-letter alphabet and hard-coded global array capacities",
+"also": [],
+"same_as": [
+3499,
+3501,
+3504
+]
+},
+{
+"id": 3501,
+"core": "suffix-automaton",
+"names": [
+"suffix automaton",
+"suffix-automaton",
+"SAM",
+"DAWG",
+"directed acyclic word graph",
+"minimal DFA of all suffixes"
+],
+"summary": "Implements an online suffix automaton (map<char,int> transitions) with suffix links, first-occurrence positions and clone flags, supporting all occurrence listing, distinct-substring counting and suffix-array generation from the automaton in O(N log sigma) construction time. It exposes a rich API (init, genIlnk, allOccur, numDistinct) and a DFS in main that builds a suffix array by traversing inverse suffix links.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3499,
+3501,
+3504
+]
+},
+{
+"id": 3749,
+"core": "rod-cutting",
+"names": [
+"rod cutting",
+"rod-cutting",
+"rod cutting problem",
+"rod-cutting DP",
+"optimal rod cutting"
+],
+"summary": "Solves the rod-cutting problem with bottom-up dynamic programming, computing the maximum revenue for every length up to len in O(len * vsize) time and O(len) space, with rod_cut returning the optimum and rod_cutting_witness printing the chosen cuts. Prices are passed as a C array whose indices start at 1 with index 0 unused, and main() contains hard-coded sample runs.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3749
+]
+},
+{
+"id": 3379,
+"core": "tandem-repeats",
+"names": [
+"tandem repeats",
+"tandem-repeats",
+"tandem repeat finding",
+"Maine-Lorentz algorithm",
+"Z-function tandem repeats",
+"repeated substring detection"
+],
+"summary": "Finds and prints all tandem repeats (adjacent repeated substrings) in a string using a divide-and-conquer scheme with four Z-functions in O(n log n) total time. The implementation is a set of free functions operating on std::string with a shift offset for recursion, using '#' sentinels in the Z-function inputs and printing intervals directly.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3379,
+3380
+]
+},
+{
+"id": 3380,
+"core": "tandem-repeats",
+"names": [
+"tandem repeats",
+"tandem-repeats",
+"tandem repeat finding",
+"Maine-Lorentz algorithm",
+"Z-function tandem repeats",
+"repeated substring detection"
+],
+"summary": "Finds all tandem repeats (two consecutive equal substrings) by recursively splitting the string and using Z-functions of reversed and concatenated pieces, reporting intervals in O(n log n) time. This is a header-only free-function version with Vietnamese comments and the same shift-offset recursion and '#' sentinel trick as the codelibrary implementation.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3379,
+3380
+]
+}
+]

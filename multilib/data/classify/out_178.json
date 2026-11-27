@@ -1,0 +1,240 @@
+[
+{
+"id": 1078,
+"core": "delaunay-triangulation",
+"names": [
+"Delaunay triangulation",
+"divide-and-conquer Delaunay",
+"FastDelaunay",
+"quad-edge Delaunay",
+"delaunay-triangulation",
+"Delaunay triangulation via quad-edge"
+],
+"summary": "Computes the Delaunay triangulation of a set of 2D points in O(n log n) using a divide-and-conquer quad-edge structure, returning counter-clockwise triangles as flattened point triples. It uses a global free list of Quad edges and an exact incircle predicate with 128-bit arithmetic, and requires unique points with integer-like coordinates.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1078,
+1080,
+1313
+]
+},
+{
+"id": 1080,
+"core": "delaunay-triangulation",
+"names": [
+"Delaunay triangulation",
+"divide-and-conquer Delaunay",
+"FastDelaunay",
+"quad-edge Delaunay",
+"delaunay-triangulation",
+"Delaunay triangulation via quad-edge"
+],
+"summary": "Computes the Delaunay triangulation of a set of 2D points in O(n log n) using a divide-and-conquer quad-edge structure, returning counter-clockwise triangles as flattened point triples. It uses a global free list of Quad edges and an exact incircle predicate with 128-bit arithmetic, and requires unique points with integer-like coordinates.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1078,
+1080,
+1313
+]
+},
+{
+"id": 1313,
+"core": "delaunay-triangulation",
+"names": [
+"Delaunay triangulation",
+"divide-and-conquer Delaunay",
+"FastDelaunay",
+"quad-edge Delaunay",
+"delaunay-triangulation",
+"Delaunay triangulation via quad-edge"
+],
+"summary": "Computes the Delaunay triangulation of 2D integer points in O(n log n) with the divide-and-conquer quad-edge algorithm, returning flattened counter-clockwise triangles. Despite the Voronoi Diagram filename it builds no Voronoi diagram, and the triangulation is followed by an unused double-precision point and vector utility section.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1078,
+1080,
+1313
+]
+},
+{
+"id": 1079,
+"core": "delaunay-triangulation-3d-hull",
+"names": [
+"Delaunay triangulation via 3D convex hull",
+"paraboloid lifting Delaunay",
+"lifting map Delaunay",
+"3D hull Delaunay",
+"delaunay-triangulation-3d-hull",
+"Delaunay triangulation by convex hull in 3D"
+],
+"summary": "Computes the Delaunay triangulation in O(n^2) by lifting points to the paraboloid (x, y, x^2+y^2) and taking the lower faces of their 3D convex hull, emitting triangles through a callback. It handles the n=3 case directly, assumes no duplicates and no three collinear or four cocircular points, and delegates the hull to a separate hull3d routine.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1079,
+1086
+]
+},
+{
+"id": 1082,
+"core": "delaunay-triangulation-convex-polygon",
+"names": [
+"Delaunay triangulation of a convex polygon",
+"convex polygon Delaunay triangulation",
+"incremental flip Delaunay",
+"edge-flip Delaunay triangulation",
+"delaunay-triangulation-convex-polygon",
+"Delaunay flip algorithm"
+],
+"summary": "Computes the ordinary or farthest-point Delaunay triangulation of a convex polygon by randomized incremental vertex insertion with recursive edge flips driven by incircle tests, returning triangles as index triples. It requires the input to be the vertices of a convex polygon in cyclic order, uses FastSet to locate insertion neighbours, and assumes coordinates whose fourth power does not overflow.",
+"scope": "specialized",
+"specialization": "convex polygon vertices in cyclic order; optional farthest-point Delaunay; coordinates bounded to avoid fourth-power overflow",
+"also": [],
+"same_as": [
+1082
+]
+},
+{
+"id": 1088,
+"core": "delaunay-triangulation-bowyer-watson",
+"names": [
+"Bowyer-Watson algorithm",
+"incremental Delaunay triangulation",
+"Bowyer-Watson",
+"incremental insertion Delaunay",
+"delaunay-triangulation-bowyer-watson",
+"Delaunay triangulation"
+],
+"summary": "Builds a Delaunay triangulation by Bowyer-Watson incremental insertion, removing triangles whose circumcircle contains the new point and retriangulating the cavity boundary in O(N^2 log N). It seeds the triangulation with three large bounding points, requires the input points not to be all collinear, and assumes small coordinates with circumradii well below 1e9.",
+"scope": "specialized",
+"specialization": "input not all collinear; coordinates around 1e4 with small final circumradii",
+"also": [],
+"same_as": [
+1088
+]
+},
+{
+"id": 1086,
+"core": "delaunay-triangulation-3d-hull",
+"names": [
+"Delaunay triangulation via 3D convex hull",
+"paraboloid lifting Delaunay",
+"lifting map Delaunay",
+"3D hull Delaunay",
+"delaunay-triangulation-3d-hull",
+"Delaunay triangulation by convex hull in 3D"
+],
+"summary": "Computes the Delaunay triangulation in O(N log N) by lifting points to the paraboloid and extracting downward-facing faces from hull3dFast, returning triangles as point triples. It is templated on a coordinate type large enough for fourth powers and special-cases all-concyclic input by sorting points around the first vertex.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1079,
+1086
+]
+},
+{
+"id": 1126,
+"core": "online-half-plane-intersection",
+"names": [
+"online half-plane intersection",
+"dynamic half-plane intersection",
+"half-plane intersection data structure",
+"HalfplaneSet",
+"online HPI",
+"half-plane intersection"
+],
+"summary": "Maintains the intersection of half-planes under online insertion in amortized O(log n) per addition, supporting maximum dot-product queries and area retrieval. It stores half-planes in an ordered map keyed by outward normals in polar order, deleting violated constraints as new ones arrive and tracking the polygon area incrementally.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1126
+]
+},
+{
+"id": 1196,
+"core": "minkowski-sum",
+"names": [
+"Minkowski sum",
+"Minkowski sum of convex polygons",
+"polygon Minkowski sum",
+"Minkowski addition",
+"minkowski-sum",
+"convex polygon Minkowski sum"
+],
+"summary": "Computes the Minkowski sum of several polygons by concatenating their edge vectors, sorting them by polar angle, and walking the sorted edges from an accumulated initial point in O(E log E). It assumes convex polygons supplied as ordered vertex lists and returns the resulting polygon as a vector of points.",
+"scope": "specialized",
+"specialization": "convex polygons only, given as ordered vertex lists",
+"also": [],
+"same_as": [
+1196
+]
+},
+{
+"id": 2653,
+"core": "adaptive-simpson-integration",
+"names": [
+"Adaptive Simpson's rule",
+"adaptive Simpson integration",
+"Simpson's rule",
+"adaptive quadrature",
+"recursive Simpson integration",
+"quad"
+],
+"summary": "Numerically approximates a definite integral by recursively bisecting the interval and applying Simpson's rule until the estimated error is within eps, using Richardson extrapolation for the returned estimate. It is templated over any callable, defaults to eps = 1e-8, and stops subdivision at intervals smaller than 1e-10.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2653
+]
+},
+{
+"id": 1168,
+"core": "line-convex-polygon-intersection",
+"names": [
+"line-convex polygon intersection",
+"line-hull intersection",
+"lineHull",
+"intersect a line with a convex polygon",
+"line-convex hull intersection",
+"line-convex-polygon-intersection"
+],
+"summary": "Finds where a line intersects a convex polygon in O(log n), returning a pair of edge indices that encodes no hit, a corner touch, an along-edge case, or two crossed edges in hit order. It locates extreme vertices via the exported extrVertex routine and then binary-searches each chain, requiring a ccw polygon with no collinear points.",
+"scope": "specialized",
+"specialization": "convex polygon only (ccw, no collinear vertices)",
+"also": [],
+"same_as": [
+1165,
+1168
+]
+},
+{
+"id": 1165,
+"core": "line-convex-polygon-intersection",
+"names": [
+"line-convex polygon intersection",
+"line-hull intersection",
+"lineHull",
+"intersect a line with a convex polygon",
+"line-convex hull intersection",
+"line-convex-polygon-intersection"
+],
+"summary": "Finds where a line intersects a convex polygon in O(log n), returning a pair of edge indices that encodes no hit, a corner touch, an along-edge case, or two crossed edges in hit order. It locates extreme vertices via the exported extrVertex routine and then binary-searches each chain, requiring a ccw polygon with no collinear points.",
+"scope": "specialized",
+"specialization": "convex polygon only (ccw, no collinear vertices)",
+"also": [],
+"same_as": [
+1165,
+1168
+]
+}
+]

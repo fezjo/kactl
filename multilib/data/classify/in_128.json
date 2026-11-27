@@ -1,0 +1,62 @@
+[
+{
+"id": 612,
+"file": "multilib/data-structures/offline-set-intersection/maspypy__offline_set_intersection.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2584,
+"file": "multilib/number-theory/prime-sum/maspypy__prime_sum.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2042,
+"file": "multilib/graph/reachability/maspypy__reachability.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1270,
+"file": "multilib/geometry/range-closest-pair/maspypy__range_closest_pair_query.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1752,
+"file": "multilib/graph/heavy-light-decomposition/ei1333__heavy-light-decomposition.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 1749,
+"file": "multilib/graph/heavy-light-decomposition/NyaanNyaan__heavy-light-decomposition.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 1762,
+"file": "multilib/graph/heavy-light-decomposition/other/indy256__heavy_light_decomposition.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 1761,
+"file": "multilib/graph/heavy-light-decomposition/other/indy256__HeavyLight.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 1298,
+"file": "multilib/geometry/segment-intersection/other/indy256__segments_intersection.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 1791,
+"file": "multilib/graph/incremental-max-flow/maspypy__incremental_maxflow.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1018,
+"file": "multilib/geometry/circle-circle-intersection/CircleIntersection.h",
+"repo": "kth/kactl"
+},
+{
+"id": 3723,
+"file": "multilib/various/offline-online-dp/ei1333__online-offline-dp.hpp",
+"repo": "ei1333/library"
+}
+]

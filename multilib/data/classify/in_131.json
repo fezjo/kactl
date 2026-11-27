@@ -1,0 +1,62 @@
+[
+{
+"id": 629,
+"file": "multilib/data-structures/pareto-frontier/other/brunomaletta__dominatorPoints.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 1585,
+"file": "multilib/graph/dominator-tree/other/brunomaletta__dominatorTree.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 1074,
+"file": "multilib/geometry/coordinate-domination/other/spaghetti-source__coordinate_domination.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 1579,
+"file": "multilib/graph/dominator-tree/NyaanNyaan__dominator-tree.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3541,
+"file": "multilib/various/3d-dominance-dp/other/brunomaletta__dominacao3d.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 1582,
+"file": "multilib/graph/dominator-tree/maspypy__dominator_tree.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1285,
+"file": "multilib/geometry/rotational-sweep/other/brunomaletta__sweepDirection.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 1089,
+"file": "multilib/geometry/delaunay-triangulation/other/brunomaletta__delaunay.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 3411,
+"file": "multilib/strings/non-dominated-suffix/maspypy__non_dominated_suffix.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1303,
+"file": "multilib/geometry/simple-polygon-check/other/brunomaletta__simplePolygon.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 1583,
+"file": "multilib/graph/dominator-tree/other/ShahjalalShohag__Dominator_Tree.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1586,
+"file": "multilib/graph/dominator-tree/other/dacin21__dominator_tree.cpp",
+"repo": "dacin21/dacin21_codebook"
+}
+]

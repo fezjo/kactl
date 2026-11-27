@@ -1,0 +1,62 @@
+[
+{
+"id": 405,
+"file": "multilib/data-structures/fenwick-tree/other/indy256__FenwickTree.kt",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 2486,
+"file": "multilib/number-theory/modint/other/indy256__ModInt.kt",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 2579,
+"file": "multilib/number-theory/prime-factorization/other/indy256__Factorization.kt",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 1530,
+"file": "multilib/graph/dijkstra/other/indy256__Dijkstra.kt",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 2762,
+"file": "multilib/numerical/determinant/other/indy256__Determinant.kt",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 939,
+"file": "multilib/data-structures/treap/other/indy256__Treap.kt",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 509,
+"file": "multilib/data-structures/lazy-segment-tree/other/indy256__SegmentTree.kt",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 1555,
+"file": "multilib/graph/dinic/other/indy256__MaxFlowDinic.kt",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 1064,
+"file": "multilib/geometry/convex-hull/other/indy256__ConvexHull.kt",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 2142,
+"file": "multilib/graph/topological-sort/other/indy256__TopologicalSort.kt",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 1395,
+"file": "multilib/graph/bipartite-matching/other/indy256__MaxBipartiteMatchingEV.kt",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 3736,
+"file": "multilib/various/quicksort/other/indy256__QuickSort.kt",
+"repo": "indy256/codelibrary"
+}
+]

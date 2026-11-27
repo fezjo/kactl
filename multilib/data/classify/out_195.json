@@ -1,0 +1,320 @@
+[
+{
+"id": 1333,
+"core": "bellman-ford",
+"names": [
+"bellman-ford",
+"Bellman-Ford",
+"Bellman Ford",
+"Ford-Bellman",
+"Bellman Ford algorithm",
+"BF"
+],
+"summary": "Computes single-source shortest paths in a graph with possibly negative weights using O(VE) Bellman-Ford relaxation, marking unreachable nodes as inf and nodes reachable from negative cycles as -inf. Comparatively unusual implementation sorts edges by a vertex key and uses a bounded iteration limit (V/2+2) instead of V-1, followed by a final propagation pass for negative cycles.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1333,
+1336,
+1338,
+1339,
+1343,
+1337,
+1334,
+1344,
+1342,
+1335
+]
+},
+{
+"id": 1336,
+"core": "bellman-ford",
+"names": [
+"bellman-ford",
+"Bellman-Ford",
+"Bellman Ford",
+"Ford-Bellman",
+"Bellman Ford algorithm",
+"BF"
+],
+"summary": "Computes single-source shortest paths with possibly negative edges in O(VE) using a templated numeric type, with unreachable distances set to the type's max and negative-cycle-affected distances to its min. After V-1 relaxation rounds it runs a separate propagation pass over all vertices to mark every node reachable from a negative cycle.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1333,
+1336,
+1338,
+1339,
+1343,
+1337,
+1334,
+1344,
+1342,
+1335
+]
+},
+{
+"id": 1338,
+"core": "bellman-ford",
+"names": [
+"bellman-ford",
+"Bellman-Ford",
+"Bellman Ford",
+"Ford-Bellman",
+"Bellman Ford algorithm",
+"BF"
+],
+"summary": "A standalone Bellman-Ford program that detects whether a negative-weight cycle is reachable from a given source and, if so, reconstructs and prints one such cycle. It performs N relaxation rounds over an edge array with integer distances clamped against overflow, then follows predecessor pointers N times to enter and print the cycle.",
+"scope": "specialized",
+"specialization": "int32 weights only, fixed capacity N=3e5+9, standalone program that reports a reachable negative cycle",
+"also": [],
+"same_as": [
+1333,
+1336,
+1338,
+1339,
+1343,
+1337,
+1334,
+1344,
+1342,
+1335
+]
+},
+{
+"id": 1339,
+"core": "bellman-ford",
+"names": [
+"bellman-ford",
+"Bellman-Ford",
+"Bellman Ford",
+"Ford-Bellman",
+"Bellman Ford algorithm",
+"BF"
+],
+"summary": "Computes shortest paths with negative weights (useful for difference constraints of the form x_i - x_j < k) in O(VE) using Bellman-Ford relaxation. Distinctively it is a fixed-size template class that propagates -INF to all neighbors of a negative-cycle vertex via recursive genBad and tracks predecessors.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1333,
+1336,
+1338,
+1339,
+1343,
+1337,
+1334,
+1344,
+1342,
+1335
+]
+},
+{
+"id": 1343,
+"core": "bellman-ford",
+"names": [
+"bellman-ford",
+"Bellman-Ford",
+"Bellman Ford",
+"Ford-Bellman",
+"Bellman Ford algorithm",
+"BF"
+],
+"summary": "Computes single-source shortest paths allowing negative edges in O(VE), using INT64_MAX for unreachable nodes and INT64_MIN for vertices affected by negative cycles. After n-1 relaxation rounds it propagates negative-cycle effects with an explicit stack over the adjacency list.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1333,
+1336,
+1338,
+1339,
+1343,
+1337,
+1334,
+1344,
+1342,
+1335
+]
+},
+{
+"id": 1337,
+"core": "bellman-ford",
+"names": [
+"bellman-ford",
+"Bellman-Ford",
+"Bellman Ford",
+"Ford-Bellman",
+"Bellman Ford algorithm",
+"BF"
+],
+"summary": "Computes single-source shortest paths with negative edges via Bellman-Ford relaxation in O(VE), returning distances and parent pointers with infty and -infty sentinels and clamping. A template END flag makes it either return empty arrays immediately upon detecting a negative cycle or continue so all affected nodes get -infty distances.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1333,
+1336,
+1338,
+1339,
+1343,
+1337,
+1334,
+1344,
+1342,
+1335
+]
+},
+{
+"id": 1334,
+"core": "bellman-ford",
+"names": [
+"bellman-ford",
+"Bellman-Ford",
+"Bellman Ford",
+"Ford-Bellman",
+"Bellman Ford algorithm",
+"BF"
+],
+"summary": "Computes single-source shortest paths with negative edges in O(VE) using a templated edge type, with an optional goal vertex to support negative-cycle reporting. If relaxation still succeeds after N rounds it propagates negative flags graph-wide and returns an empty vector when the goal is affected.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1333,
+1336,
+1338,
+1339,
+1343,
+1337,
+1334,
+1344,
+1342,
+1335
+]
+},
+{
+"id": 1344,
+"core": "bellman-ford",
+"names": [
+"bellman-ford",
+"Bellman-Ford",
+"Bellman Ford",
+"Ford-Bellman",
+"Bellman Ford algorithm",
+"BF"
+],
+"summary": "Computes shortest distances from a start to a target with Bellman-Ford in O(NM), returning whether the target distance is bounded and its value. It uses three repeated relaxation passes over an edge list to identify vertices whose distance keeps decreasing, marking them -INF.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1333,
+1336,
+1338,
+1339,
+1343,
+1337,
+1334,
+1344,
+1342,
+1335
+]
+},
+{
+"id": 1542,
+"core": "dijkstra",
+"names": [
+"dijkstra",
+"Dijkstra",
+"Dijkstra's algorithm",
+"Dijkstra shortest path",
+"priority-queue Dijkstra",
+"Dijkstra's shortest path algorithm"
+],
+"summary": "Computes single-source shortest paths with non-negative edge weights in O(E log V) using a priority-queue Dijkstra implementation, with unreachable nodes stored as LLONG_MAX. It uses a min-heap built from negated weights, skips stale queue entries, and its documentation directs users to Bellman-Ford for negative weights.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1542
+]
+},
+{
+"id": 1342,
+"core": "bellman-ford",
+"names": [
+"bellman-ford",
+"Bellman-Ford",
+"Bellman Ford",
+"Ford-Bellman",
+"Bellman Ford algorithm",
+"BF"
+],
+"summary": "Implements Bellman-Ford in O(VE) returning a negative-cycle flag, distances, and predecessors, plus a separate find_negative_cycle routine that reconstructs an actual cycle from predecessor links. The relaxation loop terminates early when no distances change, and the cycle finder walks predecessors with a position map to detect a repeat.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1333,
+1336,
+1338,
+1339,
+1343,
+1337,
+1334,
+1344,
+1342,
+1335
+]
+},
+{
+"id": 1335,
+"core": "bellman-ford",
+"names": [
+"bellman-ford",
+"Bellman-Ford",
+"Bellman Ford",
+"Ford-Bellman",
+"Bellman Ford algorithm",
+"BF"
+],
+"summary": "A templated Bellman-Ford class supporting shortest-path queries between arbitrary pairs with negative edges in O(VE). Distinctively it precomputes per-vertex reachability via DFS to filter edges during relaxation and reports a negative loop through an output flag in build.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1333,
+1336,
+1338,
+1339,
+1343,
+1337,
+1334,
+1344,
+1342,
+1335
+]
+},
+{
+"id": 1945,
+"core": "min-cost-max-flow",
+"names": [
+"min-cost-max-flow",
+"MCMF",
+"min-cost flow",
+"minimum cost flow",
+"min-cost max-flow",
+"successive shortest path"
+],
+"summary": "Implements minimum-cost maximum flow by successive shortest augmenting paths, using Dijkstra with Johnson potentials initialized by Bellman-Ford, in O(FM log M) for integer capacities. It supports adding directed edges with capacity and cost via ae, assumes no negative-cost cycles, and exposes calc(s,t) returning total flow and cost.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1945
+]
+}
+]

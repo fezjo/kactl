@@ -1,0 +1,239 @@
+[
+{
+"id": 2572,
+"core": "prime-counting",
+"names": [
+"prime counting",
+"prime-counting function",
+"prime_pi",
+"prime pi",
+"pi(n)",
+"Legendre prime counting"
+],
+"summary": "Computes prime_pi(N), the number of primes at most N, in sublinear time via a combinatorial method that maintains smalls, roughs and larges arrays. It is a single self-contained function copied from a Yosupo submission, with special cases for N <= 1 and N = 2 and a square-root bound v = isqrt(N).",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2572
+]
+},
+{
+"id": 2607,
+"core": "segmented-sieve",
+"names": [
+"segmented sieve",
+"wheel sieve",
+"wheel factorization sieve",
+"bit-packed sieve of Eratosthenes",
+"sieve of Eratosthenes",
+"fast prime sieve"
+],
+"summary": "Enumerates all primes up to MAX with a segmented sieve that uses a wheel for 3, 5, 7, 11, 13, stores only odd numbers in 64-bit bitmasks, and reports each prime through a callback func(p). It is hard-wired to a fixed wheel pattern and a fixed table of the 6536 primes below 2^16, and the notes outline the changes needed to sieve a large interval [L, R].",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2607
+]
+},
+{
+"id": 3365,
+"core": "next-occurrence-array",
+"names": [
+"next occurrence table",
+"next index table",
+"next occurrence array",
+"next position table",
+"character next occurrence",
+"next-occurrence preprocessing"
+],
+"summary": "Builds x[i][c] = the smallest j >= i with s[j] == c for every position and lowercase letter, computed in O(26*n) by scanning the string backwards. It is a preprocessing utility rather than a full matching algorithm, restricted to lowercase 'a'-'z' and stored as vector<array<int,26>> with n used as the absent-occurrence sentinel.",
+"scope": "specialized",
+"specialization": "lowercase letters 'a'-'z' only; returns next-occurrence index (n if absent) for each position and character",
+"also": [],
+"same_as": [
+3365
+]
+},
+{
+"id": 2796,
+"core": "fast-fourier-transform",
+"names": [
+"FFT",
+"fast Fourier transform",
+"Cooley-Tukey FFT",
+"radix-2 FFT",
+"FFT convolution",
+"complex FFT"
+],
+"summary": "Implements the radix-2 Cooley-Tukey FFT on a hand-written Complex struct with cached twiddle factors and provides multiply() for convolving real or integer coefficient vectors. It uses a trick that packs two real sequences into one complex sequence, plus a my_round helper to convert double results back to long long.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2796
+]
+},
+{
+"id": 3490,
+"core": "suffix-array",
+"names": [
+"suffix array",
+"SA",
+"SA-IS",
+"suffix array by induced sorting",
+"suffix array with LCP",
+"induced sorting suffix array"
+],
+"summary": "Constructs the suffix array in O(n + alphabet_size) time using SA-IS induced sorting, and additionally provides Kasai's linear LCP array, a distinct-substring count and kth-distinct-substring queries. suffix_array() is templated over container and element type with a configurable [first, last] alphabet range and appends a zero sentinel, while the auxiliary routines take std::string.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3490
+]
+},
+{
+"id": 3521,
+"core": "sunday-algorithm",
+"names": [
+"Sunday algorithm",
+"Sunday string matching",
+"Sunday search",
+"Sunday's algorithm",
+"quick search (Sunday)",
+"one-pass skip string search"
+],
+"summary": "Finds all occurrences of a pattern in a text with Sunday's algorithm, which aligns left-to-right and shifts by the skip value of the character just past the current window. It builds a 256-entry bad-character skip table in O(m), has O(nm) worst case but fast random-case behaviour, and a driver prints 1-based occurrence counts and positions for SPOJ 21524.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3521
+]
+},
+{
+"id": 3317,
+"core": "boyer-moore",
+"names": [
+"Boyer-Moore",
+"BM algorithm",
+"Boyer-Moore string matching",
+"Boyer-Moore search",
+"BM string search",
+"Boyer-Moore algorithm"
+],
+"summary": "Implements Boyer-Moore string matching using both the bad-character skip table and the good-suffix next table, comparing right-to-left and shifting by the larger of the two heuristics. It is restricted to lowercase 'a'-'z' via a 26-entry skip array and returns only the number of matches rather than their positions.",
+"scope": "specialized",
+"specialization": "lowercase letters 'a'-'z' only; returns match count, not positions",
+"also": [],
+"same_as": [
+3317,
+3318
+]
+},
+{
+"id": 3318,
+"core": "boyer-moore",
+"names": [
+"Boyer-Moore",
+"BM algorithm",
+"Boyer-Moore string matching",
+"Boyer-Moore search",
+"BM string search",
+"Boyer-Moore algorithm"
+],
+"summary": "Provides Boyer-Moore search with bad-character and good-suffix tables as the main matcher, and also contains a complete Knuth-Morris-Pratt matcher with a failure-function table for comparison. The Boyer-Moore struct uses a 256-entry skip table and returns 0-based occurrence positions, which the driver prints 1-based for SPOJ 21524.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"knuth-morris-pratt"
+],
+"same_as": [
+3317,
+3318
+]
+},
+{
+"id": 2838,
+"core": "polynomial-inversion",
+"names": [
+"polynomial inversion",
+"Newton iteration polynomial inverse",
+"poly inv",
+"inverse polynomial modulo x^n",
+"power series inversion",
+"Newton's method for polynomials"
+],
+"summary": "Computes A^{-1} mod x^n with Newton doubling (B = 2B - A B^2 truncated) and applies the same scheme to polynomial square root, quotient/remainder, logarithm and exponential. It depends on external FFT.h and Poly.h helpers such as poly, conv and RSZ, and asserts A[0]=1 for sqrt/log and A[0]=0 for exp.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"polynomial-square-root",
+"polynomial-division",
+"polynomial-logarithm",
+"polynomial-exponential"
+],
+"same_as": [
+2838
+]
+},
+{
+"id": 3084,
+"core": "number-theoretic-transform",
+"names": [
+"NTT",
+"number theoretic transform",
+"number-theoretic transformation",
+"modular FFT",
+"finite field DFT",
+"NTT convolution"
+],
+"summary": "Implements an in-place radix-2 decimation-in-frequency Cooley-Tukey NTT over F_p together with ntt_convolution, which falls back to naive O(nm) multiplication when either input has size at most 32. It is templated on PRIME but only supports the listed Proth primes p = a*2^b + 1 with a proth_prime<PRIME> specialization, and requires the transform length to be a power of two not exceeding 2^b.",
+"scope": "specialized",
+"specialization": "only Proth primes with predefined parameters (p = a*2^b + 1); power-of-two transform length up to 2^b",
+"also": [],
+"same_as": [
+3084
+]
+},
+{
+"id": 2912,
+"core": "karatsuba-multiplication",
+"names": [
+"Karatsuba",
+"Karatsuba multiplication",
+"Karatsuba algorithm",
+"Karatsuba-Ofman",
+"divide-and-conquer polynomial multiplication",
+"Karatsuba polynomial multiplication"
+],
+"summary": "Multiplies two polynomials modulo a fixed global MOD using recursive Karatsuba splitting, with a schoolbook O(n^2) base case for n <= 32. It requires n to be a power of two, uses a fixed global buffer buf[10000000] via a moving pointer, and expects the caller to zero a, b, c and normalise coefficients afterwards.",
+"scope": "specialized",
+"specialization": "fixed global modulus MOD; input size must be a power of two; fixed global scratch buffer; coefficients taken modulo MOD",
+"also": [],
+"same_as": [
+2912
+]
+},
+{
+"id": 3608,
+"core": "divide-and-conquer-dp-optimization",
+"names": [
+"divide and conquer DP optimization",
+"D&C DP optimization",
+"divide-and-conquer optimization",
+"monotone DP optimization",
+"divide and conquer dynamic programming",
+"D&C optimization"
+],
+"summary": "Applies divide-and-conquer optimization to dp[i][j] = min_{k<j}(dp[i-1][k] + C[k][j]), computing the row midpoint by scanning the monotone optimal-k range and recursing on the two halves. It is a concrete hard-coded solution to CF 321E with fixed array sizes and a prefix-summed cost matrix, not a reusable generic function.",
+"scope": "specialized",
+"specialization": "specific recurrence dp[i][j] = min_{k<j}(dp[i-1][k] + C[k][j]) with monotone optimal split; fixed dimensions and cost matrix from CF 321E",
+"also": [],
+"same_as": [
+3608
+]
+}
+]

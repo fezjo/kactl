@@ -1,0 +1,62 @@
+[
+{
+"id": 1139,
+"file": "multilib/geometry/kd-tree/maspypy__dual_kdtree_monoid.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1142,
+"file": "multilib/geometry/kd-tree/maspypy__kdtree_monoid.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1141,
+"file": "multilib/geometry/kd-tree/maspypy__kdtree_acted_monoid.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1152,
+"file": "multilib/geometry/kd-tree/other/sharaelong__kdTree.h",
+"repo": "sharaelong/kactl"
+},
+{
+"id": 1144,
+"file": "multilib/geometry/kd-tree/other/bicsi__KDTree.h",
+"repo": "bicsi/kactl"
+},
+{
+"id": 3146,
+"file": "multilib/numerical/polynomial-roots/PolyRoots.h",
+"repo": "kth/kactl"
+},
+{
+"id": 3150,
+"file": "multilib/numerical/polynomial-roots/other/hockyy__PolyRoots.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 3149,
+"file": "multilib/numerical/polynomial-roots/other/bqi343__PolyRoots.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 3549,
+"file": "multilib/various/ancestor-closed-set-knapsack/maspypy__ancestor_closed_set_knapsack.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1151,
+"file": "multilib/geometry/kd-tree/other/ngthanhtrung23__KDTree.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 1599,
+"file": "multilib/graph/dynamic-biconnectivity/other/dacin21__dynamic_biconnectivity_lct.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 1512,
+"file": "multilib/graph/difference-constraints/NyaanNyaan__dual-of-shortest-path.hpp",
+"repo": "NyaanNyaan/library"
+}
+]

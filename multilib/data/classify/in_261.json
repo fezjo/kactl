@@ -1,0 +1,62 @@
+[
+{
+"id": 2124,
+"file": "multilib/graph/top-tree/ei1333__lazy-top-tree.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 3301,
+"file": "multilib/strings/aho-corasick/other/bqi343__AhoCorasickFixed.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 3474,
+"file": "multilib/strings/suffix-array/other/bqi343__SuffixArrayLinear.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 3453,
+"file": "multilib/strings/string-hashing/other/bqi343__HashRange__14.2_.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 3459,
+"file": "multilib/strings/string-hashing/other/ngthanhtrung23__hash.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 2778,
+"file": "multilib/numerical/fft/NyaanNyaan__complex-fft.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3652,
+"file": "multilib/various/inversion-count/other/ngthanhtrung23__count_inversions.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 3425,
+"file": "multilib/strings/palindromic-tree/other/bqi343__PalTree.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 3074,
+"file": "multilib/numerical/ntt/atcoder__convolution.hpp",
+"repo": "atcoder/ac-library"
+},
+{
+"id": 2424,
+"file": "multilib/number-theory/miller-rabin/NyaanNyaan__miller-rabin.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3065,
+"file": "multilib/numerical/ntt/NyaanNyaan__convolution.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3706,
+"file": "multilib/various/modular-subset-sum/maspypy__modular_subset_sum.hpp",
+"repo": "maspypy/library"
+}
+]

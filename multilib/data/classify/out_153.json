@@ -1,0 +1,302 @@
+[
+{
+"id": 900,
+"core": "splay-tree",
+"names": [
+"splay-tree",
+"splay tree",
+"SplayTree",
+"self-adjusting binary search tree",
+"splay BST",
+"lazy splay tree"
+],
+"summary": "Implements a 1-indexed splay tree with lazy reversal propagation and maintenance of path and subtree aggregates, used as the auxiliary tree of a link-cut tree. Supports splay, rotate and pull in amortized O(log N), but this file is only the splay-tree base fragment with no link/cut operations and long long aggregates hardcoded.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+900
+]
+},
+{
+"id": 1828,
+"core": "link-cut-tree",
+"names": [
+"link-cut-tree",
+"link-cut tree",
+"LinkCutTree",
+"LCT",
+"dynamic tree",
+"link cut tree"
+],
+"summary": "Implements a link-cut tree over a dynamic forest of unrooted trees supporting link, cut, connectivity, LCA, vertex updates and path or subtree aggregate queries in amortized O(log N). Distinctively it is one-indexed, built on a bundled splay tree with virtual-subtree aggregates, requires invertible operations for subtree queries, and offers getSub and getPath helpers.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1828,
+1829,
+1842,
+1843,
+1845,
+1846,
+1847,
+1850,
+1856
+]
+},
+{
+"id": 1842,
+"core": "link-cut-tree",
+"names": [
+"link-cut-tree",
+"link-cut tree",
+"LinkCutTree",
+"LCT",
+"dynamic tree",
+"link cut tree"
+],
+"summary": "Implements a link-cut tree maintaining a dynamic forest of unrooted trees with Link, Cut, LCA, path queries, subtree queries and vertex updates in amortized O(log N). Distinctively it is one-indexed, inherits a bundled SplayTree base with path and virtual-subtree aggregates, and models edge weights by inserting one extra node per edge.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1828,
+1829,
+1842,
+1843,
+1845,
+1846,
+1847,
+1850,
+1856
+]
+},
+{
+"id": 1856,
+"core": "link-cut-tree",
+"names": [
+"link-cut-tree",
+"link-cut tree",
+"LinkCutTree",
+"LCT",
+"dynamic tree",
+"link cut tree"
+],
+"summary": "Implements a link-cut tree for a dynamic forest supporting link, cut, connectivity, LCA, vertex updates and path or subtree queries in amortized O(log N). Distinctively it is one-indexed, generic over an aggregate type T with directional path aggregates for non-commutative operations, disallows lazy updates, and requires subtraction for subtree queries.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1828,
+1829,
+1842,
+1843,
+1845,
+1846,
+1847,
+1850,
+1856
+]
+},
+{
+"id": 1850,
+"core": "link-cut-tree",
+"names": [
+"link-cut-tree",
+"link-cut tree",
+"LinkCutTree",
+"LCT",
+"dynamic tree",
+"link cut tree"
+],
+"summary": "Implements a basic pointer-based link-cut tree over a dynamic unrooted forest supporting link, cut, connectivity, makeRoot and access in amortized O(log N). Distinctively it uses the path-parent pointer representation and provides only topology operations, with no path or subtree aggregates maintained since fix() holds only a placeholder comment.",
+"scope": "specialized",
+"specialization": "connectivity/topology only; no path or subtree aggregates",
+"also": [],
+"same_as": [
+1828,
+1829,
+1842,
+1843,
+1845,
+1846,
+1847,
+1850,
+1856
+]
+},
+{
+"id": 1829,
+"core": "link-cut-tree",
+"names": [
+"link-cut-tree",
+"link-cut tree",
+"LinkCutTree",
+"LCT",
+"dynamic tree",
+"link cut tree"
+],
+"summary": "Implements a basic pointer-based link-cut tree over a dynamic unrooted forest supporting link, cut, connectivity, makeRoot and access in amortized O(log N). Distinctively it relies on the path-parent pointer representation and exposes only topology operations, leaving aggregate maintenance as a placeholder comment inside fix().",
+"scope": "specialized",
+"specialization": "connectivity/topology only; no path or subtree aggregates",
+"also": [],
+"same_as": [
+1828,
+1829,
+1842,
+1843,
+1845,
+1846,
+1847,
+1850,
+1856
+]
+},
+{
+"id": 1843,
+"core": "link-cut-tree",
+"names": [
+"link-cut-tree",
+"link-cut tree",
+"LinkCutTree",
+"LCT",
+"dynamic tree",
+"link cut tree"
+],
+"summary": "Implements a link-cut tree for evaluating f^b(a) on functional graphs, with access, makeRoot, LCA, connectivity, path and subtree size queries, link/cut and vertex set in O(log N). Distinctively it is pointer-based with sz, sub and vsub fields, and adds special extra nodes plus setNex, delNex and getPar routines to handle cycles in the Applicant problem.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1828,
+1829,
+1842,
+1843,
+1845,
+1846,
+1847,
+1850,
+1856
+]
+},
+{
+"id": 2128,
+"core": "top-tree",
+"names": [
+"top-tree",
+"top tree",
+"TopTree",
+"dynamic top tree",
+"rake-and-compress tree",
+"top tree data structure"
+],
+"summary": "Implements a top tree, a generalization of link-cut trees that supports both path and subtree updates and queries on a dynamic forest in O(log N). Distinctively it uses rake and compress nodes with three children and lazy path-flip propagation, with user-supplied update and downdate hooks here instantiated for parity-based longest-path aggregates.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2128
+]
+},
+{
+"id": 985,
+"core": "weight-balanced-tree",
+"names": [
+"weight-balanced-tree",
+"weight-balanced tree",
+"WBT",
+"Adams tree",
+"Adams' weight balanced tree",
+"join-based weight-balanced tree"
+],
+"summary": "Implements Adams' weight-balanced tree sequence base with join-based rebalancing, using weight equal to size plus one, DELTA 3 and RATIO 2, providing merge, split and rotations in O(log N). Distinctively it is a CRTP base templated on Derived, Node and a PERSISTENT flag, so rebalancing clones nodes through self().clone() when persistence is enabled.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+985
+]
+},
+{
+"id": 1845,
+"core": "link-cut-tree",
+"names": [
+"link-cut-tree",
+"link-cut tree",
+"LinkCutTree",
+"LCT",
+"dynamic tree",
+"link cut tree"
+],
+"summary": "Implements a standard link-cut tree over a dynamic forest supporting access, find_root, link, cut, LCA and connectivity in amortized O(log N). Distinctively it is topology-only with no aggregate values, uses -1 sentinels, detects path-parent pointers in is_root, and requires v to be a represented-tree root for link.",
+"scope": "specialized",
+"specialization": "topology only; no path or subtree aggregates",
+"also": [],
+"same_as": [
+1828,
+1829,
+1842,
+1843,
+1845,
+1846,
+1847,
+1850,
+1856
+]
+},
+{
+"id": 1846,
+"core": "link-cut-tree",
+"names": [
+"link-cut-tree",
+"link-cut tree",
+"LinkCutTree",
+"LCT",
+"dynamic tree",
+"link cut tree"
+],
+"summary": "Implements an edge-weighted link-cut tree supporting dynamic link and cut of weighted edges, rootify, path sum queries and path range-add updates in amortized O(log N). Distinctively it stores values on synthetic edge nodes created one per edge and tracked in an aresta map, and combines lazy addition with reversal inside prop().",
+"scope": "specialized",
+"specialization": "edge weights only; path sum queries with lazy path add",
+"also": [],
+"same_as": [
+1828,
+1829,
+1842,
+1843,
+1845,
+1846,
+1847,
+1850,
+1856
+]
+},
+{
+"id": 1847,
+"core": "link-cut-tree",
+"names": [
+"link-cut-tree",
+"link-cut tree",
+"LinkCutTree",
+"LCT",
+"dynamic tree",
+"link cut tree"
+],
+"summary": "Implements a vertex-weighted link-cut tree supporting make_tree, rootify, link, cut, path sum queries and path range-add updates in amortized O(log N). Distinctively it stores values directly on vertices, maintains sz and sub with lazy add and reversal propagation, and is the vertex-weighted counterpart of the edge-weighted variant.",
+"scope": "specialized",
+"specialization": "vertex weights only; path sum queries with lazy path add",
+"also": [],
+"same_as": [
+1828,
+1829,
+1842,
+1843,
+1845,
+1846,
+1847,
+1850,
+1856
+]
+}
+]

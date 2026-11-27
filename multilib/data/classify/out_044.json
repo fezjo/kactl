@@ -1,0 +1,262 @@
+[
+{
+"id": 145,
+"core": "rsk-correspondence",
+"names": [
+"RSK correspondence",
+"RSK",
+"Robinson-Schensted-Knuth correspondence",
+"Schensted algorithm",
+"row insertion",
+"insertion and recording tableaux"
+],
+"summary": "Computes the RSK correspondence of an integer sequence, returning the insertion tableau X and the recording tableau Y, in O(N^1.5) worst-case time with an O(N^2) prefix-only variant. Distinctive: row insertion uses exponential (doubling) search per row, and the full version builds the tableau from two reversed prefix passes plus a complemented pass using a sqrt decomposition.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+145,
+146
+]
+},
+{
+"id": 146,
+"core": "rsk-correspondence",
+"names": [
+"RSK",
+"RSK correspondence",
+"Robinson-Schensted-Knuth correspondence",
+"Schensted algorithm",
+"bounded RSK",
+"fast RSK"
+],
+"summary": "Computes the RSK insertion tableau S(sigma) of a sequence using naive O(N^2) row insertion or an O(N sqrt(N) log N) fast variant built from sqrt decomposition and reversal passes. Distinctive: requires all elements of A to be distinct, exposes boundedRsk (first k rows) and fastRsk, and locates the bumping position with binary search rather than the doubling search of the maspypy version.",
+"scope": "specialized",
+"specialization": "permutations with distinct elements only; computes only the insertion tableau, no recording tableau",
+"also": [],
+"same_as": [
+145,
+146
+]
+},
+{
+"id": 147,
+"core": "rsk-recovery",
+"names": [
+"RSK recovery",
+"RSKrecover",
+"Greene's theorem",
+"Greene-Kleitman theorem",
+"recover LIS from RSK",
+"Schensted subsequence recovery"
+],
+"summary": "Recovers k disjoint increasing subsequences of a permutation of [0,N) that cover the maximum possible number of elements, in O(MN) time where M is the total length of the recovered subsequences. Distinctive: it performs RSK row insertion while recording type-3 swaps, then replays them backwards on linked lists using Greene's extension of Schensted's theorem and reconstructs the subsequences as index lists.",
+"scope": "specialized",
+"specialization": "permutations of [0,N) only; recovers k disjoint increasing subsequences",
+"also": [],
+"same_as": [
+147
+]
+},
+{
+"id": 2756,
+"core": "gaussian-elimination",
+"names": [
+"Gaussian elimination",
+"Gauss-Jordan elimination",
+"Gauss",
+"row reduction",
+"GE",
+"Gaussian elimination with partial pivoting"
+],
+"summary": "Computes the determinant of a matrix of doubles by Gaussian elimination with partial pivoting in O(n^2 m) time, using row swaps and elimination to accumulate the determinant. Distinctive: uses an epsilon of 1e-9 for pivot detection, accepts rectangular matrices, and returns the computed double determinant through an int return type.",
+"scope": "specialized",
+"specialization": "floating-point (double) matrices; determinant only; epsilon 1e-9",
+"also": [],
+"same_as": [
+217,
+2756,
+2757,
+2758,
+2974,
+2975
+]
+},
+{
+"id": 3109,
+"core": "p-recursive-sequence",
+"names": [
+"P-recursive sequence",
+"P-recursive",
+"polynomial recurrence",
+"holonomic sequence",
+"D-finite sequence",
+"P-recursive recurrence finding"
+],
+"summary": "Finds and applies a P-recursive recurrence F_0(n)A[n+m] + ... + F_m(n)A[n] = 0 for a modular sequence, supporting recurrence discovery with bounded order and degree, verification, sequence extension, kth-term computation via polynomial-matrix prefix products, and interpolation. Distinctive: it is templated over a modint type, builds an N by N linear system with N = (1+max_m)(1+max_deg) solved by solve_linear, rejects recurrences that fail full verification, and uses prefix_product_of_poly_matrix together with all_inverse for fast term computation.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3109
+]
+},
+{
+"id": 2757,
+"core": "gaussian-elimination",
+"names": [
+"Gaussian elimination",
+"determinant over composite modulus",
+"Euclidean elimination",
+"Gauss",
+"row reduction",
+"modular determinant"
+],
+"summary": "Computes the determinant of an integer matrix modulo an arbitrary runtime (possibly composite) modulus by elimination based on the Euclidean algorithm, in O(n^3 log n) time. Distinctive: it avoids modular inverses entirely by repeatedly swapping rows and subtracting quotient multiples, flips the determinant sign on each swap, and processes multiple test cases read from stdin.",
+"scope": "specialized",
+"specialization": "arbitrary runtime composite modulus; determinant only; Euclidean-style elimination without inverses",
+"also": [],
+"same_as": [
+217,
+2756,
+2757,
+2758,
+2974,
+2975
+]
+},
+{
+"id": 2758,
+"core": "gaussian-elimination",
+"names": [
+"Gaussian elimination",
+"Gauss-Jordan elimination",
+"Gauss",
+"modular Gaussian elimination",
+"row reduction",
+"determinant under prime modulus"
+],
+"summary": "Computes the determinant of a square matrix modulo a fixed prime using Gaussian elimination with modular inverses computed by Fermat's little theorem, in O(n^3) time. Distinctive: it hard-codes mod = 998244353 and N = 105, uses a largest-entry pivot heuristic, tracks sign flips from row swaps, and carries out elimination with modular arithmetic.",
+"scope": "specialized",
+"specialization": "fixed prime modulus 998244353, square matrices up to 105, determinant only",
+"also": [],
+"same_as": [
+217,
+2756,
+2757,
+2758,
+2974,
+2975
+]
+},
+{
+"id": 2974,
+"core": "gaussian-elimination",
+"names": [
+"Gaussian elimination",
+"Gauss-Jordan elimination",
+"Gauss",
+"linear system solver",
+"row reduction",
+"GE"
+],
+"summary": "Solves a linear system Ax = b over doubles by Gauss-Jordan elimination with partial pivoting, returning a status code (1 unique solution, 2 infinite solutions, -1 no solution) and the solution vector in O(n^2 m) time. Distinctive: it uses eps = 1e-9 for pivoting and consistency checks, reports free variables from missing pivot columns, and verifies the solution by substituting it back before returning.",
+"scope": "specialized",
+"specialization": "floating-point (double) linear systems; eps 1e-9",
+"also": [],
+"same_as": [
+217,
+2756,
+2757,
+2758,
+2974,
+2975
+]
+},
+{
+"id": 2975,
+"core": "gaussian-elimination",
+"names": [
+"Gaussian elimination",
+"Gauss-Jordan elimination",
+"Gauss",
+"modular linear system solver",
+"row reduction",
+"GE"
+],
+"summary": "Solves a linear system Ax = b modulo a fixed prime by Gaussian elimination with Fermat-computed inverses, returning the number of free variables (or -1 if inconsistent) and one solution vector. Distinctive: it hard-codes mod = 1e9+7 and N = 105, records pivot positions per column, checks consistency by substituting back modulo mod, and computes each pivot inverse with pow(pivot, mod-2).",
+"scope": "specialized",
+"specialization": "fixed prime modulus 1e9+7, linear systems up to 105 variables",
+"also": [],
+"same_as": [
+217,
+2756,
+2757,
+2758,
+2974,
+2975
+]
+},
+{
+"id": 2712,
+"core": "characteristic-polynomial",
+"names": [
+"characteristic polynomial",
+"charpoly",
+"det(A - xI)",
+"characteristic polynomial computation",
+"Hessenberg-based characteristic polynomial",
+"Lagrange interpolation characteristic polynomial"
+],
+"summary": "Computes the characteristic polynomial of a matrix modulo 998244353 by reducing to Hessenberg form, evaluating det(A - xI) at n+1 points in O(n^2) each, interpolating with Lagrange, then answers point evaluations of the polynomial in O(n) per query. Distinctive: it uses a templated modint with the modulus fixed to 998244353, a similarity-transform-based Hessenberg reduction that preserves the determinant, and explicit interpolation instead of the Faddeev-LeVerrier recurrence.",
+"scope": "specialized",
+"specialization": "fixed modulus 998244353, square matrices up to 505; Hessenberg reduction plus Lagrange interpolation",
+"also": [],
+"same_as": [
+2712
+]
+},
+{
+"id": 217,
+"core": "gaussian-elimination",
+"names": [
+"Gaussian elimination",
+"Gauss-Jordan elimination",
+"GF(2) Gaussian elimination",
+"bitset Gaussian elimination",
+"binary matrix rank",
+"xor elimination"
+],
+"summary": "Implements a bitset-packed binary matrix with set/test/flip, row swap and row-xor operations, plus Gauss-Jordan elimination over GF(2) that returns the matrix rank in O(H*W/64) time. Distinctive: rows are stored as vectors of uint64_t words with O3 unroll-loops on the row operations, and an is_extended flag skips the last column when eliminating an augmented matrix.",
+"scope": "specialized",
+"specialization": "GF(2) binary matrices only, bitset-packed rows, rank computation via xor row operations",
+"also": [],
+"same_as": [
+217,
+2756,
+2757,
+2758,
+2974,
+2975
+]
+},
+{
+"id": 3668,
+"core": "larsch-algorithm",
+"names": [
+"LARSCH",
+"Larmore-Schieber algorithm",
+"LARSCH DP optimization",
+"Larmore Schieber",
+"totally monotone DP optimization",
+"LARSCH argmin"
+],
+"summary": "Implements the LARSCH (Larmore-Schieber) algorithm to compute, for each row i of a cost matrix, an index j minimizing f(i,j) in O(n log n) total time for totally monotone or Monge costs. Distinctive: it exposes a streaming reset()/get_argmin() interface built from nested reduce_row/reduce_col structures with affine row remapping and a persistent column map, templated on the cost functor F and result type T.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3668
+]
+}
+]

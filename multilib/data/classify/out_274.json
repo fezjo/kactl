@@ -1,0 +1,240 @@
+[
+{
+"id": 2291,
+"core": "multiplicative-convolution-mod-p",
+"names": [
+"multiplicative-convolution-mod-p",
+"multiplicative convolution mod p",
+"multiplicative convolution over a finite field",
+"cyclic convolution via discrete logarithm",
+"group convolution modulo p",
+"multiplicative convolution"
+],
+"summary": "Computes the multiplicative convolution c[n] = sum_{xy=n mod p} a[x]b[y] in O(p log p) by taking discrete logs with a primitive root, doing ordinary FPS convolution of length p-1, folding exponents modulo p-1, and handling index 0 separately. Distinctive: takes the prime p as a runtime argument, asserts both arrays have length exactly p, and relies on a constexpr primitive-root helper plus the fps type's convolution operator.",
+"scope": "specialized",
+"specialization": "prime modulus p; both input arrays must have length exactly p (multiplicative group of F_p)",
+"also": [],
+"same_as": [
+2291
+]
+},
+{
+"id": 2293,
+"core": "multiplicative-convolution-mod-power-of-two",
+"names": [
+"multiplicative-convolution-mod-power-of-two",
+"multiplicative convolution mod 2^n",
+"multiplicative convolution modulo a power of two",
+"unit group convolution mod 2^n",
+"multiplicative_convolution_mod_2n",
+"group convolution over units modulo 2^n"
+],
+"summary": "Computes the multiplicative convolution of two length-2^n arrays over the units modulo 2^n in O(n 2^n) by grouping indices by powers of two, applying NTTs with a Hadamard-style across-axis transform, combining pointwise, and inverting. Distinctive: traverses indices via multiplication by 5 modulo 2^n, uses 1- or 2-row shapes per divisibility level, and requires both inputs to be equal power-of-two lengths.",
+"scope": "specialized",
+"specialization": "modulus 2^n and array lengths exactly 2^n; requires an NTT-friendly mint",
+"also": [],
+"same_as": [
+2293
+]
+},
+{
+"id": 2806,
+"core": "2d-formal-power-series-exponential",
+"names": [
+"2d-formal-power-series-exponential",
+"fps_exp_2d",
+"2D FPS exp",
+"two-dimensional formal power series exponential",
+"2D power series exponentiation",
+"bivariate FPS exponential"
+],
+"summary": "Computes the bivariate formal power series exp(F) up to the given dimensions by Newton-style doubling in the first dimension, recomputing the 2D log and 2D convolution at each step. Distinctive: requires F[0][0] = 0, seeds row 0 with a 1D fps_exp, and the author notes a (H+W)^2 log(H+W) bound so it is intended for near-square shapes.",
+"scope": "specialized",
+"specialization": "two-dimensional FPS only; requires F[0][0] = 0; efficient only for near-square dimensions",
+"also": [],
+"same_as": [
+2806
+]
+},
+{
+"id": 3091,
+"core": "relaxed-convolution",
+"names": [
+"relaxed-convolution",
+"relaxed convolution",
+"online convolution",
+"online polynomial multiplication",
+"incremental convolution",
+"lazy convolution"
+],
+"summary": "Supports online polynomial multiplication: after fixing a maximum degree N, each get(x, y) appends a[q] and b[q] and returns c[q] in amortized O(log^2 N) work using doubling-size NTT blocks with cached transforms of earlier blocks. Distinctive: coefficients are fed one pair at a time, the partially accumulated c[] can be read directly for contributions other than the two boundary terms, and the fps type must provide ntt and intt.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3091
+]
+},
+{
+"id": 3227,
+"core": "subset-convolution",
+"names": [
+"subset-convolution",
+"subset convolution",
+"fast subset convolution",
+"Bjorklund-Husfeldt-Kaski subset convolution",
+"cover convolution product",
+"disjoint subset convolution"
+],
+"summary": "Computes subset convolution h[S] = sum_{T subset S} f[T]g[S minus T] by lifting each subset to a cardinality-indexed polynomial, applying zeta and Mobius transforms over the subset lattice and multiplying pointwise. Distinctive: uses a compile-time maximum cardinality _s with std::array<mint, _s+1>, stores popcounts in a member vector, and exposes zeta, mobius, lift, unlift, and prod as separate methods.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3227,
+3229
+]
+},
+{
+"id": 2530,
+"core": "multiplicative-function",
+"names": [
+"multiplicative-function",
+"multiplicative function",
+"multiplicative function evaluation",
+"prime factorization multiplicative function",
+"multiplicative function sieve",
+"spf-based multiplicative function"
+],
+"summary": "Defines a Java interface for multiplicative functions with f(a*b) = f(a)f(b) when gcd(a,b) = 1, evaluating f(x) in O(sqrt(x)) by trial division or all values up to n via a smallest-prime-factor sieve. Distinctive: the user supplies apply(prime, exponent, power), and PHI, MOBIUS, DIVISOR_COUNT, and DIVISOR_SUM are provided as built-in lambdas.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2529,
+2530
+]
+},
+{
+"id": 2292,
+"core": "divisor-transform",
+"names": [
+"divisor-transform",
+"divisor zeta transform",
+"divisor Mobius transform",
+"divisibility zeta transform",
+"multiplicative zeta transform",
+"GCD convolution transform"
+],
+"summary": "Provides O(n log log n) divisor zeta and Mobius transforms (inc/dec) over the divisibility lattice plus wrappers for GCD and LCM convolution zeta and Mobius transforms. Distinctive: the transforms take a generic callback f(lo, hi) applied along prime-multiple chains, assume as[0] = 0, and are organized into DivisorTransform, GCDConvolution, and LCMConvolution namespaces.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"gcd-convolution",
+"lcm-convolution"
+],
+"same_as": [
+2292
+]
+},
+{
+"id": 2526,
+"core": "min-25-sieve",
+"names": [
+"min-25-sieve",
+"Min_25 sieve",
+"Min_25 method",
+"Lucy Hedgehog sieve",
+"multiplicative function prefix sum",
+"sum of multiplicative function"
+],
+"summary": "Computes sum_{n<=N} f(n) for a multiplicative function f in sublinear time given f(p^e) and an oracle for sum_{p<=x} f(p), by recursively enumerating prime-power products and optionally one larger prime factor. Distinctive: the caller supplies f_pe and f_psum lambdas, f_psum is queried with a double cast for large arguments, and recursion is pruned by sqrt(N/t) bounds using primes from prime_table(sqrt N).",
+"scope": "specialized",
+"specialization": "multiplicative functions only; requires caller-supplied prime-power values and a prefix-sum oracle over primes",
+"also": [],
+"same_as": [
+2526
+]
+},
+{
+"id": 3229,
+"core": "subset-convolution",
+"names": [
+"subset-convolution",
+"subset convolution",
+"fast subset convolution",
+"fast zeta transform subset convolution",
+"Bjorklund-Husfeldt-Kaski subset convolution",
+"cover product"
+],
+"summary": "Computes subset convolution f*g[S] = sum_{T subset S} f[T]g[S minus T] using cardinality-lifted arrays and zeta and Mobius transforms over the subset lattice. Distinctive: it uses static methods, a compile-time max cardinality _s, a static pop_count array initialized by init(), and asserts that the input size is a power of two.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3227,
+3229
+]
+},
+{
+"id": 2730,
+"core": "polynomial-product",
+"names": [
+"polynomial-product",
+"polynomial product",
+"product of polynomials",
+"multiply many polynomials",
+"divide-and-conquer polynomial multiplication",
+"product tree"
+],
+"summary": "Multiplies a list of polynomials by pairwise divide-and-conquer convolution and also computes the product of (1 - A[i] x) in O(n log^2 n) using NTT doubling with a naive threshold of degree 6. Distinctive: the linear-factor product falls back to generic polynomial multiplication when mint::can_ntt() is false, and switches from naive multiplication to NTT at d = 6 and to ntt_doubling for larger blocks.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"product-of-linear-factors",
+"ntt-doubling"
+],
+"same_as": [
+2730
+]
+},
+{
+"id": 2529,
+"core": "multiplicative-function",
+"names": [
+"multiplicative-function",
+"multiplicative function",
+"multiplicative function table",
+"prime-power sieve",
+"divisor count and Mobius sieve",
+"sieve for multiplicative functions"
+],
+"summary": "Precomputes for each i < N a smallest prime factor and a pair (p, k) indicating whether i is the prime power p^k, then derives divisor counts and Mobius values multiplicatively in O(N). Distinctive: N is a compile-time template parameter with fixed arrays, and only divisors() and mobius() are exposed with res[1] initialized explicitly.",
+"scope": "specialized",
+"specialization": "fixed compile-time bound N; only divisor count and Mobius function are provided",
+"also": [],
+"same_as": [
+2529,
+2530
+]
+},
+{
+"id": 3237,
+"core": "sum-of-exponentials",
+"names": [
+"sum-of-exponentials",
+"sum of exponentials",
+"sum of exp(bx)",
+"sum_of_exp_bx",
+"exponential generating function sum",
+"FPS sum of exponentials"
+],
+"summary": "Computes the formal power series sum_i A_i exp(B_i x) truncated to degree N in O(M log^2 M + N log N), where M is the number of exponentials, by converting to rational functions, inverting the common denominator, and scaling by inverse factorials. Distinctive: it delegates to sum_of_rationals_1 and fps_inv, requires factorial inverses from the mint type, and resizes both numerator and denominator to N+1 before the convolution.",
+"scope": "specialized",
+"specialization": "computes only sums of exponentials; requires a modulus with factorial inverses and NTT convolution",
+"also": [],
+"same_as": [
+3237
+]
+}
+]

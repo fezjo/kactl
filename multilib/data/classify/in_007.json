@@ -1,0 +1,62 @@
+[
+{
+"id": 29,
+"file": "multilib/combinatorial/binomial-prefix-sum/other/ShahjalalShohag__Sum_of_nCi_for_a_Fixed_Large_n.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2542,
+"file": "multilib/number-theory/pollard-rho/ei1333__fast-prime-factorization.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 3037,
+"file": "multilib/numerical/montgomery-multiplication/ei1333__montgomery-mod-int.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 2473,
+"file": "multilib/number-theory/modint/maspypy__dynamic_modint.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2466,
+"file": "multilib/number-theory/modint/NyaanNyaan__montgomery-modint.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2940,
+"file": "multilib/numerical/large-convolution/NyaanNyaan__convolution-large.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2476,
+"file": "multilib/number-theory/modint/maspypy__modint.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2681,
+"file": "multilib/numerical/big-integer/NyaanNyaan__bigint-binary.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2474,
+"file": "multilib/number-theory/modint/maspypy__dynamic_modint_64.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2465,
+"file": "multilib/number-theory/modint/NyaanNyaan__modint__modint.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2506,
+"file": "multilib/number-theory/modular-inverse/NyaanNyaan__fast-inv.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2478,
+"file": "multilib/number-theory/modint/maspypy__modint_64bit.hpp",
+"repo": "maspypy/library"
+}
+]

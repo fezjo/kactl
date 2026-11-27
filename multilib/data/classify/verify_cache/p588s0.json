@@ -1,0 +1,1 @@
+{"gid": "p588s0", "outliers": [{"id": 1109, "what_it_is": "distance.hpp \u2014 a general geometric-distance utility header with overloaded point-to-segment, segment-to-segment, point-to-line, and exact squared-distance routines, rather than a dedicated point-to-segment-distance implementation"}]}

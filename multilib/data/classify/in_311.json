@@ -1,0 +1,62 @@
+[
+{
+"id": 3052,
+"file": "multilib/numerical/multivariate-convolution/maspypy__multivar_convolution.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3524,
+"file": "multilib/strings/wildcard-matching/maspypy__wildcard_pattern_matching.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3523,
+"file": "multilib/strings/wildcard-matching/ei1333__wildcard-pattern-matching.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 3522,
+"file": "multilib/strings/wildcard-matching/NyaanNyaan__wildcard-pattern-matching.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3750,
+"file": "multilib/various/rubiks-cube/other/ngthanhtrung23__Rubik.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 3326,
+"file": "multilib/strings/count-unbordered-strings/maspypy__count_unbordered_string.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3765,
+"file": "multilib/various/smawk/maspypy__smawk.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3385,
+"file": "multilib/strings/manacher/maspypy__manacher.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3671,
+"file": "multilib/various/longest-common-subsequence/maspypy__longest_common_subsequence.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3667,
+"file": "multilib/various/knuth-optimization/other/ngthanhtrung23__knuth.cpp",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 3422,
+"file": "multilib/strings/palindromic-tree/maspypy__palindromic_tree.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3406,
+"file": "multilib/strings/minimum-rotation/other/indy256__min_rotation.cpp",
+"repo": "indy256/codelibrary"
+}
+]

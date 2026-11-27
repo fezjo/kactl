@@ -1,0 +1,62 @@
+[
+{
+"id": 1175,
+"file": "multilib/geometry/manhattan-mst/beet-aizu__manhattanmst.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 1176,
+"file": "multilib/geometry/manhattan-mst/ei1333__manhattan-mst.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 1179,
+"file": "multilib/geometry/manhattan-mst/other/ShahjalalShohag__Manhattan_MST.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1180,
+"file": "multilib/geometry/manhattan-mst/other/bqi343__ManhattanMST.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 3692,
+"file": "multilib/various/manhattan-path/maspypy__manhattan_path.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1565,
+"file": "multilib/graph/directed-mst/beet-aizu__arborescence_edmond.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 3693,
+"file": "multilib/various/manhattan-path/maspypy__manhattan_walk.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1637,
+"file": "multilib/graph/euclidean-mst/beet-aizu__voronoiminimumspanningtree.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 1182,
+"file": "multilib/geometry/manhattan-nns/maspypy__manhattan_nns.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1819,
+"file": "multilib/graph/kruskal/other/ngthanhtrung23__mst.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 3419,
+"file": "multilib/strings/palindromic-tree/beet-aizu__palindromictree.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2331,
+"file": "multilib/number-theory/euler-totient/beet-aizu__totient_table.cpp",
+"repo": "beet-aizu/library"
+}
+]

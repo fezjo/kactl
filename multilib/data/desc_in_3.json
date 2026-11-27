@@ -1,0 +1,1060 @@
+[
+{
+"algo": "adjugate-matrix",
+"files": [
+"multilib/numerical/adjugate-matrix/maspypy__adjugate_matrix.hpp"
+]
+},
+{
+"algo": "all-cycle-common-vertices",
+"files": [
+"multilib/graph/all-cycle-common-vertices/maspypy__all_cycle_common_vertices.hpp"
+]
+},
+{
+"algo": "annulus-scheduling",
+"files": [
+"multilib/various/annulus-scheduling/maspypy__anulus_scheduling.hpp"
+]
+},
+{
+"algo": "avl-tree",
+"files": [
+"multilib/data-structures/avl-tree/other/dacin21__avl_tree.cpp",
+"multilib/data-structures/avl-tree/other/dacin21__avl_tree_noub.cpp"
+]
+},
+{
+"algo": "beam-search",
+"files": [
+"multilib/various/beam-search/maspypy__beam_search.hpp",
+"multilib/various/beam-search/maspypy__optimize_2d.hpp",
+"multilib/various/beam-search/maspypy__optimize_1d_beam.hpp"
+]
+},
+{
+"algo": "bfs-numbering",
+"files": [
+"multilib/graph/bfs-numbering/maspypy__bfs_numbering.hpp"
+]
+},
+{
+"algo": "binary-vector-space",
+"files": [
+"multilib/numerical/binary-vector-space/maspypy__vector_space.hpp",
+"multilib/numerical/binary-vector-space/other/brunomaletta__gaussZ2.cpp"
+]
+},
+{
+"algo": "bipartite-coloring",
+"files": [
+"multilib/graph/bipartite-coloring/beet-aizu__bipartitedecomposition.cpp",
+"multilib/graph/bipartite-coloring/maspypy__bipartite_vertex_coloring.hpp",
+"multilib/graph/bipartite-coloring/maspypy__bipartite_vertex_coloring_ng1.hpp"
+]
+},
+{
+"algo": "blackbox-linear-solver",
+"files": [
+"multilib/numerical/blackbox-linear-solver/maspypy__solve_linear.hpp"
+]
+},
+{
+"algo": "block-rmq",
+"files": [
+"multilib/data-structures/block-rmq/other/dacin21__rmq_linear_fast.cpp"
+]
+},
+{
+"algo": "branch-and-bound",
+"files": [
+"multilib/various/branch-and-bound/NyaanNyaan__branch-and-bound.hpp",
+"multilib/various/branch-and-bound/maspypy__knapsack_branch_bound.hpp",
+"multilib/various/branch-and-bound/other/spaghetti-source__zero_one_IP_solver.cc"
+]
+},
+{
+"algo": "cactus-check",
+"files": [
+"multilib/graph/cactus-check/maspypy__is_cactus.hpp"
+]
+},
+{
+"algo": "characteristic-polynomial",
+"files": [
+"multilib/numerical/characteristic-polynomial/maspypy__characteristic_poly.hpp",
+"multilib/numerical/characteristic-polynomial/NyaanNyaan__characteristric-polynomial.hpp",
+"multilib/numerical/characteristic-polynomial/other/bqi343__CharPoly.h"
+]
+},
+{
+"algo": "chirp-z-transform",
+"files": [
+"multilib/numerical/chirp-z-transform/NyaanNyaan__chirp-z.hpp",
+"multilib/numerical/chirp-z-transform/other/bqi343__ChirpZ.h",
+"multilib/numerical/chirp-z-transform/other/brunomaletta__chirpz.cpp"
+]
+},
+{
+"algo": "clique-counting",
+"files": [
+"multilib/graph/clique-counting/maspypy__count_clique.hpp",
+"multilib/graph/clique-counting/other/ShahjalalShohag__Number_of_Different_Cliques.cpp"
+]
+},
+{
+"algo": "combination-generation",
+"files": [
+"multilib/combinatorial/combination-generation/maspypy__all_k_subset.hpp",
+"multilib/combinatorial/combination-generation/other/indy256__Combinations.java",
+"multilib/combinatorial/combination-generation/other/indy256__enumerating_combinations.cpp"
+]
+},
+{
+"algo": "complete-graph-decomposition",
+"files": [
+"multilib/combinatorial/complete-graph-decomposition/maspypy__decompose_complete.hpp"
+]
+},
+{
+"algo": "compositional-inverse",
+"files": [
+"multilib/numerical/compositional-inverse/maspypy__compositional_inverse.hpp",
+"multilib/numerical/compositional-inverse/maspypy__compositional_inverse_old.hpp",
+"multilib/numerical/compositional-inverse/NyaanNyaan__fps-compositional-inverse.hpp"
+]
+},
+{
+"algo": "connected-component-dp",
+"files": [
+"multilib/various/connected-component-dp/other/ShahjalalShohag__Connected_Component_DP.cpp"
+]
+},
+{
+"algo": "connected-subgraph-counting",
+"files": [
+"multilib/graph/connected-subgraph-counting/maspypy__count_connected_subgraph.hpp"
+]
+},
+{
+"algo": "convex-cost-flow",
+"files": [
+"multilib/graph/convex-cost-flow/maspypy__convex_min_cost_flow.hpp"
+]
+},
+{
+"algo": "convolution",
+"files": [
+"multilib/numerical/convolution/beet-aizu__naive.cpp",
+"multilib/numerical/convolution/maspypy__convolution.hpp",
+"multilib/numerical/convolution/maspypy__convolution_naive.hpp"
+]
+},
+{
+"algo": "convolution-u64",
+"files": [
+"multilib/numerical/convolution-u64/maspypy__convolution_u64.hpp"
+]
+},
+{
+"algo": "cost-scaling-matching",
+"files": [
+"multilib/graph/cost-scaling-matching/other/dacin21__Cost_scaling_matching.cpp"
+]
+},
+{
+"algo": "count-grid-path",
+"files": [
+"multilib/combinatorial/count-grid-path/maspypy__count_grid_path.hpp"
+]
+},
+{
+"algo": "cube-rolling",
+"files": [
+"multilib/various/cube-rolling/other/spaghetti-source__cube.cc"
+]
+},
+{
+"algo": "cyclic-b-flow",
+"files": [
+"multilib/graph/cyclic-b-flow/maspypy__cyclic_b_flow.hpp"
+]
+},
+{
+"algo": "deque-with-min-max",
+"files": [
+"multilib/data-structures/deque-with-min-max/maspypy__double_ended_queue.hpp",
+"multilib/data-structures/deque-with-min-max/maspypy__double_ended_queue_const_add.hpp"
+]
+},
+{
+"algo": "dice-rotation",
+"files": [
+"multilib/various/dice-rotation/other/ngthanhtrung23__Die.h"
+]
+},
+{
+"algo": "dirichlet-hyperbola",
+"files": [
+"multilib/number-theory/dirichlet-hyperbola/maspypy__dirichlet.hpp"
+]
+},
+{
+"algo": "double-ended-priority-queue",
+"files": [
+"multilib/data-structures/double-ended-priority-queue/other/kmyk__double-ended-priority-queue.inc.cpp"
+]
+},
+{
+"algo": "dual-min-cost-flow",
+"files": [
+"multilib/graph/dual-min-cost-flow/maspypy__dual_mcf.hpp"
+]
+},
+{
+"algo": "dual-unionfind",
+"files": [
+"multilib/data-structures/dual-unionfind/maspypy__dual_unionfind.hpp"
+]
+},
+{
+"algo": "dynamic-global-min-cut",
+"files": [
+"multilib/graph/dynamic-global-min-cut/ei1333__global-minimum-cut-of-dynamic-star-augmented-graph.hpp"
+]
+},
+{
+"algo": "dynamic-rectangle-add-point-get",
+"files": [
+"multilib/data-structures/dynamic-rectangle-add-point-get/ei1333__dynamic-rectangle-add-point-get.hpp"
+]
+},
+{
+"algo": "dynamic-tree-dp",
+"files": [
+"multilib/graph/dynamic-tree-dp/maspypy__dynamic_tree_dp.hpp"
+]
+},
+{
+"algo": "equal-4square-sum-grid",
+"files": [
+"multilib/combinatorial/equal-4square-sum-grid/maspypy__equal_4square_sum_grid.hpp"
+]
+},
+{
+"algo": "eulerian-numbers",
+"files": [
+"multilib/combinatorial/eulerian-numbers/ei1333__eulerian.hpp",
+"multilib/combinatorial/eulerian-numbers/maspypy__eulerian_number.hpp"
+]
+},
+{
+"algo": "extreme-vertex-set",
+"files": [
+"multilib/graph/extreme-vertex-set/ei1333__extreme-vertex-set.hpp"
+]
+},
+{
+"algo": "fft-2d",
+"files": [
+"multilib/numerical/fft-2d/NyaanNyaan__fft2d.hpp"
+]
+},
+{
+"algo": "find-coprime-pair",
+"files": [
+"multilib/number-theory/find-coprime-pair/maspypy__find_coprime_pair.hpp"
+]
+},
+{
+"algo": "floor-monoid-product",
+"files": [
+"multilib/number-theory/floor-monoid-product/maspypy__floor_monoid_product.hpp"
+]
+},
+{
+"algo": "formal-power-series-pow-2d",
+"files": [
+"multilib/numerical/formal-power-series-pow-2d/maspypy__fps_pow_2d.hpp",
+"multilib/numerical/formal-power-series-pow-2d/maspypy__fps_pow_1_2d.hpp"
+]
+},
+{
+"algo": "fps-from-log-derivative",
+"files": [
+"multilib/numerical/fps-from-log-derivative/maspypy__from_log_differentiation.hpp"
+]
+},
+{
+"algo": "frobenius-normal-form",
+"files": [
+"multilib/numerical/frobenius-normal-form/maspypy__frobenius.hpp"
+]
+},
+{
+"algo": "gaussian-integers",
+"files": [
+"multilib/number-theory/gaussian-integers/maspypy__gaussian_integers.hpp",
+"multilib/number-theory/gaussian-integers/NyaanNyaan__gaussian-integer.hpp"
+]
+},
+{
+"algo": "gf2-field",
+"files": [
+"multilib/number-theory/gf2-field/maspypy__GF2.hpp"
+]
+},
+{
+"algo": "graphic-matroid",
+"files": [
+"multilib/graph/graphic-matroid/maspypy__graphic_matroid.hpp"
+]
+},
+{
+"algo": "hafnian",
+"files": [
+"multilib/numerical/hafnian/maspypy__hafnian.hpp",
+"multilib/numerical/hafnian/NyaanNyaan__hafnian.hpp",
+"multilib/numerical/hafnian/other/bqi343__Hafnian.h"
+]
+},
+{
+"algo": "harmonic-number",
+"files": [
+"multilib/numerical/harmonic-number/maspypy__harmonic.hpp"
+]
+},
+{
+"algo": "inclusion-tree",
+"files": [
+"multilib/graph/inclusion-tree/NyaanNyaan__inclusion-tree.hpp"
+]
+},
+{
+"algo": "independent-set-knapsack",
+"files": [
+"multilib/various/independent-set-knapsack/maspypy__independent_set_knapsack.hpp"
+]
+},
+{
+"algo": "interpolate-poly-exp",
+"files": [
+"multilib/numerical/interpolate-poly-exp/maspypy__interpolate_poly_exp.hpp"
+]
+},
+{
+"algo": "interval-union",
+"files": [
+"multilib/various/interval-union/NyaanNyaan__interval-union.hpp",
+"multilib/various/interval-union/other/indy256__SegmentsUnion.java",
+"multilib/various/interval-union/other/spaghetti-source__covered_range.cc"
+]
+},
+{
+"algo": "inversion-count",
+"files": [
+"multilib/various/inversion-count/maspypy__inversion.hpp",
+"multilib/various/inversion-count/beet-aizu__inversion.cpp",
+"multilib/various/inversion-count/NyaanNyaan__inversion-counting.hpp"
+]
+},
+{
+"algo": "k-forest",
+"files": [
+"multilib/graph/k-forest/maspypy__K_forest.hpp"
+]
+},
+{
+"algo": "labeled-biconnected-graph-counting",
+"files": [
+"multilib/combinatorial/labeled-biconnected-graph-counting/maspypy__count_labeled_biconnected.hpp"
+]
+},
+{
+"algo": "labeled-dag-counting",
+"files": [
+"multilib/graph/labeled-dag-counting/maspypy__count_labeled_dag.hpp",
+"multilib/graph/labeled-dag-counting/other/ShahjalalShohag__Number_of_DAG.cpp"
+]
+},
+{
+"algo": "labeled-strong-tournament-counting",
+"files": [
+"multilib/combinatorial/labeled-strong-tournament-counting/maspypy__count_labeled_strong_tournament.hpp"
+]
+},
+{
+"algo": "large-convolution",
+"files": [
+"multilib/numerical/large-convolution/maspypy__convolution_huge.hpp",
+"multilib/numerical/large-convolution/NyaanNyaan__convolution-large.hpp"
+]
+},
+{
+"algo": "lcm-of-fibonacci-numbers",
+"files": [
+"multilib/number-theory/lcm-of-fibonacci-numbers/other/ShahjalalShohag__LCM_of_Fibonacci_Numbers.cpp"
+]
+},
+{
+"algo": "lex-max-suffix-for-all-prefix",
+"files": [
+"multilib/strings/lex-max-suffix-for-all-prefix/maspypy__lex_max_suffix_for_all_prefix.hpp"
+]
+},
+{
+"algo": "line-envelope",
+"files": [
+"multilib/geometry/line-envelope/maspypy__line_min_function.hpp"
+]
+},
+{
+"algo": "linear-rmq",
+"files": [
+"multilib/data-structures/linear-rmq/ei1333__linear-rmq.hpp",
+"multilib/data-structures/linear-rmq/other/brunomaletta__rmq.cpp"
+]
+},
+{
+"algo": "longest-common-substring",
+"files": [
+"multilib/strings/longest-common-substring/ei1333__longest-common-substring.hpp",
+"multilib/strings/longest-common-substring/beet-aizu__longestcommonsubstring.cpp",
+"multilib/strings/longest-common-substring/maspypy__longest_common_substring.hpp"
+]
+},
+{
+"algo": "loopy-nim",
+"files": [
+"multilib/combinatorial/loopy-nim/other/bqi343__LoopyNim.h"
+]
+},
+{
+"algo": "matrix-chain-multiplication",
+"files": [
+"multilib/various/matrix-chain-multiplication/other/dacin21__matrix_chain.cpp",
+"multilib/various/matrix-chain-multiplication/other/dacin21__matrix_chain_faster.cpp",
+"multilib/various/matrix-chain-multiplication/other/indy256__MatrixChainMultiply.java"
+]
+},
+{
+"algo": "matrix-tree-theorem",
+"files": [
+"multilib/graph/matrix-tree-theorem/NyaanNyaan__matrix-tree.hpp",
+"multilib/graph/matrix-tree-theorem/beet-aizu__tree_theorem.cpp",
+"multilib/graph/matrix-tree-theorem/maspypy__count_spanning_tree.hpp"
+]
+},
+{
+"algo": "max-plus-matrix-exponentiation",
+"files": [
+"multilib/numerical/max-plus-matrix-exponentiation/maspypy__maxplus_matrix.hpp"
+]
+},
+{
+"algo": "maximum-closure",
+"files": [
+"multilib/graph/maximum-closure/other/ShahjalalShohag__Maximum_Closure_Problem.cpp"
+]
+},
+{
+"algo": "maximum-weight-xor-basis",
+"files": [
+"multilib/numerical/maximum-weight-xor-basis/maspypy__maximum_weighted_basis.hpp",
+"multilib/numerical/maximum-weight-xor-basis/maspypy__xor__maximum_weighted_basis.hpp"
+]
+},
+{
+"algo": "mergeable-heap",
+"files": [
+"multilib/data-structures/mergeable-heap/other/indy256__MergeableHeap.java"
+]
+},
+{
+"algo": "middle-product",
+"files": [
+"multilib/numerical/middle-product/maspypy__middle_product.hpp",
+"multilib/numerical/middle-product/NyaanNyaan__middle-product.hpp"
+]
+},
+{
+"algo": "min-cost-interval-permutation",
+"files": [
+"multilib/graph/min-cost-interval-permutation/maspypy__min_cost_cycle_interval_permutation.hpp"
+]
+},
+{
+"algo": "min-slope-sum",
+"files": [
+"multilib/geometry/min-slope-sum/maspypy__min_slope_sum.hpp"
+]
+},
+{
+"algo": "minimum-three-distance-sum",
+"files": [
+"multilib/geometry/minimum-three-distance-sum/maspypy__minimum_three_distance_sum.hpp"
+]
+},
+{
+"algo": "modular-progression-sum",
+"files": [
+"multilib/number-theory/modular-progression-sum/other/ShahjalalShohag__Sqrt_Decomposition_of_Mod_of_Arithmetic_Progression.cpp"
+]
+},
+{
+"algo": "monge-d-edge-shortest-path-enumerate",
+"files": [
+"multilib/various/monge-d-edge-shortest-path-enumerate/NyaanNyaan__monge-d-edge-shortest-path-enumerate.hpp"
+]
+},
+{
+"algo": "monge-shortest-path",
+"files": [
+"multilib/various/monge-shortest-path/maspypy__monge_shortest_path.hpp",
+"multilib/various/monge-shortest-path/NyaanNyaan__monge-shortest-path.hpp",
+"multilib/various/monge-shortest-path/maspypy__monge_shortest_path_d_edge.hpp"
+]
+},
+{
+"algo": "multichoose",
+"files": [
+"multilib/combinatorial/multichoose/other/kmyk__multichoose.hpp",
+"multilib/combinatorial/multichoose/other/kmyk__multichoose_simple.hpp"
+]
+},
+{
+"algo": "multiplicative-function-prefix-sum",
+"files": [
+"multilib/number-theory/multiplicative-function-prefix-sum/maspypy__multiplicative_sum.hpp",
+"multilib/number-theory/multiplicative-function-prefix-sum/NyaanNyaan__enumerate-sum-of-multiplicative-function.hpp",
+"multilib/number-theory/multiplicative-function-prefix-sum/other/bqi343__MultiplicativePrefixSums.h"
+]
+},
+{
+"algo": "multivariate-circular-convolution",
+"files": [
+"multilib/numerical/multivariate-circular-convolution/NyaanNyaan__multivariate-circular-convolution.hpp"
+]
+},
+{
+"algo": "namori-graph",
+"files": [
+"multilib/graph/namori-graph/ei1333__namori-graph.hpp"
+]
+},
+{
+"algo": "negative-base-conversion",
+"files": [
+"multilib/numerical/negative-base-conversion/other/ShahjalalShohag__Negative_Base__Binary_.cpp"
+]
+},
+{
+"algo": "nice-tree-decomposition",
+"files": [
+"multilib/graph/nice-tree-decomposition/beet-aizu__nicetree.cpp"
+]
+},
+{
+"algo": "nontransitive-triple",
+"files": [
+"multilib/graph/nontransitive-triple/maspypy__find_nontransitive_triple.hpp"
+]
+},
+{
+"algo": "ntt-arbitrary-modulus",
+"files": [
+"multilib/numerical/ntt-arbitrary-modulus/other/kmyk__number_theoretic_transformation_with_garner.hpp"
+]
+},
+{
+"algo": "odd-cycle-finding",
+"files": [
+"multilib/graph/odd-cycle-finding/maspypy__find_odd_cycle.hpp"
+]
+},
+{
+"algo": "offline-dynamic-mst",
+"files": [
+"multilib/graph/offline-dynamic-mst/other/ShahjalalShohag__Dynamic_MST_Offline.cpp"
+]
+},
+{
+"algo": "offline-rmq",
+"files": [
+"multilib/data-structures/offline-rmq/ei1333__offline-rmq.hpp",
+"multilib/data-structures/offline-rmq/other/dacin21__offline.cpp",
+"multilib/data-structures/offline-rmq/other/brunomaletta__rmqOffline.cpp"
+]
+},
+{
+"algo": "online-inverse",
+"files": [
+"multilib/numerical/online-inverse/maspypy__online_inv.hpp"
+]
+},
+{
+"algo": "optimal-binary-search-tree",
+"files": [
+"multilib/various/optimal-binary-search-tree/beet-aizu__optimalbinarytree.cpp"
+]
+},
+{
+"algo": "p-recursive-sequence",
+"files": [
+"multilib/numerical/p-recursive-sequence/maspypy__p_recursive.hpp",
+"multilib/numerical/p-recursive-sequence/NyaanNyaan__find-p-recursive.hpp"
+]
+},
+{
+"algo": "palindrome-range-count",
+"files": [
+"multilib/strings/palindrome-range-count/other/ShahjalalShohag__Number_of_Palindromes_in_Range.cpp"
+]
+},
+{
+"algo": "partial-fraction-decomposition",
+"files": [
+"multilib/numerical/partial-fraction-decomposition/maspypy__partial_frac_decomposition_1.hpp",
+"multilib/numerical/partial-fraction-decomposition/NyaanNyaan__partial-fraction-decomposition.hpp"
+]
+},
+{
+"algo": "partizan-game",
+"files": [
+"multilib/numerical/partizan-game/maspypy__number_and_star.hpp",
+"multilib/numerical/partizan-game/NyaanNyaan__partisan-game.hpp",
+"multilib/numerical/partizan-game/maspypy__solve_partizan_game.hpp"
+]
+},
+{
+"algo": "path-matching",
+"files": [
+"multilib/graph/path-matching/maspypy__path_matching.hpp"
+]
+},
+{
+"algo": "permutant-matrix-determinant",
+"files": [
+"multilib/numerical/permutant-matrix-determinant/other/ShahjalalShohag__Determinant_of_Permutant_Matrix.cpp"
+]
+},
+{
+"algo": "persistent-binary-trie",
+"files": [
+"multilib/data-structures/persistent-binary-trie/ei1333__persistent-binary-trie.hpp"
+]
+},
+{
+"algo": "persistent-lazy-red-black-tree",
+"files": [
+"multilib/data-structures/persistent-lazy-red-black-tree/ei1333__persistent-lazy-red-black-tree.hpp"
+]
+},
+{
+"algo": "persistent-red-black-tree",
+"files": [
+"multilib/data-structures/persistent-red-black-tree/ei1333__persistent-red-black-tree.hpp"
+]
+},
+{
+"algo": "piecewise-constant-function",
+"files": [
+"multilib/data-structures/piecewise-constant-function/maspypy__piecewise_constant.hpp",
+"multilib/data-structures/piecewise-constant-function/maspypy__piecewise_constant_acted.hpp",
+"multilib/data-structures/piecewise-constant-function/maspypy__piecewise_constant_basic.hpp"
+]
+},
+{
+"algo": "plus-minus-one-rmq",
+"files": [
+"multilib/data-structures/plus-minus-one-rmq/ei1333__plus-minus-one-rmq.hpp"
+]
+},
+{
+"algo": "polygon-intersection",
+"files": [
+"multilib/geometry/polygon-intersection/other/indy256__PolygonsIntersection.java"
+]
+},
+{
+"algo": "polynomial-composition",
+"files": [
+"multilib/numerical/polynomial-composition/maspypy__composition.hpp",
+"multilib/numerical/polynomial-composition/maspypy__composition_f_ex.hpp",
+"multilib/numerical/polynomial-composition/NyaanNyaan__fps-composition.hpp"
+]
+},
+{
+"algo": "polynomial-integration",
+"files": [
+"multilib/numerical/polynomial-integration/maspypy__integrate.hpp"
+]
+},
+{
+"algo": "polynomial-mod-pow",
+"files": [
+"multilib/numerical/polynomial-mod-pow/maspypy__poly_mod_pow.hpp"
+]
+},
+{
+"algo": "power-projection",
+"files": [
+"multilib/numerical/power-projection/NyaanNyaan__pow-enumerate.hpp",
+"multilib/numerical/power-projection/maspypy__power_projection.hpp",
+"multilib/numerical/power-projection/maspypy__poly__power_projection.hpp"
+]
+},
+{
+"algo": "prefix-add-append-get-max",
+"files": [
+"multilib/data-structures/prefix-add-append-get-max/maspypy__prefix_add_append_get_max.hpp"
+]
+},
+{
+"algo": "prev-next-occurrence",
+"files": [
+"multilib/various/prev-next-occurrence/other/ngthanhtrung23__vec_utils.h"
+]
+},
+{
+"algo": "prime-sum-mod-6",
+"files": [
+"multilib/number-theory/prime-sum-mod-6/maspypy__prime_sum_mod6.hpp"
+]
+},
+{
+"algo": "product-of-one-minus-xn",
+"files": [
+"multilib/numerical/product-of-one-minus-xn/maspypy__product_of_one_minus_xn.hpp"
+]
+},
+{
+"algo": "pythagorean-triples",
+"files": [
+"multilib/number-theory/pythagorean-triples/maspypy__pythagorean_triple.hpp",
+"multilib/number-theory/pythagorean-triples/other/ngthanhtrung23__PythagoreTriple.h",
+"multilib/number-theory/pythagorean-triples/other/ShahjalalShohag__Pythagorean__Triplets.cpp"
+]
+},
+{
+"algo": "quadratic-congruence",
+"files": [
+"multilib/number-theory/quadratic-congruence/other/ShahjalalShohag__Number_of_Solutions_to_x_2___1_mod_m.cpp"
+]
+},
+{
+"algo": "quicksort",
+"files": [
+"multilib/various/quicksort/other/indy256__QuickSort.kt",
+"multilib/various/quicksort/other/indy256__Quicksort.java"
+]
+},
+{
+"algo": "radix-enumeration",
+"files": [
+"multilib/combinatorial/radix-enumeration/other/spaghetti-source__next_radix.cc"
+]
+},
+{
+"algo": "range-assignment-segtree",
+"files": [
+"multilib/data-structures/range-assignment-segtree/maspypy__range_assignment_segtree.hpp"
+]
+},
+{
+"algo": "range-edge-connectivity-query",
+"files": [
+"multilib/graph/range-edge-connectivity-query/maspypy__range_edge_connected_component_query.hpp"
+]
+},
+{
+"algo": "range-parallel-unionfind",
+"files": [
+"multilib/data-structures/range-parallel-unionfind/maspypy__parallel_unionfind.hpp"
+]
+},
+{
+"algo": "range-union-find",
+"files": [
+"multilib/data-structures/range-union-find/NyaanNyaan__range-union-find.hpp",
+"multilib/data-structures/range-union-find/other/kmyk__range-union-find-tree.inc.cpp"
+]
+},
+{
+"algo": "rational-approximation",
+"files": [
+"multilib/number-theory/rational-approximation/other/ShahjalalShohag__Rational_Approximation.cpp"
+]
+},
+{
+"algo": "rectangle-add-point-sum",
+"files": [
+"multilib/data-structures/rectangle-add-point-sum/maspypy__rectangle_add_point_sum.hpp"
+]
+},
+{
+"algo": "red-black-tree",
+"files": [
+"multilib/data-structures/red-black-tree/ei1333__red-black-tree.hpp",
+"multilib/data-structures/red-black-tree/other/kmyk__red-black-tree.inc.cpp"
+]
+},
+{
+"algo": "reflection",
+"files": [
+"multilib/geometry/reflection/maspypy__reflection.hpp"
+]
+},
+{
+"algo": "replacement-paths",
+"files": [
+"multilib/graph/replacement-paths/other/ShahjalalShohag__Shortest_Path_That_Doesnt_Pass_Through_Each_Edge.cpp"
+]
+},
+{
+"algo": "reversible-bbst",
+"files": [
+"multilib/data-structures/reversible-bbst/NyaanNyaan__reversible-bbst-base.hpp",
+"multilib/data-structures/reversible-bbst/NyaanNyaan__lazy-reversible-bbst-base.hpp"
+]
+},
+{
+"algo": "rollback-array",
+"files": [
+"multilib/data-structures/rollback-array/maspypy__rollback_array.hpp"
+]
+},
+{
+"algo": "rubiks-cube",
+"files": [
+"multilib/various/rubiks-cube/other/ngthanhtrung23__Rubik.h"
+]
+},
+{
+"algo": "schoenhage-strassen",
+"files": [
+"multilib/numerical/schoenhage-strassen/NyaanNyaan__schoenhage-strassen-radix2.hpp",
+"multilib/numerical/schoenhage-strassen/NyaanNyaan__schoenhage_strassen_radix3.hpp"
+]
+},
+{
+"algo": "segment-segment-distance",
+"files": [
+"multilib/geometry/segment-segment-distance/ei1333__distance_ss.hpp"
+]
+},
+{
+"algo": "segment-tree-merging",
+"files": [
+"multilib/data-structures/segment-tree-merging/other/dacin21__mergable_set.cpp",
+"multilib/data-structures/segment-tree-merging/other/ShahjalalShohag__Segment_Tree_Merging.cpp"
+]
+},
+{
+"algo": "semi-kernel",
+"files": [
+"multilib/graph/semi-kernel/beet-aizu__semikernel.cpp"
+]
+},
+{
+"algo": "set-power-series-composition",
+"files": [
+"multilib/numerical/set-power-series-composition/maspypy__sps_composition.hpp",
+"multilib/numerical/set-power-series-composition/NyaanNyaan__polynomial-composite-set-power-series.hpp"
+]
+},
+{
+"algo": "sherman-morrison",
+"files": [
+"multilib/numerical/sherman-morrison/other/bqi343__ShermanMorrison.h",
+"multilib/numerical/sherman-morrison/other/dacin21__markov_chain.cpp"
+]
+},
+{
+"algo": "sidon-sequence",
+"files": [
+"multilib/combinatorial/sidon-sequence/maspypy__sidon_sequence.hpp"
+]
+},
+{
+"algo": "sliding-puzzle-solver",
+"files": [
+"multilib/various/sliding-puzzle-solver/maspypy__sliding_puzzle_solver.hpp"
+]
+},
+{
+"algo": "sort-substrings",
+"files": [
+"multilib/strings/sort-substrings/maspypy__sort_substrings.hpp"
+]
+},
+{
+"algo": "sparse-fenwick-tree",
+"files": [
+"multilib/data-structures/sparse-fenwick-tree/other/dacin21__sparse_fenwick.cpp"
+]
+},
+{
+"algo": "square-free-counting",
+"files": [
+"multilib/number-theory/square-free-counting/NyaanNyaan__count-square-free.hpp"
+]
+},
+{
+"algo": "static-point-add-rectangle-sum",
+"files": [
+"multilib/data-structures/static-point-add-rectangle-sum/ei1333__static-point-add-rectangle-sum.hpp"
+]
+},
+{
+"algo": "static-to-dynamic-trick",
+"files": [
+"multilib/data-structures/static-to-dynamic-trick/other/ShahjalalShohag__Static_to_Dynamic_Trick.cpp"
+]
+},
+{
+"algo": "string-matching-fft",
+"files": [
+"multilib/strings/string-matching-fft/other/ShahjalalShohag__String_Matching_With_FFT.cpp"
+]
+},
+{
+"algo": "subproduct-tree",
+"files": [
+"multilib/numerical/subproduct-tree/ei1333__subproduct-tree.hpp"
+]
+},
+{
+"algo": "subset-union-bitsets",
+"files": [
+"multilib/various/subset-union-bitsets/other/ShahjalalShohag__Subset_Union_of_Bitsets.cpp"
+]
+},
+{
+"algo": "subtree-diameter",
+"files": [
+"multilib/graph/subtree-diameter/maspypy__subtree_diameter.hpp"
+]
+},
+{
+"algo": "suffix-max",
+"files": [
+"multilib/data-structures/suffix-max/maspypy__suffix_max.hpp"
+]
+},
+{
+"algo": "sum-of-exponential-times-polynomial",
+"files": [
+"multilib/numerical/sum-of-exponential-times-polynomial/NyaanNyaan__sum-of-exponential-times-poly.hpp"
+]
+},
+{
+"algo": "sum-of-two-squares",
+"files": [
+"multilib/number-theory/sum-of-two-squares/maspypy__two_square.hpp",
+"multilib/number-theory/sum-of-two-squares/NyaanNyaan__two-square.hpp",
+"multilib/number-theory/sum-of-two-squares/other/ShahjalalShohag__Fermats_Theorem_on_Sum_of_Two_Squares.cpp"
+]
+},
+{
+"algo": "surjection-count",
+"files": [
+"multilib/combinatorial/surjection-count/maspypy__surjection.hpp",
+"multilib/combinatorial/surjection-count/beet-aizu__surjection.cpp",
+"multilib/combinatorial/surjection-count/maspypy__count_surjection.hpp"
+]
+},
+{
+"algo": "tetrahedron",
+"files": [
+"multilib/geometry/tetrahedron/beet-aizu__tetrahedra.cpp"
+]
+},
+{
+"algo": "three-triangular-numbers",
+"files": [
+"multilib/number-theory/three-triangular-numbers/maspypy__three_triangular.hpp"
+]
+},
+{
+"algo": "tournament-hamiltonian-path",
+"files": [
+"multilib/graph/tournament-hamiltonian-path/maspypy__tournament.hpp"
+]
+},
+{
+"algo": "transportation-problem",
+"files": [
+"multilib/graph/transportation-problem/maspypy__unbalanced_transportation.hpp"
+]
+},
+{
+"algo": "tree-center",
+"files": [
+"multilib/graph/tree-center/maspypy__tree_center.hpp",
+"multilib/graph/tree-center/other/kmyk__centers.inc.cpp",
+"multilib/graph/tree-center/other/brunomaletta__center.cpp"
+]
+},
+{
+"algo": "tree-distance-sum",
+"files": [
+"multilib/graph/tree-distance-sum/maspypy__distance_sum.hpp"
+]
+},
+{
+"algo": "tree-path-intersection",
+"files": [
+"multilib/graph/tree-path-intersection/other/ShahjalalShohag__Path_Intersection.cpp"
+]
+},
+{
+"algo": "tree-subgraph-counting",
+"files": [
+"multilib/graph/tree-subgraph-counting/maspypy__count_tree_subgraph.hpp"
+]
+},
+{
+"algo": "triangular-matrix-diagonalization",
+"files": [
+"multilib/numerical/triangular-matrix-diagonalization/maspypy__diagonalize_triangular_matrix.hpp"
+]
+},
+{
+"algo": "two-commodity-flow",
+"files": [
+"multilib/graph/two-commodity-flow/beet-aizu__twocommodity.cpp"
+]
+},
+{
+"algo": "unique-min-cut",
+"files": [
+"multilib/graph/unique-min-cut/other/ShahjalalShohag__Unique_Min_Cut.cpp"
+]
+},
+{
+"algo": "vandermonde-matrix",
+"files": [
+"multilib/numerical/vandermonde-matrix/other/ShahjalalShohag__Vandermonde_Matrix.cpp"
+]
+},
+{
+"algo": "w-ary-tree",
+"files": [
+"multilib/data-structures/w-ary-tree/NyaanNyaan__w-ary-tree.hpp"
+]
+},
+{
+"algo": "weighted-interval-scheduling",
+"files": [
+"multilib/various/weighted-interval-scheduling/other/brunomaletta__intervalGraphIndSet.cpp",
+"multilib/various/weighted-interval-scheduling/other/spaghetti-source__weighted_interval_scheduling.cc"
+]
+},
+{
+"algo": "xor-range",
+"files": [
+"multilib/numerical/xor-range/maspypy__xor_range.hpp"
+]
+}
+]

@@ -1,0 +1,259 @@
+[
+{
+"id": 1776,
+"core": "jonker-volgenant-algorithm",
+"names": [
+"jonker-volgenant-algorithm",
+"Jonker-Volgenant",
+"JV algorithm",
+"linear assignment problem",
+"rectangular LSAP",
+"minimum-cost bipartite matching"
+],
+"summary": "Computes a minimum-cost perfect matching of a rectangular N-by-M bipartite graph (N <= M) in O(N^2*M) time, returning the total cost and the right vertex matched to each left vertex (negate costs for maximum cost). Compact templated implementation adapted from SciPy's rectangular_lsap, using a single column-potential array and an in-place index-scanning shortest augmenting path loop.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1776,
+1788,
+1789
+]
+},
+{
+"id": 1788,
+"core": "jonker-volgenant-algorithm",
+"names": [
+"jonker-volgenant-algorithm",
+"Jonker-Volgenant",
+"JV",
+"assignment problem",
+"minimum-cost bipartite matching",
+"shortest augmenting path assignment"
+],
+"summary": "Solves the rectangular (n <= m) minimum-cost assignment problem in O(n^2*m), returning the total weight and the right index matched to each left index; negate costs for maximum cost. Short 0-indexed templated variant copied from a yosupo submission that uses one column-potential array, an index permutation and goto-based augmenting, with the cost matrix passed as a fixed-width C array.",
+"scope": "specialized",
+"specialization": "fixed C array parameter T c[][1011] limits the right side to at most 1011 columns; minimum-cost only",
+"also": [],
+"same_as": [
+1776,
+1788,
+1789
+]
+},
+{
+"id": 1778,
+"core": "hungarian-algorithm",
+"names": [
+"hungarian-algorithm",
+"Hungarian algorithm",
+"Kuhn-Munkres",
+"Hungarian method",
+"linear assignment problem",
+"minimum-cost bipartite matching"
+],
+"summary": "Computes minimum- or maximum-cost assignment for an N <= M rectangular cost matrix in O(N^2*M), returning the cost, the matching and the optimal dual potentials X and Y. Templated over the cost type with a MINIMIZE compile-time flag, it pads to 1-based indexing, accepts infinite costs and warns that breaking out of the outer loop early does not give an optimal size-n matching.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1777,
+1778,
+1782,
+1783,
+1787
+]
+},
+{
+"id": 1777,
+"core": "hungarian-algorithm",
+"names": [
+"hungarian-algorithm",
+"Hungarian algorithm",
+"Kuhn-Munkres algorithm",
+"Hungarian method",
+"assignment problem",
+"minimum-weight bipartite matching"
+],
+"summary": "Computes a minimum-weight maximum matching (assignment) for a matrix A in O(n^3) using the classic potential-based Hungarian formulation, returning -V[0] and the column matched to each row. Templated over the cost type, takes an ei1333 Matrix<T> directly and follows the standard e-maxx minV/used/way structure with the outer loop starting at row 1.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1777,
+1778,
+1782,
+1783,
+1787
+]
+},
+{
+"id": 1789,
+"core": "jonker-volgenant-algorithm",
+"names": [
+"jonker-volgenant-algorithm",
+"simplified Jonker-Volgenant",
+"JV",
+"linear assignment problem",
+"minimum assignment",
+"LAP"
+],
+"summary": "Finds a minimum-cost maximal assignment for an n-by-m cost table (n <= m) in O(n^3) using a simplified Jonker-Volgenant shortest augmenting path scheme with a single column-potential array. Hard-wired to int costs with a fixed infinity, and includes a problem-specific main() that reads SPOJ 286 Selfish City input and negates the given weights.",
+"scope": "specialized",
+"specialization": "integers only (int costs and fixed inf = 99999999); includes a main() tailored to SPOJ 286 input",
+"also": [],
+"same_as": [
+1776,
+1788,
+1789
+]
+},
+{
+"id": 1782,
+"core": "hungarian-algorithm",
+"names": [
+"hungarian-algorithm",
+"Hungarian algorithm",
+"Kuhn-Munkres",
+"assignment problem",
+"minimum-cost job assignment",
+"Hungarian method"
+],
+"summary": "Given J jobs and W workers with J <= W, returns a vector whose j-th entry is the minimum cost of assigning the first j+1 jobs to distinct workers, in O(J^2*W). Templated implementation of the Hungarian algorithm that adds a dummy worker W, maintains potentials ys and yt plus alternating-path arrays, and reports the cumulative optimum after every job instead of only the final assignment.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1777,
+1778,
+1782,
+1783,
+1787
+]
+},
+{
+"id": 1787,
+"core": "hungarian-algorithm",
+"names": [
+"hungarian-algorithm",
+"Hungarian algorithm",
+"Hungarian method with BFS",
+"Kuhn-Munkres",
+"minimum-cost bipartite matching",
+"assignment problem"
+],
+"summary": "Finds a minimum-cost bipartite matching in O(N^3) using potentials fx and fy and BFS-based augmenting paths over a 1-indexed global cost matrix. It is hard-wired to long long with fixed-size MN-by-MN arrays and minimization, and offers an init/addEdge/mincost interface that keeps only the cheapest edge between any pair.",
+"scope": "specialized",
+"specialization": "long long costs only; fixed-size 1-indexed global MN x MN matrix; minimum-cost only",
+"also": [],
+"same_as": [
+1777,
+1778,
+1782,
+1783,
+1787
+]
+},
+{
+"id": 1783,
+"core": "hungarian-algorithm",
+"names": [
+"hungarian-algorithm",
+"Hungarian algorithm",
+"Hungaro",
+"Kuhn-Munkres",
+"assignment problem",
+"minimum-cost perfect matching"
+],
+"summary": "Solves the square n-by-n minimum-cost assignment problem in O(n^3) and returns the optimal value together with the column chosen for each row. Templated struct-based implementation of the classic e-maxx Hungarian algorithm with 1-based u and v potentials and way[] predecessor bookkeeping.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1777,
+1778,
+1782,
+1783,
+1787
+]
+},
+{
+"id": 1977,
+"core": "minimum-vertex-cover",
+"names": [
+"minimum-vertex-cover",
+"minimum vertex cover",
+"MVC",
+"Konig's theorem",
+"vertex cover in bipartite graphs",
+"maximum independent set complement"
+],
+"summary": "Given a bipartite graph with n left and m right vertices, returns a minimum vertex cover as a vector mixing left and right vertex indices, relying on the maximum matching routine from Matching.h. Uses Konig's theorem: compute a maximum matching, then traverse alternating paths from unmatched left vertices and take the unvisited left vertices together with the visited right vertices as the cover.",
+"scope": "specialized",
+"specialization": "bipartite graphs only",
+"also": [],
+"same_as": [
+1977
+]
+},
+{
+"id": 3797,
+"core": "weighted-interval-scheduling",
+"names": [
+"weighted-interval-scheduling",
+"weighted interval scheduling",
+"WIS",
+"maximum weight independent set of intervals",
+"interval scheduling",
+"weighted activity selection"
+],
+"summary": "Finds the maximum total weight of a set of non-overlapping intervals in O(n log n) by sorting on end time and applying dynamic programming with a binary-searched predecessor p(k). Templated struct implementation with add_interval(b, e, w) and max_scheduling(), using upper_bound with a custom comparator to locate each interval's predecessor.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3797
+]
+},
+{
+"id": 3460,
+"core": "fft-string-matching",
+"names": [
+"fft-string-matching",
+"FFT string matching",
+"string matching with FFT",
+"FFT-based pattern matching",
+"wildcard string matching with FFT",
+"convolution-based string matching"
+],
+"summary": "Finds all occurrences of a pattern t in a text s, treating '?' as a wildcard, in O(n log n) via three FFT convolutions whose combined coefficient is zero exactly at matches. Bundles an iterative complex-number FFT, a polynomial multiply() routine and a string_matching() driver with a main() that reports 1-based starting positions.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"fft",
+"polynomial-multiplication"
+],
+"same_as": [
+3460
+]
+},
+{
+"id": 2255,
+"core": "blossom-algorithm",
+"names": [
+"blossom-algorithm",
+"blossom algorithm",
+"Edmonds blossom algorithm",
+"maximum weight matching",
+"maximum weight matching in general graphs",
+"NetworkX max_weight_matching"
+],
+"summary": "Computes a maximum-weight matching in a general undirected weighted graph in O(n^3), optionally restricted to maximum-cardinality solutions, and returns a mate array with mate[i] equal to the partner of vertex i or -1. Python implementation of Edmonds blossom primal-dual method adapted from NetworkX, using S and T labels, dual updates, explicit blossom contraction and optional delta and optimality checks.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2255
+]
+}
+]

@@ -1,0 +1,62 @@
+[
+{
+"id": 1013,
+"file": "multilib/geometry/bentley-ottmann/other/indy256__SegmentsIntersectionScanline.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 1297,
+"file": "multilib/geometry/segment-intersection/other/indy256__SegmentsIntersection.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 1015,
+"file": "multilib/geometry/bentley-ottmann/other/ngthanhtrung23__n_segment_intersects.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 1256,
+"file": "multilib/geometry/polygon-intersection/other/indy256__PolygonsIntersection.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 1291,
+"file": "multilib/geometry/segment-intersection-detection/ei1333__is_intersect_ls.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 3643,
+"file": "multilib/various/interval-union/other/indy256__SegmentsUnion.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 1231,
+"file": "multilib/geometry/point-segment-distance/other/indy256__PointToSegmentDistance.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 1170,
+"file": "multilib/geometry/line-intersection/ei1333__is_intersect_ll.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 1050,
+"file": "multilib/geometry/closest-pair/other/indy256__Closest2Points.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 1016,
+"file": "multilib/geometry/bentley-ottmann/other/potatoesandfrenchfries__BentleyOttmann.h",
+"repo": "potatoesandfrenchfries/kactl"
+},
+{
+"id": 1051,
+"file": "multilib/geometry/closest-pair/other/indy256__Closest2PointsFast.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 1293,
+"file": "multilib/geometry/segment-intersection/SegmentIntersection.h",
+"repo": "kth/kactl"
+}
+]

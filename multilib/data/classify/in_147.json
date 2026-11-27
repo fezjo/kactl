@@ -1,0 +1,62 @@
+[
+{
+"id": 756,
+"file": "multilib/data-structures/segment-tree-2d/beet-aizu__ushi.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2551,
+"file": "multilib/number-theory/pollard-rho/other/ngthanhtrung23__Pollard_factorize.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 3339,
+"file": "multilib/strings/hashing-2d/beet-aizu__rectanglehash.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2121,
+"file": "multilib/graph/top-tree/beet-aizu__farthest.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2059,
+"file": "multilib/graph/segment-tree-graph/beet-aizu__rangetorange.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 1493,
+"file": "multilib/graph/cycle-detection/beet-aizu__cycle.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2330,
+"file": "multilib/number-theory/euler-totient/beet-aizu__totient.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2238,
+"file": "multilib/graph/virtual-tree/beet-aizu__auxiliarytree.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2204,
+"file": "multilib/graph/triangle-counting/beet-aizu__triangle.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 3369,
+"file": "multilib/strings/longest-common-substring/beet-aizu__longestcommonsubstring.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2694,
+"file": "multilib/numerical/binary-matrix/beet-aizu__binarymatrix.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 3331,
+"file": "multilib/strings/edit-distance/beet-aizu__editdistance.cpp",
+"repo": "beet-aizu/library"
+}
+]

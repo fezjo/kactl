@@ -1,0 +1,362 @@
+[
+{
+"id": 308,
+"core": "disjoint-set-union",
+"names": [
+"disjoint-set-union",
+"DSU",
+"union-find",
+"disjoint-set",
+"merge-find",
+"union-find-tree"
+],
+"summary": "Disjoint-set union supporting merge, same, leader/find, size, and groups in amortized O(\u03b1(N)) using union by size and path compression. This is the AtCoder-style implementation where leader() itself performs compression, the constructor is non-explicit, and groups() enumerates all components.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+308,
+310,
+311,
+312,
+315,
+318,
+319,
+320,
+322,
+326,
+328,
+330
+]
+},
+{
+"id": 312,
+"core": "disjoint-set-union",
+"names": [
+"disjoint-set-union",
+"DSU",
+"union-find",
+"disjoint-set",
+"merge-find",
+"union-find-tree"
+],
+"summary": "Disjoint-set union supporting merge, same, leader, size, and groups with amortized O(\u03b1(N)) via union by size and path compression. Distinctive: the ac-library version routes leader() through a private recursive _leader() for compression and marks the constructor explicit.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+308,
+310,
+311,
+312,
+315,
+318,
+319,
+320,
+322,
+326,
+328,
+330
+]
+},
+{
+"id": 315,
+"core": "disjoint-set-union",
+"names": [
+"disjoint-set-union",
+"DSU",
+"union-find",
+"disjoint-set",
+"merge-find",
+"union-find-tree"
+],
+"summary": "Union-find supporting unite, find, same, size, and groups in amortized O(\u03b1(N)) using union by size and path compression. Distinctive: ei1333's UnionFind uses a std::size_t constructor and a unite() that returns false when the elements were already in the same set.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+308,
+310,
+311,
+312,
+315,
+318,
+319,
+320,
+322,
+326,
+328,
+330
+]
+},
+{
+"id": 319,
+"core": "disjoint-set-union",
+"names": [
+"disjoint-set-union",
+"DSU",
+"union-find",
+"disjoint-set",
+"merge-find",
+"union-find-tree"
+],
+"summary": "Minimal disjoint-set union fragment providing only Find with path compression for amortized O(\u03b1(N)) representative queries, with no union or merge operation implemented. Distinctive: a bare struct holding a single link array with no size or rank tracking, so it is a fragment rather than a complete DSU.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+308,
+310,
+311,
+312,
+315,
+318,
+319,
+320,
+322,
+326,
+328,
+330
+]
+},
+{
+"id": 310,
+"core": "disjoint-set-union",
+"names": [
+"disjoint-set-union",
+"DSU",
+"union-find",
+"disjoint-set",
+"merge-find",
+"union-find-tree"
+],
+"summary": "Disjoint-set union with find, unite, size, and same in amortized O(\u03b1(N)) via union by size and path compression. Distinctive: NyaanNyaan's UnionFind adds a templated unite(x, y, f) overload that invokes a callback f(x, y) when two components actually merge.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+308,
+310,
+311,
+312,
+315,
+318,
+319,
+320,
+322,
+326,
+328,
+330
+]
+},
+{
+"id": 311,
+"core": "disjoint-set-union",
+"names": [
+"disjoint-set-union",
+"DSU",
+"union-find",
+"disjoint-set",
+"merge-find",
+"union-find-tree"
+],
+"summary": "Disjoint-set union (UF) supporting sameSet, size, find, and join in amortized O(\u03b1(N)) with union by size and path compression. Distinctive: the compact KACTL folklore version stores a single negative-size array e and has join() return whether the components were merged.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+308,
+310,
+311,
+312,
+315,
+318,
+319,
+320,
+322,
+326,
+328,
+330
+]
+},
+{
+"id": 328,
+"core": "disjoint-set-union",
+"names": [
+"disjoint-set-union",
+"DSU",
+"union-find",
+"disjoint-set",
+"merge-find",
+"union-find-tree"
+],
+"summary": "Union-find tree supporting is_root, find_root, tree_size, unite_trees, and is_same in amortized O(\u03b1(N)) via union by size and path compression. Distinctive: kmyk's version uses verbose method names, a std::size_t constructor, and unite_trees() returning the resulting root.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+308,
+310,
+311,
+312,
+315,
+318,
+319,
+320,
+322,
+326,
+328,
+330
+]
+},
+{
+"id": 322,
+"core": "disjoint-set-union",
+"names": [
+"disjoint-set-union",
+"DSU",
+"union-find",
+"disjoint-set",
+"merge-find",
+"union-find-tree"
+],
+"summary": "Disjoint-set union (UF) supporting sameSet, size, find, and join in amortized O(\u03b1(N)) with union by size and path compression. Distinctive: essentially a byte-identical copy of the KACTL folklore UF, using one negative-size array e and a boolean join().",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+308,
+310,
+311,
+312,
+315,
+318,
+319,
+320,
+322,
+326,
+328,
+330
+]
+},
+{
+"id": 320,
+"core": "disjoint-set-union",
+"names": [
+"disjoint-set-union",
+"DSU",
+"union-find",
+"disjoint-set",
+"merge-find",
+"union-find-tree"
+],
+"summary": "Disjoint-set union with init, get, sameSet, size, and unite in amortized O(\u03b1(N)) using path compression and union by size. Distinctive: the bqi343/cp-notebook version supplies an init() method for reinitialization and carries a commented-out generic kruskal() helper.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+308,
+310,
+311,
+312,
+315,
+318,
+319,
+320,
+322,
+326,
+328,
+330
+]
+},
+{
+"id": 330,
+"core": "disjoint-set-union",
+"names": [
+"disjoint-set-union",
+"DSU",
+"union-find",
+"disjoint-set",
+"merge-find",
+"union-find-tree"
+],
+"summary": "Disjoint-set union with getRoot, merge, same_component, and component_size in amortized O(\u03b1(N)) using union by size and path compression. Distinctive: a 1-indexed implementation from ngthanhtrung23's ACM notebook that allocates lab with n+1 entries.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+308,
+310,
+311,
+312,
+315,
+318,
+319,
+320,
+322,
+326,
+328,
+330
+]
+},
+{
+"id": 318,
+"core": "disjoint-set-union",
+"names": [
+"disjoint-set-union",
+"DSU",
+"union-find",
+"disjoint-set",
+"merge-find",
+"union-find-tree"
+],
+"summary": "Disjoint-set union with find, same, get_size, count, and merge in amortized O(\u03b1(N)). Distinctive: ShahjalalShohag's version keeps separate rank and size arrays plus a connected-component counter c, is 1-indexed, and has merge() return the new root or -1.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+308,
+310,
+311,
+312,
+315,
+318,
+319,
+320,
+322,
+326,
+328,
+330
+]
+},
+{
+"id": 326,
+"core": "disjoint-set-union",
+"names": [
+"disjoint-set-union",
+"DSU",
+"union-find",
+"disjoint-set",
+"merge-find",
+"union-find-tree"
+],
+"summary": "Disjoint-set union exposed as free functions create_sets, root, and unite over a parent vector, with path compression giving amortized O(\u03b1(N)). Distinctive: indy256's version uses standalone functions instead of a class and omits union by size, with unite() simply assigning p[b]=a.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+308,
+310,
+311,
+312,
+315,
+318,
+319,
+320,
+322,
+326,
+328,
+330
+]
+}
+]

@@ -1,0 +1,236 @@
+[
+{
+"id": 2620,
+"core": "sieve-of-eratosthenes",
+"names": [
+"sieve-of-eratosthenes",
+"Sieve of Eratosthenes",
+"Eratosthenes sieve",
+"prime sieve",
+"crivo de Eratosthenes",
+"crivo"
+],
+"summary": "Computes primes and arithmetic functions up to a limit using several sieve variants: Eratosthenes (with factorization), linear, divisor-count/sum, Euler totient, Mobius, and a generic multiplicative-function sieve. All variants use fixed global arrays up to MAX and share the name crivo, with the linear and multiplicative versions also producing the prime list in O(n).",
+"scope": "multi",
+"specialization": "",
+"also": [
+"linear-sieve",
+"divisor-sieve",
+"totient-sieve",
+"mobius-sieve",
+"multiplicative-function-sieve"
+],
+"same_as": [
+2620
+]
+},
+{
+"id": 2875,
+"core": "fast-walsh-hadamard-transform",
+"names": [
+"fast-walsh-hadamard-transform",
+"FWHT",
+"Fast Walsh-Hadamard Transform",
+"Walsh-Hadamard transform",
+"Walsh transform",
+"xor convolution transform"
+],
+"summary": "Computes fast Walsh-Hadamard transforms for XOR, OR and AND convolution in O(n log n), plus a generalized transform for convolution under addition modulo b using a primitive b-th root in O(n b log_b n). The operator is selected by a template character, the element type is templated, and the XOR inverse divides by n while the generalized version requires the length to be a power of b.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2875
+]
+},
+{
+"id": 2717,
+"core": "chirp-z-transform",
+"names": [
+"chirp-z-transform",
+"Chirp-Z transform",
+"CZT",
+"Bluestein transform",
+"Bluestein's algorithm",
+"chirp-z"
+],
+"summary": "Evaluates a polynomial at the geometric points d*c^i for i < m in O(k log k) via convolution, and the companion inverse routine interpolates a polynomial from such values in O(n log n). The code requires an NTT/modint type and formal derivative, needs distinct evaluation points for the inverse, and special-cases c = 0 in the forward transform.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2717
+]
+},
+{
+"id": 2909,
+"core": "karatsuba",
+"names": [
+"karatsuba",
+"Karatsuba",
+"Karatsuba multiplication",
+"Karatsuba algorithm",
+"divide-and-conquer multiplication",
+"Karatsuba-Ofman"
+],
+"summary": "Multiplies two polynomial coefficient arrays of arbitrary type T in O(n^1.58) using Karatsuba's divide-and-conquer with an n <= 64 schoolbook base case. It pads to a power of two, uses raw pointers plus a 4n scratch buffer, and returns the full 2n-length convolution.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2909
+]
+},
+{
+"id": 2699,
+"core": "gaussian-elimination-gf2",
+"names": [
+"gaussian-elimination-gf2",
+"Gaussian elimination over GF(2)",
+"GF(2) linear basis",
+"xor basis",
+"binary linear basis",
+"bitset basis"
+],
+"summary": "Maintains an echelon basis of D-bit vectors over GF(2), supporting insertion with membership test, coordinate computation, and recovery of the original insertion indices of a vector's components, each in O(D^2/64). The dimension D is a compile-time constant, vectors are std::bitset<D>, and the implementation keeps keep/id arrays to map basis pivots back to inserted vectors.",
+"scope": "specialized",
+"specialization": "GF(2) only; fixed compile-time dimension D; bitset vectors",
+"also": [],
+"same_as": [
+2699
+]
+},
+{
+"id": 3389,
+"core": "manacher",
+"names": [
+"manacher",
+"Manacher",
+"Manacher's algorithm",
+"palindrome radii",
+"odd-even palindrome radii",
+"longest palindromic substring"
+],
+"summary": "Computes all maximal-palindrome radii and centered lengths of a sequence in O(n) using Manacher's odd and even passes, returned as one 2n-1 vector. It additionally offers a palindrome query struct for O(1) substring checks and pal_end for the longest palindrome ending at each position.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3389
+]
+},
+{
+"id": 3477,
+"core": "suffix-array",
+"names": [
+"suffix-array",
+"suffix array",
+"SA",
+"suffix array construction",
+"prefix-doubling suffix array",
+"suffix array with LCP"
+],
+"summary": "Builds a string's suffix array in O(n log n) by prefix doubling with counting sort and computes the LCP between consecutive suffixes in O(n) with Kasai's algorithm. It appends a '$' sentinel, counts over an array of size max(n,260) so character codes must be small, and returns the suffix array without the sentinel.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3477
+]
+},
+{
+"id": 3240,
+"core": "divide-and-conquer-convolution",
+"names": [
+"divide-and-conquer-convolution",
+"divide and conquer convolution",
+"D&C convolution",
+"sum of prefix suffix products",
+"prefix-suffix product sum",
+"online convolution"
+],
+"summary": "Computes the sum over all choices of f_i or g_i of the product of the chosen polynomials, the prefix/suffix product sum, in O(N log^2 N) by divide and conquer with convolutions, where N is the total degree. It is templated on a modular integer type, delegates multiplication to an external convolution routine, and returns just the resulting polynomial.",
+"scope": "specialized",
+"specialization": "only the prefix/suffix f-or-g product sum over modular polynomials; needs an external convolution routine",
+"also": [],
+"same_as": [
+3240
+]
+},
+{
+"id": 3660,
+"core": "knapsack",
+"names": [
+"knapsack",
+"0/1 knapsack",
+"mochila",
+"knapsack with reconstruction",
+"divide-and-conquer knapsack",
+"subset-sum knapsack"
+],
+"summary": "Solves 0/1 knapsack maximizing integer values under an integer capacity and returns the selected item indices, using O(n*cap) time and O(n+cap) memory. A Hirschberg-style divide-and-conquer splits the items, builds two DP tables with fixed global arrays, finds the best capacity split, and recurses to recover the answer.",
+"scope": "specialized",
+"specialization": "0/1 knapsack with integer values/weights and fixed global arrays; returns item indices",
+"also": [],
+"same_as": [
+3660
+]
+},
+{
+"id": 3632,
+"core": "hamiltonian-path",
+"names": [
+"hamiltonian-path",
+"Hamiltonian path DP",
+"bitmask DP",
+"subset DP",
+"Held-Karp style DP",
+"Hamiltonian path counting"
+],
+"summary": "Counts Hamiltonian paths from city N-2 to city N-1 that visit every city exactly once, modulo 10^9+7, in O(N^2 2^N) using a bitmask DP over visited subsets. The implementation is hard-coded to fixed endpoints, a bool adjacency matrix, and arrays sized for N <= 20 (dp[18][1<<18]).",
+"scope": "specialized",
+"specialization": "counts paths with fixed start N-2 and end N-1, N <= 20, mod 10^9+7",
+"also": [],
+"same_as": [
+3632
+]
+},
+{
+"id": 3217,
+"core": "simpson-rule",
+"names": [
+"simpson-rule",
+"Simpson's rule",
+"Simpson rule",
+"composite Simpson's rule",
+"Simpson quadrature",
+"numerical integration"
+],
+"summary": "Numerically integrates f over [a,b] with composite Simpson's rule using a fixed 1000 subintervals (2000 half-steps), which is exact for polynomials up to degree 3 and costs 2001 function evaluations. The subdivision count is hard-coded rather than adapted to an error tolerance, so accuracy depends only on the interval and must be verified by the caller.",
+"scope": "specialized",
+"specialization": "composite Simpson with a fixed 1000 subintervals on doubles",
+"also": [],
+"same_as": [
+3217
+]
+},
+{
+"id": 2709,
+"core": "characteristic-polynomial",
+"names": [
+"characteristic-polynomial",
+"characteristic polynomial",
+"char poly",
+"det(I-xA)",
+"characteristic polynomial of tree adjacency matrix",
+"top-tree tree DP"
+],
+"summary": "Computes det(I-xA) of a weighted tree adjacency matrix, the reverse of the characteristic polynomial, using a static top-tree tree DP whose node data are polynomial matrices combined by convolution. It provides loop-allowed and loop-free variants (the latter producing only even degrees), is templated on a modular integer type, and depends on external graph, top-tree and convolution headers.",
+"scope": "specialized",
+"specialization": "trees only, weighted adjacency, static top tree, modular polynomial type",
+"also": [],
+"same_as": [
+2709
+]
+}
+]

@@ -1,0 +1,62 @@
+[
+{
+"id": 256,
+"file": "multilib/data-structures/convex-hull-trick/other/brunomaletta__chtDinamico.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 1098,
+"file": "multilib/geometry/dynamic-convex-hull/other/brunomaletta__dynamicHull.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 534,
+"file": "multilib/data-structures/li-chao-tree/other/brunomaletta__lichao.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 3731,
+"file": "multilib/various/persistent-li-chao-tree/ei1333__persistent-dynamic-li-chao-tree.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 527,
+"file": "multilib/data-structures/li-chao-tree/ei1333__li-chao-tree.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 526,
+"file": "multilib/data-structures/li-chao-tree/ei1333__dynamic-li-chao-tree.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 770,
+"file": "multilib/data-structures/segment-tree-arithmetic-progression/other/brunomaletta__segTreePa.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 257,
+"file": "multilib/data-structures/convex-hull-trick/other/dacin21__convex_hull2d.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 1053,
+"file": "multilib/geometry/convex-hull-online/ConvexHullOnline.h",
+"repo": "kth/kactl"
+},
+{
+"id": 350,
+"file": "multilib/data-structures/dynamic-segment-tree/other/brunomaletta__segTreeEsparsa.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 762,
+"file": "multilib/data-structures/segment-tree-2d/other/brunomaletta__segTreap.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 837,
+"file": "multilib/data-structures/segment-tree/other/brunomaletta__segTreeIterativa.cpp",
+"repo": "brunomaletta/Biblioteca"
+}
+]

@@ -1,0 +1,229 @@
+[
+{
+"id": 193,
+"core": "sliding-window-aggregation",
+"names": [
+"SWAG",
+"sliding window aggregation",
+"sliding-window aggregation",
+"two-stack queue",
+"SWAG (sliding window aggregation)",
+"aggregation queue"
+],
+"summary": "A sliding-window aggregation (SWAG) structure supports pushing and popping elements at one end and folding the aggregate of all elements in the current window in amortized O(1) time using two stacks with prefix aggregates. This implementation is templated on element type T and aggregate type S with two separate combine functions (so the aggregate need not be commutative or identical to the element type) and exposes the fold through a callback.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+193
+]
+},
+{
+"id": 706,
+"core": "radix-heap",
+"names": [
+"radix heap",
+"RadixHeap",
+"radix-heap",
+"monotonic priority queue",
+"radix heap priority queue",
+"radix priority heap"
+],
+"summary": "A radix heap is a monotonic priority queue that buckets keys by the highest differing bit relative to the last popped key, giving amortized O(word size) per push/pop. This implementation is templated on key and value types, stores (key, value) pairs, and explicitly documents that pushing a key smaller than the last popped one is prohibited.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+706
+]
+},
+{
+"id": 2049,
+"core": "rerooting-dp",
+"names": [
+"rerooting",
+"rerooting DP",
+"re-rooting",
+"rerooting-dp",
+"all-direction tree DP",
+"tree DP rerooting"
+],
+"summary": "Rerooting DP computes for every vertex of a tree the aggregate of all incident branches by a DFS with prefix and suffix folds in linear time. The implementation is generic over fold, lift and identity, supports distinct directed data for the two ends of each edge via add_edge, and additionally exposes a subtree() query.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2049
+]
+},
+{
+"id": 855,
+"core": "slope-trick",
+"names": [
+"slope trick",
+"slope-trick",
+"Slope Trick",
+"slope trick data structure",
+"convex piecewise-linear function (slope trick)",
+"slope trick with priority queues"
+],
+"summary": "The slope-trick structure maintains a convex piecewise-linear function represented as a sum of ReLU terms and supports adding x-minus-a and a-minus-x terms, interval shifts, cumulative-min application, point evaluation and minimum retrieval in logarithmic time per operation. It stores breakpoints in two priority queues with lazy offsets (one per slope direction) and requires a numeric ordered type T.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+855
+]
+},
+{
+"id": 226,
+"core": "cartesian-tree",
+"names": [
+"cartesian tree",
+"Cartesian tree",
+"cartesian-tree",
+"min Cartesian tree",
+"min-cartesian-tree",
+"Cartesian tree parent array"
+],
+"summary": "Builds a min Cartesian tree of a sequence in O(n) time and returns the parent array, with left/right child links maintained internally. The single templated function uses <= when extending to the right and < when climbing, so equal elements form a rightward chain.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+226
+]
+},
+{
+"id": 208,
+"core": "binary-trie",
+"names": [
+"binary trie",
+"binary-trie",
+"BinaryTrie",
+"xor trie",
+"binary trie with lazy xor",
+"binary trie (order statistics)"
+],
+"summary": "A binary trie supports insertion, deletion, XOR-based lazy offset, min/max XOR queries with a given value, lower/upper_bound, k-th smallest selection and rank queries in O(X) time for X-bit keys. It is templated on key type T and bit width X, keeps subtree counts at each node, and returns node handles that must be converted to values with val().",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+208
+]
+},
+{
+"id": 280,
+"core": "disjoint-sparse-table",
+"names": [
+"disjoint sparse table",
+"disjoint-sparse-table",
+"DST",
+"disjoint sparse table RMQ",
+"sparse table (disjoint)"
+],
+"summary": "A disjoint sparse table answers static range aggregate queries in O(1) time after O(n log n) preprocessing by storing non-overlapping power-of-two block aggregates. It requires only an associative combine function rather than idempotence, is templated on that function, and is demonstrated on range products modulo p.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+280
+]
+},
+{
+"id": 3436,
+"core": "run-enumeration",
+"names": [
+"run enumeration",
+"run-enumeration",
+"runs",
+"repetition enumeration",
+"Main-Lorentz algorithm",
+"tandem repeat enumeration"
+],
+"summary": "Enumerates all runs (maximal periodic substrings of exponent at least two) of a string in O(n log n) time via a divide-and-conquer recursion that uses Z-algorithm matches across the midpoint. The implementation is templated over the character container, groups reported runs by period length, and filters out intervals contained in longer ones before returning them.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3436
+]
+},
+{
+"id": 1520,
+"core": "dijkstra",
+"names": [
+"Dijkstra",
+"Dijkstra's algorithm",
+"dijkstra",
+"dijkstra-algorithm",
+"single-source shortest path (Dijkstra)",
+"shortest path (binary heap)"
+],
+"summary": "Dijkstra's algorithm computes single-source shortest paths in a graph with non-negative weights using a binary heap in O((V+E) log V) time. This templated implementation stores only directed edges added by add_edge, records predecessor links, and provides restore() to reconstruct the path to a target vertex.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1520
+]
+},
+{
+"id": 923,
+"core": "suffix-max",
+"names": [
+"Suffix Max",
+"suffix-max",
+"suffix maximum",
+"online suffix max",
+"suffix max (monotonic stack + union find)",
+"suffix maximum query"
+],
+"summary": "A suffix-maximum structure supports setting values at successive indices and querying the maximum over any suffix [i, end) in near-constant amortized time using a monotonic stack with union-find compression. It is strictly append-only with no arbitrary updates, is templated on the value type, and offers reset() to return to the empty state.",
+"scope": "specialized",
+"specialization": "append-only suffix maximum over a growing sequence (values set at successive increasing indices); maximum only",
+"also": [],
+"same_as": [
+923
+]
+},
+{
+"id": 545,
+"core": "merge-sort-tree",
+"names": [
+"merge sort tree",
+"merge-sort-tree",
+"MergeSortTree",
+"segment tree of sorted vectors",
+"range tree",
+"static 2D range tree"
+],
+"summary": "A static segment tree whose nodes hold sorted key lists counts the points of a fixed 2D point set inside a query rectangle [a,b) x [c,d) in O(log^2 n) time. The tree is built once by merging sorted leaf vectors bottom-up, allows no updates, and is templated on the key type.",
+"scope": "specialized",
+"specialization": "static merge-sort tree supporting only point counting in 2D rectangles, no updates",
+"also": [],
+"same_as": [
+545
+]
+},
+{
+"id": 3724,
+"core": "garsia-wachs-algorithm",
+"names": [
+"Garsia-Wachs algorithm",
+"garsia-wachs-algorithm",
+"Garsia-Wachs",
+"optimal alphabetic binary tree",
+"optimal alphabetic tree",
+"Hu-Tucker algorithm"
+],
+"summary": "Computes the minimum total merge cost (optimal weighted external path length) of an optimal order-preserving (alphabetic) binary tree for a sequence of leaf weights using the Garsia-Wachs algorithm in O(n log n) time. It maintains adjacent-pair candidate costs in a priority queue and per-position phase heaps backed by a skew heap, and returns only the cost, not the tree.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3724
+]
+}
+]

@@ -1,0 +1,234 @@
+[
+{
+"id": 2914,
+"core": "knight-distance",
+"names": [
+"knight-distance",
+"knight distance",
+"minimum knight moves",
+"knight move distance",
+"knight shortest path",
+"KSP"
+],
+"summary": "Computes the minimum number of knight moves to go from (0,0) to (x,y) on an infinite chessboard in O(1) time using a closed-form piecewise formula. Distinctive: takes absolute values of the coordinates, handles the small special cases x+y==1 and (2,2) explicitly, and applies a single parity-correction step.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2914,
+2916
+]
+},
+{
+"id": 2916,
+"core": "knight-distance",
+"names": [
+"knight-distance",
+"knight distance",
+"minimum knight moves",
+"knight move distance",
+"knight shortest path (KSP)",
+"KSP"
+],
+"summary": "Computes the knight's shortest path length from the origin to (x,y) on an unbounded board in O(1) time via an explicit piecewise formula. Distinctive: normalizes signs, swaps so x>=y, then branches on d=x-y versus y with hardcoded exceptions for (1,0) and (2,2).",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2914,
+2916
+]
+},
+{
+"id": 3332,
+"core": "edit-distance",
+"names": [
+"edit-distance",
+"edit distance",
+"Levenshtein distance",
+"Levenshtein",
+"string edit distance",
+"minimum edit distance"
+],
+"summary": "Computes the Levenshtein edit distance between two strings in O(N*M) time and O(N*M) space with a full 2D dynamic-programming table. Distinctive: takes std::string references and uses a vector<vector<int>> table with unit costs for insertion, deletion, and substitution.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3332,
+3333
+]
+},
+{
+"id": 3333,
+"core": "edit-distance",
+"names": [
+"edit-distance",
+"edit distance",
+"Levenshtein distance",
+"Levenshtein",
+"rolling-array edit distance",
+"minimum edit distance"
+],
+"summary": "Computes the Levenshtein edit distance between two strings in O(N*M) time and O(M) space using rolling 1D DP rows. Distinctive: templated on a string-like type and uses chmin updates with a swapped newdp buffer, charging 0 for matching characters and 1 for substitution.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3332,
+3333
+]
+},
+{
+"id": 3659,
+"core": "0-1-knapsack",
+"names": [
+"0-1-knapsack",
+"0/1 knapsack",
+"0-1 knapsack",
+"binary knapsack",
+"knapsack",
+"zero-one knapsack"
+],
+"summary": "Solves the 0/1 knapsack problem in pseudo-polynomial O(n*capacity) time, returning a vector of chosen item indices that attain the optimum. Distinctive: stores all n+1 DP rows so the solution can be recovered by backtracking from dp[n][cap], with integer values and weights.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3659
+]
+},
+{
+"id": 3674,
+"core": "longest-common-subsequence",
+"names": [
+"longest-common-subsequence",
+"LCS",
+"longest common subsequence",
+"LCS DP",
+"LCS length",
+"longest common subsequence length"
+],
+"summary": "Computes the length of the longest common subsequence of two strings in O(|a|*|b|) time and O(|b|) space with a one-dimensional DP array. Distinctive: iterates over characters of a, applying a reverse pass on b for matches and then a forward prefix-maximum pass to carry over best values.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3674
+]
+},
+{
+"id": 3681,
+"core": "longest-increasing-subsequence",
+"names": [
+"longest-increasing-subsequence",
+"LIS",
+"longest increasing subsequence",
+"LIS DP",
+"LIS with binary search",
+"patience sorting"
+],
+"summary": "Computes the length of a longest strictly increasing subsequence in O(n log n) time and O(n) space. Distinctive: maintains a min_last array of minimal possible tail values and uses lower_bound over the whole array with an INT_MIN sentinel to enforce strict increase.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3681
+]
+},
+{
+"id": 3769,
+"core": "sorting-network",
+"names": [
+"sorting-network",
+"sorting network",
+"optimal sorting network",
+"compare-exchange network",
+"comparator network",
+"SORT3-SORT6 macros"
+],
+"summary": "Provides hard-wired sorting-network macros SORT3 through SORT6 that sort 3 to 6 elements using a fixed sequence of compare-exchange operations. Distinctive: this is only a preprocessor-macro fragment (SW/SORTn) with hand-optimized networks rather than a callable general sorting function; the comment claims it is about twice as fast as std::sort.",
+"scope": "specialized",
+"specialization": "hard-wired sorting networks for exactly 3 to 6 elements",
+"also": [],
+"same_as": [
+3769
+]
+},
+{
+"id": 3554,
+"core": "beam-search",
+"names": [
+"beam-search",
+"beam search",
+"beam search optimization",
+"local beam search",
+"2D beam search",
+"heuristic grid search"
+],
+"summary": "Finds an approximate minimum or maximum of a function f(x,y) over an integer rectangle [x1,x2) x [y1,y2) using a randomized coarse-to-fine beam search. Distinctive: a MINIMIZE template flag selects the direction, a hashed map with a random key deduplicates visited points, and the candidate set is pruned to beam_width each round.",
+"scope": "specialized",
+"specialization": "maximize/minimize a function over a 2D integer rectangle with randomized hash dedup",
+"also": [],
+"same_as": [
+3554
+]
+},
+{
+"id": 3762,
+"core": "sliding-puzzle-solver",
+"names": [
+"sliding-puzzle-solver",
+"sliding puzzle",
+"sliding puzzle solver",
+"15-puzzle solver",
+"n-puzzle solver",
+"sliding block puzzle solver"
+],
+"summary": "Solves an H x W sliding puzzle by returning the sequence of blank-cell coordinates that transforms board A into board B in O(H*W*(H+W)) time, or an empty sequence when impossible. Distinctive: checks solvability with an inversion-parity test that tolerates duplicate tile values, then reduces the problem to a corner-fixed sorting routine with special handling for 1-wide boards and the 2x2 case.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3762
+]
+},
+{
+"id": 3593,
+"core": "gregorian-calendar",
+"names": [
+"gregorian-calendar",
+"Gregorian calendar",
+"Julian day number",
+"JDN conversion",
+"gregorian date conversion",
+"calendar date conversion"
+],
+"summary": "Converts between Gregorian dates and Julian day numbers in O(1) time and derives day of week and leap-year status from them. Distinctive: a small utility struct gregorian_date built on fixed integer arithmetic formulas (not a general date library), with a main() demo.",
+"scope": "specialized",
+"specialization": "Gregorian calendar only; date <-> Julian day number conversion using int arithmetic",
+"also": [],
+"same_as": [
+3593
+]
+},
+{
+"id": 3464,
+"core": "substring-comparison",
+"names": [
+"substring-comparison",
+"O(1) substring comparison",
+"suffix array LCP RMQ",
+"comparable string view",
+"LCP-based substring compare",
+"suffix-array substring comparison"
+],
+"summary": "Compares two substrings of the same string in O(1) time by combining suffix-array ranks with the LCP of the two suffixes obtained from a sparse-table RMQ. Distinctive: exposes a comparable_string_view_factory that prebuilds the suffix array, rank, LCP array, and sparse table once and returns lightweight views supporting <, ==, and !=.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3464
+]
+}
+]

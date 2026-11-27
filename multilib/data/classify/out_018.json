@@ -1,0 +1,229 @@
+[
+{
+"id": 50,
+"core": "eulerian-numbers",
+"names": [
+"Eulerian numbers",
+"Eulerian number",
+"Eulerian polynomial",
+"A(n, k)",
+"eulerian"
+],
+"summary": "Computes the Eulerian numbers A(N, k) for k = 0..N as a formal power series using the identity sum_k A(N,k) x^k = sum_j (-1)^j binom(N+1,j) (j+1)^N, evaluated by one FPS convolution. The implementation is templated over any FPS type and Mint modulus and returns the coefficient vector truncated to N+1 terms.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+50
+]
+},
+{
+"id": 67,
+"core": "counting-labeled-eulerian-graphs",
+"names": [
+"count labeled Eulerian graphs",
+"labeled Eulerian graph count",
+"number of connected Eulerian graphs on labeled vertices",
+"A033678",
+"Eulerian graph counting"
+],
+"summary": "Counts connected labeled Eulerian graphs on N vertices (OEIS A033678) by taking the formal logarithm of the exponential generating function for labeled undirected graphs. Distinctively it reduces the task to count_labeled_undirected on N-1 vertices, inserts a constant term, rescales by inverse factorials, and applies fps_log with a generic mint type.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+67
+]
+},
+{
+"id": 117,
+"core": "partition-numbers",
+"names": [
+"partition numbers",
+"partition function p(n)",
+"integer partition counting",
+"partition generating function",
+"p(n)"
+],
+"summary": "Computes the partition numbers p(0..N) by assembling the generating function with coefficients from Euler's pentagonal number theorem and inverting it as a formal power series. The implementation is templated over FPS and Mint and uses only the generalized pentagonal exponents k(3k-1)/2 and k(3k+1)/2.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+117
+]
+},
+{
+"id": 161,
+"core": "stirling-numbers-second-kind",
+"names": [
+"Stirling numbers of the second kind",
+"Stirling second",
+"S(n, k)",
+"Stirling numbers second kind",
+"stirling2"
+],
+"summary": "Computes Stirling numbers of the second kind S(N, k) for k = 0..N from the exponential generating function identity S(N,k) = sum_j (-1)^j j^N / (j! (k-j)!) via a single FPS convolution. It builds the two coefficient sequences directly using powers and inverse factorials and returns their product truncated to N+1 terms, templated over FPS and Mint.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+161
+]
+},
+{
+"id": 159,
+"core": "stirling-numbers-first-kind",
+"names": [
+"Stirling numbers of the first kind",
+"Stirling first",
+"s(n, k)",
+"signed Stirling numbers of the first kind",
+"stirling1"
+],
+"summary": "Computes signed Stirling numbers of the first kind s(N, k) for k = 0..N using a divide-and-conquer recurrence based on falling-factorial shifts performed with taylor_shift. It combines the two halves by FPS multiplication plus an odd-N correction f = 2x f - (N-1) f, templated over FPS and Mint.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+159
+]
+},
+{
+"id": 2678,
+"core": "bernoulli-numbers",
+"names": [
+"Bernoulli numbers",
+"Bernoulli number",
+"B_n",
+"bernoulli",
+"Bernoulli sequence"
+],
+"summary": "Computes Bernoulli numbers B_0..B_N from the generating function x/(exp(x)-1) by forming coefficients 1/(i+1), inverting the series, and rescaling by factorials. The implementation is templated over FPS and Mint and returns the coefficient vector of length N+1.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2678,
+2679
+]
+},
+{
+"id": 2679,
+"core": "bernoulli-numbers",
+"names": [
+"Bernoulli numbers",
+"Bernoulli number",
+"B_n",
+"bernoulli_number",
+"single Bernoulli number"
+],
+"summary": "Computes Bernoulli numbers B_0..B_N by dividing two factorial-based series derived from exp using fps_div, with B_1 set explicitly to -1/2. It also provides single_bernoulli(n) for one coefficient via binomial sums and a power table of two, templated over a generic mint type.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2678,
+2679
+]
+},
+{
+"id": 3235,
+"core": "subset-sum-counting",
+"names": [
+"count subset sum",
+"subset sum counting",
+"subset-sum generating function",
+"product of (1+x^i)^c_i",
+"bounded subset sum count"
+],
+"summary": "Computes the generating function product over i of (1 + x^i)^{c_i} from a count vector c by exponentiating the sum of c_i log(1 + x^i), whose coefficients count the ways to realize each subset sum. It computes modular inverses by recurrence and applies an FPS exp, templated over FPS and Mint.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3235
+]
+},
+{
+"id": 3225,
+"core": "subproduct-tree",
+"names": [
+"subproduct tree",
+"subproduct_tree",
+"product tree",
+"polynomial product tree",
+"subproduct tree of linear factors"
+],
+"summary": "Builds a subproduct tree whose leaves are the linear factors (x - xs[i]) and whose internal nodes are the products of their two children, using FPS multiplication. It pads the number of leaves to a power of two k and returns a complete binary tree of 2k polynomials, templated over FPS and Mint.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3225
+]
+},
+{
+"id": 1663,
+"core": "hierholzer-algorithm",
+"names": [
+"Hierholzer's algorithm",
+"Hierholzer algorithm",
+"Eulerian cycle",
+"Eulerian circuit",
+"Euler tour",
+"find Eulerian cycle"
+],
+"summary": "Finds an Eulerian cycle in an undirected graph by recursive Hierholzer edge splicing, returning the list of edge indices or an empty vector if no cycle exists. It is restricted to undirected graphs with loops and multiedges allowed, offers find_eulerian_cycle_with_root to target a component, and verifies connectivity by comparing the cycle length to the number of edges.",
+"scope": "specialized",
+"specialization": "undirected graphs only; Eulerian cycles with all-even degrees; returns edge indices",
+"also": [],
+"same_as": [
+1663,
+1653,
+1666
+]
+},
+{
+"id": 1653,
+"core": "hierholzer-algorithm",
+"names": [
+"Hierholzer's algorithm",
+"Eulerian trail",
+"Eulerian path",
+"Euler tour",
+"Eulerian circuit",
+"semi-Eulerian trail"
+],
+"summary": "Provides an EulerianTrail structure with add_edge and iterative Hierholzer enumeration of Eulerian trails, controlled by a directed/undirected template flag and offering a semi-Eulerian variant for exactly two odd-degree endpoints. It groups vertices with union-find, returns edge-index sequences per component, and returns empty results when degree conditions fail.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1663,
+1653,
+1666
+]
+},
+{
+"id": 1666,
+"core": "hierholzer-algorithm",
+"names": [
+"Hierholzer's algorithm",
+"Eulerian path",
+"Eulerian tour",
+"Eulerian circuit",
+"Euler tour",
+"eulerian_path_undirected"
+],
+"summary": "Implements an undirected Eulerian path and tour finder using recursive Hierholzer DFS over an adjacency structure with reverse-edge bookkeeping, returning the vertex sequence of the walk. It is restricted to undirected graphs, destroys the adjacency lists while walking, and includes a main routine solving UVA 10054 The Necklace in O(n + m) time.",
+"scope": "specialized",
+"specialization": "undirected graphs only; destructive DFS; vertex-sequence output",
+"also": [],
+"same_as": [
+1663,
+1653,
+1666
+]
+}
+]

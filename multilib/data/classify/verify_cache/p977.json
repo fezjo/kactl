@@ -1,0 +1,1 @@
+{"gid": "p977", "outliers": [{"id": 3061, "what_it_is": "polynomial convolution modulo an arbitrary int32_t modulus via three NTT primes (1004535809, 998244353, 985661441) recombined with Garner's algorithm \u2014 an application of NTT, not an NTT implementation"}]}

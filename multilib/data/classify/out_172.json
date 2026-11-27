@@ -1,0 +1,250 @@
+[
+{
+"id": 1039,
+"core": "union-of-circles",
+"names": [
+"union-of-circles",
+"area of union of circles",
+"circle union",
+"union of disks",
+"circle union area",
+"union of circles"
+],
+"summary": "Computes the area of the union of a set of circles by discarding fully covered circles and merging uncovered angular intervals on each remaining circle, adding circular-segment and cross-product terms, in roughly O(n^2 log n) time. It works in long double with a 1e-19 sgn epsilon, stores regions per circle, and includes a demonstration main that reads n and a target area.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1039
+]
+},
+{
+"id": 1112,
+"core": "point",
+"names": [
+"point",
+"Point2D",
+"2D point",
+"vec2",
+"vector2",
+"geometry primitives"
+],
+"summary": "Provides 2D point and vector primitives such as arithmetic, complex-style multiplication and division, dot, cross, reflection, foot, onSeg, norm and angle, as a lightweight replacement for std::complex<T>. It uses pair<T,T> throughout with a configurable T and EPS, and supplies compound assignment operators plus line and point helpers.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1111,
+1112,
+1113
+]
+},
+{
+"id": 1262,
+"core": "polygon-union",
+"names": [
+"polygon-union",
+"polygon union",
+"union of polygons",
+"area of polygon union",
+"polygon union area",
+"union area"
+],
+"summary": "Calculates the area of the union of n polygons, not necessarily convex and given in CCW order, by sweeping each directed edge against all other edges in O(N^2) for N total vertices. It collects and sorts coverage intervals per edge, sums the uncovered fractions, and accumulates A cross B times that sum divided by two, with epsilon checks left optional in sideOf and sgn.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1262,
+1265
+]
+},
+{
+"id": 2785,
+"core": "fft",
+"names": [
+"fft",
+"FFT",
+"Fast Fourier Transform",
+"Cooley-Tukey FFT",
+"iterative FFT",
+"polynomial multiplication via FFT"
+],
+"summary": "Implements an iterative bit-reversal Cooley-Tukey FFT over a custom double complex base and uses it to multiply two integer polynomials into a vector of long long. It fixes the maximum size at N = 3e5 + 9 and includes a main that solves Codeforces 993E by convolving count arrays with rounded FFT results.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2785
+]
+},
+{
+"id": 1241,
+"core": "polygon-area",
+"names": [
+"polygon-area",
+"polygon area",
+"shoelace formula",
+"signed area",
+"area of polygon",
+"cross-product area"
+],
+"summary": "Computes the signed area of a polygon by summing cross products of consecutive vertices and multiplying by 0.5 in O(n) time. It is a small namespace-scoped function over geometry::Polygon using a Real type, with no epsilon handling or input validation.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1240,
+1241
+]
+},
+{
+"id": 1113,
+"core": "point",
+"names": [
+"point",
+"PointShort",
+"Point2D",
+"vec2",
+"2D vector",
+"geometry primitives"
+],
+"summary": "Provides lightweight pair-based 2D point and vector primitives including arithmetic, complex-style multiplication and division, dot, cross, reflection, foot, onSeg, unit and arg, as a replacement for std::complex<T> with configurable T and EPS. It is a shortened variant of the full point header, dropping compound assignment operators but adding an ostream output operator.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1111,
+1112,
+1113
+]
+},
+{
+"id": 1265,
+"core": "polygon-union",
+"names": [
+"polygon-union",
+"polygon union",
+"union of polygons",
+"polygon intersection",
+"Boolean polygon operation",
+"area of polygon union"
+],
+"summary": "Computes the area of the union or intersection of two polygons by building java.awt.geom.Area objects, applying add or intersect, and integrating the resulting path with a shoelace sum. It is a Kotlin implementation that delegates Boolean polygon operations to Java Path2D and Area, asserts a nonnegative result, and is noted to be fast for convex polygons with 10^5 vertices.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"polygon-intersection",
+"polygon-area"
+],
+"same_as": [
+1262,
+1265
+]
+},
+{
+"id": 1240,
+"core": "polygon-area",
+"names": [
+"polygon-area",
+"polygon area",
+"shoelace formula",
+"signed area",
+"twice signed area",
+"area of polygon"
+],
+"summary": "Returns twice the signed area of a polygon by summing cross products of consecutive vertices in O(n) time, with clockwise enumeration giving a negative value. It is templated on coordinate type T and is documented with a warning about overflow when T is an integer type.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1240,
+1241
+]
+},
+{
+"id": 1081,
+"core": "delaunay-triangulation",
+"names": [
+"delaunay-triangulation",
+"Delaunay triangulation",
+"Delaunay",
+"DT",
+"quad-edge Delaunay triangulation",
+"divide-and-conquer Delaunay triangulation"
+],
+"summary": "Builds a Delaunay triangulation of integer points with a divide-and-conquer algorithm over a quad-edge structure using make edge, splice and connect primitives plus left-of and right-of tests. It uses long long coordinates and an exact __int128 in-circle determinant, falling back to summed angles on platforms without __int128.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1081
+]
+},
+{
+"id": 1111,
+"core": "point",
+"names": [
+"point",
+"Complex",
+"complex numbers",
+"2D vector",
+"vec2",
+"complex geometry"
+],
+"summary": "Provides easy 2D geometry primitives on top of std::complex<T>, including dir, unit, dot, cross, reflect, foot and onSeg, with a custom less-than so points can be compared. Arithmetic is inherited from complex numbers and predicates use exact zero comparisons rather than an epsilon-tolerant sgn.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1111,
+1112,
+1113
+]
+},
+{
+"id": 1261,
+"core": "polygon-triangulation",
+"names": [
+"polygon-triangulation",
+"polygon triangulation",
+"ear clipping",
+"earcut",
+"triangulate polygon",
+"ear-clipping triangulation"
+],
+"summary": "Triangulates a polygon by ear clipping, using a next-array vertex list and an is-ear test that checks convexity and the absence of other vertices inside the candidate ear while summing each ear's absolute cross-product area. It returns the resulting total area and is documented as O(n) time but marked untested.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1261
+]
+},
+{
+"id": 1239,
+"core": "3d-convex-hull",
+"names": [
+"3d-convex-hull",
+"3D convex hull",
+"convex hull in 3D",
+"three-dimensional convex hull",
+"incremental 3D convex hull",
+"3d hull"
+],
+"summary": "Collects 3D geometry utilities including a Point class with dot and cross products, a plane constructor, projections of vectors and points onto vectors or planes, point-line distance, triangle area and scalar triple volume, together with an incremental 3D convex hull routine. It uses double arithmetic with EPS-based signs, global index and used-side containers, and a side-key encoding for the hull construction.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"3d-point",
+"3d-vector",
+"plane",
+"point-plane-projection",
+"point-line-distance",
+"scalar-triple-product"
+],
+"same_as": [
+1239
+]
+}
+]

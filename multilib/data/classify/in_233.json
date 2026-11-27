@@ -1,0 +1,62 @@
+[
+{
+"id": 1591,
+"file": "multilib/graph/dsu-on-tree/beet-aizu__sack.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 1595,
+"file": "multilib/graph/dsu-on-tree/other/brunomaletta__sack.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 1596,
+"file": "multilib/graph/dsu-on-tree/other/hockyy__DSUOnTree.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 2825,
+"file": "multilib/numerical/formal-power-series/beet-aizu__pow.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2950,
+"file": "multilib/numerical/linear-recurrence/beet-aizu__recursivesequence.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2944,
+"file": "multilib/numerical/linear-function/beet-aizu__linearfunction.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2803,
+"file": "multilib/numerical/floor-division/beet-aizu__quotients.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2869,
+"file": "multilib/numerical/fwht/beet-aizu__fwht.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2187,
+"file": "multilib/graph/tree-isomorphism/beet-aizu__ahu.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 3528,
+"file": "multilib/strings/z-function/beet-aizu__zalgorithm.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 3362,
+"file": "multilib/strings/lcp-array/beet-aizu__longestcommonprefix.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2119,
+"file": "multilib/graph/top-tree/beet-aizu__base.cpp",
+"repo": "beet-aizu/library"
+}
+]

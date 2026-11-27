@@ -1,0 +1,249 @@
+[
+{
+"id": 2320,
+"core": "divisor-counting-sieve",
+"names": [
+"divisor counting sieve",
+"number of divisors sieve",
+"divisor sieve",
+"tau sieve",
+"harmonic divisor sieve",
+"divisor function sieve"
+],
+"summary": "Precomputes the number of divisors of every integer up to a fixed bound N = 1e6+9 in O(N log N) using the harmonic-series double loop, then answers divisor-count queries in O(1). This is a hardcoded example program rather than a reusable function, and it is restricted to the divisor-counting function and that single bound.",
+"scope": "specialized",
+"specialization": "divisor count only, fixed bound N = 1e6+9",
+"also": [],
+"same_as": [
+2320
+]
+},
+{
+"id": 2500,
+"core": "binary-exponentiation",
+"names": [
+"binary exponentiation",
+"fast exponentiation",
+"exponentiation by squaring",
+"modular exponentiation",
+"binary pow",
+"fast power"
+],
+"summary": "Computes x^n modulo a fixed modulus in O(log n) by repeatedly squaring the base and multiplying into the result whenever the current bit of n is set. The implementation is hard-wired to modulus 1e9+7 and 32-bit integer arithmetic and exposes only a single power function.",
+"scope": "specialized",
+"specialization": "fixed modulus 1e9+7, integer base and result",
+"also": [],
+"same_as": [
+2500
+]
+},
+{
+"id": 2453,
+"core": "sieve-of-eratosthenes",
+"names": [
+"sieve of Eratosthenes",
+"Eratosthenes sieve",
+"prime sieve",
+"standard sieve",
+"S.O.E.",
+"sieve of Eratosthenes for primes"
+],
+"summary": "Provides several number-theory precomputations up to n: generating primes with the classic sieve of Eratosthenes in O(n log log n), primes and smallest prime factors with a linear sieve in O(n), plus prime-divisor counts and a prime-divisor table. It is a multi-function C++ utility bundle with a small usage example, all flat arrays indexed by integer value.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"linear-sieve",
+"smallest-prime-factor-sieve",
+"prime-divisor-counting-sieve"
+],
+"same_as": [
+2453,
+2452
+]
+},
+{
+"id": 2552,
+"core": "brent-factorization",
+"names": [
+"Brent's factorization",
+"Brent factorization",
+"Pollard-Brent",
+"Brent's rho",
+"Pollard rho with Brent cycle detection",
+"Brent cycle detection factorization"
+],
+"summary": "Factorizes a 128-bit integer into its prime factors by recursively applying Brent's variant of Pollard's rho with a random quadratic map and batched gcd computations. Small values are handled by trial division, the result is sorted, and the author notes it only works reliably on random test cases.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2552
+]
+},
+{
+"id": 2539,
+"core": "pisano-period",
+"names": [
+"Pisano period",
+"Pisano period of prime",
+"Fibonacci period modulo p",
+"Pisano cycle",
+"period of Fibonacci modulo m",
+"Pisano periods"
+],
+"summary": "Computes the Pisano period of a prime modulus p by factoring candidate periods with Pollard's rho and Miller-Rabin and testing them with fast-doubling Fibonacci. The file bundles factoring, primality-testing, Fibonacci, and sieve routines, and is restricted to prime moduli with hard-coded small-prime Miller-Rabin bases and a fixed sieve bound P = 1e6+9.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"pollard-rho",
+"miller-rabin-primality-test",
+"fast-doubling-fibonacci",
+"linear-sieve"
+],
+"same_as": [
+2539
+]
+},
+{
+"id": 3648,
+"core": "inversion-count",
+"names": [
+"inversion count",
+"count inversions",
+"inversion counting",
+"inversions",
+"inversion number",
+"counting inversions"
+],
+"summary": "Counts inversions of an integer array in O(n log n) by scanning from right to left and using an ordered set's order_of_key to count previously seen smaller elements. The implementation relies on the GNU PBDS tree with order statistics and is restricted to int keys, with a hardcoded driver reading multiple test cases.",
+"scope": "specialized",
+"specialization": "integers only, uses GNU PBDS ordered set",
+"also": [],
+"same_as": [
+3648
+]
+},
+{
+"id": 2604,
+"core": "segmented-sieve",
+"names": [
+"segmented sieve",
+"segmented sieve of Eratosthenes",
+"range sieve",
+"interval sieve",
+"segmented prime sieve",
+"segmented Eratosthenes"
+],
+"summary": "Generates all primes in an arbitrary interval [l, r] in O((r-l) log log r + sqrt r) by sieving base primes up to sqrt(r) and marking composites only within the segment. It includes the plain sieve of Eratosthenes as a helper and uses 64-bit endpoints with a driver for multiple queries.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2604
+]
+},
+{
+"id": 3461,
+"core": "string-periods",
+"names": [
+"string periods",
+"periods of a string",
+"string period",
+"period detection",
+"find all periods",
+"periods via Z function"
+],
+"summary": "Returns every period p of a string, defined by S[i] = S[i+p] for all valid i, optionally restricting to periods that divide the string length. It obtains them in O(N) from the Z-function values via an external z_algorithm header, checking p == N or Z[p] == N - p.",
+"scope": "specialized",
+"specialization": "string periods only, optional divisor-of-length restriction",
+"also": [],
+"same_as": [
+3461
+]
+},
+{
+"id": 2376,
+"core": "floor-sum",
+"names": [
+"floor sum",
+"floor_sum",
+"AtCoder floor sum",
+"sum of floors",
+"floor sum algorithm",
+"Euclidean floor sum"
+],
+"summary": "Computes the sum of floor((a + d*i)/m) for i from 0 to n-1 in O(log m) using the Euclidean-style recursive floor sum algorithm, and derives the sum of (a + d*i) mod m from it. The file provides two standalone functions with a driver for floor-sum queries and uses 64-bit arithmetic throughout.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"modular-arithmetic-progression-sum"
+],
+"same_as": [
+2376
+]
+},
+{
+"id": 2452,
+"core": "sieve-of-eratosthenes",
+"names": [
+"sieve of Eratosthenes",
+"Eratosthenes sieve",
+"prime sieve",
+"standard sieve",
+"S.O.E.",
+"sieve of Eratosthenes for primes"
+],
+"summary": "Java number-theory utility class offering prime generation by the sieve of Eratosthenes in O(n log log n), plus a linear sieve, smallest-prime-factor sieve, prime-divisor counts, and Euler's totient with a sieve-based generator. It is a static-method bundle over int arrays with a self-checking usage example against a multiplicative-function generator.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"linear-sieve",
+"smallest-prime-factor-sieve",
+"prime-divisor-counting-sieve",
+"eulers-totient",
+"totient-sieve"
+],
+"same_as": [
+2453,
+2452
+]
+},
+{
+"id": 2866,
+"core": "freivalds-algorithm",
+"names": [
+"Freivalds' algorithm",
+"Freivalds algorithm",
+"Freivalds",
+"matrix multiplication verification",
+"randomized matrix product verification",
+"Freivalds check"
+],
+"summary": "Verifies whether A times B equals C for n by n matrices modulo 1e9+7 in O(iterations * n^2) using random 0/1 vectors, with error probability 2^-40 over 40 rounds. The file also contains a matrix class supporting addition, subtraction, multiplication, and exponentiation, and the driver handles range-add updates to A.",
+"scope": "specialized",
+"specialization": "modulo 1e9+7, random binary vectors, 40 iterations, square matrices",
+"also": [],
+"same_as": [
+2866
+]
+},
+{
+"id": 3666,
+"core": "knuth-optimization",
+"names": [
+"Knuth optimization",
+"Knuth's optimization",
+"Knuth DP optimization",
+"Knuth-Yao optimization",
+"quadrangle inequality optimization",
+"Knuth's rule"
+],
+"summary": "Reduces an O(k^3) interval DP to O(k^2) by restricting the split point for state [l,r] to the monotone range mid[l][r-1] through mid[l+1][r]. The implementation is specialized to the recurrence with cost a[r] minus a[l], relying on the Knuth monotonicity condition, and includes a hardcoded multi-case driver.",
+"scope": "specialized",
+"specialization": "interval DP with cost a[r] - a[l], requires monotone optimal split points",
+"also": [],
+"same_as": [
+3666
+]
+}
+]

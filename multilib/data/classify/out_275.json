@@ -1,0 +1,250 @@
+[
+{
+"id": 2297,
+"core": "divisor-zeta-transform",
+"names": [
+"divisor zeta transform",
+"divisor M\u00f6bius transform",
+"multiple zeta transform",
+"multiple M\u00f6bius transform",
+"number-theoretic zeta transform",
+"Dirichlet zeta transform"
+],
+"summary": "Computes zeta and M\u00f6bius transforms over the divisibility poset: given an array indexed by 1..N it accumulates values over divisors (divisor_zeta), strips them back (divisor_mobius), and the dual variants accumulate or subtract over multiples, each in O(N log log N) using prime tables. Distinctively it is templated on the value type T, requires A[0] == 0, and exposes four separate in-place functions instead of a single convolution.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2297
+]
+},
+{
+"id": 3242,
+"core": "zeta-transform",
+"names": [
+"Zeta Transform",
+"M\u00f6bius Transform",
+"Moebius Transform",
+"SOS DP",
+"subset zeta transform",
+"superset zeta transform"
+],
+"summary": "Provides in-place superset and subset zeta and M\u00f6bius transforms on an array of length n = 2^k, each in O(n log n), converting point values into sums over supersets or subsets. Distinctively it is templated on T, asserts a power-of-two size, and implements all four directions with simple bitwise loops testing (j & i) == 0.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3242,
+3243,
+3245,
+3248
+]
+},
+{
+"id": 3248,
+"core": "zeta-transform",
+"names": [
+"Zeta Transform",
+"M\u00f6bius Transform",
+"subset zeta transform",
+"superset zeta transform",
+"SOS DP",
+"fast zeta transform"
+],
+"summary": "Exposes superset_zeta, superset_mobius, subset_zeta and subset_mobius, the fast zeta and M\u00f6bius transforms over the Boolean lattice, each in O(n log n) for n = 2^k. Distinctively it is only a thin templated wrapper that dispatches to bitwise::bitwise_transform with a compile-time trans_type, so the real loops live in bitwise_transform.hpp and the size is capped at 2^25.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3242,
+3243,
+3245,
+3248
+]
+},
+{
+"id": 3243,
+"core": "zeta-transform",
+"names": [
+"subset zeta transform",
+"subset M\u00f6bius transform",
+"SOS DP",
+"zeta transform",
+"Moebius transform",
+"fast zeta transform"
+],
+"summary": "Implements subset zeta and M\u00f6bius transforms in-place on an array of size 2^k in O(n log n), turning f into the sum of f over all submasks and back. Distinctively it is templated on T, asserts a power-of-two size, and uses a blocked loop with j advancing by i<<1 and k < i.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3242,
+3243,
+3245,
+3248
+]
+},
+{
+"id": 2663,
+"core": "and-convolution",
+"names": [
+"AND convolution",
+"bitwise AND convolution",
+"and-convolution",
+"intersection convolution",
+"superset zeta convolution",
+"fast AND convolution"
+],
+"summary": "Computes the bitwise AND convolution c[k] = sum_{i & j == k} a[i] b[j] of two vectors in O(n log n) for n = 2^k. Distinctively it applies superset zeta transforms to both inputs and a superset M\u00f6bius transform to the product, is templated on T, and takes arguments by value.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2663
+]
+},
+{
+"id": 3103,
+"core": "or-convolution",
+"names": [
+"OR convolution",
+"bitwise OR convolution",
+"or-convolution",
+"union convolution",
+"subset zeta convolution",
+"fast OR convolution"
+],
+"summary": "Computes the bitwise OR convolution c[k] = sum_{i | j == k} a[i] b[j] of two vectors in O(n log n) for n = 2^k. Distinctively it applies subset zeta transforms to both inputs and a subset M\u00f6bius transform to the product, is templated on T, and takes arguments by value so the caller's vectors are untouched.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3103
+]
+},
+{
+"id": 2455,
+"core": "mobius-function",
+"names": [
+"M\u00f6bius function",
+"Moebius function",
+"mu function",
+"M\u00f6bius sieve",
+"mobius table",
+"number-theoretic M\u00f6bius function"
+],
+"summary": "Computes the M\u00f6bius function \u03bc(i) for every i up to n in O(n log log n) with a smallest-prime-factor sieve, returning a vector<int> of size n+1. Distinctively it is a standalone non-templated function that builds the SPF table alongside \u03bc and sets \u03bc[i] = 0 when p^2 divides i, otherwise -\u03bc[i/p].",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2455
+]
+},
+{
+"id": 3245,
+"core": "zeta-transform",
+"names": [
+"superset zeta transform",
+"superset M\u00f6bius transform",
+"SOS DP",
+"zeta transform",
+"Moebius transform",
+"fast zeta transform"
+],
+"summary": "Implements superset zeta and M\u00f6bius transforms in-place on an array of size 2^k in O(n log n), turning f into the sum of f over all supermasks and back. Distinctively it is templated on T, asserts a power-of-two size, and uses the blocked j += i<<1, k < i loop with the addition/subtraction sign flipped relative to the subset version.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3242,
+3243,
+3245,
+3248
+]
+},
+{
+"id": 2615,
+"core": "sieve-of-eratosthenes",
+"names": [
+"Sieve of Eratosthenes",
+"prime sieve",
+"prime table",
+"primality sieve",
+"Eratosthenes sieve",
+"sieve"
+],
+"summary": "Returns a vector<bool> of length n+1 marking which integers up to n are prime using the classic sieve of Eratosthenes in O(n log log n). Distinctively it is a single non-templated function that explicitly clears indices 0 and 1 and begins crossing off composites at i*i.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2615
+]
+},
+{
+"id": 2871,
+"core": "bitwise-transform",
+"names": [
+"bitwise transform",
+"fast bitwise transform",
+"bitwise zeta transform",
+"Hadamard transform",
+"fast Walsh-Hadamard transform",
+"ranked zeta transform"
+],
+"summary": "Implements a family of fast bitwise transforms for power-of-two-length arrays: Hadamard (Walsh), superset/subset zeta and M\u00f6bius, ranked zeta/M\u00f6bius with per-rank vector add/sub, and bitwise-OR superset zeta, each in O(n log n). Distinctively it is a header-only toolkit parameterised by a trans_type enum and value type T, using compile-time recursion dispatched from 2^25 and asserting both power-of-two size and size at most 2^25.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"hadamard-transform",
+"zeta-transform",
+"mobius-transform",
+"ranked-zeta-transform"
+],
+"same_as": [
+2871
+]
+},
+{
+"id": 2322,
+"core": "divisor-enumeration",
+"names": [
+"divisor enumeration",
+"enumerate divisors",
+"list divisors",
+"divisors of n",
+"trial division",
+"get divisors"
+],
+"summary": "Enumerates all positive divisors of one int64_t n by trial division up to sqrt(n), pushing i and n/i and then sorting, in O(sqrt(n) log n). Distinctively it is a standalone non-templated function restricted to a single 64-bit integer and returns a sorted vector<std::int64_t> without reusing any factorization.",
+"scope": "specialized",
+"specialization": "single int64_t integer; returns sorted list of all positive divisors",
+"also": [],
+"same_as": [
+2322
+]
+},
+{
+"id": 3231,
+"core": "subset-convolution",
+"names": [
+"subset convolution",
+"ranked subset convolution",
+"SOS convolution",
+"fast subset convolution",
+"disjoint subset convolution",
+"subset convolution via SOS DP"
+],
+"summary": "Implements ranked subset convolution (sum over disjoint u, v with u | v = mask, grouped by popcount layers) in O(B^2 2^B) and also provides zeta, M\u00f6bius, inverse and supermask zeta transforms as helpers. Distinctively it fixes B = 20 and modulus 998244353, uses hardcoded 2^20-sized int arrays, and includes a main() that reads 2^n values for each of two inputs.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"zeta-transform",
+"mobius-transform"
+],
+"same_as": [
+3231
+]
+}
+]

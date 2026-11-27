@@ -1,0 +1,236 @@
+[
+{
+"id": 132,
+"core": "kth-root-of-permutation",
+"names": [
+"kth root of permutation",
+"permutation kth root",
+"k-th root permutation",
+"permutation power root",
+"find permutation whose k-th power is given",
+"kth_root_permutation"
+],
+"summary": "Finds a permutation B whose k-th power equals a given permutation A, returning status 0 (no solution), 1 (unique solution), or 2 (many solutions, one returned). It decomposes A into cycles, groups them by length, and repeatedly merges groups of m cycles of length d = m/gcd(m,k) in descending m.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+132
+]
+},
+{
+"id": 1931,
+"core": "min-cost-interval-cycle",
+"names": [
+"minimum cost cycle of intervals",
+"min cost interval cycle",
+"interval permutation minimum cost",
+"cycle of segments minimum cost",
+"min-cost cyclic interval ordering",
+"min_cost_cycle_interval_permutation"
+],
+"summary": "Computes the minimum of sum |b[i] - a[i+1]| over all cyclic orderings of given intervals (a[i], b[i]). It compresses coordinates, uses a DSU to connect endpoints whose gap is forced or cheap, and returns only the cost despite the documented order output.",
+"scope": "specialized",
+"specialization": "minimum sum of consecutive endpoint gaps for intervals arranged in a cycle; returns cost only",
+"also": [],
+"same_as": [
+1931
+]
+},
+{
+"id": 2395,
+"core": "integer-kth-root",
+"names": [
+"integer kth root",
+"integer n-th root",
+"floor a^(1/k)",
+"kth root integer",
+"floor kth root",
+"exact integer root"
+],
+"summary": "Computes floor(a^(1/k)) for unsigned 64-bit a and k >= 1, with shortcuts for a <= 1, k = 1, k >= 64, and k = 2 (sqrtl). It refines a floating-point seed upward using saturating 64-bit multiplication via a small wrapper struct.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2393,
+2394,
+2395
+]
+},
+{
+"id": 137,
+"core": "lehmer-code",
+"names": [
+"Lehmer code",
+"factoradic",
+"factorial number system",
+"permutation hash",
+"permutation rank",
+"Fisher-Yates unranking"
+],
+"summary": "Provides hash_perm and unhash_perm, a bijection between permutations of [0,n) and integers below n! based on the factorial number system. Its unranking applies inverse Fisher-Yates swaps, so the numbering is factoradic rather than lexicographic, and both directions run in O(n).",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+137
+]
+},
+{
+"id": 2394,
+"core": "integer-kth-root",
+"names": [
+"integer kth root",
+"integer n-th root",
+"floor a^(1/k)",
+"kth root integer",
+"floor kth root",
+"exact integer root"
+],
+"summary": "Computes floor(a^(1/k)) for a 64-bit unsigned a and a positive integer k. It scans bits from 31 down to 0, accepting a bit if the k-th power of the candidate does not overflow 64 bits and stays at most a.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2393,
+2394,
+2395
+]
+},
+{
+"id": 138,
+"core": "permutation-index",
+"names": [
+"permutation index",
+"lexicographic permutation rank",
+"permutation ranking",
+"unrank permutation",
+"Lehmer code",
+"factorial number system"
+],
+"summary": "Computes the lexicographic index k such that x equals next_permutation^k([0,n)) and its inverse unindex_perm, in O(n log n) using a Fenwick tree. It is restricted to distinct elements of [0,n) and to n <= 20, since 20! fits in 64 bits.",
+"scope": "specialized",
+"specialization": "distinct elements of [0,n) only; n <= 20 (fits in 64-bit); lexicographic order only",
+"also": [],
+"same_as": [
+138
+]
+},
+{
+"id": 2393,
+"core": "integer-kth-root",
+"names": [
+"integer kth root",
+"integer n-th root",
+"floor a^(1/k)",
+"kth root integer",
+"floor kth root",
+"exact integer root"
+],
+"summary": "Computes floor(a^(1/k)) for 64-bit unsigned a by seeding with powl(a, 1/k) and correcting with a __uint128_t power check. It short-circuits for a <= 1, k = 1, and k >= 64.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2393,
+2394,
+2395
+]
+},
+{
+"id": 965,
+"core": "wavelet-tree",
+"names": [
+"wavelet tree",
+"wavelet tree kth",
+"static wavelet tree",
+"range kth order statistics tree",
+"range quantile tree",
+"wavelet-tree"
+],
+"summary": "A static wavelet tree over values in [0, maxVal) supporting range k-th smallest (kth) and range counting of values in [vb, ve), both in O(log maxVal). It has no updates and is built in O((n+maxVal) log maxVal) time and space.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+965
+]
+},
+{
+"id": 139,
+"core": "multiset-permutation-index",
+"names": [
+"multiset permutation index",
+"multiset permutation rank",
+"permutation with duplicates rank",
+"lexicographic rank of multiset permutation",
+"unrank multiset permutation",
+"index_perm general"
+],
+"summary": "Computes the lexicographic rank of a permutation that may contain duplicate elements and its inverse unindex_perm, using multinomial counts maintained in a std::map. It runs in O(n * |A|) time for |A| distinct values and takes the multiset of sorted elements as input to unrank.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+139
+]
+},
+{
+"id": 631,
+"core": "permutation-tree",
+"names": [
+"permutation tree",
+"permutation-tree",
+"permutation decomposition tree",
+"ascending descending join tree",
+"adjacent-swap permutation tree",
+"permutation tree CF 78898"
+],
+"summary": "Builds a permutation tree that decomposes a permutation into JOIN_ASC, JOIN_DESC, LEAF, and CUT nodes spanning index intervals and value ranges. It combines monotonic stacks with a lazy segment tree supporting range add and range min to detect complete intervals.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+631
+]
+},
+{
+"id": 2848,
+"core": "power-series-from-log-derivative",
+"names": [
+"power series from logarithmic derivative",
+"from logarithmic derivative",
+"log derivative inversion",
+"F'/F reconstruction",
+"exp of integral of rational series",
+"series from log derivative"
+],
+"summary": "Reconstructs a formal power series F with constant term 1 from the logarithmic derivative F'/F = a(x)/b(x), computing coefficients through degree N in O(N(K1+K2)) when a and b are sparse. A companion routine returns a single coefficient [x^K]F using the P-recursive kth-term helper included from another header.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2848
+]
+},
+{
+"id": 2392,
+"core": "integer-square-root",
+"names": [
+"isqrt",
+"integer square root",
+"floor sqrt",
+"integer sqrt",
+"exact square root",
+"floor square root"
+],
+"summary": "Returns floor(sqrt(n)) for a signed 64-bit n, or 0 when n is non-positive. It starts from the sqrt estimate and corrects by incrementing or decrementing with integer square comparisons.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2392
+]
+}
+]

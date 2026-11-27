@@ -1,0 +1,292 @@
+[
+{
+"id": 334,
+"core": "dual-segment-tree",
+"names": [
+"dual segment tree",
+"Dual Segment Tree",
+"dual-segtree",
+"range-apply point-query segment tree",
+"lazy segment tree (apply-only)",
+"DualSegTree"
+],
+"summary": "Supports range lazy application and point get/set over a templated element type with a caller-supplied composition function and identity, each in O(log n) time. This is a minimal dual segment tree that stores only lazy values (no aggregated data array) and exposes update, get_val and set_val via function objects.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+334,
+335,
+336
+]
+},
+{
+"id": 335,
+"core": "dual-segment-tree",
+"names": [
+"dual segment tree",
+"Dual Segment Tree",
+"dual-segtree",
+"range-apply point-query segment tree",
+"lazy segment tree (apply-only)",
+"DualSegTree"
+],
+"summary": "Supports half-open range apply and point get/operator[] in O(log n) for a generic action type Act supplying the function type F, composition and identity. Distinctively the lazy composition policy is provided by an Act object (m.composition and m.id()) and only a lazy array is kept, with no aggregated data.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+334,
+335,
+336
+]
+},
+{
+"id": 336,
+"core": "dual-segment-tree",
+"names": [
+"dual segment tree",
+"Dual Segment Tree",
+"dual-segtree",
+"range-apply point-query segment tree",
+"lazy segment tree (apply-only)",
+"DualSegTree"
+],
+"summary": "Supports range apply, point get/set and full-array retrieval in O(log n), with get_all in O(n), using a Monoid trait that supplies op, id and a commute flag. Distinctively it tracks has_laz flags and, for non-commutative monoids, pushes only the boundary nodes needed for the updated interval.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+334,
+335,
+336
+]
+},
+{
+"id": 460,
+"core": "lazy-segment-tree",
+"names": [
+"lazy segment tree",
+"Lazy Segment Tree",
+"lazy segtree",
+"segment tree with lazy propagation",
+"range-update range-query segment tree",
+"LazySegTree"
+],
+"summary": "Supports construction from a size or vector, range update, point set/get and range query in O(log n) for generic merge/apply/compose functions and identities. Distinctively it bundles all five parameters into one class and uses reflect, thrust and recalc so point queries also return reflected values through get_val.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+460,
+462,
+463,
+464,
+465,
+466,
+467,
+470
+]
+},
+{
+"id": 462,
+"core": "lazy-segment-tree",
+"names": [
+"lazy segment tree",
+"Lazy Segment Tree",
+"lazy segtree",
+"segment tree with lazy propagation",
+"range-update range-query segment tree",
+"LazySegTree"
+],
+"summary": "Supports range-add updates and range-maximum queries in O(log n) for a generic type E with supplied MINF. Distinctively f is hard-wired to max and both g and h to addition with lazy identity 0, restricting the tree to add/max.",
+"scope": "specialized",
+"specialization": "range add updates and range maximum query only",
+"also": [],
+"same_as": [
+460,
+462,
+463,
+464,
+465,
+466,
+467,
+470
+]
+},
+{
+"id": 463,
+"core": "lazy-segment-tree",
+"names": [
+"lazy segment tree",
+"Lazy Segment Tree",
+"lazy segtree",
+"segment tree with lazy propagation",
+"range-update range-query segment tree",
+"LazySegTree"
+],
+"summary": "Supports range-add updates and range-minimum queries in O(log n) for a generic type E with supplied INF. Distinctively f is hard-wired to min and both g and h to addition, with lazy identity 0, so only the add/min combination is available.",
+"scope": "specialized",
+"specialization": "range add updates and range minimum query only",
+"also": [],
+"same_as": [
+460,
+462,
+463,
+464,
+465,
+466,
+467,
+470
+]
+},
+{
+"id": 464,
+"core": "lazy-segment-tree",
+"names": [
+"lazy segment tree",
+"Lazy Segment Tree",
+"lazy segtree",
+"segment tree with lazy propagation",
+"range-update range-query segment tree",
+"LazySegTree"
+],
+"summary": "Supports range-add updates and range-sum queries in O(log n) for a generic type E. Distinctively it stores pairs of sum and count, hard-wires g to add b times count and h to addition, and returns only the sum component from query.",
+"scope": "specialized",
+"specialization": "range add updates and range sum query only",
+"also": [],
+"same_as": [
+460,
+462,
+463,
+464,
+465,
+466,
+467,
+470
+]
+},
+{
+"id": 465,
+"core": "lazy-segment-tree",
+"names": [
+"lazy segment tree",
+"Lazy Segment Tree",
+"lazy segtree",
+"segment tree with lazy propagation",
+"range-update range-query segment tree",
+"LazySegTree"
+],
+"summary": "Supports range-assignment updates and range-maximum queries in O(log n) for a generic type E with supplied MINF. Distinctively f is hard-wired to max while g and h are assignment with identity MINF, making it a specialized assignment/max lazy segment tree.",
+"scope": "specialized",
+"specialization": "range assignment updates and range maximum query only",
+"also": [],
+"same_as": [
+460,
+462,
+463,
+464,
+465,
+466,
+467,
+470
+]
+},
+{
+"id": 466,
+"core": "lazy-segment-tree",
+"names": [
+"lazy segment tree",
+"Lazy Segment Tree",
+"lazy segtree",
+"segment tree with lazy propagation",
+"range-update range-query segment tree",
+"LazySegTree"
+],
+"summary": "Supports range-assignment updates and range-minimum queries in O(log n) for a generic element type E with a supplied infinity value INF. Distinctively f is hard-wired to min while both the data-update g and lazy-composition h are assignment, with identity INF.",
+"scope": "specialized",
+"specialization": "range assignment updates and range minimum query only",
+"also": [],
+"same_as": [
+460,
+462,
+463,
+464,
+465,
+466,
+467,
+470
+]
+},
+{
+"id": 467,
+"core": "lazy-segment-tree",
+"names": [
+"lazy segment tree",
+"Lazy Segment Tree",
+"lazy segtree",
+"segment tree with lazy propagation",
+"range-update range-query segment tree",
+"LazySegTree"
+],
+"summary": "Supports range-assignment updates and range-sum queries in O(log n) for a generic type E with a user-supplied unused sentinel value. Distinctively it stores pairs of sum and count, hard-wires g to set the sum to b times count and h to assignment, using UNUSED_VALUE as the no-lazy identity.",
+"scope": "specialized",
+"specialization": "range assignment updates and range sum query only",
+"also": [],
+"same_as": [
+460,
+462,
+463,
+464,
+465,
+466,
+467,
+470
+]
+},
+{
+"id": 470,
+"core": "lazy-segment-tree",
+"names": [
+"lazy segment tree",
+"Lazy Segment Tree",
+"lazy segtree",
+"segment tree with lazy propagation",
+"range-update range-query segment tree",
+"LazySegTree"
+],
+"summary": "Supports build, range update, point set, range query and a find operation for the first index whose prefix satisfies a predicate, all in O(log n), parameterized by merge, apply and compose functions and identities. Distinctively it is fully generic via F, G and H function objects and adds the predicate-based find routine plus a worked CFR569 C example.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+460,
+462,
+463,
+464,
+465,
+466,
+467,
+470
+]
+},
+{
+"id": 712,
+"core": "implicit-treap",
+"names": [
+"implicit treap",
+"Implicit Treap",
+"implicit-key treap",
+"rope",
+"randomized binary search tree",
+"lazy implicit treap"
+],
+"summary": "Provides node-level lazy propagation for an implicit treap or rope, supporting subtree counts, a reverse toggle and composition of a generic lazy value E into a node and its children in O(1) per node. This is only a helper fragment, struct Dual with its Node, rather than a complete treap, offering eval, pushup, propagate, toggle and get_val.",
+"scope": "specialized",
+"specialization": "node-level lazy helper fragment for implicit treaps (subtree size, reverse flag, generic value composition), not a complete tree",
+"also": [],
+"same_as": [
+712
+]
+}
+]

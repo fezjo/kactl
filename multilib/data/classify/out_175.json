@@ -1,0 +1,265 @@
+[
+{
+"id": 1071,
+"core": "convex-polygon-test",
+"names": [
+"convex-polygon-test",
+"is convex polygon",
+"convexity check",
+"isConvexPolygon",
+"CGL_3_B",
+"convex polygon test"
+],
+"summary": "Determines whether a polygon is convex by checking that every consecutive triple of vertices makes a counter-clockwise (non-clockwise) turn using the ccw orientation predicate. Distinctive: a single O(n) boolean predicate over the library's complex-number Polygon, returning false at the first clockwise turn.",
+"scope": "specialized",
+"specialization": "boolean convexity test for a polygon only",
+"also": [],
+"same_as": [
+1071
+]
+},
+{
+"id": 1129,
+"core": "rotating-calipers",
+"names": [
+"rotating-calipers",
+"rotating calipers",
+"convex polygon diameter",
+"farthest pair",
+"antipodal pairs",
+"CGL_4_B"
+],
+"summary": "Finds the farthest (diameter) vertex pair of a convex polygon by starting from the topmost and bottommost points and advancing antipodal vertices with rotating calipers in O(n). Distinctive: returns a sorted pair of vertex indices rather than a distance, and assumes a convex input polygon.",
+"scope": "specialized",
+"specialization": "convex polygons only; returns vertex index pair",
+"also": [],
+"same_as": [
+1129
+]
+},
+{
+"id": 1216,
+"core": "point-in-polygon",
+"names": [
+"point-in-polygon",
+"point in polygon",
+"contains",
+"inside polygon",
+"crossing number test",
+"ray casting"
+],
+"summary": "Classifies a point relative to an arbitrary polygon as IN, ON, or OUT using the crossing-number (ray casting) algorithm in O(n). Distinctive: returns those named constants and detects boundary points explicitly through cross and dot products on complex-number points.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1215,
+1216,
+1219,
+1221,
+1222,
+1253
+]
+},
+{
+"id": 1221,
+"core": "point-in-polygon",
+"names": [
+"point-in-polygon",
+"point in polygon",
+"pointInPolygon",
+"ray casting",
+"crossing number",
+"inside polygon"
+],
+"summary": "Determines whether a query point is interior (1), on the boundary (0), or exterior (-1) of a polygon using the even-odd ray crossing rule in O(n). Distinctive: hard-wired to integer coordinate arrays and shipped as a self-contained file with a usage example and main.",
+"scope": "specialized",
+"specialization": "integer coordinates in separate x/y arrays; returns -1/0/1",
+"also": [],
+"same_as": [
+1215,
+1216,
+1219,
+1221,
+1222,
+1253
+]
+},
+{
+"id": 1251,
+"core": "polygon-clipping",
+"names": [
+"polygon-clipping",
+"polygon clipping",
+"polygon cut",
+"half-plane clipping",
+"Sutherland-Hodgman",
+"clip polygon by line"
+],
+"summary": "Returns the portion of a polygon lying on the left side of a directed line, inserting intersection points where edges cross that line. Distinctive: a single-pass O(n) cut written with doubled signed areas and a p + d*t line representation, and marked as untested.",
+"scope": "specialized",
+"specialization": "keeps only the left half-plane of one line",
+"also": [],
+"same_as": [
+1251
+]
+},
+{
+"id": 1219,
+"core": "point-in-polygon",
+"names": [
+"point-in-polygon",
+"point in polygon",
+"inPoly",
+"inside polygon",
+"crossing number",
+"even-odd rule"
+],
+"summary": "Tests whether a point is inside (-1), on (0), or outside (1) a polygon in O(n) by counting ray crossings and checking point-on-segment. Distinctive: handles both clockwise and counter-clockwise polygons and encodes the result with XOR parity.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1215,
+1216,
+1219,
+1221,
+1222,
+1253
+]
+},
+{
+"id": 1302,
+"core": "ccw",
+"names": [
+"ccw",
+"counter-clockwise test",
+"orientation test",
+"turn direction",
+"cross product sign",
+"CGL_1_C"
+],
+"summary": "Computes the orientation of three points, returning one of five constants: counter-clockwise, clockwise, online-back, online-front, or on-segment. Distinctive: separates the two collinear orderings by comparing squared norms instead of collapsing all collinear cases into a single value.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1302
+]
+},
+{
+"id": 1304,
+"core": "simple-polygon-test",
+"names": [
+"simple-polygon-test",
+"simple polygon check",
+"self-intersection test",
+"polygon simplicity",
+"isSimplePolygon",
+"sweep line self intersection"
+],
+"summary": "Checks whether a polygon is simple (non-self-intersecting) with a sweep line over edge x-intervals, detecting intersecting or crossing edges in O(n log n). Distinctive: uses floating-point coordinates with epsilon tolerance and a custom set comparator, and is a fragment relying on external globals such as a, l, n, and areIntersect.",
+"scope": "specialized",
+"specialization": "simplicity check only; floating-point coordinates, fragment relying on globals",
+"also": [],
+"same_as": [
+1304
+]
+},
+{
+"id": 1253,
+"core": "point-in-polygon",
+"names": [
+"point-in-polygon",
+"point in polygon",
+"contains_polygon",
+"inside polygon",
+"crossing number test",
+"ray casting"
+],
+"summary": "A small polygon geometry toolkit whose primary routine classifies a point as OUT/ON/IN for an arbitrary polygon in O(n) via ray crossings, alongside area, convex hull, convex-polygon point location, and diameter. Distinctive: bundles several independent routines in one header, with a boundary-inclusion flag on the convex hull and binary search for convex containment.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"convex-hull",
+"polygon-area",
+"point-in-convex-polygon",
+"rotating-calipers"
+],
+"same_as": [
+1215,
+1216,
+1219,
+1221,
+1222,
+1253
+]
+},
+{
+"id": 1222,
+"core": "point-in-polygon",
+"names": [
+"point-in-polygon",
+"point in polygon",
+"inPolygon",
+"inside polygon",
+"crossing number",
+"ray casting"
+],
+"summary": "Returns whether a point lies inside a polygon in O(n) using the crossing-number parity trick, with an optional strict flag that rejects boundary points. Distinctive: uses exact cross products in intermediate steps with an overflow warning and a non-templated KACTL Point type.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1215,
+1216,
+1219,
+1221,
+1222,
+1253
+]
+},
+{
+"id": 1215,
+"core": "point-in-polygon",
+"names": [
+"point-in-polygon",
+"point in polygon",
+"inPolygon",
+"inside polygon",
+"crossing number",
+"ray casting"
+],
+"summary": "Returns whether a point lies inside a polygon in O(n) using the crossing-number parity trick, with an optional strict flag that rejects boundary points. Distinctive: templated over the point type P, relying on an external onSegment helper, using exact intermediate products, and reported as stress-tested.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1215,
+1216,
+1219,
+1221,
+1222,
+1253
+]
+},
+{
+"id": 1214,
+"core": "point-in-convex-polygon",
+"names": [
+"point-in-convex-polygon",
+"point in convex polygon",
+"point in convex hull",
+"inHull",
+"convex polygon point location",
+"inside convex hull"
+],
+"summary": "Determines in O(log n) whether a point lies inside a convex polygon by binary searching the triangle fan from vertex 0. Distinctive: requires the hull in CCW order with no collinear points, and offers a strict flag plus an epsilon-tolerant sideOf test.",
+"scope": "specialized",
+"specialization": "convex hull in CCW order with no collinear points",
+"also": [],
+"same_as": [
+1214
+]
+}
+]

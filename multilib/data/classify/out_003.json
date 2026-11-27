@@ -1,0 +1,309 @@
+[
+{
+"id": 10,
+"core": "pascal-triangle",
+"names": [
+"pascal-triangle",
+"Pascal's triangle",
+"binomial table",
+"binomial coefficients table",
+"Yang Hui triangle",
+"combination table"
+],
+"summary": "Builds a Pascal-triangle table of binomial coefficients C(i,j) for all 0 <= j <= i <= n using the recurrence dp[i+1][j] += dp[i][j] and dp[i+1][j+1] += dp[i][j], running in O(n^2) time and memory. The implementation is a templated function over an arbitrary additive type mint, pads the requested size by 10, and returns the full triangular vector-of-vectors.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+10,
+15
+]
+},
+{
+"id": 15,
+"core": "pascal-triangle",
+"names": [
+"pascal-triangle",
+"Pascal's triangle",
+"binomial table",
+"binomial coefficients table",
+"Yang Hui triangle",
+"combination table"
+],
+"summary": "Builds a full Pascal-triangle table of binomial coefficients up to N with the DP mat[i][j] = mat[i-1][j-1] + mat[i-1][j], taking O(N^2) time and memory. It is a standalone templated function over any type T with boundary entries set to 1 and returns the entire matrix rather than answering individual queries.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+10,
+15
+]
+},
+{
+"id": 20,
+"core": "binomial-coefficients",
+"names": [
+"binomial-coefficients",
+"binomial coefficient",
+"n choose k",
+"nCr",
+"combination",
+"choose"
+],
+"summary": "Computes a single binomial coefficient C(n,k) in O(k) time by the multiplicative formula res = res*(n-i)/(i+1), using plain int arithmetic. It is a minimal C++ function with an example main that prints binomial(5,3), assumes exact integer division, and has no modulus or overflow protection.",
+"scope": "specialized",
+"specialization": "plain integers only (no modulus); O(k) multiplicative formula with exact int intermediate arithmetic",
+"also": [],
+"same_as": [
+20,
+11,
+16,
+23,
+18,
+13,
+12,
+17,
+19
+]
+},
+{
+"id": 11,
+"core": "binomial-coefficients",
+"names": [
+"binomial-coefficients",
+"binomial coefficient",
+"n choose k",
+"nCr",
+"combination",
+"choose"
+],
+"summary": "Provides a dynamically extendable Binomial<T> object for modular binomial coefficients, supporting fac, finv, inv, C/operator(), permutation P, multiset coefficient H, and multinomial in O(1) after O(m) preprocessing. It is templated on a modular type with get_mod() and inverse(), caps extension at the modulus to avoid division by zero, and offers a naive fallback C_naive.",
+"scope": "specialized",
+"specialization": "modular arithmetic via a templated type providing get_mod() and inverse(); dynamically extendable; also exposes factorial, inverse, permutation, multinomial and multiset coefficients",
+"also": [],
+"same_as": [
+20,
+11,
+16,
+23,
+18,
+13,
+12,
+17,
+19
+]
+},
+{
+"id": 16,
+"core": "binomial-coefficients",
+"names": [
+"binomial-coefficients",
+"binomial coefficient",
+"n choose k",
+"nCr",
+"combination",
+"choose"
+],
+"summary": "Computes a single binomial coefficient C(N,K) in O(K) time using the multiplicative formula with lazily cached modular inverses. It is a standalone templated function over type T using T(1)/i for inverses, takes long long indices, and returns 0 when K<0 or N<K.",
+"scope": "specialized",
+"specialization": "multiplicative O(K) formula with lazily cached inverses; templated numeric type T, typically modular",
+"also": [],
+"same_as": [
+20,
+11,
+16,
+23,
+18,
+13,
+12,
+17,
+19
+]
+},
+{
+"id": 23,
+"core": "binomial-coefficients",
+"names": [
+"binomial-coefficients",
+"binomial coefficient",
+"n choose k",
+"nCr",
+"combination",
+"choose"
+],
+"summary": "Precomputes factorials and inverse factorials up to n in O(n) and answers C(n,k) in O(1) under a fixed modulus. The Binom struct is hard-wired to MOD = 1e9+7, uses fast exponentiation for the final inverse factorial, and provides only the C query method.",
+"scope": "specialized",
+"specialization": "fixed modulus 1e9+7; factorials and inverse factorials precomputed up to n; O(1) queries",
+"also": [],
+"same_as": [
+20,
+11,
+16,
+23,
+18,
+13,
+12,
+17,
+19
+]
+},
+{
+"id": 18,
+"core": "binomial-coefficients",
+"names": [
+"binomial-coefficients",
+"binomial coefficient",
+"n choose k",
+"nCr",
+"combination",
+"choose"
+],
+"summary": "Precomputes factorials, modular inverses, and inverse factorials up to a fixed bound in O(N) and answers ncr(n,r) in O(1) modulo 1e9+7. The implementation uses global fixed-size arrays with N = 1e6+9, a linear inverse recurrence, a prec() initializer, and includes a CSES 1079 query loop plus a commented-out Pascal-triangle brute version.",
+"scope": "specialized",
+"specialization": "fixed modulus 1e9+7 and fixed maximum N = 1e6+9; global precomputed factorial and inverse-factorial arrays",
+"also": [],
+"same_as": [
+20,
+11,
+16,
+23,
+18,
+13,
+12,
+17,
+19
+]
+},
+{
+"id": 97,
+"core": "mo-algorithm",
+"names": [
+"mo-algorithm",
+"Mo's algorithm",
+"Mo's algorithm with updates",
+"modified Mo's algorithm",
+"Mo ordering",
+"sqrt-decomposition query ordering"
+],
+"summary": "Computes multipoint evaluations of binomial prefix sums sum_{i=0}^m C(n,i) for many (n,m) query pairs by reordering them with Mo's algorithm and moving n and m incrementally in O(1) per step, for roughly O((N+Q)sqrt(N)) total work. The function is specialized to this single query type: it builds a Binomial<mint> up to the maximum n and drives an externally included Mo object through al/ar/el/er update callbacks.",
+"scope": "specialized",
+"specialization": "multipoint binomial coefficient prefix-sum queries only; relies on an included Mo object and Binomial<mint>",
+"also": [],
+"same_as": [
+97
+]
+},
+{
+"id": 19,
+"core": "binomial-coefficients",
+"names": [
+"binomial-coefficients",
+"binomial coefficient",
+"n choose k",
+"nCr",
+"combination",
+"choose"
+],
+"summary": "A Java BinomialCoefficients toolkit offering a Pascal-triangle table, an O(k) multiplicative binomial, an O(1) log-factorial-based binomial approximation, factorial mod an arbitrary modulus, factorial mod a prime excluding p factors in O(p log_p n), and O(1) binomial from precomputed factorial and inverse-factorial arrays. It mixes several distinct combinatorial routines in one class with long, double, and modular variants rather than exposing a single unified interface.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"pascal-triangle",
+"factorial",
+"factorial-modulo-prime",
+"log-factorial"
+],
+"same_as": [
+20,
+11,
+16,
+23,
+18,
+13,
+12,
+17,
+19
+]
+},
+{
+"id": 13,
+"core": "binomial-coefficients",
+"names": [
+"binomial-coefficients",
+"binomial coefficient",
+"n choose k",
+"nCr",
+"combination",
+"choose"
+],
+"summary": "Provides a Binomial_rational object computing C(n,r), permutations P, multiset coefficients H, and multinomials over rational numbers, with lazily extended factorials and O(1) operations after extension. Unlike the modular version it is templated on a Rational type whose inverse() supplies inverses and uses R{1, max(n,1)} for inv, so no modulus is involved.",
+"scope": "specialized",
+"specialization": "rational arithmetic instead of modular arithmetic; lazily extended factorials with rational inverses; also supports permutations, multinomials and multiset coefficients",
+"also": [],
+"same_as": [
+20,
+11,
+16,
+23,
+18,
+13,
+12,
+17,
+19
+]
+},
+{
+"id": 12,
+"core": "binomial-coefficients",
+"names": [
+"binomial-coefficients",
+"binomial coefficient",
+"n choose k",
+"nCr",
+"combination",
+"choose"
+],
+"summary": "Precomputes logarithms of factorials up to MAX in O(MAX) and exposes logfac, logfinv, logC and logP, each returned as a long double in O(1). It is a floating-point-only variant that returns logarithmic values with LOGZERO = -1e10 for invalid inputs rather than exact modular or rational coefficients.",
+"scope": "specialized",
+"specialization": "long-double logarithms with a fixed precomputed maximum; returns log-values (log-factorial, log-binomial, log-permutation) rather than exact coefficients",
+"also": [],
+"same_as": [
+20,
+11,
+16,
+23,
+18,
+13,
+12,
+17,
+19
+]
+},
+{
+"id": 17,
+"core": "binomial-coefficients",
+"names": [
+"binomial-coefficients",
+"binomial coefficient",
+"n choose k",
+"nCr",
+"combination",
+"choose"
+],
+"summary": "Precomputes factorials, modular inverses, and inverse factorials in O(MAXN) and answers binomial(n,k) in O(1) modulo 1e9+7. It is hard-wired to global arrays with MAXN = 1e6+5 and MOD = 1e9+7, and its binomial performs no range checks.",
+"scope": "specialized",
+"specialization": "fixed modulus 1e9+7 and fixed MAXN = 1e6+5; global precomputed factorial, inverse-factorial and inverse arrays",
+"also": [],
+"same_as": [
+20,
+11,
+16,
+23,
+18,
+13,
+12,
+17,
+19
+]
+}
+]

@@ -1,0 +1,62 @@
+[
+{
+"id": 911,
+"file": "multilib/data-structures/sqrt-decomposition/other/potatoesandfrenchfries__SqrtDecomp.h",
+"repo": "potatoesandfrenchfries/kactl"
+},
+{
+"id": 1452,
+"file": "multilib/graph/centroid-decomposition/other/brunomaletta__centroidDecomp.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 1453,
+"file": "multilib/graph/centroid-decomposition/other/brunomaletta__centroidTree.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 2165,
+"file": "multilib/graph/tree-decomposition-width-2/ei1333__tree-decomposition-width-2.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 3640,
+"file": "multilib/various/interval-scheduling/other/potatoesandfrenchfries__IntervalScheduling.h",
+"repo": "potatoesandfrenchfries/kactl"
+},
+{
+"id": 3255,
+"file": "multilib/numerical/sum-over-subsets/other/potatoesandfrenchfries__SubsetTransforms.h",
+"repo": "potatoesandfrenchfries/kactl"
+},
+{
+"id": 1858,
+"file": "multilib/graph/long-path-decomposition/other/ShahjalalShohag__Long_Path_Decomposition.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1443,
+"file": "multilib/graph/centroid-decomposition/Centroid.h",
+"repo": "kth/kactl"
+},
+{
+"id": 1981,
+"file": "multilib/graph/misc-graph-traversal/other/potatoesandfrenchfries__Traversals.h",
+"repo": "potatoesandfrenchfries/kactl"
+},
+{
+"id": 3173,
+"file": "multilib/numerical/qr-decomposition/QRDecomposition.h",
+"repo": "this repo"
+},
+{
+"id": 3598,
+"file": "multilib/various/digit-dp/other/potatoesandfrenchfries__DigitDP.h",
+"repo": "potatoesandfrenchfries/kactl"
+},
+{
+"id": 2412,
+"file": "multilib/number-theory/linear-diophantine/other/potatoesandfrenchfries__Diophantine.h",
+"repo": "potatoesandfrenchfries/kactl"
+}
+]

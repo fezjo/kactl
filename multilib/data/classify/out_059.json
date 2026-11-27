@@ -1,0 +1,242 @@
+[
+{
+"id": 213,
+"core": "binary-trie",
+"names": [
+"binary-trie",
+"binary trie",
+"xor trie",
+"bitwise trie",
+"max-xor trie",
+"trie"
+],
+"summary": "Inserts or deletes integers into a fixed-capacity trie over MXBIT binary digits and answers the maximum XOR of a query value with any stored integer in O(MXBIT) time. Distinctive features are the flat nex[SZ][2] and sz[SZ] arrays with template parameters for capacity and bit width, deletion via a signed count, and returning -INF when the trie is empty.",
+"scope": "specialized",
+"specialization": "binary alphabet (integers), fixed bit width MXBIT; only insertion/deletion and maximum-xor queries",
+"also": [],
+"same_as": [
+213
+]
+},
+{
+"id": 949,
+"core": "trie",
+"names": [
+"trie",
+"prefix tree",
+"digital tree",
+"alphabet trie",
+"lowercase trie",
+"insertion trie"
+],
+"summary": "Provides a fixed-size trie over lowercase English letters that inserts or deletes a string by a signed count in O(|s|) time. Distinctive: it is an array-based implementation templated on total node capacity with 26-child nodes and no lookup operation beyond insertion and deletion.",
+"scope": "specialized",
+"specialization": "lowercase English letters (26-way nodes), fixed array capacity; insert/delete only",
+"also": [],
+"same_as": [
+949,
+950,
+951,
+952
+]
+},
+{
+"id": 951,
+"core": "trie",
+"names": [
+"trie",
+"prefix tree",
+"digital tree",
+"trie tree",
+"character trie",
+"string trie"
+],
+"summary": "Implements a trie with 128-way nodes indexed by char, supporting string insertion and lexicographically sorted printing of all stored words. Distinctive: it is a Java class with explicit TrieNode objects and a leaf flag rather than a compact array, and it includes a main usage example.",
+"scope": "specialized",
+"specialization": "fixed 128-character ASCII alphabet; insertion and sorted printing only",
+"also": [],
+"same_as": [
+949,
+950,
+951,
+952
+]
+},
+{
+"id": 3320,
+"core": "inverse-burrows-wheeler-transform",
+"names": [
+"inverse-burrows-wheeler-transform",
+"inverse Burrows-Wheeler transform",
+"inverse BWT",
+"BWT inversion",
+"reverse Burrows-Wheeler transform",
+"BWT decode"
+],
+"summary": "Reconstructs the original string from its Burrows-Wheeler transform by stably sorting the transformed characters and following the resulting permutation from the sentinel position. Distinctive: it implements the inverse in O(N log N) using stable_sort on indices instead of a suffix array or an LF-mapping table.",
+"scope": "specialized",
+"specialization": "inverse transform only; requires the trailing sentinel character used by the transform",
+"also": [],
+"same_as": [
+3320
+]
+},
+{
+"id": 680,
+"core": "persistent-trie",
+"names": [
+"persistent-trie",
+"persistent trie",
+"versioned trie",
+"persistent binary trie",
+"functional trie",
+"partial persistent trie"
+],
+"summary": "Builds a persistent binary trie with one version per inserted integer and answers, for a query value x and range [l,r], the maximum of x XOR a[j] over j in that range in O(K) time. Distinctive: each node stores an insertion time and children are cloned along the update path, with queries using the time field to enforce the lower bound while the version root enforces the upper bound.",
+"scope": "specialized",
+"specialization": "binary alphabet (integers), K=15 bits; range maximum-xor queries with point versions",
+"also": [],
+"same_as": [
+680
+]
+},
+{
+"id": 3402,
+"core": "minimum-string-rotation",
+"names": [
+"minimum-string-rotation",
+"minimum cyclic shift",
+"lexicographically minimal string rotation",
+"minimal rotation",
+"Booth's algorithm",
+"smallest rotation"
+],
+"summary": "Returns the starting index of the lexicographically smallest cyclic rotation of a string in O(N) time using a two-pointer comparison method. Distinctive: it treats the input as duplicated by reasoning on doubled indices and uses a single pair of candidate pointers with early skips rather than a suffix-array or Duval-based construction.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3402
+]
+},
+{
+"id": 3353,
+"core": "knuth-morris-pratt",
+"names": [
+"KMP",
+"Knuth-Morris-Pratt",
+"prefix function",
+"failure function",
+"prefix-function algorithm",
+"KMP algorithm"
+],
+"summary": "Computes the prefix function f[i] (the length of the longest proper suffix of s[0..i-1] that is also a prefix) in O(N) and uses it to find all occurrences of a pattern in a text. Distinctive: f[0] is set to -1, and the occurrence helper concatenates pattern, an '@' separator and text, then reads matches off the combined prefix-function array.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3353
+]
+},
+{
+"id": 3534,
+"core": "z-function",
+"names": [
+"z-function",
+"Z algorithm",
+"Z function",
+"prefix-suffix algorithm",
+"Z-algorithm",
+"longest common prefix array"
+],
+"summary": "Computes z[i], the maximum length of a substring starting at i that matches the string prefix, in O(N) time using the [L,R] matching-box method. Distinctive: it appends a '#' sentinel, sets ans[0] to N, and additionally provides getPrefix for longest-prefix matches between two strings.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3534
+]
+},
+{
+"id": 950,
+"core": "trie",
+"names": [
+"trie",
+"prefix tree",
+"digital tree",
+"reversible trie",
+"counting trie",
+"dynamic trie"
+],
+"summary": "Implements a dynamic trie with configurable alphabet size and character offset, supporting insert, erase, find and prefix-count queries in O(|s|) time. Distinctive: nodes store both end and prefix counters, which enables erasure and count_pref, and storage uses vectors of vectors rather than a fixed-size array.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+949,
+950,
+951,
+952
+]
+},
+{
+"id": 3388,
+"core": "manacher",
+"names": [
+"manacher",
+"Manacher's algorithm",
+"palindrome radii",
+"longest palindromic substring algorithm",
+"Manacher algorithm",
+"palindrome radius array"
+],
+"summary": "Computes the palindrome radius centered at every character and every gap of a string in O(N) time. Distinctive: it works on a transformed string delimited by '@' and '#' with a trailing '&' sentinel, then adjusts the radii so odd and even centers are distinguished by index parity.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3388
+]
+},
+{
+"id": 3302,
+"core": "aho-corasick",
+"names": [
+"Aho-Corasick",
+"AC automaton",
+"Aho-Corasick algorithm",
+"multi-pattern matching automaton",
+"failure-link automaton",
+"AC automaton"
+],
+"summary": "Builds a trie of words and computes failure links, pointing to the longest proper suffix that is also a trie prefix, for every node in O(total length) via BFS, providing an amortized constant-time transition per character. Distinctive: transitions use map<char,int> rather than a fixed array, and the class exposes add/nex/init but does not itself report matched words.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3302
+]
+},
+{
+"id": 952,
+"core": "trie",
+"names": [
+"trie",
+"prefix tree",
+"digital tree",
+"trie tree",
+"data-carrying trie",
+"shared-pointer trie"
+],
+"summary": "Implements a 26-letter trie whose nodes hold a value of templated type T, with insertion attaching data at the terminal node and a recursive find returning that subtree. Distinctive: nodes are allocated with shared_ptr, keys are uppercased before indexing, and insertion mutates the tree in place rather than creating new versions.",
+"scope": "specialized",
+"specialization": "26 uppercase letters (A-Z), generic payload T stored at terminal nodes; shared_ptr-based nodes",
+"also": [],
+"same_as": [
+949,
+950,
+951,
+952
+]
+}
+]

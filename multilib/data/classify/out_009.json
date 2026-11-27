@@ -1,0 +1,232 @@
+[
+{
+"id": 33,
+"core": "multiset-enumeration",
+"names": [
+"multiset-enumeration",
+"multiset enumeration",
+"combinations with repetition",
+"multiset coefficient enumeration",
+"enumerate multiset",
+"k-combinations with repetition"
+],
+"summary": "Enumerates all frequency vectors (a[0],...,a[K-1]) of nonnegative integers summing to N, i.e. all multisets of N elements drawn from K types, via recursive DFS in decreasing lexicographic order. The callback receives the current vector and a mutable end flag that the caller can set to prune the rest of the enumeration.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+33
+]
+},
+{
+"id": 141,
+"core": "cartesian-product-enumeration",
+"names": [
+"cartesian-product-enumeration",
+"Cartesian product",
+"product enumeration",
+"mixed radix enumeration",
+"enumerate product",
+"odometer enumeration"
+],
+"summary": "Enumerates every tuple of the Cartesian product [0,A0) x ... x [0,A_{N-1}) with a DFS that appends and then pops each coordinate. The callback receives the current vector and a mutable end flag for early termination, and no complexity bound is stated in the file.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+141
+]
+},
+{
+"id": 620,
+"core": "order-statistic-tree",
+"names": [
+"order-statistic-tree",
+"order statistic tree",
+"multiset",
+"kth order statistic multiset",
+"counting multiset",
+"dynamic segment tree multiset"
+],
+"summary": "Implements a multiset over long long keys on a sparse dynamic segment tree, supporting insertion with counts, count and sum queries over ranges, and k-th smallest or largest element together with the accumulated sum in logarithmic time in the key range. The monoid is hard-wired to (count, sum) with i128 sums, prefix/suffix kth return infty or -infty when the rank equals the total count, and new_root exposes persistent roots.",
+"scope": "specialized",
+"specialization": "long long keys and counts, i128 sums, (count, sum) monoid only; supports kth order statistics and range sums",
+"also": [],
+"same_as": [
+620
+]
+},
+{
+"id": 780,
+"core": "segment-tree-beats",
+"names": [
+"segment-tree-beats",
+"segment tree beats",
+"range chmin beats",
+"chmin segment tree",
+"segment tree beats for chmin",
+"beats multiset chmin"
+],
+"summary": "Maintains an array as a multiset of values under range chmin (A[i] = min(A[i], x)) and point assignment, using maximum, second maximum and maximum count to skip nodes whose update would do nothing. Each update invokes a callback f(before, after, cnt) reporting how many elements changed, lazy values are pushed to children, and only chmin is supported, with the file citing Codeforces 1572F.",
+"scope": "specialized",
+"specialization": "range chmin updates only (no chmax); tracks max, second max and count of max",
+"also": [],
+"same_as": [
+780
+]
+},
+{
+"id": 3289,
+"core": "xor-range-enumeration",
+"names": [
+"xor-range-enumeration",
+"xor range enumeration",
+"xor range decomposition",
+"xor interval enumeration",
+"enumerate xor ranges",
+"xor digit decomposition"
+],
+"summary": "Decomposes the set of 64-bit values x satisfying lo <= (x ^ a) < hi into aligned contiguous intervals [L, R) by scanning bits from low to high and emitting a block whenever lo or hi crosses a power of two. It is hard-wired to unsigned 64-bit arithmetic and xor by one fixed constant a, and passes a mutable end flag to the callback for early stopping.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3289
+]
+},
+{
+"id": 2415,
+"core": "linear-sieve",
+"names": [
+"linear-sieve",
+"linear sieve",
+"Euler sieve",
+"smallest prime factor sieve",
+"SPF sieve",
+"linear prime sieve"
+],
+"summary": "Builds lp[0..N] where lp[i] is the smallest prime factor of i using a linear (Euler) sieve with a wheel that presets multiples of 2 and 3, in linear time. The function returns only the smallest-prime-factor table rather than an explicit prime factorization, and entries for N < 2 remain zero.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2415
+]
+},
+{
+"id": 172,
+"core": "subset-enumeration",
+"names": [
+"subset-enumeration",
+"subset enumeration",
+"submask enumeration",
+"enumerate subsets",
+"superset enumeration",
+"bitmask subset iteration"
+],
+"summary": "Enumerates all submasks of a bitmask b in decreasing order and all supersets of b inside an n-bit universe, returning each as a vector<int>. Both are plain iterative loops using i &= b and i = (i + 1) | b rather than callbacks, and the implementation is effectively limited to int-sized masks.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+172
+]
+},
+{
+"id": 309,
+"core": "union-find",
+"names": [
+"union-find",
+"union find",
+"disjoint-set-union",
+"DSU",
+"merge-find set",
+"union-find with component enumeration"
+],
+"summary": "Provides union-find with path compression and union by size, plus a per-root linked list that lets enumerate(i) list every member of a component in time proportional to its size. An overloaded unite takes a callback f(x, y) called when y is merged into x, and the standard find, same, size and unite operations retain near-constant amortized complexity.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+309
+]
+},
+{
+"id": 3434,
+"core": "run-enumeration",
+"names": [
+"run-enumeration",
+"run enumeration",
+"string runs",
+"enumerating runs",
+"maximal repetitions",
+"Main-Lorentz algorithm"
+],
+"summary": "Enumerates all runs (maximal periodic substrings) of a string as triples (p, l, r) using divide and conquer with Z-algorithms computed on reversed and duplicated halves. It is templated over the container type, depends on an external z-algorithm.hpp header, and deduplicates candidates with a set of (l, r) pairs while a comment states the O(n log n)-style output bounds.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3434
+]
+},
+{
+"id": 111,
+"core": "integer-partition-enumeration",
+"names": [
+"integer-partition-enumeration",
+"integer partition enumeration",
+"partition enumeration",
+"enumerate integer partitions",
+"set partition enumeration",
+"Bell number enumeration"
+],
+"summary": "Enumerates all integer partitions of N as decreasing sequences, optionally limited by LIM_len and LIM_val, and all set partitions of an N-element set into nonempty blocks, both through DFS with an early-end flag. Integer partitions use the standard decreasing-sequence recursion, whereas set partitions fix the lowest remaining bit and recurse over subsets of the rest using u32 masks.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"set-partition-enumeration"
+],
+"same_as": [
+111
+]
+},
+{
+"id": 2206,
+"core": "triangle-enumeration",
+"names": [
+"triangle-enumeration",
+"triangle enumeration",
+"triangle listing",
+"enumerate triangles",
+"find all triangles",
+"triangle detection"
+],
+"summary": "Lists all triangles (a, b, c) of an undirected graph by orienting each edge from the endpoint with smaller (degree, vertex) to the larger one and marking neighbors in a boolean table. It builds an auxiliary Graph<int,1> from the input edges and degrees, requires the graph to expose edges, deg, add and build, and passes an end flag to the callback for early termination.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2206
+]
+},
+{
+"id": 2327,
+"core": "floor-division-enumeration",
+"names": [
+"floor-division-enumeration",
+"floor division enumeration",
+"quotient enumeration",
+"division blocks",
+"floor-sum decomposition",
+"enumerate quotients"
+],
+"summary": "Returns the distinct floor-division blocks (q, l, r) such that floor(n / x) equals q for all x in [l, r), by jumping l to n / q + 1 and reversing the collected list. The result is templated on the integer type T and each tuple stores the quotient first followed by the inclusive-exclusive range bounds.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2327
+]
+}
+]

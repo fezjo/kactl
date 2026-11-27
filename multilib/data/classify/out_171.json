@@ -1,0 +1,254 @@
+[
+{
+"id": 1029,
+"core": "circle-operations",
+"names": [
+"circle-operations",
+"circle operations",
+"CircleOperations",
+"circle geometry",
+"circle intersection",
+"circle-line intersection"
+],
+"summary": "A floating-point toolkit for circle geometry: point-in-circle test, circle-line intersection (both geometric and algebraic solutions), circle-circle intersection and intersection area, common tangents of two circles, and a declared minimum enclosing circle routine. It is hard-wired to double arithmetic with EPS = 1e-10, and the body of minEnclosingCircle is cut off in this excerpt.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"circle-line-intersection",
+"circle-circle-intersection",
+"circle-circle-intersection-area",
+"circle-tangents",
+"minimum-enclosing-circle"
+],
+"same_as": [
+1029
+]
+},
+{
+"id": 1034,
+"core": "polygon-circle-intersection",
+"names": [
+"polygon-circle-intersection",
+"polygon circle intersection",
+"circle-polygon intersection",
+"polygon-circle intersection area",
+"PolygonCircleIntersection"
+],
+"summary": "Computes the area common to a simple polygon and a circle centered at the origin with integer radius r, in O(n) by summing signed areas of circle-triangle intersections over a fan from the origin. It relies on a local circle-line solver to split each polygon edge at the circle and adds circular sectors via atan2-based angle differences.",
+"scope": "specialized",
+"specialization": "circle fixed at the origin with integer radius; polygon vertices given as int coordinate arrays",
+"also": [],
+"same_as": [
+1034
+]
+},
+{
+"id": 1186,
+"core": "minimum-enclosing-circle",
+"names": [
+"minimum-enclosing-circle",
+"minimum enclosing circle",
+"smallest enclosing circle",
+"MEC",
+"Welzl's algorithm",
+"min enclosing circle"
+],
+"summary": "Computes the smallest circle enclosing a set of 2D points in expected O(n) time using the randomized incremental (Welzl-style) triple-loop algorithm. It shuffles the points, grows the circle from 1, 2, or 3 boundary points via a circumcenter helper, and returns the center and radius.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1186
+]
+},
+{
+"id": 1035,
+"core": "circle-tangents",
+"names": [
+"circle-tangents",
+"circle tangents",
+"common tangents of two circles",
+"external tangents",
+"internal tangents",
+"tangent lines"
+],
+"summary": "Finds the common tangent lines of two circles, returning up to two pairs of tangency points (one on each circle) with 0, 1, or 2 results depending on the configuration. It uses a templated point type and a signed radius convention (negating r2 yields internal tangents, r2 = 0 gives tangents from a point), collapsing the duplicated tangent when the circles touch.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1035
+]
+},
+{
+"id": 1163,
+"core": "line",
+"names": [
+"line",
+"line geometry",
+"line representation",
+"normalized line equation",
+"halfplane normalization",
+"LineFromPoints"
+],
+"summary": "A small utility for integer-coordinate lines represented as ax + by = c, with GCD sign normalization, a clockwise halfplane sort comparator, and construction of a line from two points. It is a code fragment rather than a standalone algorithm and is limited to int, long long, and __int128 coefficients.",
+"scope": "specialized",
+"specialization": "integer coefficients only (int, long long, __int128); equation form ax + by = c with left halfplane normalization",
+"also": [],
+"same_as": [
+1163
+]
+},
+{
+"id": 1114,
+"core": "geometry-utilities",
+"names": [
+"geometry-utilities",
+"geometry utilities",
+"computational geometry utilities",
+"geometry primitives",
+"AngleAreaOrientationSortRotationPerpendicular",
+"orientation test"
+],
+"summary": "A collection of basic 2D geometry routines: directed angle between vectors, signed polygon double area (shoelace), orientation/cross-product sign tests, point-betweenness checks, a polar-angle point comparator, counter-clockwise rotation, and the perpendicular line through a point. It mixes long/integer exact predicates with double-based rotation and includes a randomized self-test in main.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"shoelace-area",
+"orientation-test",
+"polar-angle-sort",
+"angle-between-vectors",
+"point-rotation",
+"perpendicular-line"
+],
+"same_as": [
+1114
+]
+},
+{
+"id": 1037,
+"core": "circle-union-area",
+"names": [
+"circle-union-area",
+"circle union area",
+"union area of circles",
+"circles union area",
+"area of union of circles",
+"circle union"
+],
+"summary": "Computes the total area of the union of a set of circles in O(n^2 log n) by sweeping angular intervals on each circle's boundary and integrating the arcs not covered by any other circle. It deduplicates circles, skips circles fully contained in another, and uses circle-circle intersection angles plus a cross-product line integral over the uncovered arcs.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1037
+]
+},
+{
+"id": 1119,
+"core": "geometry-basics",
+"names": [
+"geometry-basics",
+"basic geometry",
+"geometry basics",
+"Point Line Segment primitives",
+"ccw orientation test",
+"distance to line"
+],
+"summary": "A basic 2D geometry header providing a templated Point with vector arithmetic and comparisons, Line and Segment structures, ccw orientation, plain and directed angles, projection/distance-to-line and distance-to-segment, and degree/radian conversions. It supports both integer and floating-point coordinate types through a template and uses a customizable EPS for comparisons.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"ccw-orientation-test",
+"point-line-distance",
+"point-segment-distance",
+"angle-between-vectors",
+"line-operations"
+],
+"same_as": [
+1119
+]
+},
+{
+"id": 1067,
+"core": "convex-hull",
+"names": [
+"convex-hull",
+"convex hull",
+"Andrew's monotone chain",
+"monotone chain convex hull",
+"convex hull algorithm",
+"andrew's algorithm"
+],
+"summary": "Implements Andrew's monotone chain convex hull in O(n log n), building lower and upper hulls with ccw tests, and additionally provides intersection predicates for points, lines, segments, rays, and polygons. The file mixes two point representations (complex<double> in the hull section, a custom struct elsewhere) and defines overlap and intersection helpers for several line-like objects.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"segment-intersection",
+"line-intersection",
+"ray-intersection",
+"ccw-orientation-test",
+"point-on-segment"
+],
+"same_as": [
+1067
+]
+},
+{
+"id": 1085,
+"core": "delaunay-triangulation",
+"names": [
+"delaunay-triangulation",
+"Delaunay triangulation",
+"fast Delaunay",
+"divide-and-conquer Delaunay",
+"quad-edge Delaunay",
+"Delaunay triangulation algorithm"
+],
+"summary": "Computes the Delaunay triangulation of a set of 2D points in O(n log n) with a divide-and-conquer algorithm built on a quad-edge data structure. It requires distinct input points, returns triangles in counter-clockwise order, and yields no triangles when all points are collinear.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1085
+]
+},
+{
+"id": 1038,
+"core": "circle-kth-region-area",
+"names": [
+"circle-kth-region-area",
+"K-th circle region area",
+"area covered by exactly K circles",
+"circle union by coverage depth",
+"CIRUT",
+"circle coverage area"
+],
+"summary": "For N circles, computes for every K the total area covered by exactly K circles (the K-th region) in O(n^2 log n) using a polar sweep of coverage events around each circle. It uses fixed global arrays sized for N <= 1000, separates contained and intersecting cases per circle, and finally converts cumulative areas into per-depth answers.",
+"scope": "specialized",
+"specialization": "N <= 1000 via fixed global arrays; circles given as pair<Point,double>; reports area by exact coverage count",
+"also": [],
+"same_as": [
+1038
+]
+},
+{
+"id": 1259,
+"core": "polygon-tangents",
+"names": [
+"polygon-tangents",
+"polygon tangents",
+"tangents from point to convex polygon",
+"convex polygon tangents",
+"point-to-polygon tangents",
+"tangent vertices"
+],
+"summary": "Finds the two tangency vertices from a given point to a convex polygon in O(log n) using a binary search driven by an extremality predicate on cross products. It requires a counter-clockwise polygon with no collinear points, returns vertex indices (with special handling when the point is on the boundary or equals a vertex), and is templated over the point type.",
+"scope": "specialized",
+"specialization": "convex counter-clockwise polygon with no collinear points; returns indices of polygon vertices",
+"also": [],
+"same_as": [
+1259
+]
+}
+]

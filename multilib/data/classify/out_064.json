@@ -1,0 +1,264 @@
+[
+{
+"id": 224,
+"core": "linear-rmq",
+"names": [
+"linear RMQ",
+"linear-rmq",
+"fast linear RMQ",
+"word/bitmask RMQ",
+"O(n)-build O(1)-query RMQ",
+"block-based RMQ"
+],
+"summary": "Static range minimum query with O(n) build and O(1) queries returning the min index or value on [i,j), using 64-bit word bitmasks for within-block minima plus a sparse table over block minima. Distinctive: uses lgB=6 (64-bit) blocks with a bitmask-encoded monotonic stack, a customizable comparator, and returns the index of the minimum.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+224,
+539
+]
+},
+{
+"id": 539,
+"core": "linear-rmq",
+"names": [
+"linear RMQ",
+"linear-rmq",
+"LinearRMQ",
+"word/bitmask RMQ",
+"O(n)-build O(1)-query RMQ",
+"block-based RMQ with bitmasks"
+],
+"summary": "Static range minimum query built in O(n) with O(1) fold(l,r) queries returning the index of the minimum in [l,r), combining 32-bit bitmask blocks with a sparse table over block minima. Distinctive: templated on a comparator over indices, stores per-position prefix masks built by a monotonic stack, and provides a get_linear_rmq(n, comp) factory.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+224,
+539
+]
+},
+{
+"id": 611,
+"core": "offline-rmq",
+"names": [
+"offline RMQ",
+"offline-rmq",
+"Arpa's trick",
+"offline range minimum query",
+"DSU RMQ",
+"monotonic stack offline RMQ"
+],
+"summary": "Offline static RMQ: given all [l,r) queries in advance it returns the min index for each in O((n + q) alpha(n)) using a monotonic stack with DSU path compression. Distinctive: templated on value type and comparator, groups queries by right endpoint, and resolves answers with a hand-rolled find() over an array p[n].",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+609,
+611
+]
+},
+{
+"id": 886,
+"core": "sparse-table",
+"names": [
+"sparse table",
+"sparse-table RMQ",
+"ST table",
+"sparse table RMQ",
+"range minimum sparse table",
+"Sparse Table"
+],
+"summary": "Sparse table for static range queries with O(n log n) build and O(1) get(l,r) over the half-open range [l,r), combining two overlapping power-of-two blocks with a supplied operation. Distinctive: the associative idempotent op is a template function pointer with _min/_max provided, so both min and max are supported, and empty ranges assert.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+870,
+882,
+883,
+877,
+886,
+887
+]
+},
+{
+"id": 876,
+"core": "disjoint-sparse-table",
+"names": [
+"disjoint sparse table",
+"disjoint-sparse-table",
+"DST RMQ",
+"disjoint sparse table RMQ",
+"split sparse table",
+"O(1) RMQ via highest differing bit"
+],
+"summary": "Disjoint sparse table answering min over [l,r) in O(1) after O(n log n) build, using the highest set bit of l^r to pick precomputed prefix and suffix blocks. Distinctive: hard-wired to int with sentinel 1e9 and to min, stored in a fixed 32-level dp array, although the description notes adaptation to other operations is possible.",
+"scope": "specialized",
+"specialization": "int values, min only",
+"also": [],
+"same_as": [
+876
+]
+},
+{
+"id": 870,
+"core": "sparse-table",
+"names": [
+"sparse table",
+"sparse-table RMQ",
+"ST table",
+"sparse table RMQ",
+"KACTL RMQ",
+"Sparse Table"
+],
+"summary": "Sparse table for static range minimum queries with O(n log n) build and O(1) query(a,b) returning the min over [a,b) from two overlapping power-of-two blocks. Distinctive: templated on the value type but hard-wires min, stores levels in vector<vector<T>> jmp, and asserts a non-empty half-open range.",
+"scope": "specialized",
+"specialization": "minimum only",
+"also": [],
+"same_as": [
+870,
+882,
+883,
+877,
+886,
+887
+]
+},
+{
+"id": 882,
+"core": "sparse-table",
+"names": [
+"sparse table",
+"sparse-table RMQ",
+"ST table",
+"sparse table RMQ",
+"KACTL RMQ",
+"Sparse Table"
+],
+"summary": "Sparse table for static range minimum queries with O(n log n) build and O(1) query(a,b) over [a,b), combining two overlapping power-of-two blocks. Distinctive: identical KACTL-style implementation templated on T but hard-wiring min, with jmp levels and an assertion that the range is non-empty.",
+"scope": "specialized",
+"specialization": "minimum only",
+"also": [],
+"same_as": [
+870,
+882,
+883,
+877,
+886,
+887
+]
+},
+{
+"id": 883,
+"core": "sparse-table",
+"names": [
+"sparse table",
+"sparse-table RMQ",
+"ST table",
+"sparse table RMQ",
+"RmqSparseTable",
+"Sparse Table"
+],
+"summary": "Java sparse table for static range minimum queries with O(n log n) build and O(1) min(i,j) over the inclusive range [i,j]. Distinctive: hard-wired to int arrays and Math.min, uses inclusive bounds rather than exclusive ones, and includes a main() with small self-tests.",
+"scope": "specialized",
+"specialization": "int arrays, min only",
+"also": [],
+"same_as": [
+870,
+882,
+883,
+877,
+886,
+887
+]
+},
+{
+"id": 887,
+"core": "sparse-table",
+"names": [
+"sparse table",
+"sparse-table RMQ",
+"ST table",
+"sparse table RMQ",
+"argmin sparse table",
+"Sparse Table"
+],
+"summary": "Sparse table storing argmin indices for static range minimum queries with O(n log n) build and O(1) range_min(i,j) over [i,j). Distinctive: holds a reference to the input vector and a table of indices built with argmin rather than values, and ships a runnable main() demo.",
+"scope": "specialized",
+"specialization": "minimum only; stores argmin indices",
+"also": [],
+"same_as": [
+870,
+882,
+883,
+877,
+886,
+887
+]
+},
+{
+"id": 877,
+"core": "sparse-table",
+"names": [
+"sparse table",
+"sparse-table RMQ",
+"ST table",
+"sparse table RMQ",
+"FasterRMQ",
+"Sparse Table"
+],
+"summary": "Sparse table for static range minimum queries with O(n log n) build into fixed storage and O(1) query(l,r) over the inclusive range [l,r]. Distinctive: uses a compile-time capacity SZ with std::array, hard-wires min through cmb, uses inclusive bounds, and is labelled FasterRMQ.",
+"scope": "specialized",
+"specialization": "min only, compile-time fixed capacity",
+"also": [],
+"same_as": [
+870,
+882,
+883,
+877,
+886,
+887
+]
+},
+{
+"id": 609,
+"core": "offline-rmq",
+"names": [
+"offline RMQ",
+"offline-rmq",
+"Arpa's trick",
+"offline range minimum query",
+"union-find RMQ",
+"monotonic stack offline RMQ"
+],
+"summary": "Offline static RMQ processing all queries together in O((n + q) alpha(n)), grouping them by right endpoint and answering with a monotonic stack plus union-find. Distinctive: templated only on a comparator over integer indices with no value array, returns min indices, and reuses the library's UnionFind helper and a mark[] array.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+609,
+611
+]
+},
+{
+"id": 1881,
+"core": "schieber-vishkin",
+"names": [
+"Schieber-Vishkin algorithm",
+"Schieber-Vishkin LCA",
+"schieber-vishkin",
+"Cartesian tree RMQ",
+"linear RMQ via Cartesian tree",
+"SV LCA"
+],
+"summary": "Static range minimum query via Cartesian tree plus Schieber-Vishkin LCA, built in O(n) and answered in O(1) by inlabel/ascendant bit arithmetic returning min(v[a],v[b]). Distinctive: specialized to the Cartesian tree of an array with at most two children per node, adds a sentinel element, and returns the minimum value rather than its index.",
+"scope": "specialized",
+"specialization": "Cartesian trees built from an array (binary nodes only)",
+"also": [],
+"same_as": [
+1881
+]
+}
+]

@@ -1,0 +1,62 @@
+[
+{
+"id": 389,
+"file": "multilib/data-structures/fenwick-tree/NyaanNyaan__dynamic-binary-indexed-tree.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 394,
+"file": "multilib/data-structures/fenwick-tree/ei1333__binary-indexed-tree.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 393,
+"file": "multilib/data-structures/fenwick-tree/ei1333__abstract-binary-indexed-tree.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 410,
+"file": "multilib/data-structures/fenwick-tree/other/ngthanhtrung23__Fenwick.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 412,
+"file": "multilib/data-structures/fenwick-tree/other/spaghetti-source__fenwick_tree.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 385,
+"file": "multilib/data-structures/fenwick-tree-range-update/other/indy256__fenwick_tree_interval.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 377,
+"file": "multilib/data-structures/fenwick-tree-2d/other/spaghetti-source__fenwick_tree_2d.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 630,
+"file": "multilib/data-structures/partially-persistent-fenwick-tree/other/ngthanhtrung23__PartiallyPersistentFenwick.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 376,
+"file": "multilib/data-structures/fenwick-tree-2d/other/ngthanhtrung23__Fenwick2D_smallN.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 3557,
+"file": "multilib/various/binary-search/NyaanNyaan__binary-search.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 523,
+"file": "multilib/data-structures/li-chao-tree/NyaanNyaan__dynamic-li-chao-tree.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3276,
+"file": "multilib/numerical/xor-basis/ei1333__binary-basis.hpp",
+"repo": "ei1333/library"
+}
+]

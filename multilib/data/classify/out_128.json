@@ -1,0 +1,244 @@
+[
+{
+"id": 612,
+"core": "offline-set-intersection",
+"names": [
+"offline-set-intersection",
+"offline set intersection",
+"set intersection query",
+"intersection size query",
+"offline intersection query",
+"set intersection"
+],
+"summary": "Answers offline queries for the size of the intersection |S_i cap S_j| of N integer sets in O(M sqrt(Q)/8) time. It compresses element labels with To_Small_Key, builds CSR adjacency, and splits elements into heavy ones (64-bit XOR/bitset counting) and light ones (per-element increment/decrement double counting).",
+"scope": "specialized",
+"specialization": "offline |S_i cap S_j| queries on integer sets; heavy/light element split with 64-element batching",
+"also": [],
+"same_as": [
+612
+]
+},
+{
+"id": 2584,
+"core": "prime-sum",
+"names": [
+"prime-sum",
+"prime sum",
+"prime prefix sum",
+"Lucier sieve",
+"Min_25 sieve",
+"Meissel-Lehmer prime sum"
+],
+"summary": "Computes sum_{p <= n} f(p) over primes for a completely multiplicative f at every point n = floor(N/i), in O(N^{3/4}/log N) time and O(sqrt(N)) space. It sieves primes up to sqrt(N) with prime_table and applies Min_25/Lucier-style updates to lo/hi arrays, with presets for prime counts and prime sums.",
+"scope": "specialized",
+"specialization": "completely multiplicative f only; prefix sums only at n = floor(N/i); floating-point used for large arguments",
+"also": [],
+"same_as": [
+2584
+]
+},
+{
+"id": 2042,
+"core": "transitive-closure",
+"names": [
+"transitive-closure",
+"transitive closure",
+"reachability query",
+"offline reachability",
+"graph reachability",
+"bitset transitive closure"
+],
+"summary": "Answers offline directed-graph reachability queries u to v in O((N+M)Q/64) using SCC condensation, a topological-order bitset DP and 64 queries per word; count_reachable also counts reachable vertices with 128-bit words. Condensation edges are sorted by component index and queries grouped by source, so propagation is restricted to the needed sources, and the same technique is reused for the counting variant.",
+"scope": "specialized",
+"specialization": "offline batched queries on a directed graph, 64 per bitset word, on the SCC-condensed DAG",
+"also": [],
+"same_as": [
+2042
+]
+},
+{
+"id": 1270,
+"core": "range-closest-pair-query",
+"names": [
+"range-closest-pair-query",
+"range closest pair query",
+"closest pair of points",
+"closest pair query",
+"range closest pair",
+"closest pair distance"
+],
+"summary": "For each offline query [L,R) it returns the squared closest-pair distance among points whose indices lie in that range, in O(KN log(KN) + Q log N) with K = 30 levels. It uses grids of cell width 2^k with at most 8 stored points per cell and a Dual_SegTree over left endpoints, propagating decreasing distance levels leftwards.",
+"scope": "specialized",
+"specialization": "offline range queries on 2D integer points with coordinates below 2^30; squared Euclidean distance",
+"also": [],
+"same_as": [
+1270
+]
+},
+{
+"id": 1752,
+"core": "heavy-light-decomposition",
+"names": [
+"heavy-light-decomposition",
+"heavy-light decomposition",
+"HLD",
+"heavy light decomposition",
+"HL decomposition",
+"heavy-light"
+],
+"summary": "Decomposes a tree into heavy paths, supporting path queries/updates through user callbacks, LCA, distance, kth ancestor (la) and virtual-tree compression. Generic E/Q/F/S template parameters let callers plug in any range query, and the class inherits from Graph<T>, swapping the heavy child into g[v][0] during dfs_sz.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1752,
+1749,
+1762,
+1761
+]
+},
+{
+"id": 1749,
+"core": "heavy-light-decomposition",
+"names": [
+"heavy-light-decomposition",
+"heavy-light decomposition",
+"HLD",
+"heavy light decomposition",
+"HL decomposition",
+"heavy-light"
+],
+"summary": "Builds an HLD over an Euler tour with path_query, path_noncommutative_query, subtree_query, lca and dist, each taking a callback over O(log N) path segments. Separate ascend/descend segment lists relative to the LCA allow both commutative and order-sensitive path aggregates, and the tree is held by reference to the caller's graph.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1752,
+1749,
+1762,
+1761
+]
+},
+{
+"id": 1762,
+"core": "heavy-light-decomposition",
+"names": [
+"heavy-light-decomposition",
+"heavy-light decomposition",
+"HLD",
+"heavy light decomposition",
+"HL decomposition",
+"heavy-light"
+],
+"summary": "Provides O(log^2 n) path get and range-add modify operations on a tree using heavy-light decomposition backed by an internal segment tree, for vertex- or edge-valued data. The segment tree is hard-wired into the class and a valuesOnVertices flag switches conventions, with a small usage example instead of a generic callback interface.",
+"scope": "specialized",
+"specialization": "path get/modify only, via a built-in segment tree with sum aggregation; root fixed at 0; vertex- or edge-valued",
+"also": [],
+"same_as": [
+1752,
+1749,
+1762,
+1761
+]
+},
+{
+"id": 1761,
+"core": "heavy-light-decomposition",
+"names": [
+"heavy-light-decomposition",
+"heavy-light decomposition",
+"HLD",
+"heavy light decomposition",
+"HL decomposition",
+"heavy-light"
+],
+"summary": "Java heavy-light decomposition providing O(log^2 n) path get/modify on a tree through an internal SegmentTree. It mirrors the C++ version, uses a valuesOnVertices flag for vertex- versus edge-valued paths, and is based on code from a Codeforces blog entry.",
+"scope": "specialized",
+"specialization": "path get/modify only, via a built-in SegmentTree; root fixed at 0; vertex- or edge-valued",
+"also": [],
+"same_as": [
+1752,
+1749,
+1762,
+1761
+]
+},
+{
+"id": 1298,
+"core": "segment-intersection",
+"names": [
+"segment-intersection",
+"segment intersection",
+"line segment intersection",
+"segments intersection",
+"segment intersection test",
+"line intersection"
+],
+"summary": "Tests whether two segments properly cross or cross/touch, and computes the intersection point of two infinite lines, or none when parallel. The segment predicates combine strict or non-strict cross-product orientation tests with bounding-box rejection, while the line intersection solves a 2x2 system and returns std::optional<pair<double,double>>.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"line-intersection"
+],
+"same_as": [
+1298
+]
+},
+{
+"id": 1791,
+"core": "dinic",
+"names": [
+"dinic",
+"Dinic",
+"Dinic's algorithm",
+"max flow",
+"incremental max flow",
+"blocking flow"
+],
+"summary": "Computes maximum s-t flow with a Dinic-style BFS level graph and DFS blocking flow, and allows edges to be added after flow was computed by reusing the residual graph. Only residual capacities are stored, with flow recovered as init_cap differences, and it exposes min-cut extraction, flow-edge listing and an O(F(N+M)) simple-path decomposition.",
+"scope": "specialized",
+"specialization": "supports incremental edge insertion after flow; s-t max flow only; stores only residual capacities",
+"also": [],
+"same_as": [
+1791
+]
+},
+{
+"id": 1018,
+"core": "circle-intersection",
+"names": [
+"circle-intersection",
+"circle intersection",
+"circle-circle intersection",
+"intersection of two circles",
+"circle intersection points",
+"intersecting circles"
+],
+"summary": "Computes the two points where two circles intersect and returns false when they do not intersect. It uses double-precision Point arithmetic, projecting onto the line of centers, deriving the perpendicular offset from the height, and clamping the radicand with fmax(0, h2).",
+"scope": "specialized",
+"specialization": "two circles in 2D with double precision; returns false for disjoint or identical-centre equal-radius circles",
+"also": [],
+"same_as": [
+1018
+]
+},
+{
+"id": 3723,
+"core": "online-offline-dp",
+"names": [
+"online-offline-dp",
+"online-offline DP",
+"online offline DP",
+"divide-and-conquer DP optimization",
+"monotone minima DP",
+"SMAWK DP optimization"
+],
+"summary": "Computes the 1D DP dp[k] = min over j < k of dp[j] + f(j,k), using divide-and-conquer DP optimization where each interval is solved via monotone-minima (SMAWK) transitions. The recursive dfs/induce scheme finalizes one state before deriving a whole interval from it, requiring a Monge cost and a generic Compare, with f evaluated lazily.",
+"scope": "specialized",
+"specialization": "min-cost 1D DP with Monge/monotone-minima cost f; relies on monotone_minima (SMAWK); W+1 states",
+"also": [],
+"same_as": [
+3723
+]
+}
+]

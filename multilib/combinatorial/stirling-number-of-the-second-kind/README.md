@@ -1,0 +1,19 @@
+# stirling-number-of-the-second-kind
+
+combinatorial · 4 at the top level (kactl / tier 1) · 5 in `other/` (tier 2)
+
+Computes Stirling numbers of the second kind S(n,k), the number of ways to partition n labeled elements into k nonempty unlabeled subsets. Use it for combinatorial counting; variants give a single value by inclusion-exclusion in O(k log n), a whole row for fixed n by convolution in O(n log n), or the full table by dynamic programming in O(nk).
+
+Also called: stirling2, stirling-numbers-of-the-second-kind, second-kind-stirling-numbers, S2, stirling-set-numbers, partition-numbers-into-k-blocks
+
+| file | source | scope | notes | original |
+|---|---|---|---|---|
+| [beet-aizu__stirling2nd.cpp](beet-aizu__stirling2nd.cpp) | beet-aizu/library | general |  | [combinatorics/stirling2nd.cpp](https://github.com/beet-aizu/library/blob/4f26a088ff995dd9fc2612dbbafef9b56bdb0c61/combinatorics/stirling2nd.cpp) |
+| [ei1333__stirling-number-second.hpp](ei1333__stirling-number-second.hpp) | ei1333/library | general |  | [math/combinatorics/stirling-number-second.hpp](https://github.com/ei1333/library/blob/5b877b0d84925a027fafa142d3550f3b74efc0ea/math/combinatorics/stirling-number-second.hpp) |
+| [ei1333__stirling-second.hpp](ei1333__stirling-second.hpp) | ei1333/library | general |  | [math/fps/stirling-second.hpp](https://github.com/ei1333/library/blob/5b877b0d84925a027fafa142d3550f3b74efc0ea/math/fps/stirling-second.hpp) |
+| [maspypy__stirling_number_2.hpp](maspypy__stirling_number_2.hpp) | maspypy/library | general |  | [seq/famous/stirling_number_2.hpp](https://github.com/maspypy/library/blob/107abac23c1bf6037ce592f882b79fbb564a1c2a/seq/famous/stirling_number_2.hpp) |
+| [other/ShahjalalShohag__Stirling_Number_of_the_Second_Kind_for_Fixed_n.cpp](other/ShahjalalShohag__Stirling_Number_of_the_Second_Kind_for_Fixed_n.cpp) | ShahjalalShohag/code-library | specialized: fixed n (S(n,i) for all i <= n), second kind only, modulus 998244353 |  | [Number Theory/Stirling Number of the Second Kind for Fixed n.cpp](https://github.com/ShahjalalShohag/code-library/blob/0884be6ab81fce26b8bba76d6013b3fcaadd92fd/Number%20Theory/Stirling%20Number%20of%20the%20Second%20Kind%20for%20Fixed%20n.cpp) |
+| [other/kmyk__stirling_number_of_the_second_kind_convolution.hpp](other/kmyk__stirling_number_of_the_second_kind_convolution.hpp) | kmyk/competitive-programming-library | specialized: computes the whole row for a fixed n at once, and requires a modulus handled by NTT convolution with three fixed primes plus Garner reconstruction |  | [modulus/stirling_number_of_the_second_kind_convolution.hpp](https://github.com/kmyk/competitive-programming-library/blob/77efa23a69f06202bb43f4dc6b0550e4cdb48e0b/modulus/stirling_number_of_the_second_kind_convolution.hpp) |
+| [other/kmyk__stirling_number_of_the_second_kind_direct.hpp](other/kmyk__stirling_number_of_the_second_kind_direct.hpp) | kmyk/competitive-programming-library | general |  | [modulus/stirling_number_of_the_second_kind_direct.hpp](https://github.com/kmyk/competitive-programming-library/blob/77efa23a69f06202bb43f4dc6b0550e4cdb48e0b/modulus/stirling_number_of_the_second_kind_direct.hpp) |
+| [other/kmyk__stirling_number_of_the_second_kind_table.hpp](other/kmyk__stirling_number_of_the_second_kind_table.hpp) | kmyk/competitive-programming-library | general |  | [modulus/stirling_number_of_the_second_kind_table.hpp](https://github.com/kmyk/competitive-programming-library/blob/77efa23a69f06202bb43f4dc6b0550e4cdb48e0b/modulus/stirling_number_of_the_second_kind_table.hpp) |
+| [other/kmyk__twelvefold_way.hpp](other/kmyk__twelvefold_way.hpp) | kmyk/competitive-programming-library | multi | multi-purpose file, main folder: twelvefold-way | [modulus/twelvefold_way.hpp](https://github.com/kmyk/competitive-programming-library/blob/77efa23a69f06202bb43f4dc6b0550e4cdb48e0b/modulus/twelvefold_way.hpp) |

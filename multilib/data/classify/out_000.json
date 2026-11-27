@@ -1,0 +1,262 @@
+[
+{
+"id": 0,
+"core": "bell-number",
+"names": [
+"Bell number",
+"bell-number",
+"Bell numbers",
+"Bell",
+"partial Bell number",
+"B(n,k)"
+],
+"summary": "Computes the partial Bell number B(n,k), the number of ways to partition n distinct elements into at most k nonempty unlabeled subsets, in O(k log n) using an alternating power-sum formula. It is a standalone function templated on a modular type M and relies on the Enumeration class for factorials and inverse factorials.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+0,
+1,
+2,
+3,
+4,
+6
+]
+},
+{
+"id": 1,
+"core": "bell-number",
+"names": [
+"Bell number",
+"bell-number",
+"Bell numbers",
+"Bell",
+"partial Bell number",
+"B(n,k)"
+],
+"summary": "Computes the partial Bell number B(n,k) (n distinct balls into at most k identical boxes) in O(k log n) via the same power-sum formula with prefix alternating sums of inverse factorials. It is a single templated function that constructs its own Enumeration<T> table up to k.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+0,
+1,
+2,
+3,
+4,
+6
+]
+},
+{
+"id": 2,
+"core": "bell-number",
+"names": [
+"Bell number",
+"bell-number",
+"Bell numbers",
+"Bell",
+"partial Bell number",
+"B(n,k)"
+],
+"summary": "Computes the first N+1 Bell numbers as a formal power series via exp(exp(x)-1), then rescales coefficients by factorials, in O(M(N) log N) using FPS operations. It is a generic FPS-template function that applies the exp() routine twice and returns the whole sequence up to N.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+0,
+1,
+2,
+3,
+4,
+6
+]
+},
+{
+"id": 3,
+"core": "bell-number",
+"names": [
+"Bell number",
+"bell-number",
+"Bell numbers",
+"Bell",
+"partial Bell number",
+"B(n,k)"
+],
+"summary": "Computes Bell numbers B_0 through B_N modulo mint in O(N log N) by applying fps_exp to the inverse-factorial sequence and multiplying resulting coefficients by factorials. It is a compact sequence-producing function returning a vector, relying on the library's fps_exp and factorial tables.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+0,
+1,
+2,
+3,
+4,
+6
+]
+},
+{
+"id": 4,
+"core": "bell-number",
+"names": [
+"Bell number",
+"bell-number",
+"Bell numbers",
+"Bell",
+"partial Bell number",
+"B(n,k)"
+],
+"summary": "Computes a single Bell number B_n modulo a prime for very large n in O(p log p log n) by expressing Bell numbers as coefficients of a rational formal power series. It is a specialized large-index routine that builds a length-p period polynomial and uses coef_of_rational_fps with g = 1 - x^(p-1) - x^p.",
+"scope": "specialized",
+"specialization": "Bell numbers modulo a prime only, for very large n via rational FPS coefficient extraction",
+"also": [],
+"same_as": [
+0,
+1,
+2,
+3,
+4,
+6
+]
+},
+{
+"id": 14,
+"core": "combination-table",
+"names": [
+"combination table",
+"combination-table",
+"binomial coefficient table",
+"factorial table",
+"nCk table",
+"Enumeration"
+],
+"summary": "Provides static tables of factorials, inverse factorials and modular inverses up to n, and answers binomial coefficients C(n,k), permutations P(n,k) and stars-and-bars counts H(n,k) in O(1) after O(n) preprocessing. It is a reusable M-templated class whose init() grows the tables monotonically and caps n at M::mod-1.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+14
+]
+},
+{
+"id": 115,
+"core": "integer-partition",
+"names": [
+"integer partition",
+"integer-partition",
+"partition number",
+"partition numbers",
+"partition function",
+"p(n)"
+],
+"summary": "Precomputes a 2D table where dp[n][k] counts partitions of n into exactly k parts (n identical balls into k identical boxes), taking O(h*w) time to build and O(1) per query. Distinctively it offers operator()(n,k) for exactly-k parts and operator()(n) for unrestricted partitions via dp[n][n], templated over the coefficient type M.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+114,
+115
+]
+},
+{
+"id": 175,
+"core": "surjection",
+"names": [
+"surjection",
+"surjections",
+"surjection count",
+"onto functions",
+"surjective functions",
+"surjection-number"
+],
+"summary": "Counts surjections from n distinct elements onto k distinct boxes using inclusion-exclusion sum_i (-1)^(k-i) C(k,i) i^n, in O(k log n) time. It is a single M-templated function reusing Enumeration<M>::C and modular powers, with no precomputation beyond factorials up to k.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+175
+]
+},
+{
+"id": 6,
+"core": "bell-number",
+"names": [
+"Bell number",
+"bell-number",
+"Bell numbers",
+"Bell",
+"partial Bell number",
+"B(n,k)"
+],
+"summary": "Computes the partial Bell number B(n,k) as the sum of Stirling numbers of the second kind S(n,i) for i up to k, using memoization so precomputation costs O(NK) and later queries are O(1). It also exposes unary_bell_number(n) for B(n,n) and templates the modulus as the compile-time parameter PRIME.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+0,
+1,
+2,
+3,
+4,
+6
+]
+},
+{
+"id": 2677,
+"core": "bernoulli-number",
+"names": [
+"Bernoulli number",
+"bernoulli-number",
+"Bernoulli numbers",
+"Bernoulli",
+"B_n",
+"Bernoulli sequence"
+],
+"summary": "Computes Bernoulli numbers B_k for k up to n by inverting the series sum_i x^i/(i+1)! and multiplying coefficients by i!, in O(n log n) using FPS inversion. It is an M-templated struct with build(n) and operator[] access, inheriting factorial and inverse-factorial tables from FormalPowerSeries.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2677
+]
+},
+{
+"id": 114,
+"core": "integer-partition",
+"names": [
+"integer partition",
+"integer-partition",
+"partition number",
+"partition numbers",
+"partition function",
+"p(n)"
+],
+"summary": "Computes integer partition numbers p(n) by inverting the generating function product (1-x^k) built from Euler's pentagonal number theorem, in O(n log n) with FPS inversion. Distinctively it is an M-templated struct with a build(n) step and operator[] access rather than a simple DP recurrence.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+114,
+115
+]
+},
+{
+"id": 158,
+"core": "stirling-number-of-the-second-kind",
+"names": [
+"Stirling number of the second kind",
+"stirling-number-of-the-second-kind",
+"Stirling numbers of the second kind",
+"S(n,k)",
+"Stirling2nd",
+"second-kind Stirling numbers"
+],
+"summary": "Computes Stirling numbers of the second kind S(n,k) for all k up to n via the exponential generating function, taking the truncated product of i^n/i! and (-1)^i/i! with FPS multiplication and pre(), in O(n log n). It is an M-templated struct with build(n) and operator[] access, built on the library's formal power series base.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+158
+]
+}
+]

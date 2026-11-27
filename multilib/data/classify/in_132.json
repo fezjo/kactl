@@ -1,0 +1,62 @@
+[
+{
+"id": 632,
+"file": "multilib/data-structures/permutation-tree/other/ShahjalalShohag__Permutation_Tree.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 633,
+"file": "multilib/data-structures/permutation-tree/other/bqi343__PermTree.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 3498,
+"file": "multilib/strings/suffix-automaton/other/ShahjalalShohag__Suffix_Automaton_Distinct_Substring_Queries_in_Range.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1526,
+"file": "multilib/graph/dijkstra/other/ShahjalalShohag__Dijkstra_on_Segment_Tree.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2199,
+"file": "multilib/graph/tree-path-union/other/ShahjalalShohag__Path_Union.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 664,
+"file": "multilib/data-structures/persistent-segment-tree-lazy/other/bqi343__PSeg__15.2_.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 1602,
+"file": "multilib/graph/dynamic-connectivity/other/bqi343__DynaCon.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 3443,
+"file": "multilib/strings/string-hashing-dynamic/other/ShahjalalShohag__String_Hashing_With_Updates_and_Reverse.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1841,
+"file": "multilib/graph/link-cut-tree/other/ShahjalalShohag__Link_Cut_Tree.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2561,
+"file": "multilib/number-theory/prime-basis/other/ShahjalalShohag__Prime_Basis.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2154,
+"file": "multilib/graph/tree-binarization/other/ShahjalalShohag__Binarizing_a_Tree.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1356,
+"file": "multilib/graph/bfs/other/ShahjalalShohag__BFS.cpp",
+"repo": "ShahjalalShohag/code-library"
+}
+]

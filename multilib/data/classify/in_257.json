@@ -1,0 +1,62 @@
+[
+{
+"id": 2004,
+"file": "multilib/graph/p3-p4-p5-counting/maspypy__count_P3_P4_P5.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2565,
+"file": "multilib/number-theory/prime-counting/NyaanNyaan__prime-counting.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3152,
+"file": "multilib/numerical/polynomial-sqrt/NyaanNyaan__fps-sqrt.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2570,
+"file": "multilib/number-theory/prime-counting/other/bqi343__PrimeCntNeal.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 2829,
+"file": "multilib/numerical/formal-power-series/ei1333__formal-power-series.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 3142,
+"file": "multilib/numerical/polynomial-matrix-prefix-product/NyaanNyaan__polynomial-matrix-prefix-prod.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2811,
+"file": "multilib/numerical/formal-power-series/NyaanNyaan__arbitrary-fps.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3222,
+"file": "multilib/numerical/sparse-fps/NyaanNyaan__sparse-fps.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3324,
+"file": "multilib/strings/count-distinct-subsequences/maspypy__count_subsequence.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3140,
+"file": "multilib/numerical/polynomial-matrix-determinant/NyaanNyaan__polynomial-matrix-determinant.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2021,
+"file": "multilib/graph/prufer-code/NyaanNyaan__pruefer-code.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2828,
+"file": "multilib/numerical/formal-power-series/ei1333__formal-power-series-friendly-ntt.hpp",
+"repo": "ei1333/library"
+}
+]

@@ -1,0 +1,62 @@
+[
+{
+"id": 1307,
+"file": "multilib/geometry/tetrahedron/beet-aizu__tetrahedra.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2827,
+"file": "multilib/numerical/formal-power-series/beet-aizu__sqrt.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2454,
+"file": "multilib/number-theory/mobius-function/beet-aizu__moebius.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2987,
+"file": "multilib/numerical/matrix-arithmetic/beet-aizu__squarematrix.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2986,
+"file": "multilib/numerical/matrix-arithmetic/beet-aizu__matrix.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2818,
+"file": "multilib/numerical/formal-power-series/beet-aizu__diff.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2613,
+"file": "multilib/number-theory/sieve-of-eratosthenes/beet-aizu__enumerate_primes.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2266,
+"file": "multilib/number-theory/carmichael-function/beet-aizu__carmichael.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2820,
+"file": "multilib/numerical/formal-power-series/beet-aizu__exp.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2404,
+"file": "multilib/number-theory/linear-congruence/beet-aizu__linearcongruence.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 1813,
+"file": "multilib/graph/kruskal/beet-aizu__kruskal.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2662,
+"file": "multilib/numerical/affine-transformation/beet-aizu__affine.cpp",
+"repo": "beet-aizu/library"
+}
+]

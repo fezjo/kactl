@@ -1,0 +1,62 @@
+[
+{
+"id": 438,
+"file": "multilib/data-structures/initializable-array/other/spaghetti-source__initializable_array.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 640,
+"file": "multilib/data-structures/persistent-array/other/spaghetti-source__persistent_array.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 912,
+"file": "multilib/data-structures/sqrt-decomposition/other/spaghetti-source__sqrt_array.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 3694,
+"file": "multilib/various/matrix-chain-multiplication/other/dacin21__matrix_chain.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 639,
+"file": "multilib/data-structures/persistent-array/other/ngthanhtrung23__PersistentArray.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 635,
+"file": "multilib/data-structures/persistent-array/ei1333__persistent-array.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 443,
+"file": "multilib/data-structures/interval-set/other/ShahjalalShohag__Interval_Set.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3696,
+"file": "multilib/various/matrix-chain-multiplication/other/indy256__MatrixChainMultiply.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 1095,
+"file": "multilib/geometry/dynamic-convex-hull/ei1333__decremental-upper-hull.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 1205,
+"file": "multilib/geometry/onion-decomposition/other/dacin21__onion_decomposition.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 1764,
+"file": "multilib/graph/heavy-light-decomposition/other/ngthanhtrung23__HeavyLight.cpp",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 1206,
+"file": "multilib/geometry/onion-decomposition/other/hockyy__onionDecomposition.h",
+"repo": "hockyy/kactl"
+}
+]

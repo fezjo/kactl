@@ -1,0 +1,233 @@
+[
+{
+"id": 1818,
+"core": "kruskal-algorithm",
+"names": [
+"Kruskal's algorithm",
+"Kruskal",
+"minimum spanning tree",
+"MST",
+"Kruskal's method",
+"kruskal-algorithm"
+],
+"summary": "Computes a minimum spanning tree (or forest if disconnected) of an undirected weighted graph in O(E log E) by sorting edges and merging components with a union-find, returning indices of the chosen edges. Distinctive: a standalone function templated on weight type T, with a stable tie-break by edge index, that accepts an edge list of tuples.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1818
+]
+},
+{
+"id": 1968,
+"core": "minimum-diameter-spanning-tree",
+"names": [
+"minimum diameter spanning tree",
+"MDST",
+"Kariv-Hakimi",
+"absolute center",
+"Cunninghame-Green",
+"minimum-diameter-spanning-tree"
+],
+"summary": "Finds a minimum-diameter spanning tree (equivalently the absolute center) of a graph using Kariv-Hakimi/Cunninghame-Green with the Halpern bound in O(APSP + n^2 log n + n m) time and O(n^2) space. Distinctive: doubles weights to handle half-integrality, works from an adjacency matrix, and explicitly reconstructs and prints the tree via a DFS.",
+"scope": "specialized",
+"specialization": "undirected graphs given as an adjacency matrix; absolute center / minimum-diameter spanning tree with half-integer edge weights",
+"also": [],
+"same_as": [
+1968
+]
+},
+{
+"id": 2226,
+"core": "two-sat",
+"names": [
+"2-SAT",
+"two-satisfiability",
+"two-sat",
+"2sat",
+"implication graph",
+"two-sat-with-scc"
+],
+"summary": "Decides 2-SAT satisfiability in O(N) by building an implication graph and computing strongly connected components, returning a satisfying assignment vector or an empty vector if UNSAT. Distinctive: a single free function taking n and a list of signed (x or y) clauses, delegating SCC computation to decompose_to_strongly_connected_components and choosing the component with the larger index.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2226,
+2218
+]
+},
+{
+"id": 2623,
+"core": "prime-sieve",
+"names": [
+"prime sieve",
+"sieve of Eratosthenes",
+"SPF sieve",
+"smallest prime factor sieve",
+"prepared primes",
+"prime-sieve"
+],
+"summary": "Builds an O(size) smallest-prime-factor sieve (prepared_primes) and uses it for primality testing, prime factorization of n < size^2 in O(sqrt n + k), and enumeration of all divisors. Distinctive: combines trial division for the large part with sieve lookups for the small part, and asserts that inputs stay below size squared.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"integer-factorization",
+"divisor-enumeration",
+"primality-test"
+],
+"same_as": [
+2623
+]
+},
+{
+"id": 2300,
+"core": "fast-zeta-transform",
+"names": [
+"fast zeta transform",
+"zeta transform",
+"FZT",
+"divisor zeta transform",
+"subset zeta transform",
+"fast-zeta-transform"
+],
+"summary": "Performs an upward fast zeta transform over the divisibility lattice induced by primes, computing b_i = sum_{i|j} a_j in O(n log n), parameterized by a commutative semiring. Distinctive: specialized to prime-indexed arrays where a_0 denotes the greatest element, and requires an external prepared_primes object.",
+"scope": "specialized",
+"specialization": "prime-indexed arrays / divisibility lattice (divisor-sum, b_i = sum_{i|j} a_j), parameterized by a commutative semiring via mon.mult",
+"also": [],
+"same_as": [
+2300
+]
+},
+{
+"id": 2938,
+"core": "lagrange-interpolation",
+"names": [
+"Lagrange interpolation",
+"polynomial interpolation",
+"Lagrange polynomial",
+"interpolating polynomial",
+"Lagrange-interpolation"
+],
+"summary": "Computes the unique polynomial passing through given (x, y) points in O(n^2) by building g = product(x - x_i) and repeatedly dividing out monomials, returning the coefficient vector. Distinctive: hard-wired to long double arithmetic with an explicit warning that error is very large, and implements monomial multiply/divide/evaluate as inline lambdas.",
+"scope": "specialized",
+"specialization": "hard-wired to long double; returns the interpolating polynomial's coefficient vector in O(n^2)",
+"also": [],
+"same_as": [
+2938
+]
+},
+{
+"id": 2218,
+"core": "two-sat",
+"names": [
+"2-SAT",
+"two-satisfiability",
+"two-sat",
+"2sat",
+"TwoSat",
+"implication graph"
+],
+"summary": "Decides 2-SAT satisfiability by adding implication edges for clauses and fixed assignments, computing strongly connected components, and returning a boolean plus an assignment vector. Distinctive: a TwoSat class with add/set/implies methods that deduplicate edges, allows preset variables via set, and uses a custom Graph<bool,1> with a debug printer.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2226,
+2218
+]
+},
+{
+"id": 3651,
+"core": "inversion-count",
+"names": [
+"inversion count",
+"inversion number",
+"count inversions",
+"number of inversions",
+"inversions",
+"inversion-count"
+],
+"summary": "Counts the number of inversions of an integer vector in O(n log n) using a Fenwick tree (binary indexed tree) with a plus monoid. Distinctive: takes a std::vector<int> and uses element values directly as tree indices, so values must be small non-negative integers, and returns a single int64_t count.",
+"scope": "specialized",
+"specialization": "counts inversions of integer sequences; element values are used directly as Fenwick-tree indices (small non-negative integers only), single count only",
+"also": [],
+"same_as": [
+3651
+]
+},
+{
+"id": 2312,
+"core": "baby-step-giant-step",
+"names": [
+"baby-step giant-step",
+"BSGS",
+"discrete logarithm",
+"discrete log",
+"Shanks' algorithm",
+"baby-step-giant-step"
+],
+"summary": "Finds the smallest x >= 0 such that g^x = y (mod m) in O(sqrt m) using baby-step giant-step, returning -1 if no such x exists. Distinctive: handles the edge cases m == 1, y == 1, and g == y == 0, uses a hash table for baby steps with a +100 buffer, and verifies the recovered candidate with modpow.",
+"scope": "specialized",
+"specialization": "modular discrete logarithm for an arbitrary modulus m in O(sqrt m); returns -1 when absent",
+"also": [],
+"same_as": [
+2312
+]
+},
+{
+"id": 1898,
+"core": "matrix-tree-theorem",
+"names": [
+"Matrix Tree Theorem",
+"Kirchhoff's theorem",
+"spanning tree count",
+"matrix-tree theorem",
+"Kirchhoff matrix tree theorem"
+],
+"summary": "Counts the number of spanning trees of an undirected graph from its adjacency matrix using Kirchhoff's Matrix Tree Theorem and Gaussian elimination. Distinctive: a single function numSpan that builds the reduced Laplacian by deleting the last row and column and returns its determinant via gauss(res).f.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1898
+]
+},
+{
+"id": 2795,
+"core": "fast-fourier-transform",
+"names": [
+"FFT",
+"fast Fourier transform",
+"Cooley-Tukey FFT",
+"radix-2 FFT",
+"FFT convolution",
+"fast-fourier-transform"
+],
+"summary": "Implements radix-2 decimation-in-frequency Cooley-Tukey FFT in O(N log N) for power-of-two sizes, together with fft/ifft wrappers and an FFT-based convolution. Distinctive: caches std::polar roots, uses a bit-reversal permutation, is templated on real type R via std::complex<R>, and rounds results for integral convolution outputs.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2795
+]
+},
+{
+"id": 2843,
+"core": "formal-power-series",
+"names": [
+"formal power series",
+"FPS",
+"polynomial arithmetic",
+"formal power series ring",
+"formal-power-series"
+],
+"summary": "Implements a formal power series class over a modular coefficient type with O(N log N) multiplication via NTT and Newton-iteration methods inv, exp, log, and pow truncated to length n. Distinctive: parameterized by coefficient type T such as mint, calls ntt_convolution from an included header, and trims trailing zero coefficients on construction.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2843
+]
+}
+]

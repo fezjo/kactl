@@ -1,0 +1,62 @@
+[
+{
+"id": 448,
+"file": "multilib/data-structures/kinetic-segment-tree/ei1333__range-linear-add-range-min-segment-tree.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 774,
+"file": "multilib/data-structures/segment-tree-beats/ei1333__segment-tree-beats.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 449,
+"file": "multilib/data-structures/kinetic-segment-tree/maspypy__beats_kinetic.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 803,
+"file": "multilib/data-structures/segment-tree/ei1333__segment-tree.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 735,
+"file": "multilib/data-structures/range-tree/ei1333__range-tree.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 450,
+"file": "multilib/data-structures/kinetic-segment-tree/other/SathvikKuthuru__KineticTree.h",
+"repo": "SathvikKuthuru/CatalanHackpack"
+},
+{
+"id": 514,
+"file": "multilib/data-structures/lazy-segment-tree/other/ngthanhtrung23__LazySegTree.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 493,
+"file": "multilib/data-structures/lazy-segment-tree/maspypy__range_add_range_minidx.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 491,
+"file": "multilib/data-structures/lazy-segment-tree/maspypy__range_add_range_maxidx.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 971,
+"file": "multilib/data-structures/wavelet-tree/maspypy__wavelet_matrix.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 845,
+"file": "multilib/data-structures/segment-tree/other/ngthanhtrung23__SegTree.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 2363,
+"file": "multilib/number-theory/first-mod-range-of-linear/maspypy__first_mod_range_of_linear.hpp",
+"repo": "maspypy/library"
+}
+]

@@ -1,0 +1,246 @@
+[
+{
+"id": 1332,
+"core": "centroid-decomposition",
+"names": [
+"centroid decomposition",
+"centroid-decomposition",
+"tree centroid decomposition",
+"centroid decomposition of a tree",
+"balanced separator decomposition",
+"balanced separator hierarchy"
+],
+"summary": "Builds a centroid decomposition of the bag tree of a tree decomposition, assigning each vertex to the topmost centroid whose bag contains it and providing LCA queries on the resulting hierarchy with O(log K) depth. Distinctive: the input is a tree decomposition (bags plus the tree of bags) rather than a plain tree, and the output exposes bags, levels, parents and per-vertex positions instead of a conventional centroid tree.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1332,
+1451
+]
+},
+{
+"id": 1619,
+"core": "bipartite-edge-coloring",
+"names": [
+"bipartite edge coloring",
+"bipartite-edge-coloring",
+"balanced bipartite edge coloring",
+"bipartite edge colouring",
+"edge coloring of a bipartite graph",
+"K-edge-coloring"
+],
+"summary": "Colors the edges of a bipartite graph with K colors so that the color counts around every vertex differ by at most one, delegating the actual coloring to one call of bipartite edge coloring on an expanded graph. Distinctive: each vertex is split into fresh groups of K clones as edges are processed, so the routine requires an existing bipartite_edge_coloring implementation and returns only the color of each edge.",
+"scope": "specialized",
+"specialization": "balanced coloring with K colors for bipartite graphs (per-vertex color count difference at most one)",
+"also": [],
+"same_as": [
+1619
+]
+},
+{
+"id": 1861,
+"core": "euler-tour-rmq-lca",
+"names": [
+"Euler tour RMQ LCA",
+"euler-tour-rmq-lca",
+"LCA",
+"lowest common ancestor",
+"Euler tour LCA",
+"RMQ LCA"
+],
+"summary": "Answers lowest-common-ancestor queries on a rooted tree in O(N log N) preprocessing and O(1) per query by flattening the tree into an Euler tour and taking RMQ minima over the visited depths. Distinctive: it relies on KACTL's RMQ structure, fixes node 0 as the root, and accepts either a directed or undirected adjacency list.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1861,
+1873,
+1875
+]
+},
+{
+"id": 2160,
+"core": "tree-centroid",
+"names": [
+"tree centroid",
+"tree-centroid",
+"centroid",
+"find centroid",
+"centroid of a tree",
+"\u91cd\u5fc3"
+],
+"summary": "Finds all centroids of a tree by computing subtree sizes with an iterative DFS and selecting the vertices that minimize the largest component left after removal. Distinctive: the routine is templated over a generic graph type, uses an explicit stack rather than recursion, and returns every centroid (one or two) in a vector.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2159,
+2160,
+2161
+]
+},
+{
+"id": 1451,
+"core": "centroid-decomposition",
+"names": [
+"centroid decomposition",
+"centroid-decomposition",
+"tree centroid decomposition",
+"centroid decomposition of a tree",
+"centroid decomposition with distance updates",
+"balanced separator decomposition"
+],
+"summary": "Builds a centroid decomposition of a tree and supports adding a value to all vertices within distance y of a given vertex and querying the accumulated value at a vertex in O(log N) per operation. Distinctive: it uses fixed-size arrays with vertices numbered from 1, precomputes distances to all centroid ancestors, and relies on separate stor/STOR buffers plus a final propAll() propagation pass.",
+"scope": "specialized",
+"specialization": "distance-ball range add (dist(x,v) <= y) and point query only, with a compile-time maximum tree size",
+"also": [],
+"same_as": [
+1332,
+1451
+]
+},
+{
+"id": 2159,
+"core": "tree-centroid",
+"names": [
+"tree centroid",
+"tree-centroid",
+"centroid",
+"find centroid",
+"centroid of a tree",
+"\u91cd\u5fc3"
+],
+"summary": "Finds all centroids of a tree by computing subtree sizes with an iterative DFS and selecting the vertices minimizing the size of the largest remaining component. Distinctive: it is templated on a generic graph type, uses an explicit vector<pair<int, int>> stack, and returns a vector containing all centroids.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2159,
+2160,
+2161
+]
+},
+{
+"id": 1873,
+"core": "euler-tour-rmq-lca",
+"names": [
+"Euler tour RMQ LCA",
+"euler-tour-rmq-lca",
+"LCA",
+"lowest common ancestor",
+"Euler tour LCA",
+"RMQ LCA"
+],
+"summary": "Answers lowest-common-ancestor queries on a rooted tree in O(N log N) preprocessing and O(1) per query using an Euler tour, an entry-time array and RMQ over the stored tour nodes. Distinctive: the root is an optional constructor argument (default 0), queries are exposed as Query(u, v), and the file mirrors the KACTL implementation under different member names.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1861,
+1873,
+1875
+]
+},
+{
+"id": 1875,
+"core": "euler-tour-rmq-lca",
+"names": [
+"Euler tour RMQ LCA",
+"euler-tour-rmq-lca",
+"LCA",
+"lowest common ancestor",
+"Euler tour LCA",
+"RMQ LCA"
+],
+"summary": "Answers lowest-common-ancestor and distance queries in O(1) after O(N log N) Euler-tour RMQ preprocessing, and additionally compresses a node subset into the minimal virtual subtree containing it in O(|S| log |S|). Distinctive: the RMQ stores (depth, node) pairs, the root's parent points to itself, and the compression is returned as a list of (parent index, original node) pairs.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"virtual-tree"
+],
+"same_as": [
+1861,
+1873,
+1875
+]
+},
+{
+"id": 2161,
+"core": "tree-centroid",
+"names": [
+"tree centroid",
+"tree-centroid",
+"centroid",
+"find centroid",
+"weighted tree centroid",
+"\u91cd\u5fc3"
+],
+"summary": "Finds up to two centroids of a tree, optionally with vertex weights, by accumulating subtree weights in BFS order and testing the half-of-total-size condition at each vertex. Distinctive: weights are an optional argument defaulting to all ones and the answer is returned as a pair<int, int> that may contain two centroids.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2159,
+2160,
+2161
+]
+},
+{
+"id": 1870,
+"core": "binary-lifting-lca",
+"names": [
+"binary lifting LCA",
+"binary-lifting-lca",
+"binary lifting",
+"LCA",
+"lowest common ancestor",
+"ancestor jumping"
+],
+"summary": "Computes lowest common ancestors with a binary lifting table built in O(N log N), answering each LCA in O(log N), and also derives kth ancestors, distances and the kth vertex along a path. Distinctive: it is a self-contained program with hard-coded global limits N = 3e5 and LG = 18 and a main() that reads a tree and prints pairwise distances.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1870
+]
+},
+{
+"id": 1748,
+"core": "heavy-light-decomposition",
+"names": [
+"heavy light decomposition",
+"heavy-light-decomposition",
+"heavy-light decomposition",
+"HLD",
+"heavy path decomposition",
+"path decomposition"
+],
+"summary": "Decomposes a tree into vertex-disjoint heavy paths and light edges so that any root-to-node path crosses O(log N) light edges, exposing path(u, v) and subtree(v) as O(log N) lists of segment-tree index ranges. Distinctive: it returns ranges for the caller to use with a segment tree instead of applying operations itself, supports an optional edge-value offset VALS_EDGES, and requires root 0 plus the full adjacency list.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1748
+]
+},
+{
+"id": 1993,
+"core": "nice-tree-decomposition",
+"names": [
+"nice tree decomposition",
+"nice-tree-decomposition",
+"nice tree decomposition conversion",
+"nice tree",
+"tree decomposition normalization",
+"nice decomposition"
+],
+"summary": "Converts a tree decomposition into a nice tree decomposition whose nodes are typed LEAF, JOIN, INTRODUCE or FORGET and whose bags differ by at most one vertex between parent and child. Distinctive: it first constructs a binary tree decomposition from a graph using a degree-based queue and then normalizes it, storing bags and child lists in its own Node structure.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1993
+]
+}
+]

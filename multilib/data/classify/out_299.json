@@ -1,0 +1,232 @@
+[
+{
+"id": 2665,
+"core": "bitwise-and-convolution",
+"names": [
+"bitwise AND convolution",
+"AND convolution",
+"bitwise-and-convolution",
+"and-convolution",
+"AND zeta convolution",
+"superset zeta convolution"
+],
+"summary": "Computes the bitwise-AND convolution of two equal-length vectors over any ring in O(n log n) using superset zeta transforms, pointwise multiplication, and the superset Mobius transform. This implementation asserts that both inputs have the same power-of-two length and delegates the transforms to separate helper headers.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2665
+]
+},
+{
+"id": 3105,
+"core": "bitwise-or-convolution",
+"names": [
+"bitwise OR convolution",
+"OR convolution",
+"bitwise-or-convolution",
+"or-convolution",
+"subset zeta convolution",
+"OR zeta convolution"
+],
+"summary": "Computes the bitwise-OR convolution of two equal-length vectors over any ring in O(n log n) using subset zeta transforms, pointwise multiplication, and the subset Mobius transform. It asserts equal power-of-two lengths and relies on external subset transform helpers rather than implementing them inline.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3105
+]
+},
+{
+"id": 3286,
+"core": "bitwise-xor-convolution",
+"names": [
+"XOR convolution",
+"bitwise XOR convolution",
+"bitwise-xor-convolution",
+"xor-convolution",
+"Walsh-Hadamard convolution",
+"vxor convolution"
+],
+"summary": "Computes the XOR convolution of two vectors in O(n log n) by applying a fast Walsh-Hadamard transform to each input, multiplying pointwise, and applying the inverse transform. The implementation requires equal power-of-two sizes and calls the fast-walsh-hadamard-transform helper with a boolean flag to select the inverse.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3286,
+3284
+]
+},
+{
+"id": 2734,
+"core": "arbitrary-mod-convolution",
+"names": [
+"arbitrary mod convolution",
+"arbitrary-mod-convolution",
+"FFT convolution with arbitrary modulus",
+"convolution under arbitrary modulus",
+"arbitrary modulus polynomial multiplication",
+"FFT-based modular convolution"
+],
+"summary": "Multiplies two polynomials with coefficients in an arbitrary modulus in O(n log n) by splitting each coefficient into 19-bit halves and using three FFTs with a conjugate packing trick. The single multiply method accepts an optional output length, reuses the FFT of the first input when a == b, and reconstructs coefficients with T(2).pow(19) and T(2).pow(38) scaling.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2734
+]
+},
+{
+"id": 2783,
+"core": "fft-convolution",
+"names": [
+"FFT convolution",
+"convolution via FFT",
+"fft-convolution",
+"fast Fourier transform convolution",
+"polynomial multiplication using FFT",
+"fast convolution"
+],
+"summary": "Computes the convolution of two numeric sequences as a vector of doubles in O(n log n) by packing both inputs into one complex array and using a single FFT plus a smaller inverse FFT. The implementation relies on the library's CFFT class and its cached roots, and returns floating-point coefficients that may need rounding.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2783
+]
+},
+{
+"id": 3284,
+"core": "bitwise-xor-convolution",
+"names": [
+"XOR convolution",
+"bitwise XOR convolution",
+"bitwise-xor-convolution",
+"xor-convolution",
+"Walsh-Hadamard convolution",
+"xor set convolution"
+],
+"summary": "Computes the XOR convolution of two vectors in O(n log n) by applying the Walsh-Hadamard transform to both inputs, multiplying pointwise, and transforming back with the inverse. It uses the library's walsh_hadamard_transform helper with an inverse flag and returns a new vector rather than modifying the inputs in place at the top level.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3284,
+3286
+]
+},
+{
+"id": 3077,
+"core": "number-theoretic-transform",
+"names": [
+"NTT",
+"Number Theoretic Transform",
+"number-theoretic-transform",
+"fast number-theoretic transform",
+"modular Fourier transform",
+"finite-field Fourier transform"
+],
+"summary": "Provides an in-place number theoretic transform templated on a compile-time odd prime modulus, with automatic primitive-root discovery, cached bit-reversal and root tables, and a polynomial multiply method. The multiply method pads inputs to a power of two, transforms both, applies an inverse-scaling factor, and uses the reverse trick for the inverse NTT.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3077
+]
+},
+{
+"id": 2907,
+"core": "karatsuba-multiplication",
+"names": [
+"Karatsuba algorithm",
+"Karatsuba multiplication",
+"karatsuba-multiplication",
+"Karatsuba convolution",
+"Karatsuba-Ofman multiplication",
+"divide-and-conquer multiplication"
+],
+"summary": "Computes polynomial convolution over any ring in O(n^1.585) using Karatsuba's divide-and-conquer recursion with a naive fallback threshold of 30. The implementation splits both inputs at ceil(max length / 2), combines the three recursive products with additions and subtractions, and trims trailing zeros.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2907
+]
+},
+{
+"id": 2728,
+"core": "2d-convolution",
+"names": [
+"2D convolution",
+"two-dimensional convolution",
+"2d-convolution",
+"matrix convolution",
+"separable 2D convolution",
+"multidimensional convolution"
+],
+"summary": "Computes the two-dimensional convolution of two matrices by padding to a power-of-two rectangle and applying a caller-supplied 1D Transformer along each axis in both directions. The Transformer is a constructor-injected template parameter, so the same code can drive any one-dimensional transform or convolution backend.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2728
+]
+},
+{
+"id": 3020,
+"core": "max-convolution",
+"names": [
+"max convolution",
+"max-plus convolution",
+"max-convolution",
+"convex max convolution",
+"Minkowski sum of convex functions",
+"max-plus convolution of convex sequences"
+],
+"summary": "Computes ans[i+j] = max over k of a[k] + b[i+j-k] for two sequences in O(n + m) by merging their nondecreasing consecutive differences with two pointers. It is restricted to convex sequences and includes a small main() demonstrating the result on sample convex inputs.",
+"scope": "specialized",
+"specialization": "convex sequences only (max-plus convolution of convex functions)",
+"also": [],
+"same_as": [
+3020
+]
+},
+{
+"id": 3051,
+"core": "multivariate-circular-convolution",
+"names": [
+"multivariate circular convolution",
+"multivariate-circular-convolution",
+"multidimensional cyclic convolution",
+"circular convolution in multiple dimensions",
+"multidimensional circular convolution",
+"torus convolution"
+],
+"summary": "Computes the multivariate circular convolution of two flat polynomial arrays with per-dimension lengths using multidimensional chirp-z transforms over three primes and CRT reconstruction. It finds three suitable primes near 9e8 divisible by the total product, uses 20230528 as an intermediate modulus, and requires both input sizes to equal the product of the base dimensions.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3051
+]
+},
+{
+"id": 2794,
+"core": "fast-fourier-transform",
+"names": [
+"FFT",
+"Fast Fourier Transform",
+"fast-fourier-transform",
+"Cooley-Tukey FFT",
+"radix-2 FFT",
+"fast Fourier transform"
+],
+"summary": "Implements a simple recursive radix-2 fast Fourier transform over complex<double>, with inverse normalization and twiddle factors recomputed via cos and sin at each stage. It also includes multiply_bigint, a usage example that multiplies base-10 big integers by convolving their digit vectors with this FFT.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2794
+]
+}
+]

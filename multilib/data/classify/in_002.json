@@ -1,0 +1,62 @@
+[
+{
+"id": 7,
+"file": "multilib/combinatorial/best-theorem/maspypy__BEST.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1896,
+"file": "multilib/graph/matrix-tree-theorem/maspypy__count_spanning_tree.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3271,
+"file": "multilib/numerical/wiedemann-determinant/maspypy__det.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2702,
+"file": "multilib/numerical/blackbox-linear-solver/maspypy__solve_linear.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1655,
+"file": "multilib/graph/eulerian-path/other/ShahjalalShohag__Euler_Path_Directed.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2135,
+"file": "multilib/graph/topological-sort/maspypy__graph__toposort.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3006,
+"file": "multilib/numerical/matrix-inverse/maspypy__mat_inv.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1708,
+"file": "multilib/graph/game-on-graph/maspypy__graph_game.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2755,
+"file": "multilib/numerical/determinant/maspypy__linalg__det.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2703,
+"file": "multilib/numerical/blackbox-minimal-polynomial/maspypy__min_poly.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1966,
+"file": "multilib/graph/minimum-cost-cycle/maspypy__minimum_cost_cycle.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1899,
+"file": "multilib/graph/matrix-tree-theorem/other/kmyk__matrix_tree_theorem.hpp",
+"repo": "kmyk/competitive-programming-library"
+}
+]

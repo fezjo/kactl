@@ -1,0 +1,262 @@
+[
+{
+"id": 389,
+"core": "fenwick-tree",
+"names": [
+"fenwick-tree",
+"Fenwick tree",
+"Binary Indexed Tree",
+"BIT",
+"binary indexed tree",
+"Fenwick"
+],
+"summary": "Supports point add, prefix and half-open range sum, element access and lower_bound in O(log N) time on a Fenwick tree whose nodes are stored in a variable-length hash map. Distinctive: size/index type S and value type T are template parameters, only touched nodes are allocated, and lower_bound assumes all accumulated values are non-negative.",
+"scope": "specialized",
+"specialization": "sparse/dynamic hash-map storage for large coordinate ranges; lower_bound requires non-negative values",
+"also": [],
+"same_as": [
+385,
+389,
+393,
+394,
+410,
+412
+]
+},
+{
+"id": 394,
+"core": "fenwick-tree",
+"names": [
+"fenwick-tree",
+"Fenwick tree",
+"Binary Indexed Tree",
+"BIT",
+"binary indexed tree",
+"Fenwick"
+],
+"summary": "Implements a binary indexed tree with O(log n) point apply, prefix and range prod, O(log n) lower_bound and upper_bound, and O(n) build from a vector. Distinctive: the operation is hard-wired to addition on T, indexing is 0-based externally with 1-based internal storage, and the bound searches require non-negative values.",
+"scope": "specialized",
+"specialization": "point add + range sum only (T with + and -); bound searches require non-negative values",
+"also": [],
+"same_as": [
+385,
+389,
+393,
+394,
+410,
+412
+]
+},
+{
+"id": 393,
+"core": "fenwick-tree",
+"names": [
+"fenwick-tree",
+"Fenwick tree",
+"Binary Indexed Tree",
+"BIT",
+"binary indexed tree",
+"Fenwick"
+],
+"summary": "Implements a binary indexed tree over an arbitrary monoid specified by operation f and identity e, supporting build, point apply and prefix prod in O(log n). Distinctive: f and e are constructor arguments with get_abstract_binary_indexed_tree factory helpers, so it generalises the sum-only BIT and omits bound-search methods.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+385,
+389,
+393,
+394,
+410,
+412
+]
+},
+{
+"id": 410,
+"core": "fenwick-tree",
+"names": [
+"fenwick-tree",
+"Fenwick tree",
+"Binary Indexed Tree",
+"BIT",
+"binary indexed tree",
+"Fenwick"
+],
+"summary": "Fenwick tree providing point add, prefix sum and half-open range sum in O(log n), plus O(n) reset. Distinctive: 0-based external indexing with a 1-based internal array, templated only on a type supporting + and -, and n and the storage vector f are public members.",
+"scope": "specialized",
+"specialization": "point add + range sum only (T with + and -)",
+"also": [],
+"same_as": [
+385,
+389,
+393,
+394,
+410,
+412
+]
+},
+{
+"id": 412,
+"core": "fenwick-tree",
+"names": [
+"fenwick-tree",
+"Fenwick tree",
+"Binary Indexed Tree",
+"BIT",
+"binary indexed tree",
+"Fenwick"
+],
+"summary": "Fenwick tree with O(log n) add, prefix sum, lower_bound and (in the full:: variant) upper_bound, constructible from a size, a fill value or a vector in O(n). Distinctive: loops use k & -k bit tricks, a separate full:: namespace adds the extra constructors and upper_bound, and main() demonstrates range-update/point-query usage.",
+"scope": "specialized",
+"specialization": "point add + prefix sum only; bound searches require non-negative values",
+"also": [],
+"same_as": [
+385,
+389,
+393,
+394,
+410,
+412
+]
+},
+{
+"id": 385,
+"core": "fenwick-tree",
+"names": [
+"fenwick-tree",
+"Fenwick tree",
+"Binary Indexed Tree",
+"BIT",
+"binary indexed tree",
+"Fenwick"
+],
+"summary": "Fenwick tree specialised for range updates, using two internal BITs so adding value to [a,b) and summing a prefix each take O(log n). Distinctive: it applies the standard t1/t2 difference trick with 0-based indices and exposes only add(a,b,value) and sum(i).",
+"scope": "specialized",
+"specialization": "range add + range sum only, implemented with two BITs",
+"also": [],
+"same_as": [
+385,
+389,
+393,
+394,
+410,
+412
+]
+},
+{
+"id": 377,
+"core": "2d-fenwick-tree",
+"names": [
+"2d-fenwick-tree",
+"2D Fenwick tree",
+"2D binary indexed tree",
+"2D BIT",
+"Fenwick tree of Fenwick trees",
+"2D Fenwick"
+],
+"summary": "Two-dimensional Fenwick tree supporting point add and prefix-from-origin rectangle sum on a [0,n)x[0,m) grid in O(log n log m). Distinctive: it is a vector of Fenwick trees with 0-based indices, and main() answers rectangle queries by inclusion-exclusion of four prefix sums.",
+"scope": "specialized",
+"specialization": "point add + rectangle sum only (T with + and -)",
+"also": [],
+"same_as": [
+376,
+377
+]
+},
+{
+"id": 630,
+"core": "persistent-fenwick-tree",
+"names": [
+"persistent-fenwick-tree",
+"persistent Fenwick tree",
+"partially persistent BIT",
+"persistent binary indexed tree",
+"versioned Fenwick tree",
+"persistent BIT"
+],
+"summary": "Partially persistent Fenwick tree that appends a (time, value) record to each affected node, answering prefix and range sums at a past time in O(log^2 n) with O(log n) updates. Distinctive: update times must be non-decreasing, T must support + and <, and queries binary-search each node's history.",
+"scope": "specialized",
+"specialization": "partially persistent, sum only, updates must arrive in non-decreasing time order",
+"also": [],
+"same_as": [
+630
+]
+},
+{
+"id": 376,
+"core": "2d-fenwick-tree",
+"names": [
+"2d-fenwick-tree",
+"2D Fenwick tree",
+"2D binary indexed tree",
+"2D BIT",
+"Fenwick tree of Fenwick trees",
+"2D Fenwick"
+],
+"summary": "Two-dimensional Fenwick tree supporting point add and rectangle sums over an n1 x n2 grid in O(log n1 log n2). Distinctive: 0-based indexing with bounds assertions, and a pair of overloaded get methods computes a rectangle by inclusion-exclusion of four prefix sums.",
+"scope": "specialized",
+"specialization": "point add + rectangle sum only (T with + and -)",
+"also": [],
+"same_as": [
+376,
+377
+]
+},
+{
+"id": 3557,
+"core": "binary-search",
+"names": [
+"binary-search",
+"binary search",
+"lower_bound",
+"upper_bound",
+"half-interval search",
+"ordered binary search"
+],
+"summary": "Binary search over a sorted vector using an unrolled power-of-two decision tree to return the 0-based insertion position of x in O(log n), exposed as fast_lb (<=) and fast_ub (<). Distinctive: the comparison is delegated to a template parameter C, empty and before-first cases are handled separately, and the result is an integer index rather than an iterator.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3557
+]
+},
+{
+"id": 523,
+"core": "li-chao-tree",
+"names": [
+"li-chao-tree",
+"Li Chao tree",
+"Li Chao segment tree",
+"dynamic Li Chao tree",
+"Li Chao tree CHT",
+"convex hull trick Li Chao"
+],
+"summary": "Dynamic Li Chao tree that inserts lines y = ax + b, optionally clipped to a segment, and answers point-minimum queries in O(log size) using a sparse variable-length hash map over the discrete domain [xmin, xmax]. Distinctive: it is templated on a value type T with an explicit INF sentinel for the empty line, uses a 1-indexed power-of-two segment layout, and decomposes segment insertions into node updates.",
+"scope": "specialized",
+"specialization": "minimum queries only over lines y = ax + b on a discrete integer domain, with sparse hash-map storage and a required INF sentinel",
+"also": [],
+"same_as": [
+523
+]
+},
+{
+"id": 3276,
+"core": "xor-basis",
+"names": [
+"xor-basis",
+"XOR basis",
+"linear basis",
+"binary basis",
+"GF(2) basis",
+"xor linear basis"
+],
+"summary": "XOR linear basis over GF(2) supporting insertion and membership tests in O(d) XOR steps, canonical normalization and equality comparison, and retrieval of the k-th smallest representable value. Distinctive: sorting of the basis is deferred through a sweep()/update flag, canonicalisation uses std::min(bit, bit ^ p), and get_kth returns -1 when k exceeds 2^size.",
+"scope": "specialized",
+"specialization": "vectors over GF(2) only (bitwise XOR basis)",
+"also": [],
+"same_as": [
+3276
+]
+}
+]

@@ -1,0 +1,62 @@
+[
+{
+"id": 953,
+"file": "multilib/data-structures/trie/other/ngthanhtrung23__trie.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 3294,
+"file": "multilib/strings/aho-corasick/maspypy__aho_corasick_for_general_trie.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3494,
+"file": "multilib/strings/suffix-automaton/maspypy__generalized_suffix_automaton.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2192,
+"file": "multilib/graph/tree-isomorphism/other/indy256__tree_isomorphism.cpp",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 3310,
+"file": "multilib/strings/aho-corasick/other/sharaelong__AhoCorasick.h",
+"repo": "sharaelong/kactl"
+},
+{
+"id": 3517,
+"file": "multilib/strings/suffix-tree/other/indy256__SuffixTree.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 3295,
+"file": "multilib/strings/aho-corasick/maspypy__enumerate_occurrences.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3500,
+"file": "multilib/strings/suffix-automaton/other/bicsi__SuffixAutomaton.h",
+"repo": "bicsi/kactl"
+},
+{
+"id": 3309,
+"file": "multilib/strings/aho-corasick/other/ngthanhtrung23__AhoCorasick.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 3291,
+"file": "multilib/strings/aho-corasick/NyaanNyaan__aho-corasick.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3293,
+"file": "multilib/strings/aho-corasick/ei1333__aho-corasick.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 3300,
+"file": "multilib/strings/aho-corasick/other/bicsi__AhoCorasick.h",
+"repo": "bicsi/kactl"
+}
+]

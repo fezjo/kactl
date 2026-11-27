@@ -1,0 +1,244 @@
+[
+{
+"id": 2704,
+"core": "bostan-mori",
+"names": [
+"Bostan-Mori",
+"Bostan Mori",
+"Bostan-Mori algorithm",
+"k-th term of linear recurrence",
+"linear recurrence kth term",
+"Bostan-Mori kth term"
+],
+"summary": "Computes the k-th term of a linear recurrence from initial values and a monic characteristic polynomial using O(log k) polynomial convolutions. Convolution is supplied by the caller as a constructor parameter, so the implementation is independent of any particular coefficient ring or modulus.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2704
+]
+},
+{
+"id": 3233,
+"core": "subset-convolution",
+"names": [
+"subset convolution",
+"subset-convolution",
+"disjoint subset convolution",
+"zeta transform subset convolution",
+"FST subset convolution",
+"fast subset convolution"
+],
+"summary": "Computes c[x|y] += a[x]*b[y] over pairs with x&y=0 in O(N log^2 N) by grouping inputs by popcount and applying the OR FST (zeta transform). The implementation uses int coefficients and power-of-two sized arrays and assumes an FST header providing the DFT routine.",
+"scope": "specialized",
+"specialization": "int coefficients only; array size must be a power of two",
+"also": [],
+"same_as": [
+3233
+]
+},
+{
+"id": 3028,
+"core": "min-plus-convolution",
+"names": [
+"min-plus convolution",
+"minplus convolution",
+"min-plus-convolution",
+"tropical convolution",
+"min-plus convolution of convex sequences",
+"convex min-plus convolution"
+],
+"summary": "Computes the min-plus (tropical) convolution C[k] = min_i (A[i]+B[k-i]), with a dedicated convex-convex routine running in O(n+m) and an arbitrary-convex routine running in O(n log n). The public dispatcher is templated on compile-time flags declaring which operands are convex, so at least one operand must be convex and infty<T> marks absent entries.",
+"scope": "specialized",
+"specialization": "at least one operand must be convex (convex-convex O(n+m), arbitrary-convex O(n log n))",
+"also": [],
+"same_as": [
+3028
+]
+},
+{
+"id": 3160,
+"core": "polynomial-derivative-and-integral",
+"names": [
+"polynomial derivative",
+"polynomial integral",
+"polynomial-derivative-and-integral",
+"polynomial differentiation",
+"polynomial integration",
+"deriv and integr"
+],
+"summary": "Provides deriv() and integr() for the modular polynomial type poly, computing the formal derivative and the integral using modular inverses of the indices. It is a small fragment tied to the fixed-modulus num, poly and Mod types from the PolyBase header.",
+"scope": "specialized",
+"specialization": "fixed-modulus modular polynomials (num, poly, Mod from PolyBase)",
+"also": [],
+"same_as": [
+3160
+]
+},
+{
+"id": 2933,
+"core": "polynomial-interpolation",
+"names": [
+"polynomial interpolation",
+"polynomial-interpolation",
+"Lagrange interpolation",
+"Newton interpolation",
+"divided differences interpolation",
+"interpolate"
+],
+"summary": "Recovers the unique degree-(n-1) polynomial through n given points using divided differences followed by Horner-style accumulation, in O(n^2) with double coefficients. The implementation takes x and y as vectors of doubles and documents Chebyshev-spaced nodes for numerical stability.",
+"scope": "specialized",
+"specialization": "double coefficients; O(n^2) divided differences",
+"also": [],
+"same_as": [
+2920,
+2926,
+2933,
+2936
+]
+},
+{
+"id": 2936,
+"core": "polynomial-interpolation",
+"names": [
+"polynomial interpolation",
+"polynomial-interpolation",
+"subproduct tree interpolation",
+"fast polynomial interpolation",
+"Newton interpolation",
+"interp"
+],
+"summary": "Interpolates a polynomial through n modular points in O(n log^2 n) by building a product tree, evaluating the derivative of the full product at all x_i, and recombining partial fractions down the tree. It relies on deriv(), eval() and polynomial multiplication from the PolyBase and PolyEvaluate headers and is restricted to their fixed-modulus poly and num types.",
+"scope": "specialized",
+"specialization": "fixed-modulus modular polynomials from PolyBase; x_i must be distinct",
+"also": [],
+"same_as": [
+2920,
+2926,
+2933,
+2936
+]
+},
+{
+"id": 2844,
+"core": "formal-power-series",
+"names": [
+"formal power series",
+"formal-power-series",
+"FPS",
+"power series",
+"NTT polynomial multiplication",
+"truncated power series"
+],
+"summary": "Defines a FormalPowerSeries class derived from vector<T> with addition, subtraction, NTT-based multiplication and automatic trailing-zero trimming. Only these basic ring operations are implemented (operator% is merely declared), and the header notes that T must be a ModInt type.",
+"scope": "specialized",
+"specialization": "T must be ModInt; only addition, subtraction and multiplication provided",
+"also": [],
+"same_as": [
+2844
+]
+},
+{
+"id": 2926,
+"core": "polynomial-interpolation",
+"names": [
+"polynomial interpolation",
+"polynomial-interpolation",
+"subproduct tree interpolation",
+"fast modular interpolation",
+"Newton interpolation",
+"polynomial_interpolation"
+],
+"summary": "Interpolates a polynomial from n modular points in O(n log^2 n) using a subproduct tree for the node polynomial, its modular derivative for the Lagrange denominators, and a divide-and-conquer recombination. The implementation is generic over an FPS template and Mint type but requires the x_i to be distinct so the denominators are invertible.",
+"scope": "specialized",
+"specialization": "modular Mint coefficients via subproduct tree; x_i must be distinct",
+"also": [],
+"same_as": [
+2920,
+2926,
+2933,
+2936
+]
+},
+{
+"id": 3662,
+"core": "0-1-knapsack",
+"names": [
+"0-1 knapsack",
+"0/1 knapsack",
+"0-1-knapsack",
+"zero-one knapsack",
+"binary knapsack",
+"knapsack"
+],
+"summary": "Provides knapsack01() for the 0/1 knapsack problem and knapsack_unbounded() for the unbounded variant, both using a one-dimensional DP array with int weights and values. The 0/1 version iterates capacities downwards while the unbounded version iterates upwards, and both return the maximum value over all capacities up to the given capacity.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"unbounded-knapsack"
+],
+"same_as": [
+3662
+]
+},
+{
+"id": 2920,
+"core": "polynomial-interpolation",
+"names": [
+"polynomial interpolation",
+"polynomial-interpolation",
+"Lagrange interpolation",
+"Newton interpolation",
+"divided differences interpolation",
+"interpolate"
+],
+"summary": "Recovers the unique degree-(n-1) polynomial passing through n points via divided differences and iterative polynomial accumulation in O(n^2). The implementation uses vector<double> coefficients, takes n explicitly as a parameter, and recommends Chebyshev nodes for numerical precision.",
+"scope": "specialized",
+"specialization": "double coefficients; O(n^2) divided differences",
+"also": [],
+"same_as": [
+2920,
+2926,
+2933,
+2936
+]
+},
+{
+"id": 2941,
+"core": "polynomial-multiplication",
+"names": [
+"polynomial multiplication",
+"polynomial-multiplication",
+"convolution",
+"1D convolution",
+"NTT convolution",
+"fast polynomial multiplication"
+],
+"summary": "Computes the convolution of two very long modular sequences by splitting each into blocks of length 2^22, NTT-transforming the blocks, and accumulating the diagonal block products. It falls back to the ordinary convolution routine when the result fits in 2^22 coefficients and is hard-wired to at most four blocks with an NTT-friendly mint type.",
+"scope": "specialized",
+"specialization": "huge sequences with result longer than 2^22; fixed block size 2^22 and at most 4 blocks",
+"also": [],
+"same_as": [
+2941
+]
+},
+{
+"id": 2729,
+"core": "2d-convolution",
+"names": [
+"2D convolution",
+"2d-convolution",
+"two-dimensional convolution",
+"2D polynomial multiplication",
+"convolution2d",
+"image convolution"
+],
+"summary": "Computes the full 2D convolution of two matrices by padding rows to a common width, flattening with that width as stride, and applying a one-dimensional convolution to the flattened vectors. An optional truncate flag restricts the output to the original shape and asserts that both inputs have equal dimensions.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2729
+]
+}
+]

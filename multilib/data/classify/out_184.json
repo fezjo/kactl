@@ -1,0 +1,241 @@
+[
+{
+"id": 1155,
+"core": "lattice-point-sum-polynomial",
+"names": [
+"lattice point sum polynomial",
+"lattice-point-sum-polynomial",
+"lattice_point_sum_polynomial",
+"polynomial sum over lattice points",
+"convex lattice point moment sum",
+"lattice polygon polynomial sum"
+],
+"summary": "Computes, for lattice points (x,y) in a convex polygon given by half-planes ax+by<=c, the sums of x^i y^j for all i<=K1, j<=K2, by splitting the region into upper/lower rational line envelopes, merging them with merge_58, and applying a bivariate Faulhaber (Bernoulli) formula. Distinctive features: template parameters <mint,K1,K2>, a 2D array of residues as output, a requirement that the region be bounded (empty result otherwise), and delegation of the inner sums to floor_sum_of_linear_polynomial.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1155
+]
+},
+{
+"id": 1156,
+"core": "lattice-point-sum-polynomial-pq",
+"names": [
+"lattice point sum polynomial pq",
+"lattice-point-sum-polynomial-pq",
+"lattice_point_sum_polynomial_pq",
+"weighted lattice point polynomial sum",
+"geometric lattice point sum",
+"pq lattice point sum"
+],
+"summary": "Computes sums of p^x q^y x^i y^j over lattice points in a half-plane-defined convex polygon for i<=K1, j<=K2, falling back to the unweighted version when p=q=1 and otherwise merging upper/lower line envelopes with floor_sum_of_linear_polynomial_pq plus geometric-series formulas. Distinctive: p and q are runtime modulus-field arguments, the arguments are transposed when q==1, results are a 2D array, and unbounded regions yield an empty result.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1156
+]
+},
+{
+"id": 2382,
+"core": "floor-sum",
+"names": [
+"floor sum",
+"floor-sum",
+"sum of floor of linear",
+"floor_sum",
+"lattice below line",
+"Euclidean floor sum"
+],
+"summary": "Computes sum_{0<=i<n} floor((a+i*b)/m) in O(log m) by alternately reducing coefficients modulo m and swapping the axes, mirroring the Euclidean algorithm. Distinctive: one iterative long-long function latticeBelowLine(n,a,b,m) restricted to nonnegative n,m,a,b, plus a main() that runs it on random inputs.",
+"scope": "specialized",
+"specialization": "long long integers only; requires n, m, a, b >= 0",
+"also": [],
+"same_as": [
+2367,
+2369,
+2382
+]
+},
+{
+"id": 2371,
+"core": "floor-sum-of-linear-polynomial",
+"names": [
+"floor sum of linear polynomial",
+"floor-sum-of-linear-polynomial",
+"floor_sum_of_linear_polynomial",
+"generalized floor sum",
+"power floor sum",
+"weighted floor sum"
+],
+"summary": "Computes sum_{L<=x<R} x^i floor((a*x+b)/mod)^j for all i<=K1, j<=K2, as well as a nonnegative-only variant, using the floor_monoid_product divide-and-conquer framework with a monoid that tracks powers of x and of the floor value. Distinctive: templated on result type T, degrees K1,K2 and integer type, handles negative a by reflection with sign correction, and composes an offset monoid element to shift the summation from [0,N) to [L,R).",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2371
+]
+},
+{
+"id": 2372,
+"core": "floor-sum-of-linear-polynomial-pq",
+"names": [
+"floor sum of linear polynomial pq",
+"floor-sum-of-linear-polynomial-pq",
+"floor_sum_of_linear_polynomial_pq",
+"weighted power floor sum",
+"geometric floor sum",
+"pq floor sum"
+],
+"summary": "Computes weighted sums sum_{L<=x<R} p^x q^y x^i floor((a*x+b)/mod)^j using the same monoid-product floor decomposition as the unweighted version, with p,q installed in the monoid and a final multiplication by p^dx q^dy. Distinctive: p and q are runtime modulus-field arguments set via Mono::set_pq, negative a is handled by inverting p, and results are returned as a 2D array of T.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2372
+]
+},
+{
+"id": 2727,
+"core": "convex-hull-enumeration",
+"names": [
+"convex hull enumeration",
+"convex-hull-enumeration",
+"enumerate convex",
+"lower convex hull vertices",
+"Stern-Brocot convex hull",
+"integer convex hull enumeration"
+],
+"summary": "Enumerates the vertices of the lower (downward) convex hull of an implicitly defined convex set of integer points between x=xl and x=xr, using a Stern-Brocot tree to find each successive edge direction and exponential/binary searches to extend along it. Distinctive: it takes inside(x,y) and candidate(x,y,c,d) logic as std::function callbacks, asserts the starting point lies on the hull, and returns a vector of integer vertex coordinates.",
+"scope": "specialized",
+"specialization": "lower convex hull only, over integer points in a fixed x range, with inside and candidate predicates supplied by the caller",
+"also": [],
+"same_as": [
+2727
+]
+},
+{
+"id": 2459,
+"core": "mod-sum-of-linear",
+"names": [
+"mod sum of linear",
+"mod-sum-of-linear",
+"mod_sum_of_linear",
+"sum of mod of linear",
+"modular linear sum",
+"sum of remainders"
+],
+"summary": "Computes sum_{L<=x<R} ((a*x+b) mod mod) as the arithmetic-progression sum of a*x+b minus mod times the floor sum, for long-long inputs returning i128. Distinctive: a thin wrapper around floor_sum_of_linear that assumes mod>0 and uses __int128 intermediates to avoid overflow.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2459
+]
+},
+{
+"id": 2401,
+"core": "lattice-point-count-under-line",
+"names": [
+"lattice point count under line",
+"lattice-point-count-under-line",
+"lattice_cnt",
+"count lattice points under line",
+"nonnegative integer solutions ax+by<=c",
+"triangle lattice point count"
+],
+"summary": "Counts the nonnegative integer lattice points (x,y) satisfying ax+by<=c in O(log) time via an Euclidean-style recursion that repeatedly reduces and swaps a and b. Distinctive: it asserts a,b>=0 and aborts when either is zero because the solution set would be infinite, restricts to a,b>0 afterwards, and returns a long long.",
+"scope": "specialized",
+"specialization": "nonnegative lattice points only; requires a>0 and b>0 (asserts on zero coefficients)",
+"also": [],
+"same_as": [
+2378,
+2401
+]
+},
+{
+"id": 2369,
+"core": "floor-sum",
+"names": [
+"floor sum",
+"floor-sum",
+"sum of floor of linear",
+"sum_of_floor_of_linear",
+"floor_sum",
+"Euclidean floor sum"
+],
+"summary": "Computes sum_{0<=i<n} floor((a*i+b)/m) in O(log m) by recursively applying the Euclidean algorithm: reduce a and b modulo m, then swap roles using y=(a*n+b)/m. Distinctive: a single generic template function sum_of_floor_of_linear(n,m,a,b) with no range offset and no handling of negative a or b.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2367,
+2369,
+2382
+]
+},
+{
+"id": 2378,
+"core": "lattice-point-count-under-line",
+"names": [
+"lattice point count under line",
+"lattice-point-count-under-line",
+"triangle lattice point count",
+"ModSum",
+"mod sum of linear",
+"floor sum"
+],
+"summary": "Provides three related O(log) number-theoretic routines modulo 2^64 using uint64_t: triSum counts lattice points 1<=x,1<=y with ax+by<=s, divSum computes sum_{0<=x<n} floor((a*x+b)/m), and modSum computes sum_{0<=x<n} ((a*x+b) mod m), all built on an Euclidean triangle recursion. Distinctive: unsigned 64-bit wrapping arithmetic (sum2 uses n/2*((n-1)|1)), the assumption that a*n+b does not overflow in divSum, and adaptation from KACTL/ecnerwala's lattice_cnt.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"floor-sum",
+"mod-sum-of-linear"
+],
+"same_as": [
+2378,
+2401
+]
+},
+{
+"id": 3155,
+"core": "polynomial",
+"names": [
+"polynomial",
+"Polynomial",
+"polynomial class",
+"poly",
+"polynomial multiplication",
+"polynomial arithmetic"
+],
+"summary": "Defines a minimal Polynomial<mint> type derived from vector<mint> whose operator*= multiplies two polynomials by calling convolution (NTT) and replacing the coefficient vector with the convolution result. Distinctive: it carries an NTT scratch field vc<mint> NTT and otherwise relies on the inherited vector interface, providing no other polynomial operations in this file.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3155
+]
+},
+{
+"id": 2367,
+"core": "floor-sum",
+"names": [
+"floor sum",
+"floor-sum",
+"sum of floor of linear",
+"sum_of_floor",
+"floor_sum",
+"mod affine range counting"
+],
+"summary": "Computes sum_{0<=i<N} floor((a*i+b)/m) with the recursive Euclidean algorithm and additionally provides mod_affine_range_counting(a,b,m,xr,yr), which counts 0<=x<xr with (a*x+b) mod m < yr by differencing two floor sums. Distinctive: a generic template sum_of_floor(n,m,a,b) together with the affine modular range-counting helper, with the floor-sum routine assuming nonnegative a,b.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2367,
+2369,
+2382
+]
+}
+]

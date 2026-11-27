@@ -1,0 +1,62 @@
+[
+{
+"id": 148,
+"file": "multilib/combinatorial/schroder-numbers/maspypy__schroder.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2726,
+"file": "multilib/numerical/compositional-inverse/maspypy__compositional_inverse_old.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2722,
+"file": "multilib/numerical/compositional-inverse-2d/maspypy__compositional_inverse_2d.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3129,
+"file": "multilib/numerical/polynomial-composition/maspypy__composition_f_ex.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3128,
+"file": "multilib/numerical/polynomial-composition/maspypy__composition_f_a_plus_bx_div_c_plus_dx.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2846,
+"file": "multilib/numerical/fps-division/maspypy__fps_div.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3127,
+"file": "multilib/numerical/polynomial-composition/maspypy__composition_f_a_plus_bx.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3126,
+"file": "multilib/numerical/polynomial-composition/maspypy__composition_f_1_minus_ex.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2724,
+"file": "multilib/numerical/compositional-inverse/ei1333__compositional-inverse-of-formal-power-series.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 3131,
+"file": "multilib/numerical/polynomial-composition/maspypy__composition_f_x_plus_1x.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2723,
+"file": "multilib/numerical/compositional-inverse/NyaanNyaan__fps-compositional-inverse.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3130,
+"file": "multilib/numerical/polynomial-composition/maspypy__composition_f_log_1_minus_x.hpp",
+"repo": "maspypy/library"
+}
+]

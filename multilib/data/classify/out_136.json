@@ -1,0 +1,240 @@
+[
+{
+"id": 682,
+"core": "piecewise-constant-function",
+"names": [
+"piecewise-constant-function",
+"piecewise constant function",
+"Piecewise_Constant",
+"piecewise constant",
+"splay-tree piecewise constant function",
+"PCF"
+],
+"summary": "Maintains a piecewise-constant function over a domain built from adjacent intervals on a splay tree, supporting construction from segments, domain shift, sliding-window min/max, left extension, range apply, and full enumeration, with splits and merges in amortized O(log n). It is a generic template parameterized by a node type, requires a contiguous domain with matching endpoints, and merges adjacent pieces whose values are equal.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+682,
+683,
+684,
+685
+]
+},
+{
+"id": 685,
+"core": "piecewise-constant-function",
+"names": [
+"piecewise-constant-function",
+"piecewise constant function",
+"Piecewise_Constant_Basic",
+"basic piecewise constant function",
+"PCF basic"
+],
+"summary": "Defines the basic splay-tree node (interval endpoints, value y, border colors, reversal flag) for a piecewise-constant function and aliases Piecewise_Constant_Basic to the generic template using this node. It has no lazy action on y-values, so range apply updates are unavailable and only structural, slide, and domain operations apply.",
+"scope": "specialized",
+"specialization": "plain y-values with no lazy range updates; node policy for the Piecewise_Constant template",
+"also": [],
+"same_as": [
+682,
+683,
+684,
+685
+]
+},
+{
+"id": 683,
+"core": "piecewise-constant-function",
+"names": [
+"piecewise-constant-function",
+"piecewise constant function",
+"Piecewise_Constant_Acted",
+"lazy piecewise constant function",
+"PCF with actions"
+],
+"summary": "Defines the splay-tree node for a piecewise-constant function whose y-values carry a lazy monoid action, letting the shared Piecewise_Constant template perform range apply updates in amortized O(log n) time. It is a node policy rather than a standalone structure, and it requires an AS descriptor providing S, A, act, and Monoid_A.",
+"scope": "specialized",
+"specialization": "y-values restricted to a type acted on by a monoid described by AS (act and Monoid_A)",
+"also": [],
+"same_as": [
+682,
+683,
+684,
+685
+]
+},
+{
+"id": 684,
+"core": "piecewise-constant-function",
+"names": [
+"piecewise-constant-function",
+"piecewise-constant function with RMQ",
+"Piecewise_Constant_Acted_RMQ",
+"lazy piecewise constant function with range min/max",
+"PCF-RMQ"
+],
+"summary": "Defines a splay-tree node for a piecewise-constant function that keeps subtree y_min/y_max aggregates alongside lazy actions, enabling range min/max queries through the Piecewise_Constant template in amortized O(log n) time. It is only a node policy, and it requires the acting monoid to be order-preserving so that applying an action to a min or max value is valid.",
+"scope": "specialized",
+"specialization": "order-preserving lazy monoid actions with range min/max of y-values",
+"also": [],
+"same_as": [
+682,
+683,
+684,
+685
+]
+},
+{
+"id": 860,
+"core": "slope-trick-with-convolution",
+"names": [
+"slope-trick-with-convolution",
+"slope trick with convolution",
+"slope trick super",
+"Slope_Trick_Super",
+"convex piecewise-linear function convolution",
+"slope trick"
+],
+"summary": "Represents a convex piecewise-linear function by an initial slope/intercept plus a splay tree of slope changes, supporting evaluation, domain restriction, pointwise addition, and convolution in amortized O(log n) per split or merge. It stores slopes and coordinates in a single numeric type T, keeps the domain closed with an implicit infinite breakpoint, and destructively modifies the functions it operates on.",
+"scope": "specialized",
+"specialization": "convex piecewise-linear functions over one numeric type T with a closed domain; operations eval, restrict-domain, add, convolution",
+"also": [],
+"same_as": [
+860
+]
+},
+{
+"id": 863,
+"core": "sortable-array",
+"names": [
+"sortable-array",
+"sortable array",
+"Sortable_Array",
+"range sort data structure",
+"integer array with range sort"
+],
+"summary": "Maintains a fixed-length integer array with point assignment, ascending/descending range sort, point lookup, and full recovery, using a fastset of run starts and per-run key histograms in dynamic segment trees. It allows duplicate keys in [0, KEY_MAX), uses a reversal flag for descending runs, and relies on a full rebuild to keep the structure from degrading.",
+"scope": "specialized",
+"specialization": "integer keys in [0, KEY_MAX) with fixed length; only point set and range ascending/descending sort",
+"also": [],
+"same_as": [
+863
+]
+},
+{
+"id": 856,
+"core": "generalized-slope-trick",
+"names": [
+"generalized-slope-trick",
+"generalized slope trick",
+"slope trick",
+"lazy splay tree slope trick",
+"GeneralizedSlopeTrick",
+"GST"
+],
+"summary": "Implements generalized slope trick on a lazy splay tree of breakpoints, maintaining a convex piecewise-linear function with operations such as adding absolute values, shifting, and extracting the minimum in amortized O(log n) time. The splay tree stores a key, subtree sum, size, and an add propagation tag, and provides splay, split, split-lower-bound, and merge primitives used by the slope-trick operations.",
+"scope": "specialized",
+"specialization": "convex piecewise-linear functions over an ordered type T via slope-trick operations (add absolute value, shift, minimum)",
+"also": [],
+"same_as": [
+856
+]
+},
+{
+"id": 1381,
+"core": "rank-maximal-bipartite-matching",
+"names": [
+"rank-maximal-bipartite-matching",
+"rank maximal bipartite matching",
+"rank-maximal matching",
+"lexicographically maximum matching",
+"Rank_Maximal_Bipartite_Matching",
+"lex-max bipartite matching"
+],
+"summary": "Computes a matching in a bipartite graph that lexicographically maximizes the counts of highest-rank edges, processing ranks from K-1 down to 0 with BFS/DFS augmenting paths and vertex-cover pruning. It requires a bipartite graph with small non-negative integer edge costs, uses bipartite vertex coloring to identify the two sides, and returns the IDs of the matched edges.",
+"scope": "specialized",
+"specialization": "bipartite graphs with integer edge ranks 0..K-1; lexicographic maximization of high-rank edges",
+"also": [],
+"same_as": [
+1381
+]
+},
+{
+"id": 1620,
+"core": "bipartite-edge-coloring",
+"names": [
+"bipartite-edge-coloring",
+"bipartite edge coloring",
+"Konig edge coloring",
+"edge coloring of bipartite graph",
+"Regular_Bipartite_Coloring",
+"minimum edge coloring (bipartite)"
+],
+"summary": "Colors the edges of a bipartite graph using \u0394 = maximum degree colors by padding it to a \u0394-regular bipartite multigraph and decomposing that into \u0394 perfect matchings. It also exposes the regular-graph decomposition directly, splitting an even-degree graph into two half-regular subgraphs and using a perfect matching for odd degree, and assumes the graph's two vertex-color classes are known.",
+"scope": "specialized",
+"specialization": "bipartite graphs only, colored with \u0394 = maximum degree colors",
+"also": [],
+"same_as": [
+1620
+]
+},
+{
+"id": 1854,
+"core": "link-cut-tree",
+"names": [
+"link-cut-tree",
+"link cut tree",
+"link-cut tree",
+"LCT",
+"dynamic tree",
+"Sleator-Tarjan link-cut tree"
+],
+"summary": "Implements a link-cut tree for a dynamic forest with link/cut and amortized O(log n) path queries, using splay trees with lazy addition and path reversal to maintain a sub_tree_sum aggregate. It is hard-wired to long long path sums, follows Sleator's implementation style, and exposes expose and make_root primitives.",
+"scope": "specialized",
+"specialization": "long long path sums only, with lazy range-add and reversal",
+"also": [],
+"same_as": [
+1854
+]
+},
+{
+"id": 1260,
+"core": "polygon-triangulation",
+"names": [
+"polygon-triangulation",
+"polygon triangulation",
+"simple polygon triangulation",
+"triangulation of a simple polygon",
+"sweep-line polygon triangulation",
+"monotone polygon triangulation"
+],
+"summary": "Triangulates a simple polygon into N-2 triangles with an O(N log N) sweep over sorted vertices, using a splay tree of active boundary edges and handling MERGE, SPLIT, START, END, UPPER, and LOWER vertex types. It also provides a stack-based linear-time triangulation for x-monotone polygons and returns triples of vertex indices in counter-clockwise order.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"monotone-polygon-triangulation"
+],
+"same_as": [
+1260
+]
+},
+{
+"id": 2123,
+"core": "top-tree",
+"names": [
+"top-tree",
+"top tree",
+"toptree",
+"TopTree",
+"dynamic tree (top tree)",
+"top tree with cluster aggregates"
+],
+"summary": "Implements a top tree over a dynamic forest, composing user-provided Cluster aggregates via compress and rake to support path and subtree queries with link/cut in amortized O(log n) time. It uses fixed static pools for vertices and nodes, a recycle list for freed nodes, and guard and reversal flags to maintain cluster boundaries under updates.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2123
+]
+}
+]

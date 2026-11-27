@@ -1,0 +1,239 @@
+[
+{
+"id": 36,
+"core": "grid-path-counting",
+"names": [
+"grid path counting",
+"lattice path counting",
+"monotone path counting",
+"count grid paths",
+"Young diagram path count",
+"Ferrers board paths"
+],
+"summary": "Counts monotone paths from the top-left to the bottom-right cell of a Ferrers/Young-diagram grid specified by nondecreasing row lengths A, in O((n+m) log^2(n+m)) time. Distinctive: encodes the shape as an X/Y string, then uses divide-and-conquer over the string combining convolution and middle-product of polynomials over a modular integer type, returning the last computed coefficient as the answer.",
+"scope": "specialized",
+"specialization": "row lengths A must be nondecreasing; modular arithmetic via modint with NTT-friendly modulus; counts monotone paths only for Ferrers-diagram grid shapes",
+"also": [],
+"same_as": [
+36
+]
+},
+{
+"id": 1745,
+"core": "hamiltonian-path",
+"names": [
+"Hamiltonian path",
+"Hamilton path",
+"grid Hamiltonian path",
+"Hamiltonian cycle construction",
+"grid graph Hamiltonian path",
+"Hamiltonian path construction"
+],
+"summary": "Constructs a Hamiltonian path of an H by W grid graph starting from a prescribed cell (sx,sy), rotating it into a cycle when the cell count is even and returning an empty vector when no such path exists. Distinctive: purely constructive parity case analysis on H, W, and the start cell using rotations, reflections, and transposes of recursively generated paths, with no graph search.",
+"scope": "specialized",
+"specialization": "rectangular grid graphs only, with a prescribed start cell; requires parity-dependent existence conditions",
+"also": [],
+"same_as": [
+1745
+]
+},
+{
+"id": 1351,
+"core": "breadth-first-search",
+"names": [
+"BFS",
+"breadth-first search",
+"grid BFS",
+"shortest path on grid",
+"grid distance BFS",
+"flood fill BFS"
+],
+"summary": "Computes the minimum number of 4-directional steps from every cell matching a start character to every non-wall cell of a string grid, returning -1 for unreachable cells. Distinctive: multi-source BFS seeded simultaneously from all cells equal to the start character, with walls given as a set of characters in a wall string.",
+"scope": "specialized",
+"specialization": "4-neighbor rectangular character grid, start cells given by a single character, walls given by a wall-character string",
+"also": [],
+"same_as": [
+1351,
+1355,
+1357
+]
+},
+{
+"id": 1355,
+"core": "breadth-first-search",
+"names": [
+"BFS",
+"breadth-first search",
+"grid BFS",
+"shortest path on grid",
+"8-direction BFS",
+"grid distance BFS"
+],
+"summary": "Computes shortest 4- or 8-directional distances from a single start cell (sx,sy) to all reachable non-wall cells of a grid using a deque-based queue with chmin relaxation. Distinctive: templated over a generic grid cell type, takes dmax equal to 4 or 8 to choose the neighborhood, and reports unreachable cells as infty<int>.",
+"scope": "specialized",
+"specialization": "grid rows of generic cell type, single start cell, 4 or 8 neighbor directions, walls specified as a container of cell values",
+"also": [],
+"same_as": [
+1351,
+1355,
+1357
+]
+},
+{
+"id": 3045,
+"core": "multipoint-evaluation",
+"names": [
+"multipoint evaluation",
+"multi-point evaluation",
+"fast multipoint evaluation",
+"subproduct tree",
+"MSE",
+"multipoint interpolation"
+],
+"summary": "Evaluates a polynomial at many given points and, using a subproduct tree, interpolates a polynomial from point-value pairs, with an NTT-based fast multipoint-evaluation path plus a geometric-sequence evaluation routine. Distinctive: dispatches to an NTT-based algorithm when the modulus supports NTT and otherwise falls back to the subproduct tree, and additionally offers evaluation on points of the form a times r^k.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"multipoint-interpolation",
+"subproduct-tree"
+],
+"same_as": [
+3045
+]
+},
+{
+"id": 49,
+"core": "equal-square-sum-grid",
+"names": [
+"equal square sum grid",
+"equal 2x2 sum grid",
+"magic 2x2 grid",
+"most-perfect magic square variant",
+"TUPC 2023 K construction",
+"constant 2x2 sum permutation grid"
+],
+"summary": "Constructs an H by W grid that is a permutation of the integers 0 through HW-1 in which every contiguous 2x2 sub-square sums to S, or returns an empty grid when impossible. Distinctive: exhaustive parity-based case analysis with symmetry reductions such as transpose, complement, and reversal, and explicit formulas only for S near the canonical value 2(HW-1), solving modulo HW rather than every case.",
+"scope": "specialized",
+"specialization": "permutation grids of [0,HW-1] with all 2x2 sub-square sums equal to S; only specific parity cases of H and W and S within a small range of 2(HW-1) are handled",
+"also": [],
+"same_as": [
+49
+]
+},
+{
+"id": 2943,
+"core": "sequence-limit",
+"names": [
+"sequence limit",
+"limit of polynomial-exponential sum",
+"linear recurrence limit",
+"generating function limit",
+"partial fraction constant term",
+"limit_poly_exp_sum"
+],
+"summary": "Given the first d+1 terms of a sequence a[i] that is the prefix sum of r to the i times a polynomial P of degree below d, computes the limiting value c from the decomposition f(x) equal to g(x)/(1-rx)^d plus c/(1-x). Distinctive: a closed-form O(d) alternating-binomial sum divided by (1-r)^d, templated on a modint type, with no series expansion or recurrence iteration.",
+"scope": "specialized",
+"specialization": "modular arithmetic via modint; restricted to sequences that are prefix sums of r^i times a polynomial, extracting the limit of the simple pole at x=1",
+"also": [],
+"same_as": [
+2943
+]
+},
+{
+"id": 2901,
+"core": "lagrange-interpolation",
+"names": [
+"Lagrange interpolation",
+"polynomial interpolation",
+"Lagrange interpolation at consecutive integers",
+"polynomial-exponential interpolation",
+"interpolate_poly_exp",
+"finite differences interpolation"
+],
+"summary": "Given values a[i] equal to r to the i times a polynomial P(i) for consecutive i, computes a[n] for arbitrary n by removing the r^i factor, applying Lagrange interpolation over consecutive integer nodes, and multiplying back by r^n. Distinctive: handles r equal to 0 as a special case and delegates to lagrange_interpolate_iota, so the nodes are fixed at 0 through d rather than arbitrary points.",
+"scope": "specialized",
+"specialization": "interpolates only sequences of the form a[i] = r^i times a polynomial in i, at consecutive integer nodes, over a modular integer type",
+"also": [],
+"same_as": [
+2901
+]
+},
+{
+"id": 3258,
+"core": "taylor-shift",
+"names": [
+"Taylor shift",
+"polynomial Taylor shift",
+"compose polynomial with x+c",
+"translate polynomial",
+"shift polynomial argument",
+"f(x+c)"
+],
+"summary": "Computes the Taylor shift f(x+c) of a polynomial over a modular field in O(n log n) time using factorials and a convolution with a scaled power table of c. Distinctive: reduces the shift to convolution of the reversed coefficient list with powers of c divided by factorials, then rescales by factorials, returning f unchanged when c is zero.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3258
+]
+},
+{
+"id": 1357,
+"core": "breadth-first-search",
+"names": [
+"BFS",
+"breadth-first search",
+"grid BFS",
+"shortest path on grid",
+"grid distance BFS",
+"flood fill BFS"
+],
+"summary": "Runs BFS over a fixed 21 by 21 grid from cell (10,10) using fixed xdir and ydir arrays, filling a distance table with MOD for unvisited cells and asserting a known distance at cell (4,5). Distinctive: hard-coded grid dimensions, source, and validity check, making it a self-contained illustrative snippet rather than a reusable function.",
+"scope": "specialized",
+"specialization": "fixed 21x21 integer grid, single source at (10,10), 4-directional movement, and no walls",
+"also": [],
+"same_as": [
+1351,
+1355,
+1357
+]
+},
+{
+"id": 162,
+"core": "stirling-numbers",
+"names": [
+"Stirling numbers",
+"Stirling numbers of the first kind",
+"signed Stirling numbers",
+"unsigned Stirling numbers",
+"c(n,k)",
+"cycle numbers"
+],
+"summary": "Computes Stirling numbers of the first kind, providing an O(nmax*kmax) 2D DP table, an O(n log n) divide-and-conquer for fixed n using Taylor shifts, a formal-power-series power method for fixed k, and a log-exp method producing reversed rows. Distinctive: exposes four separate routines for the 2D, fixed-n, fixed-k, and suffix cases, with an sgn flag selecting signed falling-factorial or unsigned rising-factorial coefficients.",
+"scope": "specialized",
+"specialization": "Stirling numbers of the first kind only, signed or unsigned, over a modular integer type",
+"also": [],
+"same_as": [
+162
+]
+},
+{
+"id": 3178,
+"core": "rational-fps-coefficient-extraction",
+"names": [
+"rational generating function coefficients",
+"rational FPS slice",
+"Bostan-Mori style coefficient extraction",
+"linear recurrence range",
+"slice rational fps",
+"coefficient extraction of P/Q"
+],
+"summary": "Extracts the half-open coefficient range [L,R) of the rational formal power series P/Q over a modular field, with two implementations: an NTT-based divide-and-conquer and a convolution plus middle-product version. Distinctive: assumes Q(0) equals 1, strips the polynomial part with poly_divmod, and computes a shifted block of the inverse series before extracting the requested slice.",
+"scope": "specialized",
+"specialization": "modular arithmetic with an NTT-friendly modulus; denominator Q with constant term 1 and numerator of smaller degree; extracts a contiguous coefficient range [L,R)",
+"also": [],
+"same_as": [
+3178
+]
+}
+]

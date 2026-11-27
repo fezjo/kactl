@@ -1,0 +1,62 @@
+[
+{
+"id": 473,
+"file": "multilib/data-structures/lazy-segment-tree/maspypy__affine.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 496,
+"file": "multilib/data-structures/lazy-segment-tree/maspypy__sum_affine.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 475,
+"file": "multilib/data-structures/lazy-segment-tree/maspypy__cntsum_affine.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 807,
+"file": "multilib/data-structures/segment-tree/maspypy__affine.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 481,
+"file": "multilib/data-structures/lazy-segment-tree/maspypy__max_min.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 485,
+"file": "multilib/data-structures/lazy-segment-tree/maspypy__min_max.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 476,
+"file": "multilib/data-structures/lazy-segment-tree/maspypy__from_monoid.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 479,
+"file": "multilib/data-structures/lazy-segment-tree/maspypy__max_assign.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 484,
+"file": "multilib/data-structures/lazy-segment-tree/maspypy__min_assign.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 498,
+"file": "multilib/data-structures/lazy-segment-tree/maspypy__sum_mul.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 488,
+"file": "multilib/data-structures/lazy-segment-tree/maspypy__minmax_add.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2661,
+"file": "multilib/numerical/affine-transformation/NyaanNyaan__affine-transformation.hpp",
+"repo": "NyaanNyaan/library"
+}
+]

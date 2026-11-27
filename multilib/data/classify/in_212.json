@@ -1,0 +1,62 @@
+[
+{
+"id": 1440,
+"file": "multilib/graph/cactus-cycles/other/ShahjalalShohag__Cactus_Graph.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1496,
+"file": "multilib/graph/cycle-detection/other/ShahjalalShohag__Cycle_Detection.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1491,
+"file": "multilib/graph/cycle-counting/other/ShahjalalShohag__3_CYCLE_and_4_CYCLE.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1698,
+"file": "multilib/graph/functional-graph/NyaanNyaan__namori.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2197,
+"file": "multilib/graph/tree-path-intersection/other/ShahjalalShohag__Path_Intersection.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1667,
+"file": "multilib/graph/even-cycle-finding/maspypy__find_even_cycle.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2069,
+"file": "multilib/graph/spfa/other/ShahjalalShohag__SPFA.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2560,
+"file": "multilib/number-theory/powerful-number-sieve/other/ShahjalalShohag__Powerful_Number_Sieve.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1990,
+"file": "multilib/graph/negative-cycle/other/bqi343__NegativeCycle__7.3_.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 1970,
+"file": "multilib/graph/minimum-mean-cycle/other/ShahjalalShohag__Minimum_Mean_Weight_Cycle.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1729,
+"file": "multilib/graph/gomory-hu-tree/other/ShahjalalShohag__Gomory_Hu_Tree.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1492,
+"file": "multilib/graph/cycle-detection/NyaanNyaan__cycle-detection.hpp",
+"repo": "NyaanNyaan/library"
+}
+]

@@ -1,0 +1,236 @@
+[
+{
+"id": 1307,
+"core": "cayley-menger-determinant",
+"names": [
+"Cayley-Menger determinant",
+"tetrahedron volume",
+"tetrahedra",
+"volume from six edge lengths",
+"Cayley-Menger",
+"tetrahedral volume"
+],
+"summary": "Computes the volume of a tetrahedron from its six edge lengths by checking the four face triangle inequalities and taking the square root of the Cayley-Menger 5x5 determinant divided by 288. The implementation is specialized to double precision and returns 0 for degenerate or impossible edge-length sets, relying on a separate matrix determinant routine.",
+"scope": "specialized",
+"specialization": "tetrahedron volume from six edge lengths only, using double",
+"also": [],
+"same_as": [
+1307
+]
+},
+{
+"id": 2827,
+"core": "formal-power-series-sqrt",
+"names": [
+"formal power series sqrt",
+"FPS square root",
+"Newton iteration square root",
+"power series square root",
+"sqrt fps",
+"polynomial square root"
+],
+"summary": "Computes the square root of a formal power series with constant term 1, using Newton iteration that doubles precision at each step. It is implemented as a method of a FormalPowerSeries template class parameterized by an arithmetic type M and requires modular division by 2.",
+"scope": "specialized",
+"specialization": "square root only, requires constant term 1 and invertibility of 2",
+"also": [],
+"same_as": [
+2827
+]
+},
+{
+"id": 2454,
+"core": "mobius-function",
+"names": [
+"Mobius function",
+"M\u00f6bius function",
+"mu function",
+"M\u00f6bius sieve",
+"number-theoretic M\u00f6bius",
+"mobius"
+],
+"summary": "Computes the M\u00f6bius function \u03bc(i) for all i in [0, n] using a sieve that records the smallest prime factor and whether each number is divisible by a prime square. It returns a vector of int signs and is hard-wired to the integer M\u00f6bius function up to a given bound.",
+"scope": "specialized",
+"specialization": "integer M\u00f6bius function up to n only",
+"also": [],
+"same_as": [
+2454
+]
+},
+{
+"id": 2987,
+"core": "matrix-exponentiation",
+"names": [
+"matrix exponentiation",
+"binary exponentiation of matrices",
+"square matrix power",
+"exponentiation by squaring",
+"matrix pow",
+"fixed-size matrix powers"
+],
+"summary": "Provides a fixed-size square matrix over an arbitrary ring type R with addition, multiplication, and exponentiation by binary squaring. The size N is a compile-time template parameter and the ring supplies add_identity and mul_identity, making it geared toward fast exponentiation of N x N matrices.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2987
+]
+},
+{
+"id": 2986,
+"core": "matrix",
+"names": [
+"matrix",
+"dense matrix",
+"matrix library",
+"linear algebra matrix",
+"matrix class"
+],
+"summary": "Implements a general dense matrix class supporting multiplication, identity, binary exponentiation, Gaussian elimination, matrix inverse, linear system solving, and determinant. It is templated on the element type with floating-point-aware zero comparison and assumes a regular non-singular matrix for inversion.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"gaussian-elimination",
+"determinant",
+"matrix-inverse",
+"linear-system-solver",
+"matrix-exponentiation",
+"matrix-multiplication"
+],
+"same_as": [
+2986
+]
+},
+{
+"id": 2818,
+"core": "formal-power-series-derivative",
+"names": [
+"formal power series derivative",
+"formal derivative",
+"fps diff",
+"power series differentiation",
+"polynomial derivative",
+"diff"
+],
+"summary": "Computes the formal derivative of a polynomial or power series by shifting coefficients and multiplying each by its index. It is a one-line method added to a FormalPowerSeries template class and requires the coefficient type to support multiplication by integers.",
+"scope": "specialized",
+"specialization": "derivative only",
+"also": [],
+"same_as": [
+2818
+]
+},
+{
+"id": 2613,
+"core": "sieve-of-euler",
+"names": [
+"Sieve of Euler",
+"linear sieve",
+"Euler sieve",
+"Euler's sieve",
+"prime sieve",
+"linear prime sieve"
+],
+"summary": "Enumerates all primes up to n in O(n) using Euler's linear sieve, marking composites via the smallest prime factor and breaking when the prime divides i. It handles 2 specially and stores only odd candidates using a vector<bool> indexed by i/2.",
+"scope": "specialized",
+"specialization": "prime enumeration up to n only",
+"also": [],
+"same_as": [
+2613
+]
+},
+{
+"id": 2266,
+"core": "carmichael-function",
+"names": [
+"Carmichael function",
+"Carmichael lambda",
+"lambda function",
+"reduced totient",
+"Carmichael's function",
+"\u03bb(n)"
+],
+"summary": "Computes the Carmichael function \u03bb(n), the smallest exponent m such that a^m is congruent to 1 mod n for all a coprime to n, by factoring n and taking LCMs of prime-power contributions. The implementation treats powers of 2 specially by dividing n by 2 when 8 divides n and works for an arbitrary integer type T.",
+"scope": "specialized",
+"specialization": "Carmichael lambda for integer n only",
+"also": [],
+"same_as": [
+2266
+]
+},
+{
+"id": 2820,
+"core": "formal-power-series-exponential",
+"names": [
+"formal power series exponential",
+"formal power series exp",
+"FPS exponential",
+"power series exponential",
+"Newton iteration exp",
+"fps exp"
+],
+"summary": "Computes the exponential of a formal power series with zero constant term using Newton iteration, repeatedly updating via fs = fs * (1 - (log(fs) - as)) at doubled precision. It is a method of a FormalPowerSeries template class and depends on existing log, multiply, and truncation routines.",
+"scope": "specialized",
+"specialization": "exponential only, requires zero constant term (adds 1 internally)",
+"also": [],
+"same_as": [
+2820
+]
+},
+{
+"id": 2404,
+"core": "generalized-chinese-remainder-theorem",
+"names": [
+"generalized Chinese remainder theorem",
+"CRT",
+"Chinese remainder theorem",
+"generalized CRT",
+"linear congruence",
+"simultaneous congruences"
+],
+"summary": "Solves a system of linear congruences a_i x congruent to b_i mod m_i by incrementally merging them into one congruence using gcd and modular inverse. It returns the minimal non-negative solution together with the combined modulus, or (0, -1) when the system has no solution.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2404
+]
+},
+{
+"id": 1813,
+"core": "kruskal",
+"names": [
+"Kruskal's algorithm",
+"Kruskal MST",
+"minimum spanning tree Kruskal",
+"Kruskal",
+"MST by Kruskal",
+"Kruskal's minimum spanning tree"
+],
+"summary": "Implements Kruskal's minimum spanning tree algorithm by sorting all added edges by cost and uniting endpoints with a union-find structure, marking used edges and returning the total cost. The Edge type is templated on cost T and the struct inherits from UnionFind.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1813
+]
+},
+{
+"id": 2662,
+"core": "affine-transformation",
+"names": [
+"affine transformation",
+"affine map",
+"lazy segment tree affine update",
+"affine monoid",
+"linear function a*x+b",
+"affine composition"
+],
+"summary": "Defines the monoid of affine transformations x -> a*x+b with operations for applying a map to a value, composing two maps, and their identity elements, packaged for use as a lazy-segment-tree update monoid. It is a parameter helper fragment rather than a standalone algorithm, templated on value and map types that are typically pairs.",
+"scope": "specialized",
+"specialization": "affine maps a*x+b only, provided as a lazy-segment-tree monoid",
+"also": [],
+"same_as": [
+2662
+]
+}
+]

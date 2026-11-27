@@ -1,0 +1,232 @@
+[
+{
+"id": 427,
+"core": "hash-table",
+"names": [
+"hash table",
+"hash map",
+"hash_table",
+"linear probing hash table",
+"open addressing hash table",
+"unordered map"
+],
+"summary": "A hash table mapping Key to Value with O(1) expected insert and lookup using linear probing, exposed through count() and operator[]. The table has a compile-time fixed power-of-two size set by log_size, requires a caller-supplied dummy key for empty slots, and caps the load factor at 0.9.",
+"scope": "specialized",
+"specialization": "compile-time fixed power-of-two size (log_size), linear probing, caller-provided dummy key, max load factor 0.9",
+"also": [],
+"same_as": [
+427
+]
+},
+{
+"id": 557,
+"core": "dummy-data-structure",
+"names": [
+"dummy data structure",
+"dummy_data_structure",
+"null data structure",
+"no-op data structure",
+"empty data structure",
+"placeholder data structure"
+],
+"summary": "A stub data structure exposing an MX alias to Monoid_Dummy and a build() method that ignores its input; it is a fragment/utility rather than a working algorithm. Its only role is to act as a placeholder in generic code that expects a data-structure interface.",
+"scope": "specialized",
+"specialization": "no-op placeholder; build() does nothing, monoid value type is char",
+"also": [],
+"same_as": [
+557
+]
+},
+{
+"id": 556,
+"core": "dummy-monoid",
+"names": [
+"dummy monoid",
+"Monoid_Dummy",
+"trivial monoid",
+"zero monoid",
+"null monoid",
+"constant monoid"
+],
+"summary": "Defines a trivial commutative monoid whose value type is char and whose op and identity both yield 0. This is a utility fragment providing a placeholder monoid, not an algorithm.",
+"scope": "specialized",
+"specialization": "char value type; op() and id() both return 0",
+"also": [],
+"same_as": [
+556
+]
+},
+{
+"id": 1747,
+"core": "heavy-light-decomposition",
+"names": [
+"heavy-light decomposition",
+"HLD",
+"heavy light decomposition",
+"heavy-path decomposition",
+"tree path decomposition",
+"HLD tree"
+],
+"summary": "Decomposes a rooted tree into heavy paths and light edges so that path and subtree operations run in O(log^2 N) on a lazy segment tree. This version hard-wires additive path updates and maximum path/subtree queries, supports values on vertices or edges via VALS_EDGES, and requires the root to be vertex 0.",
+"scope": "specialized",
+"specialization": "additive path updates and max path/subtree queries only; root fixed to 0; vertex or edge values chosen at compile time",
+"also": [],
+"same_as": [
+1747,
+1760
+]
+},
+{
+"id": 1760,
+"core": "heavy-light-decomposition",
+"names": [
+"heavy-light decomposition",
+"HLD",
+"heavy light decomposition",
+"heavy-path decomposition",
+"tree path decomposition",
+"HLD tree"
+],
+"summary": "Decomposes a rooted tree into heavy paths and light edges so that path and subtree operations run in O(log^2 N) on a lazy segment tree. This version tracks depth to walk from the deeper path head, hard-wires additive path updates and maximum path/subtree queries, supports vertex or edge values, and requires root 0.",
+"scope": "specialized",
+"specialization": "additive path updates and max path/subtree queries only; root fixed to 0; vertex or edge values chosen at compile time",
+"also": [],
+"same_as": [
+1747,
+1760
+]
+},
+{
+"id": 2553,
+"core": "power-table",
+"names": [
+"power table",
+"power_table",
+"table of powers",
+"power sequence",
+"exponentiation table",
+"powers precomputation"
+],
+"summary": "Provides two precomputation helpers: power_table_1 returns a^i for i=0..N, and power_table_2 returns i^e for i=0..N using prime factorization and repeated multiplication over multiples of prime powers. The routines are templated on a modular type mint and require an external prime_table, with no support for non-modular values.",
+"scope": "specialized",
+"specialization": "modular mint values only; requires prime_table; computes only a^i or i^e up to N",
+"also": [],
+"same_as": [
+2553
+]
+},
+{
+"id": 955,
+"core": "van-emde-boas-tree",
+"names": [
+"van Emde Boas tree",
+"vEB tree",
+"vEB-tree",
+"van Emde Boas",
+"VEB tree",
+"van-emde-boas tree"
+],
+"summary": "A van Emde Boas tree supporting insert, erase, containment, minimum, maximum, successor and predecessor queries in O(log log U) over a fixed universe. It is implemented recursively with a bitmask base case at the lowest level and a compile-time LOG parameter that fixes the universe size.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+955
+]
+},
+{
+"id": 2626,
+"core": "smallest-prime-factor-sieve",
+"names": [
+"smallest prime factor sieve",
+"SPF sieve",
+"spf table",
+"smallest prime factor table",
+"sieve of Eratosthenes",
+"SPF table"
+],
+"summary": "Computes the smallest prime factor of every integer in [0, LIM], storing -1 for 0 and 1, using a sieve driven by an external prime_table. The implementation is hard-wired to int output and a runtime limit, marking even numbers with 2 before processing odd primes.",
+"scope": "specialized",
+"specialization": "int output array; 0 and 1 set to -1; requires prime_table; smallest prime factor only",
+"also": [],
+"same_as": [
+2626
+]
+},
+{
+"id": 2186,
+"core": "tree-hashing",
+"names": [
+"tree hash",
+"tree hashing",
+"tree isomorphism hash",
+"AHU tree hash",
+"rooted tree hash",
+"tree hash function"
+],
+"summary": "Computes a randomized hash of a rooted tree by combining salted per-level hashes of children, intended for testing tree isomorphism. It uses three fixed moduli with random per-level salts, provides root_hash and de_pair helpers, and also exposes a std::hash specialization.",
+"scope": "specialized",
+"specialization": "rooted trees only; three fixed moduli (1000000007, 999999937, 2147483587) with random per-level salts",
+"also": [],
+"same_as": [
+2186
+]
+},
+{
+"id": 2456,
+"core": "mobius-function",
+"names": [
+"M\u00f6bius function",
+"mobius function",
+"mu function",
+"M\u00f6bius sieve",
+"mobius table",
+"divisor mobius transform"
+],
+"summary": "Computes the Mobius function mu[1..N] by starting with mu[1]=1 and applying an external divisor_mobius transform over the range. The output container is templated on T and no other arithmetic table is produced.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2456
+]
+},
+{
+"id": 903,
+"core": "splay-tree",
+"names": [
+"splay tree",
+"splay_tree",
+"implicit splay tree",
+"splay tree by id",
+"self-adjusting binary search tree",
+"SplayTreeById"
+],
+"summary": "A splay tree over a sequence indexed by position (SplayTreeById) supporting kth access, cut/join, insertion, reversal, range lazy updates and aggregate queries in amortized O(log N). The public API is parameterized by key K, aggregate S and lazy tag F via function pointers, and op must be commutative for reversals to work.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+903
+]
+},
+{
+"id": 3458,
+"core": "rolling-hash",
+"names": [
+"rolling hash",
+"rolling-hash",
+"polynomial hash",
+"Rabin-Karp hash",
+"string hash",
+"rolling hash cumulative sum"
+],
+"summary": "Implements a rolling hash over characters using four fixed primes with randomized bases, with concatenation, subtraction and shifting operators plus a prefix-sum wrapper for O(1) range hashes. A segment-tree monoid adaptor is included but explicitly noted as slow, and the hash is limited to char/string input.",
+"scope": "specialized",
+"specialization": "four fixed primes with random bases; char/string input; prefix-sum range hashes and a slow segment-tree monoid adaptor",
+"also": [],
+"same_as": [
+3458
+]
+}
+]

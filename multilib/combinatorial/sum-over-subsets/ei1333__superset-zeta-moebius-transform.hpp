@@ -1,0 +1,34 @@
+// Source: https://github.com/ei1333/library/blob/5b877b0d84925a027fafa142d3550f3b74efc0ea/math/fft/superset-zeta-moebius-transform.hpp
+#pragma once
+
+#include <cassert>
+#include <vector>
+
+/**
+ * @brief Superset Zeta/Moebius Transform (上位集合のゼータ/メビウス変換)
+ */
+template <typename T>
+void superset_zeta_transform(std::vector<T>& f) {
+  const int n = (int)f.size();
+  assert((n & (n - 1)) == 0);
+  for (int i = 1; i < n; i <<= 1) {
+    for (int j = 0; j < n; j += i << 1) {
+      for (int k = 0; k < i; k++) {
+        f[j + k] += f[j + k + i];
+      }
+    }
+  }
+}
+
+template <typename T>
+void superset_moebius_transform(std::vector<T>& f) {
+  const int n = (int)f.size();
+  assert((n & (n - 1)) == 0);
+  for (int i = 1; i < n; i <<= 1) {
+    for (int j = 0; j < n; j += i << 1) {
+      for (int k = 0; k < i; k++) {
+        f[j + k] -= f[j + k + i];
+      }
+    }
+  }
+}

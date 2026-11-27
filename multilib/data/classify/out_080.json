@@ -1,0 +1,232 @@
+[
+{
+"id": 316,
+"core": "connected-components",
+"names": [
+"connected components",
+"connected-components",
+"union-find components",
+"DSU connected components",
+"blackbox unionfind",
+"CC"
+],
+"summary": "Computes the connected components of an N-vertex graph by a BFS-like traversal, returning a UnionFind that merges all vertices of each component in O(N + number of visited edges) time. It uses a black-box interface: set_used(v) marks a vertex as consumed and find_unused(v) returns the next unvisited neighbor (or -1), so the graph never needs to be materialized.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+316
+]
+},
+{
+"id": 1796,
+"core": "merge-intervals",
+"names": [
+"merge intervals",
+"merge-intervals",
+"merge overlapping intervals",
+"interval merging",
+"union of intervals",
+"interval graph connected components"
+],
+"summary": "Given N half-open intervals [L_i, R_i), it unions every pair with nonempty intersection and returns the resulting grouping as a UnionFind. It sorts by left endpoint (ties by decreasing right endpoint), merges contained intervals into their container, deletes them, and then joins adjacent surviving intervals whose intersection is nonempty.",
+"scope": "specialized",
+"specialization": "interval graphs only: half-open intervals [L, R); only intersecting intervals are unioned",
+"also": [],
+"same_as": [
+1796
+]
+},
+{
+"id": 1352,
+"core": "breadth-first-search",
+"names": [
+"BFS",
+"breadth-first search",
+"breadth-first-search",
+"blackbox BFS",
+"level-order traversal",
+"unweighted shortest path BFS"
+],
+"summary": "Computes shortest-path distances from a source s in an unweighted graph together with a parent tree, returning (dist, par) in O(N + number of edges) time. It accesses the graph only through set_used(v) and find_unused(v) callbacks instead of an explicit adjacency list, matching the other blackbox helpers.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1352
+]
+},
+{
+"id": 1479,
+"core": "complement-graph-connected-components",
+"names": [
+"complement graph connected components",
+"complement-graph-connected-components",
+"complement graph unionfind",
+"co-graph components",
+"connected components of complement graph",
+"blackbox complement unionfind"
+],
+"summary": "Computes the connected components of the complement of a given graph and returns them as a UnionFind. It reuses the complement-traversal trick (mark neighbors in NG, scan a shrinking 'yet' list for non-neighbors) so the complement is never materialized.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1479
+]
+},
+{
+"id": 2230,
+"core": "kruskal-reconstruction-tree",
+"names": [
+"Kruskal reconstruction tree",
+"kruskal-reconstruction-tree",
+"Kruskal tree",
+"union tree",
+"merge tree",
+"DSU merge tree"
+],
+"summary": "Builds a tree that records a merge sequence on N elements: the q-th union creates node N+q linked to the roots of the two merged components, with an optional final root joining all remaining components. It uses only UnionFind find/merge operations and returns a Graph<int, 1> representing the merge (Kruskal reconstruction) tree.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2230
+]
+},
+{
+"id": 645,
+"core": "persistent-union-find",
+"names": [
+"persistent union-find",
+"persistent-union-find",
+"persistent DSU",
+"persistent disjoint set union",
+"dynamic unionfind",
+"versioned union-find"
+],
+"summary": "A union-find whose parent/size array is a Dynamic_Array and whose operations take and return a node pointer c, so that with PERSISTENT=true each merge produces a new version. It provides new_root, root, union-by-size merge, and size queries, and deliberately omits path compression.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+645
+]
+},
+{
+"id": 2136,
+"core": "topological-sort",
+"names": [
+"topological sort",
+"topological-sort",
+"toposort",
+"topological ordering",
+"DFS postorder toposort",
+"topo sort"
+],
+"summary": "Returns a topological order of an N-vertex DAG, obtained by reversing the post-order of a DFS, and can optionally verify the order with a second traversal. The graph is provided only through init(), set_used(v), and find_unused(v) callbacks, and verification returns an empty vector if any vertex still has an unused outgoing edge.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2136
+]
+},
+{
+"id": 1403,
+"core": "kosaraju",
+"names": [
+"Kosaraju",
+"kosaraju",
+"Kosaraju's algorithm",
+"Kosaraju-Sharir",
+"SCC via two DFS",
+"strongly connected components (Kosaraju)"
+],
+"summary": "Finds the strongly connected components of a graph with Kosaraju's two-phase DFS (first on G for a finishing order, then on the reverse graph), returning the component count and a comp array. It is adapted to the black-box callback style via set_used(v, rev) and find_unused(v, rev), and a comment warns that the visited edges alone do not give the SCC DAG.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1403
+]
+},
+{
+"id": 1402,
+"core": "boruvka",
+"names": [
+"Boruvka",
+"boruvka",
+"Boruvka's algorithm",
+"Sollin's algorithm",
+"minimum spanning tree (Boruvka)",
+"Boruvka MST"
+],
+"summary": "Implements minimum spanning forest construction, chiefly via two Boruvka variants (a plain callback version and an incremental-data-structure version) plus an additional O(N^2) Prim routine driven by a cost function. Each Boruvka round finds the cheapest outgoing edge per component through callbacks and merges endpoints with a UnionFind, while the incremental variant alternates forward and reverse init/add/find passes.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"prim"
+],
+"same_as": [
+1402
+]
+},
+{
+"id": 1477,
+"core": "complement-graph-bfs",
+"names": [
+"complement graph BFS",
+"complement-graph-bfs",
+"BFS on complement graph",
+"complement BFS",
+"co-graph BFS",
+"BFS in the complement graph"
+],
+"summary": "Runs a breadth-first search from s on the complement of the given graph, returning (dist, par) in O(N^2) worst-case time. It marks the popped vertex's neighbors in an NG array and repeatedly scans a shrinking 'yet' list to discover non-neighbors, so the complement graph is never built explicitly.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1477
+]
+},
+{
+"id": 294,
+"core": "potentialized-union-find",
+"names": [
+"potentialized union-find",
+"potentialized-union-find",
+"weighted union-find",
+"weighted DSU",
+"potential DSU",
+"rollback potentialized union-find"
+],
+"summary": "A union-find that attaches to every vertex a Group element as a potential relative to its parent, so merge(a, b, x) joins components with potential difference x and get(v) returns the root together with the accumulated potential from v. All parent, size, and potential writes go through a Rollback_Array, enabling time-stamped rollback with time()/rollback(t), and path compression is intentionally avoided.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+294
+]
+},
+{
+"id": 340,
+"core": "dual-union-find",
+"names": [
+"dual union-find",
+"dual-union-find",
+"dual DSU",
+"component-apply point-get union-find",
+"monoid DSU with lazy propagation",
+"dual disjoint set union"
+],
+"summary": "A Monoid-parameterized union-find that supports merge plus apply(x, a) to update an entire component and get(x) to read the value accumulated at a single vertex. It keeps a value at each node that is pushed down along parent links during root() path compression and installs a fresh artificial root on each merge, giving amortized near-constant-time operations.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+340
+]
+}
+]

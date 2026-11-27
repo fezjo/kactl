@@ -1,0 +1,62 @@
+[
+{
+"id": 185,
+"file": "multilib/data-structures/2d-prefix-sum/NyaanNyaan__2d-cumulative-sum.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 186,
+"file": "multilib/data-structures/2d-prefix-sum/ei1333__cumulative-sum-2d.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 691,
+"file": "multilib/data-structures/prefix-sums/ei1333__cumulative-sum.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 360,
+"file": "multilib/data-structures/fenwick-tree-2d/NyaanNyaan__2d-binary-indexed-tree.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 693,
+"file": "multilib/data-structures/prefix-sums/other/kmyk__cumulative-sum.inc.cpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 188,
+"file": "multilib/data-structures/2d-prefix-sum/other/ShahjalalShohag__Prefix_Sum_2D.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 189,
+"file": "multilib/data-structures/2d-prefix-sum/other/bqi343__PrefixSums__9.1_.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 755,
+"file": "multilib/data-structures/segment-tree-2d/NyaanNyaan__2d-segment-tree.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 388,
+"file": "multilib/data-structures/fenwick-tree/NyaanNyaan__binary-indexed-tree.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 361,
+"file": "multilib/data-structures/fenwick-tree-2d/NyaanNyaan__dynamic-binary-indexed-tree-2d.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 690,
+"file": "multilib/data-structures/prefix-sums/beet-aizu__cumulativesum.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 187,
+"file": "multilib/data-structures/2d-prefix-sum/maspypy__cumsum_2d.hpp",
+"repo": "maspypy/library"
+}
+]

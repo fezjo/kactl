@@ -1,0 +1,80 @@
+// Source: https://github.com/ei1333/library/blob/5b877b0d84925a027fafa142d3550f3b74efc0ea/string/z-algorithm.hpp
+/**
+ * @brief Z Algorithm
+ * @see https://heno239.hatenablog.com/entry/2020/07/07/140651
+ *
+ */
+#pragma once
+
+#include <queue>
+#include <vector>
+
+template <typename T = char>
+struct ZAlgorithm {
+ private:
+  std::vector<T> s;
+  std::vector<int> deleted;
+  std::vector<std::vector<int> > delete_hist;
+  std::vector<int> z;
+  std::queue<int> cur;
+
+ public:
+  ZAlgorithm() : delete_hist{{}} {}
+
+  template <typename S>
+  ZAlgorithm(const S& s) : ZAlgorithm() {
+    for (auto& c : s) add(c);
+  }
+
+  void add(const T& c) {
+    s.emplace_back(c);
+    delete_hist.emplace_back();
+    deleted.emplace_back(0);
+    z.emplace_back(0);
+    z[0]++;
+
+    int len = (int)s.size();
+    if (len == 1) return;
+    if (s[0] == c)
+      cur.emplace(len - 1);
+    else
+      deleted[len - 1] = 1;
+
+    auto set = [&](int t, int len) {
+      deleted[t] = 1;
+      delete_hist[len].emplace_back(t);
+      z[t] = len - t - 1;
+    };
+
+    while (not cur.empty()) {
+      int t = cur.front();
+      if (deleted[t]) {
+        cur.pop();
+      } else if (s[len - t - 1] == s.back()) {
+        break;
+      } else {
+        set(t, len);
+        cur.pop();
+      }
+    }
+
+    if (not cur.empty()) {
+      int t = cur.front();
+      for (auto& p : delete_hist[len - t]) {
+        set(p + t, len);
+      }
+    }
+  }
+
+  int get(int k) const { return deleted[k] ? z[k] : (int)s.size() - k; }
+
+  int operator[](int k) const { return get(k); }
+
+  std::vector<int> get() {
+    std::vector<int> ret(s.size());
+    for (int i = 0; i < (int)s.size(); i++) {
+      ret[i] = get(i);
+    }
+    return ret;
+  }
+};

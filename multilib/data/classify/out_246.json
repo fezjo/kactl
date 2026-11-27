@@ -1,0 +1,232 @@
+[
+{
+"id": 1730,
+"core": "gomory-hu-tree",
+"names": [
+"Gomory-Hu tree",
+"gomory-hu-tree",
+"Gomory Hu tree",
+"cut-equivalent tree",
+"cut tree",
+"planar Gomory-Hu tree"
+],
+"summary": "Builds a Gomory-Hu (cut-equivalent) tree of an undirected weighted planar graph and reports the sum of cut weight times component-size product modulo 998244353. It exploits the planar embedding via face/cycle traversal plus a priority queue of contracted edges, so it is restricted to planar graphs.",
+"scope": "specialized",
+"specialization": "planar graphs only (requires a planar embedding / face traversal)",
+"also": [],
+"same_as": [
+1730
+]
+},
+{
+"id": 2012,
+"core": "planarity-testing",
+"names": [
+"planarity testing",
+"planarity-testing",
+"planarity test",
+"planarity check",
+"is_planar",
+"left-right planarity algorithm"
+],
+"summary": "Tests whether an undirected graph is planar using DFS low/preorder numbers, up/down edge classification and a parity DSU for the embedding constraints. It is a self-contained boolean is_planar function that assumes a simple graph with no loops or multiedges and has O(n^2) worst case despite being fast in practice.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2012
+]
+},
+{
+"id": 2608,
+"core": "segmented-sieve",
+"names": [
+"segmented sieve",
+"segmented-sieve",
+"segmented sieve of Eratosthenes",
+"sieve of Eratosthenes",
+"prime sieve",
+"range prime sieve"
+],
+"summary": "Generates all primes in an arbitrary interval [lo, hi) (or [0, n)) with a segmented sieve: small primes up to the square-root bound are sieved once and then used to mark each block. It returns a vector of 64-bit primes and includes a driver that reads many query ranges.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2608
+]
+},
+{
+"id": 1999,
+"core": "offline-dynamic-mst",
+"names": [
+"offline dynamic MST",
+"offline-dynamic-mst",
+"dynamic MST offline",
+"divide and conquer dynamic MST",
+"CDQ dynamic MST",
+"dynamic minimum spanning tree"
+],
+"summary": "Answers offline queries that change edge weights by divide-and-conquer over the time axis with a rollback DSU and a must-MST/maybe-MST contraction step, printing the MST weight after each query. It is a self-contained offline solver (no online updates) using fixed-size arrays for up to 1e5 edges and queries.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1999
+]
+},
+{
+"id": 2494,
+"core": "modular-exponentiation",
+"names": [
+"modular exponentiation",
+"modular-exponentiation",
+"binary exponentiation",
+"exponentiation by squaring",
+"fast power",
+"modpow"
+],
+"summary": "Computes b^e modulo 1000000007 by binary exponentiation (square-and-multiply) in O(log e) time. It is a tiny header-style function with the modulus hard-wired as a global constant.",
+"scope": "specialized",
+"specialization": "fixed modulus 1000000007",
+"also": [],
+"same_as": [
+2494,
+2501
+]
+},
+{
+"id": 2501,
+"core": "modular-exponentiation",
+"names": [
+"modular exponentiation",
+"modular-exponentiation",
+"binary exponentiation",
+"exponentiation by squaring",
+"fast power",
+"modpow"
+],
+"summary": "Computes b^e modulo 1000000007 by binary exponentiation (square-and-multiply) in O(log e) time. It is a tiny header-style function with the modulus hard-wired as a global constant.",
+"scope": "specialized",
+"specialization": "fixed modulus 1000000007",
+"also": [],
+"same_as": [
+2494,
+2501
+]
+},
+{
+"id": 1942,
+"core": "min-cost-max-flow",
+"names": [
+"min-cost-max-flow",
+"min cost max flow",
+"minimum cost maximum flow",
+"min-cost flow",
+"cost-scaling push-relabel",
+"push-relabel min-cost flow"
+],
+"summary": "Computes a maximum flow of minimum cost, tolerating negative-cost cycles, with a cost-scaling push-relabel algorithm in O(flow * log(V*C)) time. The templated struct exposes add_edge, max_flow and minCostMaxFlow, and internally scales integer costs by the number of vertices.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1942
+]
+},
+{
+"id": 3056,
+"core": "negabinary",
+"names": [
+"negabinary",
+"negative base",
+"negative-base binary",
+"base -2 representation",
+"negabinary arithmetic",
+"base minus two"
+],
+"summary": "Implements base -2 (negabinary) arithmetic with conversion to/from decimal, sign and equality tests, negation, addition, subtraction and multiplication/division by two. It is a collection of standalone string-based routines for the fixed base -2 representation rather than a general big-integer library.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3056
+]
+},
+{
+"id": 3281,
+"core": "linear-basis",
+"names": [
+"linear basis",
+"linear-basis",
+"xor basis",
+"XOR basis",
+"GF(2) basis",
+"reduced row echelon form basis"
+],
+"summary": "Provides an XOR linear basis over GF(2) with insertion, maximum-XOR query and reduction to reduced row echelon form, then uses it to answer tree-path maximum-XOR queries based on parity of per-bit counts. The basis is hard-wired to 30-bit integers.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3281
+]
+},
+{
+"id": 3118,
+"core": "polynomial-resultant",
+"names": [
+"polynomial resultant",
+"polynomial-resultant",
+"resultant",
+"Sylvester resultant",
+"resultant via Euclidean algorithm",
+"determinant of permutant matrix"
+],
+"summary": "Computes the determinant of an n-by-n permutant matrix modulo 1e9+7 by reducing it to the resultant of x^n-1 and the polynomial derived from the permutation. It implements polynomial remainder and an Euclidean resultant routine over the fixed prime modulus, and returns zero when the permutation has more than one cycle.",
+"scope": "specialized",
+"specialization": "fixed modulus 1000000007",
+"also": [],
+"same_as": [
+3118
+]
+},
+{
+"id": 2315,
+"core": "discrete-root",
+"names": [
+"discrete root",
+"discrete-root",
+"k-th root modulo prime",
+"discrete kth root",
+"baby-step giant-step",
+"primitive root"
+],
+"summary": "Finds integers x with x^k = a (mod m) for prime m using a primitive root and a baby-step giant-step search, returning one solution or -1 if none exists. It is restricted to moduli that possess a primitive root and hard-wires the prime case with phi = m-1.",
+"scope": "specialized",
+"specialization": "prime modulus (or any modulus with a primitive root); returns a single root",
+"also": [],
+"same_as": [
+2315
+]
+},
+{
+"id": 2328,
+"core": "modular-remainder-minimum",
+"names": [
+"modular remainder minimum",
+"modular-remainder-minimum",
+"minRemainder",
+"min of modular arithmetic progression",
+"minimum modular linear function",
+"Euclidean modular minimum"
+],
+"summary": "Provides minBetween and minRemainder, which compute the smallest reachable value of A*x - B*y inside an interval and the minimum of (A*x+C) mod B for 0 <= x <= M via a recursive Euclidean-style reduction. These are specialized utilities assuming 0 <= L <= R < B and A*B < 2^62.",
+"scope": "specialized",
+"specialization": "minima of modular arithmetic progressions; assumes 0 <= L <= R < B and A*B < 2^62",
+"also": [],
+"same_as": [
+2328
+]
+}
+]

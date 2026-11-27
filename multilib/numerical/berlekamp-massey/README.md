@@ -1,0 +1,24 @@
+# berlekamp-massey
+
+numerical · 5 at the top level (kactl / tier 1) · 9 in `other/` (tier 2)
+
+Recovers the shortest linear recurrence (connection/minimal polynomial) that generates a given sequence over a field, using only its first 2n terms. Runs in O(n^2) field operations; several variants also evaluate arbitrary k-th terms in O(n^2 log k) via Kitamasa or polynomial exponentiation.
+
+Also called: minimal-linear-recurrence, shortest-linear-recurrence, linear-recurrence, connection-polynomial, minimal-polynomial, kitamasa
+
+| file | source | scope | notes | original |
+|---|---|---|---|---|
+| [BerlekampMassey.h](BerlekampMassey.h) | kth/kactl | specialized: fixed modulus (global mod) with ll arithmetic; field inverse via modpow |  | [content/numerical/BerlekampMassey.h](../../../content/numerical/BerlekampMassey.h) |
+| [NyaanNyaan__berlekamp-massey.hpp](NyaanNyaan__berlekamp-massey.hpp) | NyaanNyaan/library | general |  | [fps/berlekamp-massey.hpp](https://github.com/NyaanNyaan/library/blob/b3981adc80a800b2584980b01821324ea6c77183/fps/berlekamp-massey.hpp) |
+| [NyaanNyaan__nth-term.hpp](NyaanNyaan__nth-term.hpp) | NyaanNyaan/library | multi | multi-purpose file, main folder: linear-recurrence | [fps/nth-term.hpp](https://github.com/NyaanNyaan/library/blob/b3981adc80a800b2584980b01821324ea6c77183/fps/nth-term.hpp) |
+| [beet-aizu__berlekampmassey.cpp](beet-aizu__berlekampmassey.cpp) | beet-aizu/library | general |  | [polynomial/berlekampmassey.cpp](https://github.com/beet-aizu/library/blob/4f26a088ff995dd9fc2612dbbafef9b56bdb0c61/polynomial/berlekampmassey.cpp) |
+| [ei1333__berlekamp-massey.hpp](ei1333__berlekamp-massey.hpp) | ei1333/library | general |  | [math/fps/berlekamp-massey.hpp](https://github.com/ei1333/library/blob/5b877b0d84925a027fafa142d3550f3b74efc0ea/math/fps/berlekamp-massey.hpp) |
+| [other/ShahjalalShohag__BerleKamp_Massey.cpp](other/ShahjalalShohag__BerleKamp_Massey.cpp) | ShahjalalShohag/code-library | multi | also: modint, linear-recurrence | [Math/BerleKamp Massey.cpp](https://github.com/ShahjalalShohag/code-library/blob/0884be6ab81fce26b8bba76d6013b3fcaadd92fd/Math/BerleKamp%20Massey.cpp) |
+| [other/ShahjalalShohag__Generating_Function_of_a_Linear_Recurrence.cpp](other/ShahjalalShohag__Generating_Function_of_a_Linear_Recurrence.cpp) | ShahjalalShohag/code-library | general |  | [Math/Generating Function of a Linear Recurrence.cpp](https://github.com/ShahjalalShohag/code-library/blob/0884be6ab81fce26b8bba76d6013b3fcaadd92fd/Math/Generating%20Function%20of%20a%20Linear%20Recurrence.cpp) |
+| [other/ShahjalalShohag__Reeds_Sloane_Algorithm.cpp](other/ShahjalalShohag__Reeds_Sloane_Algorithm.cpp) | ShahjalalShohag/code-library | multi | multi-purpose file, main folder: reeds-sloane | [Math/Reeds Sloane Algorithm.cpp](https://github.com/ShahjalalShohag/code-library/blob/0884be6ab81fce26b8bba76d6013b3fcaadd92fd/Math/Reeds%20Sloane%20Algorithm.cpp) |
+| [other/bicsi__BerlekampMassey.h](other/bicsi__BerlekampMassey.h) | bicsi/kactl (rewrite of the kactl file) | specialized: ModInt arithmetic with a fixed modulus |  | [content/numerical/BerlekampMassey.h](https://github.com/bicsi/kactl/blob/eed10bfe157207e25ae22d6a2830044dda8d4073/content/numerical/BerlekampMassey.h) |
+| [other/bqi343__LinRec2.h](other/bqi343__LinRec2.h) | bqi343/cp-notebook | specialized: minimal linear recurrence only; arbitrary modulus handled via prime powers and CRT |  | [Implementations/content/numerical/Misc/LinRec2.h](https://github.com/bqi343/cp-notebook/blob/292c614b7b83c355b188234966b3b336bc009f16/Implementations/content/numerical/Misc/LinRec2.h) |
+| [other/bqi343__LinearRecurrence.h](other/bqi343__LinearRecurrence.h) | bqi343/cp-notebook | multi | also: kitamasa | [Implementations/content/numerical/Misc/LinearRecurrence.h](https://github.com/bqi343/cp-notebook/blob/292c614b7b83c355b188234966b3b336bc009f16/Implementations/content/numerical/Misc/LinearRecurrence.h) |
+| [other/brunomaletta__berlekampMassey.cpp](other/brunomaletta__berlekampMassey.cpp) | brunomaletta/Biblioteca | general |  | [Codigo/Matematica/berlekampMassey.cpp](https://github.com/brunomaletta/Biblioteca/blob/967190dc9973782e9feb3328691ead3168b47f87/Codigo/Matematica/berlekampMassey.cpp) |
+| [other/indy256__linear_recurrence.cpp](other/indy256__linear_recurrence.cpp) | indy256/codelibrary | multi | multi-purpose file, main folder: linear-recurrence | [cpp/numbertheory/linear_recurrence.cpp](https://github.com/indy256/codelibrary/blob/3f9b810e4043260aab8127465fc392c0a81c21b4/cpp/numbertheory/linear_recurrence.cpp) |
+| [other/ngthanhtrung23__LinearRecurrence_BerlekampMassey.h](other/ngthanhtrung23__LinearRecurrence_BerlekampMassey.h) | ngthanhtrung23/ACM_Notebook_new | multi | also: kitamasa | [Math/LinearRecurrence_BerlekampMassey.h](https://github.com/ngthanhtrung23/ACM_Notebook_new/blob/4bd4c2e20d4504a5465c400c90861aed369f2c1c/Math/LinearRecurrence_BerlekampMassey.h) |

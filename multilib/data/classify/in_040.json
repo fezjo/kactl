@@ -1,0 +1,62 @@
+[
+{
+"id": 132,
+"file": "multilib/combinatorial/permutation-kth-root/maspypy__kth_root_permutation.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1931,
+"file": "multilib/graph/min-cost-interval-permutation/maspypy__min_cost_cycle_interval_permutation.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2395,
+"file": "multilib/number-theory/integer-kth-root/maspypy__integer_kth_root.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 137,
+"file": "multilib/combinatorial/permutation-rank/other/spaghetti-source__permutation_hash.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 2394,
+"file": "multilib/number-theory/integer-kth-root/ei1333__kth-root-integer.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 138,
+"file": "multilib/combinatorial/permutation-rank/other/spaghetti-source__permutation_index.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 2393,
+"file": "multilib/number-theory/integer-kth-root/NyaanNyaan__kth-root-integral.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 965,
+"file": "multilib/data-structures/wavelet-tree/WaveletTree.h",
+"repo": "kth/kactl"
+},
+{
+"id": 139,
+"file": "multilib/combinatorial/permutation-rank/other/spaghetti-source__permutation_index_general.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 631,
+"file": "multilib/data-structures/permutation-tree/ei1333__permutation-tree.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 2848,
+"file": "multilib/numerical/fps-from-log-derivative/maspypy__from_log_differentiation.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2392,
+"file": "multilib/number-theory/integer-kth-root/NyaanNyaan__isqrt.hpp",
+"repo": "NyaanNyaan/library"
+}
+]

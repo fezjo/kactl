@@ -1,0 +1,238 @@
+[
+{
+"id": 448,
+"core": "segment-tree-beats",
+"names": [
+"segment tree beats",
+"segment-tree-beats",
+"range linear add range min segment tree",
+"linear-add range-min segment tree",
+"kinetic segment tree beats",
+"beats segment tree"
+],
+"summary": "Supports range addition of a linear function a*x+b to an array and range-minimum queries in logarithmic time using a segment tree whose nodes store convex-hull endpoints. Distinctive: it is templated on value types T, T2 and T3, takes an explicit identity ti for empty ranges, and keeps per-node lazy coefficients lza and lzb instead of a general monoid.",
+"scope": "specialized",
+"specialization": "range add of linear function a*x+b and range minimum query only",
+"also": [],
+"same_as": [
+448,
+449,
+774
+]
+},
+{
+"id": 774,
+"core": "segment-tree-beats",
+"names": [
+"segment tree beats",
+"segment-tree-beats",
+"beats segment tree",
+"beats monoid segment tree",
+"chmin chmax segment tree",
+"range chmin range max segment tree"
+],
+"summary": "Provides a generic segment-tree-beats framework with point set/get, range product queries and range application of a lazy tag, using a fail predicate to trigger local recomputation in amortized log-squared time. Distinctive: it is parameterized by a BeatsMonoid supplying op, mapping, composition, identity and fail, and uses a power-of-two iterative layout with explicit propagation.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+448,
+449,
+774
+]
+},
+{
+"id": 449,
+"core": "segment-tree-beats",
+"names": [
+"segment tree beats",
+"segment-tree-beats",
+"kinetic beats",
+"beats kinetic",
+"range linear add range max segment tree",
+"kinetic segment tree beats"
+],
+"summary": "Supports range updates y[i] += a*x[i]+b with a >= 0 and range maximum or minimum queries that return the index, x and y of the extremum in amortized logarithmic time via segment-tree beats. Distinctive: the monoid tracks a next-change threshold and a fail flag, x values need not be monotone, and the file defines both Beats_Kinetic_Max and Beats_Kinetic_Min for types T1 and T2.",
+"scope": "specialized",
+"specialization": "range add a*x+b with a>=0 and range max/min with arg-extremum only; x values need not be sorted",
+"also": [],
+"same_as": [
+448,
+449,
+774
+]
+},
+{
+"id": 803,
+"core": "segment-tree",
+"names": [
+"segment tree",
+"segment-tree",
+"seg tree",
+"range query segment tree",
+"monoid segment tree",
+"static segment tree"
+],
+"summary": "Implements a monoid segment tree with point set/get, range product over [l,r), full product, and find_first/find_last binary searches, each in logarithmic time. Distinctive: it is parameterized by a Monoid type with an associative op and identity e, uses a plain power-of-two iterative array with no lazy tags, and returns std::optional from the search helpers.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+803,
+845
+]
+},
+{
+"id": 735,
+"core": "range-tree",
+"names": [
+"range tree",
+"range-tree",
+"2D range tree",
+"two-dimensional range tree",
+"segment tree of sorted lists",
+"layered range tree"
+],
+"summary": "Implements a static two-dimensional range tree over points (x,y) with point updates apply(x,y,a) and rectangle queries prod(l,d,r,u) in logarithmic squared time. Distinctive: every x-node holds a sorted y-list and a Monoid2D aggregate array, points are deduplicated and indexed by lower_bound, and the structure is restricted to two dimensions with an offline build.",
+"scope": "specialized",
+"specialization": "static 2-dimensional points, rectangle queries with monoid aggregation",
+"also": [],
+"same_as": [
+735
+]
+},
+{
+"id": 450,
+"core": "kinetic-tournament",
+"names": [
+"kinetic tournament",
+"kinetic-tournament",
+"kinetic tree",
+"kinetic segment tree",
+"kinetic heap",
+"line envelope tournament tree"
+],
+"summary": "Implements a kinetic tournament over pairs (A[i],B[i]) with point updates, range-minimum queries of A[i]*T+B[i], and a heaten operation that raises a global temperature, giving logarithmic update/query and amortized log-squared heaten. Distinctive: each node stores the winning line and a melting temperature for its subtree, recomputation is deferred until the melting temperature is reached, and it requires nonnegative coefficients and a nondecreasing temperature.",
+"scope": "specialized",
+"specialization": "kinetic lines with global nondecreasing temperature and point updates only",
+"also": [],
+"same_as": [
+450
+]
+},
+{
+"id": 514,
+"core": "lazy-segment-tree",
+"names": [
+"lazy segment tree",
+"lazy-segment-tree",
+"lazy segtree",
+"lazy propagation segment tree",
+"AtCoder lazysegtree",
+"segment tree with lazy propagation"
+],
+"summary": "Implements the AtCoder lazy segment tree with point set/get/apply, range apply and range product over [l,r), full product, and max_right/min_left searches in logarithmic time per operation. Distinctive: it is templated on data type S, tag type F and function pointers op, e, mapping, composition and id, with composition(f,g) defined as applying g then f.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+514
+]
+},
+{
+"id": 493,
+"core": "range-add-range-min-segment-tree",
+"names": [
+"range add range min",
+"range-add-range-min-segment-tree",
+"range add range minimum segment tree",
+"difference array segment tree",
+"prefix sum segment tree for range add range min",
+"range add range argmin segment tree"
+],
+"summary": "Supports range add on [l,r) and range minimum with argmin queries, together with prefix, suffix, all-range adds and point sets, in logarithmic time using a segment tree over the array of differences. Distinctive: monoid nodes store sum, min and idx of prefix sums of differences, the prefix sum before L is added back at query time, a global lazy offset handles prefix adds, and no INF arithmetic is provided.",
+"scope": "specialized",
+"specialization": "range add and range minimum with argmin index only, via prefix sums of differences",
+"also": [],
+"same_as": [
+493
+]
+},
+{
+"id": 491,
+"core": "range-add-range-max-segment-tree",
+"names": [
+"range add range max",
+"range-add-range-max-segment-tree",
+"range add range maximum segment tree",
+"difference array segment tree for max",
+"range add range argmax segment tree",
+"prefix sum segment tree for range add range max"
+],
+"summary": "Supports range add on [l,r) and range maximum with argmax queries, together with prefix, suffix, all-range adds and point sets, in logarithmic time using a segment tree over the array of differences. Distinctive: monoid nodes store sum, max and idx of prefix sums of differences, the prefix sum before L is added back at query time, a global lazy offset handles prefix adds, and no INF arithmetic is provided.",
+"scope": "specialized",
+"specialization": "range add and range maximum with argmax index only, via prefix sums of differences",
+"also": [],
+"same_as": [
+491
+]
+},
+{
+"id": 971,
+"core": "wavelet-matrix",
+"names": [
+"wavelet matrix",
+"wavelet-matrix",
+"uncompressed wavelet matrix",
+"wavelet tree",
+"wavelet matrix with monoid",
+"static wavelet matrix"
+],
+"summary": "Implements an uncompressed wavelet matrix supporting counting and commutative-monoid product queries over rectangles [L,R) x [y1,y2) in logarithmic time in the value bit-width. Distinctive: it keeps a bit-vector and a segment tree per level, restricts Y to int or ll with an explicit log bit-width, and exposes generic work_point, work_prefix and work_range callbacks used by all higher-level queries.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+971
+]
+},
+{
+"id": 845,
+"core": "segment-tree",
+"names": [
+"segment tree",
+"segment-tree",
+"seg tree",
+"AtCoder segment tree",
+"monoid segment tree",
+"binary searching segment tree"
+],
+"summary": "Implements an AtCoder-style monoid segment tree with point set/get, range product over [l,r), full product, and max_right/min_left binary searches, each in logarithmic time. Distinctive: the monoid is passed as function pointers op and e at construction, it uses a power-of-two iterative array, and the file appends example operator structs for common max, min and sum uses.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+803,
+845
+]
+},
+{
+"id": 2363,
+"core": "first-mod-range-of-linear",
+"names": [
+"first mod range of linear",
+"first-mod-range-of-linear",
+"min of linear segments",
+"minimum of (a*x+b) mod m",
+"mod linear floor minimum",
+"Euclidean modulo linear search"
+],
+"summary": "Computes the smallest x >= 0 such that (a*x+b) mod mod falls in [L,R), returning -1 when it does not exist, by scanning breakpoints returned by min_of_linear_segments. Distinctive: this is a thin number-theoretic wrapper around the included min_of_linear_segments routine, it normalizes L<0 and R>mod, and it is a standalone function rather than a data structure.",
+"scope": "specialized",
+"specialization": "integers only; one fixed modulus and one target residue range",
+"also": [],
+"same_as": [
+2363
+]
+}
+]

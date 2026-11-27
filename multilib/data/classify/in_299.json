@@ -1,0 +1,62 @@
+[
+{
+"id": 2665,
+"file": "multilib/numerical/and-convolution/ei1333__bitwise-and-convolution.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 3105,
+"file": "multilib/numerical/or-convolution/ei1333__bitwise-or-convolution.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 3286,
+"file": "multilib/numerical/xor-convolution/ei1333__bitwise-xor-convolution.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 2734,
+"file": "multilib/numerical/convolution-arbitrary-mod/ei1333__arbitrary-mod-convolution-long.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 2783,
+"file": "multilib/numerical/fft/maspypy__convolution_fft.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3284,
+"file": "multilib/numerical/xor-convolution/NyaanNyaan__xor-convolution.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3077,
+"file": "multilib/numerical/ntt/ei1333__number-theoretic-transform.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 2907,
+"file": "multilib/numerical/karatsuba/maspypy__convolution_karatsuba.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2728,
+"file": "multilib/numerical/convolution-2d/beet-aizu__convolution2D.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 3020,
+"file": "multilib/numerical/max-plus-convolution/other/ShahjalalShohag__Max_Convolution_between_Convex_Funtions.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3051,
+"file": "multilib/numerical/multivariate-circular-convolution/NyaanNyaan__multivariate-circular-convolution.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2794,
+"file": "multilib/numerical/fft/other/indy256__fft_slow.cpp",
+"repo": "indy256/codelibrary"
+}
+]

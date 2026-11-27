@@ -1,0 +1,274 @@
+[
+{
+"id": 265,
+"core": "coordinate-compression",
+"names": [
+"coordinate-compression",
+"coordinate compression",
+"compress",
+"CoordCompress",
+"rank compression",
+"value compression"
+],
+"summary": "Stores a sorted, deduplicated copy of a vector and maps each value to its rank (the position of the next larger value if absent) by binary search, after O(n log n) construction and O(log n) per query. It is a generic templated struct that builds the compressed list in its constructor and exposes get()/operator() for lookup, operator[] and size() for the value list.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+265,
+266,
+269,
+271,
+272,
+273
+]
+},
+{
+"id": 266,
+"core": "coordinate-compression",
+"names": [
+"coordinate-compression",
+"coordinate compression",
+"Compress",
+"compress",
+"rank compression",
+"value compression"
+],
+"summary": "Maintains a key list that is sorted and deduplicated on build(), then maps single values or whole vectors of values to compressed ranks with lower_bound in O(log n) each. Distinctive is the incremental builder-style interface with add()/add(vector), an initializer-list constructor for several vectors, get() overloads and operator[].",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+265,
+266,
+269,
+271,
+272,
+273
+]
+},
+{
+"id": 273,
+"core": "coordinate-compression",
+"names": [
+"coordinate-compression",
+"coordinate compression",
+"coordinate_compression",
+"compress",
+"rank compression",
+"value compression"
+],
+"summary": "Keeps the original values alongside a sorted, deduplicated copy and returns the rank of a value via lower_bound, or -1 if the value is not present, with value(k) reversing the mapping; setup is O(n log n) and index() is O(log n). It is a small templated struct with a main() demo, and value(k) actually returns int rather than T.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+265,
+266,
+269,
+271,
+272,
+273
+]
+},
+{
+"id": 272,
+"core": "coordinate-compression",
+"names": [
+"coordinate-compression",
+"coordinate compression",
+"CoordCompress",
+"Compress",
+"id/val compression",
+"rank compression"
+],
+"summary": "Maps an int to its rank among the distinct values held in a sorted, deduplicated vector, using lower_bound in O(log n) per query after O(n log n) construction. It is hard-wired to int (vi), exposes only id() and size(), and notes that both x and x+1 must be added when gaps between points matter.",
+"scope": "specialized",
+"specialization": "integers only (int/vi), rank query and size only",
+"also": [],
+"same_as": [
+265,
+266,
+269,
+271,
+272,
+273
+]
+},
+{
+"id": 269,
+"core": "coordinate-compression",
+"names": [
+"coordinate-compression",
+"coordinate compression",
+"compress",
+"map-based compression",
+"rank compression",
+"ordinal compression"
+],
+"summary": "Compresses one integer column of a vector<vector<int>> to dense ranks by collecting the distinct keys in a std::map and rewriting each row in place in O(n log n). It is a standalone utility fragment rather than a reusable class, and uses an ordered map instead of sorting plus lower_bound.",
+"scope": "specialized",
+"specialization": "compresses a single int column of vector<vector<int>>, implemented with std::map",
+"also": [],
+"same_as": [
+265,
+266,
+269,
+271,
+272,
+273
+]
+},
+{
+"id": 271,
+"core": "coordinate-compression",
+"names": [
+"coordinate-compression",
+"coordinate compression",
+"compressor",
+"CompressorBuilder",
+"rank compression",
+"value compression"
+],
+"summary": "A builder sorts and deduplicates added keys to produce an immutable Compressor supporting has_key and eq/geq/gt/leq/lt queries that return optional indices, must_* variants that assert existence, and compress/compress_inplace helpers; lookups are O(log n) binary searches after an O(n log n) build. Distinctive is the builder pattern plus the rich ordered-key query interface, with the Compressor owning the key vector and size() reporting the number of unique keys.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+265,
+266,
+269,
+271,
+272,
+273
+]
+},
+{
+"id": 274,
+"core": "interning",
+"names": [
+"interning",
+"interner",
+"dictionary",
+"value-to-id map",
+"id map",
+"symbol table"
+],
+"summary": "Assigns each distinct templated value a dense integer id on first use via an unordered_map, keeps a reverse vector, and supports id(), value() and size() in expected O(1). It is an online hash-based interner rather than offline sorted compression, so ids follow insertion order rather than value order.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+268,
+274
+]
+},
+{
+"id": 268,
+"core": "interning",
+"names": [
+"interning",
+"interner",
+"to small key",
+"id map",
+"key compression",
+"hash-map interner"
+],
+"summary": "Maps arbitrary u64 keys to small consecutive int ids on demand with a custom HashMap, offering query(x, set_if_not_exist) for lookup-or-insert, restore(i) for the reverse mapping, and reserve/size helpers in expected O(1). It is restricted to u64 keys and assigns ids in arrival order, behaving as an online key-to-small-key interner rather than sorted coordinate compression.",
+"scope": "specialized",
+"specialization": "u64 keys only; online hash-map based with optional insert-on-query",
+"also": [],
+"same_as": [
+268,
+274
+]
+},
+{
+"id": 2239,
+"core": "virtual-tree",
+"names": [
+"virtual-tree",
+"virtual tree",
+"compressed tree",
+"tree compression",
+"auxiliary tree",
+"CompressTree"
+],
+"summary": "Given a subset of vertices of a rooted weighted tree, it constructs the minimal connecting subtree by inserting LCAs of consecutive DFS-order vertices and compressing paths, returning the reduced vertex list and a weighted graph. Distinctive is the templated Compress_Tree<TREE> class with compress/compress_fast variants (the latter using Fast_LCA), sort_vertices via FastSet, and edge weights derived from depth_weighted.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2236,
+2239,
+2241,
+2243
+]
+},
+{
+"id": 2241,
+"core": "virtual-tree",
+"names": [
+"virtual-tree",
+"virtual tree",
+"compressed tree",
+"tree compression",
+"auxiliary tree",
+"CompressTree"
+],
+"summary": "Given a rooted tree or forest with an LCA oracle and a subset of nodes, it builds the minimal connecting subtree by adding the pairwise LCAs of consecutive nodes and compressing edges in O(|v| (log |v| + LCA_Q)). It mutates the input vector v into the reduced node set and simultaneously fills a link array of new parents with roots pointing to -1, using two passes of sorting by DFS entry time and deduplication.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2236,
+2239,
+2241,
+2243
+]
+},
+{
+"id": 2243,
+"core": "virtual-tree",
+"names": [
+"virtual-tree",
+"virtual tree",
+"compressed tree",
+"tree compression",
+"auxiliary tree",
+"compressTree"
+],
+"summary": "Given a rooted tree and a node subset S, it builds the minimal connecting subtree by adding LCAs of consecutive nodes in Euler-tour order and returns a list of (parent index, original node) pairs forming a tree rooted at 0 in O(|S| log |S|). Distinctive is sorting once by LCA time, appending adjacent LCAs, deduplicating, and assigning indices through a static reverse array.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2236,
+2239,
+2241,
+2243
+]
+},
+{
+"id": 2236,
+"core": "virtual-tree",
+"names": [
+"virtual-tree",
+"virtual tree",
+"compressed tree",
+"tree compression",
+"auxiliary tree",
+"compressTree"
+],
+"summary": "Computes the virtual tree of a subset of nodes in a rooted tree by adding the LCAs of consecutive Euler-order nodes, deduplicating, and returning (parent index, original node) pairs rooted at 0 in O(|S| log |S|). This is a compact function that relies on LCA queries, sorting by LCA entry time, and a static reverse-index array.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2236,
+2239,
+2241,
+2243
+]
+}
+]

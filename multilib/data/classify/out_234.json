@@ -1,0 +1,236 @@
+[
+{
+"id": 1605,
+"core": "italiano-algorithm",
+"names": [
+"Italiano's algorithm",
+"Italiano dynamic DAG reachability",
+"dynamic transitive closure",
+"dynamic DAG reachability",
+"incremental reachability",
+"Italiano's meld algorithm"
+],
+"summary": "Maintains reachability in a directed acyclic graph under edge insertions, answering is_reachable(s,t) queries and refusing edges that would form a cycle in amortized O(n) time per update. Distinctive: implements Italiano's meld-based algorithm with an n by n parent matrix plus per-root child lists, fixed to at most 3e5 zero-indexed vertices.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1605
+]
+},
+{
+"id": 1609,
+"core": "top-tree",
+"names": [
+"top tree",
+"TopTree",
+"static top tree",
+"dynamic tree DP",
+"top-tree DP",
+"rake-compress tree DP"
+],
+"summary": "Maintains a tree DP aggregate under point vertex value updates by recomputing only ancestors in a static top-tree decomposition, in O(log n) per update with a whole-tree query. Distinctive: a simplified, non-rerootable wrapper over Static_TopTree that exposes only set(v,x) and prod_all() and requires the caller to supply single and rake/compress operations via TREE_DP.",
+"scope": "specialized",
+"specialization": "static tree topology (no link/cut or reroot); only point vertex value updates via set() and whole-tree query prod_all(); built on Static_TopTree",
+"also": [],
+"same_as": [
+1609,
+2047,
+2126
+]
+},
+{
+"id": 2151,
+"core": "transitive-reduction",
+"names": [
+"transitive reduction",
+"minimum equivalent digraph",
+"minimal equivalent digraph",
+"DAG transitive reduction",
+"edge reduction preserving reachability",
+"transitive reduction of a DAG"
+],
+"summary": "Removes redundant edges from a DAG given as a bitset reachability matrix, returning the smallest edge set with the same transitive closure in O(N^3/w) time. Distinctive: first calls transitive_closure, clears the diagonal, then deletes i to j whenever an intermediate node keeps i reaching j; input is a vector of Bit_Array rows.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2151
+]
+},
+{
+"id": 1839,
+"core": "link-cut-tree-for-subtree",
+"names": [
+"link-cut tree for subtree",
+"LinkCutTreeForSubtree",
+"subtree link-cut tree",
+"link-cut tree with subtree DP",
+"LCT for subtree",
+"dynamic tree with subtree queries"
+],
+"summary": "A link-cut tree parameterized by TreeDPInfo that supports link/cut together with subtree DP aggregation, maintaining both path aggregates and per-vertex point aggregates through rake/add_vertex during expose. Distinctive: each node stores a Point value alongside Path sums, and expose folds in the detached right subtree using add_edge and its inverse so rooted-subtree queries remain correct.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1839
+]
+},
+{
+"id": 3799,
+"core": "digit-dp",
+"names": [
+"digit DP",
+"bit DP",
+"digit dynamic programming",
+"XOR equation DP",
+"counting XOR solutions",
+"bitwise DP"
+],
+"summary": "Counts tuples x0..x(n-1) with 0 <= xi <= ai whose bitwise XOR equals a target, via recursive bit-by-bit DP tracking parity and a lowered-bit flag in O(n log MAX). Distinctive: hard-wired to modulo 1000000003, at most 55 variables and 30 bits, with an extra recursive call on the lower bits when the current parity matches.",
+"scope": "specialized",
+"specialization": "counts XOR-equation solutions under per-variable upper bounds; fixed modulus 1000000003, at most 55 variables and 30 bits",
+"also": [],
+"same_as": [
+3799
+]
+},
+{
+"id": 2047,
+"core": "top-tree",
+"names": [
+"top tree",
+"TopTree",
+"dynamic rerooting",
+"dynamic tree DP",
+"top-tree DP",
+"rake-compress tree DP"
+],
+"summary": "A generic top tree over a dynamic forest that maintains compress (path) and rake (point) DP aggregates under link and cut, enabling dynamic rerooting DP. Distinctive: templated on Path/Point/Info with function pointers for vertex, compress, rake, add_edge and add_vertex, and pairs each solid-path splay node with a dashed-edge SplayTreeforDashedEdge node via light/belong pointers.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1609,
+2047,
+2126
+]
+},
+{
+"id": 1840,
+"core": "link-cut-tree",
+"names": [
+"link cut tree",
+"LinkCutTree",
+"LCT",
+"dynamic tree",
+"dynamic forest",
+"link-cut tree with path DP"
+],
+"summary": "A link-cut tree parameterized by TreeDPInfo supporting link, cut and path-aggregate queries over a dynamic forest in amortized O(log n) per operation using splay trees with lazy reversal. Distinctive: keeps both forward and reversed path aggregates via the vertex/compress operations from TreeDPInfo, and throws runtime errors on invalid link or cut calls.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1840
+]
+},
+{
+"id": 2588,
+"core": "primitive-root",
+"names": [
+"primitive root",
+"primitive root modulo p",
+"least primitive root",
+"generator of multiplicative group modulo n",
+"primitive root finder",
+"generator modulo n"
+],
+"summary": "Finds the least primitive root modulo n by factoring phi(n) and testing candidates g with pow(g, phi/q, n) != 1 for every prime factor q of phi. Distinctive: assumes a primitive root exists and omits the existence check, uses int arithmetic, and computes Euler totient and modular exponentiation inline.",
+"scope": "specialized",
+"specialization": "only moduli where a primitive root exists; existence check omitted; int-range arithmetic only",
+"also": [],
+"same_as": [
+2588
+]
+},
+{
+"id": 2126,
+"core": "top-tree",
+"names": [
+"top tree",
+"TopTree",
+"top-tree DP",
+"dynamic tree DP",
+"static/dynamic top tree",
+"rake-compress tree DP"
+],
+"summary": "A generic top tree that maintains path and rake DP aggregates over a dynamically changing forest using splay trees for solid paths and a separate SplayTreeForDashedEdge for light edges. Distinctive: parameterized by one TreeDPInfo supplying vertex/compress/rake, with light/belong pointers linking top-tree nodes to dashed-edge splay nodes and expose-style rotations for updates.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1609,
+2047,
+2126
+]
+},
+{
+"id": 3249,
+"core": "sos-dp",
+"names": [
+"SOS DP",
+"sum over subsets DP",
+"sum over supersets DP",
+"zeta transform",
+"fast zeta transform",
+"subset-sum DP over masks"
+],
+"summary": "Computes for every bitmask the sum of array values over all submasks and over all supersets with two O(B * 2^B) transform loops, then prints subset counts, superset counts and complement counts for the input values. Distinctive: fixed B=20, integer addition/counting only, and driven by n frequencies placed at masks a[i].",
+"scope": "specialized",
+"specialization": "fixed B=20; integer frequency sums only; computes both subset and superset zeta transforms",
+"also": [],
+"same_as": [
+3249
+]
+},
+{
+"id": 1632,
+"core": "eppstein-algorithm",
+"names": [
+"Eppstein's algorithm",
+"k shortest paths",
+"k-th shortest path",
+"Eppstein k-shortest-paths",
+"k shortest walks",
+"Eppstein's k-shortest path algorithm"
+],
+"summary": "Enumerates the lengths of successive shortest walks from s to t in a directed graph with non-negative weights, in O(m log m + k log m) time and memory via persistent leftist heaps. Distinctive: builds sidetrack heaps from a reverse-Dijkstra shortest-path tree ordering and returns -1 when no further path exists, which can only happen in a DAG.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1632
+]
+},
+{
+"id": 3610,
+"core": "divisor-dp",
+"names": [
+"DP over divisors",
+"divisor DP",
+"divisor poset DP",
+"Mobius transform over divisors",
+"divisor zeta transform",
+"number-theoretic DP over divisors"
+],
+"summary": "Demonstrates inversion over the divisor poset of a fixed integer, first by subtracting along prime factors and then by subtracting multiples downwards to recover per-divisor counts. Distinctive: a standalone demo with hard-coded n=72, primes {2,3}, N=3009 and random initial values rather than a reusable routine.",
+"scope": "specialized",
+"specialization": "hard-coded n=72 with prime list {2,3} and fixed array size N=3009; demonstration of inclusion-exclusion over divisors",
+"also": [],
+"same_as": [
+3610
+]
+}
+]

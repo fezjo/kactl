@@ -1,0 +1,232 @@
+[
+{
+"id": 732,
+"core": "range-tree",
+"names": [
+"Range Tree",
+"2D Range Tree",
+"RangeTree",
+"abstract range tree",
+"range tree",
+"segment tree of sorted lists"
+],
+"summary": "Builds a range tree over 2D points using a segment tree on x with an abstract secondary data structure over y at each node, supporting point additions and rectangle-sum queries in O(log^2 n) time for concrete inner structures. Distinctive: the inner data structure is passed in entirely through callbacks (new, add, sum, merge, identity), so the same skeleton can host any structure such as a Fenwick tree or segment tree.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+732
+]
+},
+{
+"id": 917,
+"core": "range-frequency",
+"names": [
+"Static Range Frequency",
+"range frequency query",
+"range frequency",
+"static range counting",
+"occurrence list query",
+"value-indexed position lists"
+],
+"summary": "Preprocesses a static array by sorting/uniquing its values and storing, for each value, the sorted positions where it occurs, so query(l, r, x) returns the number of occurrences of x in [l, r) in O(log m + log k) time. Distinctive: it is read-only and answers only single-value frequency counts, returning 0 immediately when x is not among the stored values.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+917
+]
+},
+{
+"id": 963,
+"core": "segment-tree-on-wavelet-matrix",
+"names": [
+"Segment Tree on Wavelet Matrix",
+"wavelet matrix with segment tree",
+"2D segment tree on wavelet matrix",
+"SegTree on wavelet matrix",
+"monoid wavelet matrix",
+"wavelet matrix with monoid segtree"
+],
+"summary": "Builds a static wavelet matrix over compressed 2D points with a monoid segment tree at each level and supports point additions at (x, y) in O(log^2 n) worst-case time; the range-product query is not present in this fragment. Distinctive: the monoid is injected through function-pointer template parameters f and I, and rank/select on the 64-bit bit vectors relies on POPCNT/BMI2 intrinsics behind GNU target attributes.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+963
+]
+},
+{
+"id": 767,
+"core": "2d-segment-tree",
+"names": [
+"2D Segment Tree",
+"Segment Tree 2D",
+"SegTree2D",
+"two-dimensional segment tree",
+"segment tree of segment trees",
+"2D segment tree for rectangles"
+],
+"summary": "Builds a 2D segment tree over a given set of points with a nested SegTree at each x-node, supporting point set and rectangle product queries under an arbitrary monoid (op, e) in O(log^2 n) time. Distinctive: all points must be supplied up front so coordinates can be sorted and merged bottom-up, get(p) is implemented as a unit-rectangle product, and coordinates are generic via the Coord template parameter.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+767
+]
+},
+{
+"id": 962,
+"core": "fenwick-tree-on-wavelet-matrix",
+"names": [
+"Fenwick Tree on Wavelet Matrix",
+"wavelet matrix with BIT",
+"BIT on wavelet matrix",
+"2D Fenwick tree on wavelet matrix",
+"FenwickMatrix",
+"static wavelet tree with Fenwick trees"
+],
+"summary": "Builds a static wavelet matrix over compressed 2D points with a Fenwick tree at each level; point add at (x, y) updates one BIT per level and sum(l, r, upper) returns the additive total of points with x in [l, r) and y < upper, each in O(log^2 n) worst-case time. Distinctive: values must be additive (T() and +=), the BIT loops use BMI blsi/blsr intrinsics, and all points must be registered with add_point before build() compresses coordinates.",
+"scope": "specialized",
+"specialization": "additive (sum) values only via += and T(); static set of 2D points fixed at build time",
+"also": [],
+"same_as": [
+962
+]
+},
+{
+"id": 964,
+"core": "wavelet-matrix",
+"names": [
+"Wavelet Matrix",
+"wavelet matrix",
+"WaveletMatrix",
+"static wavelet matrix",
+"WM",
+"bit-vector wavelet matrix"
+],
+"summary": "Builds a static wavelet matrix over a non-negative integer array in O(n log sigma) time and space, supporting access, k-th smallest/largest in a range, range frequency of values below upper or in [lower, upper), and predecessor/successor value queries in O(log sigma) time. Distinctive: rank is implemented with 64-bit bit-vector blocks plus POPCNT/BMI2 intrinsics, succ0/succ1 helpers map ranges between levels, and prev_value/next_value return -1 when no matching value exists.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+964
+]
+},
+{
+"id": 978,
+"core": "wavelet-tree",
+"names": [
+"Wavelet Tree",
+"wavelet tree",
+"Wavelet_Tree",
+"static wavelet tree",
+"balanced wavelet tree",
+"WT"
+],
+"summary": "Builds a static pointer-based wavelet tree over an integer array, supporting k-th smallest in the inclusive range [a, b], count of a value, count of values <= val, and rectangle counts of positions in [x1, x2] with value in [y1, y2], each in O(log sigma) time. Distinctive: it recursively splits at the median of the sorted values using stable_partition, stores prefix left-counts lcnt at every node, and takes a constructor argument pair consisting of the array and its sorted copy.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+978
+]
+},
+{
+"id": 2125,
+"core": "static-top-tree",
+"names": [
+"Static Top Tree",
+"static top tree",
+"StaticTopTree",
+"top tree",
+"static-top-tree",
+"SST"
+],
+"summary": "Constructs a static top tree of a rooted directed tree by heavy-path decomposition, emitting a flat array of Vertex, AddVertex, AddEdge, Rake and Compress nodes with size-balanced rake/compress merges in O(n) time. Distinctive: the topology is exposed as a vector<Node> with parent links and an edge_to_vs map, and the constructor throws if the input graph is not a directed tree with exactly one edge fewer than vertices.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2125,
+2117
+]
+},
+{
+"id": 737,
+"core": "range-union-find-tree",
+"names": [
+"Range Union Find Tree",
+"range union-find",
+"RangeUnionFindTree",
+"range DSU",
+"segment tree union find",
+"range disjoint set union"
+],
+"summary": "Maintains log n union-find trees at power-of-two scales so that range_unite_trees(l1, l2, len) merges corresponding elements in O(1), while update() propagates and collapses all levels into one union_find_tree in O(n log n) time. Distinctive: it stores a vector of union_find_tree objects indexed by scale, performs two offset unions per range unite, and returns a const reference to the final fully-propagated structure.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+737
+]
+},
+{
+"id": 1281,
+"core": "area-of-union-of-rectangles",
+"names": [
+"Area of Union of Rectangles",
+"union of rectangles area",
+"rectangle union area",
+"area of union of axis-aligned rectangles",
+"sweep line rectangle union",
+"rectangle union"
+],
+"summary": "Computes the area of the union of axis-aligned integer rectangles by sweeping x-events and maintaining a lazy segment tree over compressed y-intervals that tracks the minimum coverage count and the covered length, running in O(n log n) time. Distinctive: the segment tree carries (min_cnt, sum) nodes with a merge that adds lengths only at the minimum count, applies range adds via lazy addition, and the answer uses full y-span minus covered length.",
+"scope": "specialized",
+"specialization": "axis-aligned integer rectangles in 2D; computes only the union area",
+"also": [],
+"same_as": [
+1281
+]
+},
+{
+"id": 2117,
+"core": "static-top-tree",
+"names": [
+"Static Top Tree",
+"static top tree",
+"StaticTopTree",
+"edge-based static top tree",
+"top tree",
+"static-top-tree"
+],
+"summary": "Builds an edge-based static top tree over a HeavyLightDecomposition, merging compress/rake clusters by size into 2n-1 nodes, and DPonStaticTopTree layers user-supplied edge, compress and rake functions to compute tree DP with updates propagated along parent links. Distinctive: it uses only Edge/Compress/Rake node types, depends on convert-tree.hpp and heavy-light-decomposition.hpp, keeps the HLD by reference, and provides a documented template for instantiating the DP.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2125,
+2117
+]
+},
+{
+"id": 1672,
+"core": "lower-bound-flow",
+"names": [
+"Flow with Lower Bounds",
+"lower bound flow",
+"lower-bounded flow",
+"feasible circulation",
+"max flow with lower bounds",
+"circulation with demands"
+],
+"summary": "Wraps an arbitrary max-flow implementation to handle lower and upper edge bounds: demands are reduced to a super-source/sink circulation, feasibility is checked with one max-flow call, and min_flow/max_flow use the standard t to s edge to recover bounded flows. Distinctive: the flow engine is a template parameter F<flow_t>, edge indices are recorded to reconstruct each original edge's flow, and std::optional signals infeasible instances.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1672
+]
+}
+]

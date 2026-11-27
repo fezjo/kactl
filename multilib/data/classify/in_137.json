@@ -1,0 +1,62 @@
+[
+{
+"id": 686,
+"file": "multilib/data-structures/plus-minus-one-rmq/ei1333__plus-minus-one-rmq.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 1867,
+"file": "multilib/graph/lowest-common-ancestor/ei1333__pmormq-lowest-common-ancestor.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 3170,
+"file": "multilib/numerical/product-of-one-minus-xn/maspypy__product_of_one_minus_xn.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1868,
+"file": "multilib/graph/lowest-common-ancestor/ei1333__rmq-lowest-common-ancestor.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 3030,
+"file": "multilib/numerical/min-plus-convolution/other/ShahjalalShohag__Min_Plus_Convolution__Convex_and_Convex_.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3171,
+"file": "multilib/numerical/product-of-one-plus-xn/maspypy__product_of_one_plus_xn.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3027,
+"file": "multilib/numerical/min-plus-convolution/ei1333__min-plus-convolution-convex-arbitary.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 2427,
+"file": "multilib/number-theory/miller-rabin/maspypy__is_prime.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3583,
+"file": "multilib/various/concave-min-plus-convolution/NyaanNyaan__concave-min-plus-convolution.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 878,
+"file": "multilib/data-structures/sparse-table/other/bqi343__RMQ__9.1_.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 2362,
+"file": "multilib/number-theory/find-coprime-pair/maspypy__find_coprime_pair.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 881,
+"file": "multilib/data-structures/sparse-table/other/dacin21__sparsetable.cpp",
+"repo": "dacin21/dacin21_codebook"
+}
+]

@@ -1,0 +1,260 @@
+[
+{
+"id": 2262,
+"core": "barrett-reduction",
+"names": [
+"barrett-reduction",
+"Barrett reduction",
+"Barrett modulo",
+"fast modulo",
+"FastMod",
+"reduction by multiplication"
+],
+"summary": "Computes a % b for a 64-bit unsigned a and a constant modulus b > 1 using a precomputed multiplier m = floor(2^64/b) and a 128-bit multiply-shift, about four times faster than division. The FastMod struct stores b and m in its constructor and exposes only reduce(a), so the modulus is fixed for the object's lifetime.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2262,
+2445,
+2448
+]
+},
+{
+"id": 2519,
+"core": "modular-multiplication",
+"names": [
+"modular-multiplication",
+"modular multiplication",
+"mod mul",
+"modMul",
+"multiply modulo",
+"64-bit modmul"
+],
+"summary": "Provides modMul(a, b, mod) for 64-bit operands, currently implemented as one __int128 product with a long-double-based fallback sketched in comments for systems without 128-bit integers, plus modPow(a, b, mod) as a recursive binary-exponentiation helper. The active multiplication is only valid for 0 <= a,b < mod < 2^63 and depends on compiler support for __int128.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"modular-exponentiation"
+],
+"same_as": [
+2519
+]
+},
+{
+"id": 2483,
+"core": "modint",
+"names": [
+"modint",
+"modular arithmetic",
+"modular integer",
+"mint",
+"static modint",
+"compile-time modint"
+],
+"summary": "Implements mint<MOD, RT>, a modint class with a compile-time prime modulus providing +, -, *, pow and Fermat inverse (MOD-2), along with a primitive-root accessor rt() and a vector alias vmi. Values are stored as int and reduced on construction, and mi is hard-wired to 1e9+7 with primitive root 5.",
+"scope": "specialized",
+"specialization": "compile-time modulus template parameter, assumes MOD is prime; int-sized values",
+"also": [],
+"same_as": [
+2480,
+2482,
+2483,
+2484
+]
+},
+{
+"id": 2484,
+"core": "modint",
+"names": [
+"modint",
+"modular arithmetic",
+"modular integer",
+"mi",
+"global-modulus modint",
+"old modint"
+],
+"summary": "Defines a global-modulus modint struct mi with 32-bit values and free operators for +, -, *, /, pow and inverse via Fermat (MOD-2). It is the older flat variant of the modint class, using a compile-time global MOD with no template parameters and no primitive-root accessor.",
+"scope": "specialized",
+"specialization": "compile-time global MOD constant, assumes prime; int values",
+"also": [],
+"same_as": [
+2480,
+2482,
+2483,
+2484
+]
+},
+{
+"id": 2533,
+"core": "multiplicative-order",
+"names": [
+"multiplicative-order",
+"multiplicative order",
+"order of an element",
+"modular order",
+"order modulo p",
+"subgroup order"
+],
+"summary": "Computes the smallest positive P such that x^P = 1 (mod p), returning 0 when gcd(x,p) != 1, by starting from phi(p) and repeatedly dividing out prime factors while the power remains 1. It depends on factor(P) from FactorBasic.h and modPow from ModMulLL.h, so factoring phi(p) dominates the runtime.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2533
+]
+},
+{
+"id": 2650,
+"core": "tonelli-shanks",
+"names": [
+"tonelli-shanks",
+"Tonelli-Shanks",
+"Shanks-Tonelli",
+"modular square root",
+"sqrt mod prime",
+"quadratic residue root"
+],
+"summary": "Finds a square root of a modulo an odd prime MOD in O(log^2 MOD), returning min(x, MOD-x) when it exists, 0 for a = 0 and -1 when a is a non-residue. It checks Euler's criterion, writes MOD-1 = 2^r * s, finds a quadratic non-residue n and iterates to shrink the order of the correction factor.",
+"scope": "specialized",
+"specialization": "odd prime modulus only; int values, relies on the global prime MOD from ModInt.h",
+"also": [],
+"same_as": [
+2650
+]
+},
+{
+"id": 2482,
+"core": "modint",
+"names": [
+"modint",
+"modular arithmetic",
+"modular integer",
+"dynamic modint",
+"mint",
+"runtime-modulus modint"
+],
+"summary": "Implements mint<id>, a modint whose modulus is set at runtime with set_mod and whose multiplication goes through the FastMod Barrett reducer, with division and inverse computed by Fermat pow(mod-2). It assumes the chosen modulus is prime, stores 32-bit values, and additionally provides genComb to build a Pascal triangle of small binomial coefficients.",
+"scope": "specialized",
+"specialization": "runtime modulus set via set_mod, assumes prime; 32-bit values, Barrett reduction for multiplication",
+"also": [],
+"same_as": [
+2480,
+2482,
+2483,
+2484
+]
+},
+{
+"id": 2498,
+"core": "modular-exponentiation",
+"names": [
+"modular-exponentiation",
+"modular exponentiation",
+"binary exponentiation",
+"exponentiation by squaring",
+"mod pow",
+"pow mod"
+],
+"summary": "Computes a^n mod m in O(log n) by iterative binary exponentiation, normalizing negative bases and short-circuiting m == 1. It dispatches to Montgomery_modint_32/64 for odd moduli below 2^30 (or 2^62 in the 64-bit case) and otherwise multiplies with Barrett reduction, exposed as mod_pow and mod_pow_64.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2498
+]
+},
+{
+"id": 2445,
+"core": "barrett-reduction",
+"names": [
+"barrett-reduction",
+"Barrett reduction",
+"Barrett multiplication",
+"fast modular multiplication",
+"barrett",
+"Barrett modmul"
+],
+"summary": "Provides a barrett struct for 32-bit a*b % m via a 64-bit multiply-shift with an inverse precomputed from m, plus compile-time helpers safe_mod, pow_mod_constexpr, is_prime_constexpr (Miller-Rabin with bases 2, 7, 61), inv_gcd (extended Euclidean inverse) and primitive_root_constexpr. This is AtCoder's internal math bundle as vendored by NyaanNyaan, with m required to be below 2^31 and a correction step that adds m when z < x*m.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"modular-exponentiation",
+"miller-rabin-primality-test",
+"extended-euclidean-algorithm",
+"primitive-root"
+],
+"same_as": [
+2262,
+2445,
+2448
+]
+},
+{
+"id": 2480,
+"core": "modint",
+"names": [
+"modint",
+"modular arithmetic",
+"modular integer",
+"mint",
+"static modint",
+"compile-time modint"
+],
+"summary": "Implements mint<MOD, RT>, a compile-time prime-modulus modint with full operators (including division, comparisons, unary minus and increment/decrement), pow and Fermat inverse, together with rt() for a primitive root. It defines mi = mint<MOD,5> and genComb, which fills a Pascal triangle of small binomial coefficients up to a given size.",
+"scope": "specialized",
+"specialization": "compile-time modulus (template parameter or global MOD), assumes prime; int values",
+"also": [],
+"same_as": [
+2480,
+2482,
+2483,
+2484
+]
+},
+{
+"id": 2546,
+"core": "pollard-rho",
+"names": [
+"pollard-rho",
+"Pollard's rho",
+"Pollard rho",
+"rho factorization",
+"randomized factorization",
+"Pollard-rho factorization"
+],
+"summary": "Factorizes a 64-bit integer into prime factors with multiplicity in arbitrary order using Pollard's rho with f(x) = x^2 + 1 mod n, gcds batched every 40 iterations and Miller-Rabin tests to stop recursion, in roughly O(N^(1/4)). The public form returns a map from factor to exponent, with a vector-of-pairs variant left commented out.",
+"scope": "specialized",
+"specialization": "64-bit unsigned integers; uses Miller-Rabin primality testing and modMul from ModMulLL.h",
+"also": [],
+"same_as": [
+2546
+]
+},
+{
+"id": 2448,
+"core": "barrett-reduction",
+"names": [
+"barrett-reduction",
+"Barrett reduction",
+"Barrett multiplication",
+"fast modular multiplication",
+"barrett",
+"Barrett modmul"
+],
+"summary": "Contains AtCoder's internal math bundle: barrett for fast 32-bit modular multiplication, safe_mod, pow_mod_constexpr, is_prime_constexpr, inv_gcd and primitive_root_constexpr. Compared with the vendored copy it makes the barrett constructor explicit and computes the final reduction as z - x*m plus m when z < x*m.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"modular-exponentiation",
+"miller-rabin-primality-test",
+"extended-euclidean-algorithm",
+"primitive-root"
+],
+"same_as": [
+2262,
+2445,
+2448
+]
+}
+]

@@ -1,0 +1,264 @@
+[
+{
+"id": 596,
+"core": "all-nearest-smaller-values",
+"names": [
+"all-nearest-smaller-values",
+"All Nearest Smaller Values",
+"ANSV",
+"nearest smaller values",
+"NSV",
+"previous smaller element"
+],
+"summary": "Computes, for every index, the index of the nearest element to its left that is strictly smaller, in O(n) by following a chain of previous-smaller links instead of an explicit stack. This C++ version is hard-wired to vector<int> and returns only the left-side results, with no right-side pass.",
+"scope": "specialized",
+"specialization": "integers only (vector<int>), left-side results only",
+"also": [],
+"same_as": [
+596,
+597
+]
+},
+{
+"id": 597,
+"core": "all-nearest-smaller-values",
+"names": [
+"all-nearest-smaller-values",
+"All Nearest Smaller Values",
+"ANSV",
+"nearest smaller values",
+"NSV",
+"previous smaller element"
+],
+"summary": "Computes the nearest strictly smaller element index for every position in O(n) using Barbay-Fischer-Navarro's simple algorithm, which follows previous-smaller links rather than a plain monotonic stack. The templated C++ function returns left-side indices, and main additionally reverses the array to obtain right-side indices and compute a largest-rectangle-in-histogram style area.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+596,
+597
+]
+},
+{
+"id": 1146,
+"core": "kd-tree",
+"names": [
+"kd-tree",
+"KD-tree",
+"k-d tree",
+"KD tree",
+"kdtree",
+"k-dimensional tree"
+],
+"summary": "Builds a static 2D k-d tree with axis-aligned bounding-box pruning and answers nearest-neighbor queries returning squared distance and point in O(log N) average time for uniformly random points. This KACTL/Stanford-derived header uses pointer-based nodes, splits on the wider bounding-box dimension, and explicitly excludes the query point itself.",
+"scope": "specialized",
+"specialization": "2-dimensional points with integer coordinates; bounding-box pruning",
+"also": [],
+"same_as": [
+1138,
+1143,
+1145,
+1146,
+1148,
+1150
+]
+},
+{
+"id": 2503,
+"core": "binary-exponentiation",
+"names": [
+"binary-exponentiation",
+"exponentiation by squaring",
+"modular exponentiation",
+"fast exponentiation",
+"pow_mod",
+"binary pow"
+],
+"summary": "Computes x^n mod mod in O(log n) time by exponentiation by squaring, using long long intermediates so the multiplication does not overflow before the modulus is applied. This C++ version is restricted to an int modulus and int base/exponent and includes a usage example with MOD = 1000000007.",
+"scope": "specialized",
+"specialization": "modular exponentiation with int modulus and int base/exponent",
+"also": [],
+"same_as": [
+2502,
+2503
+]
+},
+{
+"id": 1148,
+"core": "kd-tree",
+"names": [
+"kd-tree",
+"KD-tree",
+"k-d tree",
+"KD tree",
+"kdtree",
+"k-dimensional tree"
+],
+"summary": "Java implementation of a 2D k-d tree built by recursively applying nth_element on alternating split axes, supporting nearest-neighbor queries in O(log N) average time. It stores the points in parallel int arrays and uses a randomized partition with a fixed Random seed for the nth_element emulation.",
+"scope": "specialized",
+"specialization": "2-dimensional integer points stored in parallel int arrays",
+"also": [],
+"same_as": [
+1138,
+1143,
+1145,
+1146,
+1148,
+1150
+]
+},
+{
+"id": 1150,
+"core": "kd-tree",
+"names": [
+"kd-tree",
+"KD-tree",
+"k-d tree",
+"KD tree",
+"kdtree",
+"k-dimensional tree"
+],
+"summary": "Builds a static 2D k-d tree with nth_element on the wider-spread coordinate and answers nearest-neighbor queries in O(log N) average time, returning the index of the closest point. It uses global preallocated arrays capped at 100000 points and global variables for the best distance and node.",
+"scope": "specialized",
+"specialization": "2-dimensional integer points, fixed capacity 100000",
+"also": [],
+"same_as": [
+1138,
+1143,
+1145,
+1146,
+1148,
+1150
+]
+},
+{
+"id": 1143,
+"core": "kd-tree",
+"names": [
+"kd-tree",
+"KD-tree",
+"k-d tree",
+"KD tree",
+"kdtree",
+"k-dimensional tree"
+],
+"summary": "Implements a d-dimensional k-d tree (d set to 2) with pointer-based nodes built by nth_element on cycled axes, answering nearest-neighbor squared-distance queries. The driver reads multiple test cases and prints the nearest-neighbor distance for every input point, skipping the point itself.",
+"scope": "specialized",
+"specialization": "2 dimensions (const d = 2), integer coordinates",
+"also": [],
+"same_as": [
+1138,
+1143,
+1145,
+1146,
+1148,
+1150
+]
+},
+{
+"id": 1138,
+"core": "kd-tree",
+"names": [
+"kd-tree",
+"KD-tree",
+"k-d tree",
+"KD tree",
+"kdtree",
+"k-dimensional tree"
+],
+"summary": "KACTL-style static 2D k-d tree that stores each subtree's bounding box in its node and prunes branches whose box is farther than the current best during nearest-neighbor search. Nodes live in a fixed array of size 100005, distance ties are broken by smallest id, and query returns the point id.",
+"scope": "specialized",
+"specialization": "2-dimensional integer points, fixed array of 100005 nodes",
+"also": [],
+"same_as": [
+1138,
+1143,
+1145,
+1146,
+1148,
+1150
+]
+},
+{
+"id": 2502,
+"core": "binary-exponentiation",
+"names": [
+"binary-exponentiation",
+"exponentiation by squaring",
+"modular exponentiation",
+"fast exponentiation",
+"pow_mod",
+"binary pow"
+],
+"summary": "Computes modular exponentiation x^n mod mod in O(log n) time with the exponentiation-by-squaring loop and long intermediates to avoid overflow. This Java version exposes a static pow(int x, int n, int mod) method using int arithmetic and includes a small self-test.",
+"scope": "specialized",
+"specialization": "modular exponentiation with int modulus and int base/exponent",
+"also": [],
+"same_as": [
+2502,
+2503
+]
+},
+{
+"id": 1145,
+"core": "kd-tree",
+"names": [
+"kd-tree",
+"KD-tree",
+"k-d tree",
+"KD tree",
+"kdtree",
+"k-dimensional tree"
+],
+"summary": "Dynamic k-d tree built by incremental insertion with alternating split dimensions, supporting nearest-neighbor queries in O(log N) average time and rectangle queries in O(N^(1-1/D)) average time as noted in the header. It stores points and child indices in vectors, prunes with bounding-box distance checks, and is parameterized by D = 2.",
+"scope": "specialized",
+"specialization": "2-dimensional integer points (D = 2), built by incremental insertion",
+"also": [],
+"same_as": [
+1138,
+1143,
+1145,
+1146,
+1148,
+1150
+]
+},
+{
+"id": 3698,
+"core": "maximal-rectangle",
+"names": [
+"maximal-rectangle",
+"maximal rectangle",
+"largest rectangle in binary matrix",
+"largest rectangle of zeros",
+"max rectangle",
+"maximum zero submatrix"
+],
+"summary": "Finds the area of the largest all-zero submatrix of a binary matrix in O(R*C) by treating each row as a histogram of consecutive zeros above it and running a monotonic-stack largest-rectangle pass. It is hard-wired to vector<vector<int>> with 1s as blockers and returns only the maximum area, not the rectangle coordinates.",
+"scope": "specialized",
+"specialization": "binary 0/1 matrix, largest all-zero rectangle only",
+"also": [],
+"same_as": [
+3698
+]
+},
+{
+"id": 3560,
+"core": "binary-search",
+"names": [
+"binary-search",
+"binary search",
+"binary search on predicate",
+"first true binary search",
+"monotone binary search",
+"integer binary search"
+],
+"summary": "Binary-searches a monotone boolean predicate over an inclusive integer range to return the first index where it becomes true, in O(log(range)) time. It offers two overloads, one taking a function pointer and one taking a bool array, and assumes the predicate is false just below the range and true just above it.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3560
+]
+}
+]

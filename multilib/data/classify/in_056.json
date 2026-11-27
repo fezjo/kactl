@@ -1,0 +1,62 @@
+[
+{
+"id": 202,
+"file": "multilib/data-structures/avl-tree/other/dacin21__avl_tree.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 203,
+"file": "multilib/data-structures/avl-tree/other/dacin21__avl_tree_noub.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 795,
+"file": "multilib/data-structures/segment-tree-merging/other/dacin21__mergable_set.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 937,
+"file": "multilib/data-structures/treap/other/hockyy__Treap.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 929,
+"file": "multilib/data-structures/treap/Treap.h",
+"repo": "kth/kactl"
+},
+{
+"id": 1646,
+"file": "multilib/graph/euler-tour/other/dacin21__euler_tour_tree.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 507,
+"file": "multilib/data-structures/lazy-segment-tree/other/dacin21__segtree_iterative_lazy.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 1848,
+"file": "multilib/graph/link-cut-tree/other/dacin21__link_cut_tree.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 839,
+"file": "multilib/data-structures/segment-tree/other/dacin21__segtree_iterative.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 1849,
+"file": "multilib/graph/link-cut-tree/other/dacin21__link_cut_tree_agg.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 1603,
+"file": "multilib/graph/dynamic-connectivity/other/dacin21__dynamic_connectivity.cpp",
+"repo": "dacin21/dacin21_codebook"
+},
+{
+"id": 1759,
+"file": "multilib/graph/heavy-light-decomposition/other/dacin21__heavy_light.cpp",
+"repo": "dacin21/dacin21_codebook"
+}
+]

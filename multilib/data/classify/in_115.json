@@ -1,0 +1,62 @@
+[
+{
+"id": 489,
+"file": "multilib/data-structures/lazy-segment-tree/maspypy__minmincnt_add.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 821,
+"file": "multilib/data-structures/segment-tree/maspypy__minmincnt.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 814,
+"file": "multilib/data-structures/segment-tree/maspypy__max.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 817,
+"file": "multilib/data-structures/segment-tree/maspypy__min.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 812,
+"file": "multilib/data-structures/segment-tree/maspypy__gcd.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 804,
+"file": "multilib/data-structures/segment-tree/maspypy__add.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 823,
+"file": "multilib/data-structures/segment-tree/maspypy__mul.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 813,
+"file": "multilib/data-structures/segment-tree/maspypy__lcm.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 776,
+"file": "multilib/data-structures/segment-tree-beats/maspypy__add_chmin.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 775,
+"file": "multilib/data-structures/segment-tree-beats/maspypy__add_chmax.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 820,
+"file": "multilib/data-structures/segment-tree/maspypy__minmax.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 811,
+"file": "multilib/data-structures/segment-tree/maspypy__default_prod.hpp",
+"repo": "maspypy/library"
+}
+]

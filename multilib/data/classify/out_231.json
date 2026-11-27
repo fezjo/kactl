@@ -1,0 +1,240 @@
+[
+{
+"id": 1564,
+"core": "minimum-cost-arborescence",
+"names": [
+"minimum-cost-arborescence",
+"Chu-Liu/Edmonds",
+"Edmonds' algorithm",
+"minimum spanning arborescence",
+"directed MST",
+"optimum branching"
+],
+"summary": "Computes a minimum-cost arborescence (minimum spanning directed tree rooted at a given vertex) of a directed graph, returning the selected edges. Distinctive: it uses a lazy skew heap to hold the cheapest incoming edge of each vertex and union-find for cycle contraction (Chu-Liu/Edmonds), and is templated over the cost type T.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1564
+]
+},
+{
+"id": 1812,
+"core": "kruskal",
+"names": [
+"kruskal",
+"Kruskal's algorithm",
+"Kruskal MST",
+"minimum spanning tree",
+"MST by sorting edges",
+"union-find MST"
+],
+"summary": "Computes the total cost of a minimum spanning tree (or forest) by sorting edges and joining their endpoints with a union-find, in O(E log E). Distinctive: it sorts the input edge list in place, returns only the accumulated cost, and works generically for any edge cost type T.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1812
+]
+},
+{
+"id": 1935,
+"core": "min-cost-flow",
+"names": [
+"min-cost-flow",
+"minimum cost flow",
+"min-cost max-flow",
+"MCMF",
+"successive shortest path",
+"mcf_graph"
+],
+"summary": "Implements min-cost flow via successive shortest augmenting paths with Dijkstra and dual potentials, supporting flow(s,t), flow(s,t,limit) and a slope(s,t) function that returns cost for each flow amount, in O(F E log V). Distinctive: it uses AtCoder's mcf_graph class interface with add_edge/get_edge/edges and an internal CSR graph, and reconstructs edge flows after each computation.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1935,
+1950,
+1951
+]
+},
+{
+"id": 1976,
+"core": "vertex-cover",
+"names": [
+"vertex-cover",
+"vertex cover",
+"k-vertex-cover",
+"minimum vertex cover",
+"parameterized vertex cover",
+"bounded search tree vertex cover"
+],
+"summary": "Finds a vertex cover of size at most K in an undirected graph using a parameterized branch-and-bound search that branches on a maximum-degree vertex, in about O(N\u00b7K\u00b71.618^K). Distinctive: the graph is supplied as a template parameter and stored as an adjacency matrix, and the routine uses degree-based pruning plus special cases for K=0 and universal vertices, returning an empty result when no such cover exists.",
+"scope": "specialized",
+"specialization": "finds only a vertex cover of size at most K (parameterized by K); undirected simple graphs stored as an adjacency matrix",
+"also": [],
+"same_as": [
+1976
+]
+},
+{
+"id": 3787,
+"core": "held-karp",
+"names": [
+"held-karp",
+"Held-Karp",
+"bitmask DP",
+"TSP DP",
+"minimum Hamiltonian cycle",
+"traveling salesman problem DP"
+],
+"summary": "Computes the minimum-cost Hamiltonian cycle (TSP tour) in a directed weighted graph using Held-Karp bitmask DP over subsets, in O(2^N N^2), and reconstructs the cycle. Distinctive: it fixes the last vertex as the tour's start/end, enumerates next vertices with enumerate_all_bit, and returns {-1, {}} if no Hamiltonian cycle exists.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3787
+]
+},
+{
+"id": 1980,
+"core": "tree-diameter",
+"names": [
+"tree-diameter",
+"tree diameter",
+"double sweep",
+"two-pass diameter",
+"diameter of tree",
+"graph utilities"
+],
+"summary": "A collection of graph/tree utilities: BFS distances from a source in an unweighted graph, DFS depths in a rooted weighted tree, two-pass tree diameter (weighted and unweighted), and the node sequence on a tree path. Distinctive: it offers weighted/unweighted overloads, marks unreachable nodes with -1, and is a helper file rather than a single algorithm.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"breadth-first-search",
+"depth-first-search",
+"tree-path"
+],
+"same_as": [
+1980
+]
+},
+{
+"id": 1950,
+"core": "min-cost-flow",
+"names": [
+"min-cost-flow",
+"minimum cost flow",
+"successive shortest path",
+"SSP min cost flow",
+"MCMF",
+"min-cost max-flow"
+],
+"summary": "Implements min-cost flow by successive shortest augmenting paths with potentials, using a radix heap for integer keys and running in O(f E log V). Distinctive: a template flag chooses whether to require max flow or stop when costs stop decreasing, and it supports initial reverse capacities (rcap) with fixed int flow / long long cost typedefs.",
+"scope": "specialized",
+"specialization": "integer costs only (radix heap requires integral keys); fixed int flow and long long cost types",
+"also": [],
+"same_as": [
+1935,
+1950,
+1951
+]
+},
+{
+"id": 1590,
+"core": "dsu-on-tree",
+"names": [
+"dsu-on-tree",
+"DSU on tree",
+"Guni",
+"sack",
+"small-to-large",
+"merge subtrees"
+],
+"summary": "Implements the DSU-on-tree (sack) technique for subtree aggregation queries, processing light children first and keeping the heaviest subtree to achieve O(N log N) total work. Distinctive: it precomputes subtree sizes and Euler-tour intervals (down/up arrays) and exposes a run() method driven by user-provided update, query, clear and reset callbacks.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1590
+]
+},
+{
+"id": 3292,
+"core": "aho-corasick",
+"names": [
+"aho-corasick",
+"Aho-Corasick",
+"AC automaton",
+"multi-pattern matching",
+"failure links",
+"trie automaton"
+],
+"summary": "Builds an Aho-Corasick automaton over a compile-time alphabet of size X for multi-pattern matching, supporting count(), match(S) and frequency(S) in O(|S| + total pattern length). Distinctive: it inherits a Trie<X+1>, stores failure links in an extra transition slot, and has a heavy flag that unions the pattern-index lists of suffix states with set_union.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3292
+]
+},
+{
+"id": 1792,
+"core": "dynamic-mst",
+"names": [
+"dynamic-mst",
+"dynamic MST",
+"incremental MST",
+"bottleneck tree",
+"online MST",
+"incremental minimum spanning tree"
+],
+"summary": "A data structure for online incremental minimum spanning trees: AddEdge(x,y,c) inserts an edge and returns the cost of the edge exchanged (the maximum on the path), in amortized O(log n) per insertion. Distinctive: it implements compress()/reroot() rotations over parent links instead of a general link-cut tree, and is hard-wired to long long costs with INF sentinels.",
+"scope": "specialized",
+"specialization": "incremental only (edge insertions, no deletions); hard-wired to long long costs",
+"also": [],
+"same_as": [
+1792
+]
+},
+{
+"id": 3055,
+"core": "multivariate-multiplication",
+"names": [
+"multivariate-multiplication",
+"multivariate polynomial multiplication",
+"Kronecker substitution",
+"multivariate convolution",
+"NTT packing",
+"multivariate NTT"
+],
+"summary": "Multiplies two multivariate polynomials given as flat coefficient arrays by packing variables into a univariate polynomial via Kronecker substitution and convolving with NTT. Distinctive: it only accepts equal-length sequences, takes a mixed-radix base vector for the packing, and requires the fps type to provide ntt()/intt().",
+"scope": "specialized",
+"specialization": "only convolves equal-length coefficient arrays; requires a mixed-radix base vector and an fps type with ntt()/intt()",
+"also": [],
+"same_as": [
+3055
+]
+},
+{
+"id": 1951,
+"core": "min-cost-flow",
+"names": [
+"min-cost-flow",
+"min-cost max-flow",
+"minimum cost flow",
+"MCMF",
+"successive shortest path",
+"Stanford MCMF"
+],
+"summary": "Implements min-cost max-flow with successive shortest augmenting paths and potentials pi, using a heap with decrease-key to run in O(F E log V). Distinctive: it uses __gnu_pbds::priority_queue with point iterators, provides setpi() for initializing potentials when costs are negative (negative cycles unsupported), and totals the cost by summing cost*flow at the end.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1935,
+1950,
+1951
+]
+}
+]

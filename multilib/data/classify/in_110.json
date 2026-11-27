@@ -1,0 +1,62 @@
+[
+{
+"id": 457,
+"file": "multilib/data-structures/lazy-segment-tree/LazySegmentTree.h",
+"repo": "kth/kactl"
+},
+{
+"id": 458,
+"file": "multilib/data-structures/lazy-segment-tree/ModularLazySegmentTree.h",
+"repo": "this repo"
+},
+{
+"id": 515,
+"file": "multilib/data-structures/lazy-segment-tree/other/sharaelong__LazySegmentTree.h",
+"repo": "sharaelong/kactl"
+},
+{
+"id": 761,
+"file": "multilib/data-structures/segment-tree-2d/other/bqi343__SegSeg__15.2_.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 669,
+"file": "multilib/data-structures/persistent-segment-tree/PersistentSegmentTree.h",
+"repo": "kth/kactl"
+},
+{
+"id": 990,
+"file": "multilib/data-structures/xor-segment-tree/other/ShahjalalShohag__XOR_Segment_Tree.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 665,
+"file": "multilib/data-structures/persistent-segment-tree-lazy/other/bqi343__pseg1.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 666,
+"file": "multilib/data-structures/persistent-segment-tree-lazy/other/bqi343__pseg2.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 1753,
+"file": "multilib/graph/heavy-light-decomposition/other/ShahjalalShohag__HLD.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3580,
+"file": "multilib/various/bump-allocator/ei1333__vector-pool.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 505,
+"file": "multilib/data-structures/lazy-segment-tree/other/bqi343__LazySegmentTree__15.2_.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 1810,
+"file": "multilib/graph/kruskal-reconstruction-tree/other/ShahjalalShohag__Reachability_Tree.cpp",
+"repo": "ShahjalalShohag/code-library"
+}
+]

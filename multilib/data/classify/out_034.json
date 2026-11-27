@@ -1,0 +1,243 @@
+[
+{
+"id": 99,
+"core": "binomial-coefficient",
+"names": [
+"binomial coefficient",
+"binomial coefficients",
+"nCr",
+"combination",
+"C(n,k) mod m",
+"prime-power binomial"
+],
+"summary": "Computes binomial coefficients C(n,k) modulo an arbitrary modulus by reducing the modulus to prime powers and evaluating the prime-power binomial terms with AVX2-vectorized modular arithmetic. The implementation is hard-wired to AVX2 8-lane 32-bit operations, uses a custom Barrett-style reduction helper, and imposes compile-time limits of n <= 20000000 and m <= 2^30-1.",
+"scope": "specialized",
+"specialization": "binomial coefficients modulo a prime power / arbitrary modulus via prime-power decomposition, AVX2 only, 32-bit lanes, n <= 20000000, m <= 2^30-1",
+"also": [],
+"same_as": [
+99
+]
+},
+{
+"id": 3201,
+"core": "simd-modint",
+"names": [
+"vectorized modint",
+"SIMD modint",
+"vectorize modint",
+"packed modint",
+"AVX2 modint",
+"modular arithmetic SIMD"
+],
+"summary": "Provides an eight-lane vectorized integer type with componentwise modular addition, subtraction, multiplication and integer/Montgomery conversion for SIMD batches of 32-bit residues. It is a thin AVX2 wrapper templated on an existing scalar mint type, from which it reads the modulus and the r, n2 reduction constants instead of managing its own modulus.",
+"scope": "specialized",
+"specialization": "eight packed 32-bit modular residues via AVX2; modulus and reduction constants taken from a wrapped static mint type",
+"also": [],
+"same_as": [
+3201,
+2467,
+3202
+]
+},
+{
+"id": 2467,
+"core": "simd-modint",
+"names": [
+"vectorized modint",
+"SIMD modint",
+"vectorize modint",
+"packed modint",
+"AVX2 modint",
+"mmint"
+],
+"summary": "Defines mmint, an AVX2 type holding eight 32-bit modular residues and supporting componentwise +, -, *, equality and conversions between integer and Montgomery form. The modulus and reduction constants are installed into static aligned globals by a templated set_mod<Mint>() call, so the type is bound to an externally chosen scalar modint.",
+"scope": "specialized",
+"specialization": "eight packed 32-bit modular residues computed with AVX2; modulus constants initialized from a static mint class via set_mod()",
+"also": [],
+"same_as": [
+3201,
+2467,
+3202
+]
+},
+{
+"id": 3224,
+"core": "strassen-matrix-multiplication",
+"names": [
+"Strassen algorithm",
+"Strassen matrix multiplication",
+"fast matrix multiplication",
+"matrix multiplication",
+"matrix product",
+"Strassen's algorithm"
+],
+"summary": "Multiplies square matrices modulo 998244353 using AVX2-vectorized Montgomery arithmetic, with a four-term accumulated inner kernel (mul4) and fixed 64x64 aligned buffers. The routine is hard-wired to LazyMontgomeryModInt<998244353>, a 64x64 tile size and static global buffers, with no runtime-selectable modulus or dimensions.",
+"scope": "specialized",
+"specialization": "modulus fixed to 998244353, AVX2 only, static 64x64 buffers, square matrices",
+"also": [],
+"same_as": [
+3223,
+3224
+]
+},
+{
+"id": 3036,
+"core": "montgomery-multiplication",
+"names": [
+"Montgomery multiplication",
+"Montgomery reduction",
+"Montgomery modular multiplication",
+"SIMD Montgomery arithmetic",
+"Montgomery product",
+"Montgomery residue arithmetic"
+],
+"summary": "Provides SIMD primitives for Montgomery modular multiplication plus modular addition and subtraction over packed 32-bit lanes, in both 128-bit SSE4.2 and 256-bit AVX2 variants. It is a low-level arithmetic helper that expects the caller to pass the precomputed Montgomery constant r and modulus vectors m0/m1/m2, and it defines no higher-level container or driver.",
+"scope": "specialized",
+"specialization": "SIMD Montgomery arithmetic only (SSE 128-bit / AVX2 256-bit), requires externally supplied r and modulus vectors; no standalone type or algorithm driver",
+"also": [],
+"same_as": [
+3036
+]
+},
+{
+"id": 3202,
+"core": "simd-modint",
+"names": [
+"vectorized modint",
+"SIMD modint",
+"vectorized modular integer",
+"packed modint",
+"AVX2 modint",
+"modint"
+],
+"summary": "Implements VectorizeModInt, an AVX2-packed type of eight 32-bit modular residues with componentwise +=, -=, *= and a Montgomery-style reduce() based on the stored modulus and r constant. Modulus parameters are injected from a scalar Mint through set_mod<Mint>(), and load/store helpers operate on unaligned memory, making this a lightweight SIMD arithmetic layer rather than a standalone algorithm.",
+"scope": "specialized",
+"specialization": "eight packed 32-bit modular residues via AVX2; modulus and reduction constants supplied by a static mint type through set_mod()",
+"also": [],
+"same_as": [
+3201,
+2467,
+3202
+]
+},
+{
+"id": 3228,
+"core": "subset-convolution",
+"names": [
+"subset convolution",
+"fast subset convolution",
+"fast zeta transform convolution",
+"subset convolution via zeta transform",
+"cover product",
+"subset convolution SOS"
+],
+"summary": "Computes the subset convolution c[s] = sum over t subset of s of a[t]*b[s minus t] in O(n * 2^n) via ranked fast zeta and M\u00f6bius transforms. The code is SIMD-accelerated with mmint, stores entries grouped by popcount rank across three SIMD words per index, and asserts that the input size is a power of two at most 2^23.",
+"scope": "specialized",
+"specialization": "power-of-two array size up to 2^23, AVX2/mmint modular arithmetic with modulus set externally",
+"also": [],
+"same_as": [
+3228
+]
+},
+{
+"id": 3223,
+"core": "strassen-matrix-multiplication",
+"names": [
+"Strassen algorithm",
+"Strassen matrix multiplication",
+"fast matrix multiplication",
+"matrix multiplication",
+"matrix product",
+"Strassen's algorithm"
+],
+"summary": "Computes an N by N matrix product by Strassen's recursive divide-and-conquer method down to a 128x128 AVX2 vectorized base-case kernel operating on the packed mmint type. It assumes power-of-two square matrices, uses a hard-coded leaf dimension B=128, an in-place packing of eight residues per mmint, and recursive scratch buffers.",
+"scope": "specialized",
+"specialization": "power-of-two square matrices, fixed 128x128 SIMD leaf, AVX2 vectorized modint, modulus from mmint static constants",
+"also": [],
+"same_as": [
+3223,
+3224
+]
+},
+{
+"id": 3244,
+"core": "superset-zeta-transform",
+"names": [
+"superset zeta transform",
+"fast zeta transform",
+"zeta transform",
+"sum over supersets transform",
+"SOS DP",
+"superset transform"
+],
+"summary": "Performs in-place superset zeta and superset M\u00f6bius transforms on a modular array of power-of-two length, and derives a bitwise-AND convolution from them in O(n log n). Vectorization uses AVX2 for long blocks and SSE for four-element blocks with scalar handling of the first two levels, and the modulus is a runtime argument except in the templated convolution.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"superset-mobius-transform",
+"bitwise-and-convolution"
+],
+"same_as": [
+3244
+]
+},
+{
+"id": 826,
+"core": "segment-tree",
+"names": [
+"segment tree",
+"seg tree",
+"range minimum query",
+"RMQ",
+"range min segment tree",
+"B-ary segment tree"
+],
+"summary": "Supports point assignment and range-minimum queries on an int or long long array using a B-ary segment tree whose nodes are 64-byte blocks with B = 64/sizeof(T) entries. The tree is specialized to the min monoid with an early-break point update and optional AVX2 intra-block reduction, and the element type is restricted to int or ll.",
+"scope": "specialized",
+"specialization": "range minimum (min monoid) only; int or ll; B-ary blocks of 64 bytes; AVX2 intra-block reduction",
+"also": [],
+"same_as": [
+826,
+827
+]
+},
+{
+"id": 2967,
+"core": "gaussian-elimination",
+"names": [
+"Gaussian elimination",
+"Gauss elimination",
+"row reduction",
+"Gaussian elimination over a finite field",
+"linear system solving",
+"determinant by elimination"
+],
+"summary": "Runs Gaussian elimination over a modular field to return the rank and signed determinant, and provides a LinearEquation driver that returns a solution plus nullspace basis vectors. Elimination is AVX2-vectorized with Montgomery multiplication, operates on one fixed 4096x4096 static global buffer, and offers determinant and linear-system helpers on top of the same routine.",
+"scope": "specialized",
+"specialization": "modular arithmetic with a static mint type, maximum 4096x4096 matrix via fixed global buffer, AVX2 only",
+"also": [],
+"same_as": [
+2967
+]
+},
+{
+"id": 827,
+"core": "segment-tree",
+"names": [
+"segment tree",
+"seg tree",
+"range min/max query",
+"RMQ",
+"min-max segment tree",
+"B-ary segment tree"
+],
+"summary": "Supports point updates and range queries returning both the minimum and maximum on an int or long long array using a B-ary segment tree of 128-byte blocks with separate min and max arrays. It is specialized to the (min,max) pair monoid, reuses AVX2 block reductions for each component, and restricts the scalar type to int or ll.",
+"scope": "specialized",
+"specialization": "simultaneous range min and max only (minmax monoid); int or ll; B-ary 128-byte blocks; AVX2 reduction",
+"also": [],
+"same_as": [
+826,
+827
+]
+}
+]

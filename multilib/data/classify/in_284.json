@@ -1,0 +1,62 @@
+[
+{
+"id": 2413,
+"file": "multilib/number-theory/linear-diophantine/other/sharaelong__FancyDiophantine.h",
+"repo": "sharaelong/kactl"
+},
+{
+"id": 2977,
+"file": "multilib/numerical/linear-system-solver/other/bicsi__SolveLinear.h",
+"repo": "bicsi/kactl"
+},
+{
+"id": 2972,
+"file": "multilib/numerical/linear-system-solver/maspypy__solve_linear.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3266,
+"file": "multilib/numerical/triangular-linear-solve/maspypy__solve_linear_lower.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2442,
+"file": "multilib/number-theory/min-of-linear-mod/maspypy__min_of_linear_segments.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2956,
+"file": "multilib/numerical/linear-recurrence/other/bicsi__LinearRecurrence.h",
+"repo": "bicsi/kactl"
+},
+{
+"id": 2691,
+"file": "multilib/numerical/big-integer/other/ngthanhtrung23__bigint.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 2948,
+"file": "multilib/numerical/linear-recurrence/NyaanNyaan__semiring-linear-recursive.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3182,
+"file": "multilib/numerical/reeds-sloane/other/ShahjalalShohag__Reeds_Sloane_Algorithm.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2740,
+"file": "multilib/numerical/convolution-arbitrary-mod/other/spaghetti-source__fast_modulo_transform.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 2676,
+"file": "multilib/numerical/berlekamp-massey/other/ngthanhtrung23__LinearRecurrence_BerlekampMassey.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 2949,
+"file": "multilib/numerical/linear-recurrence/beet-aizu__kitamasa.cpp",
+"repo": "beet-aizu/library"
+}
+]

@@ -1,0 +1,62 @@
+[
+{
+"id": 1605,
+"file": "multilib/graph/dynamic-reachability/other/ShahjalalShohag__DAG_Reachability_Dynamic.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1609,
+"file": "multilib/graph/dynamic-tree-dp/maspypy__dynamic_tree_dp.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2151,
+"file": "multilib/graph/transitive-reduction/maspypy__transitive_reduction.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 1839,
+"file": "multilib/graph/link-cut-tree/ei1333__link-cut-tree-for-subtree.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 3799,
+"file": "multilib/various/xor-equation/other/ShahjalalShohag__XOR_Equation.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2047,
+"file": "multilib/graph/rerooting-dp/NyaanNyaan__dynamic-rerooting.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 1840,
+"file": "multilib/graph/link-cut-tree/ei1333__link-cut-tree.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 2588,
+"file": "multilib/number-theory/primitive-root/other/ShahjalalShohag__Primitive_Root.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2126,
+"file": "multilib/graph/top-tree/ei1333__top-tree.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 3249,
+"file": "multilib/numerical/sum-over-subsets/other/ShahjalalShohag__SOS_DP.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 1632,
+"file": "multilib/graph/eppstein-k-shortest-paths/other/ahsoltan__KthShortest.h",
+"repo": "ahsoltan/kactl2"
+},
+{
+"id": 3610,
+"file": "multilib/various/dp-over-divisors/other/ShahjalalShohag__DP_Over_Divisors.cpp",
+"repo": "ShahjalalShohag/code-library"
+}
+]

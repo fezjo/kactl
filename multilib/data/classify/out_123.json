@@ -1,0 +1,236 @@
+[
+{
+"id": 577,
+"core": "4d-mo-algorithm",
+"names": [
+"4d-mo-algorithm",
+"4D Mo",
+"Mo's algorithm in four dimensions",
+"Mo's algorithm on trees",
+"4-dimensional Mo's algorithm",
+"subtree-pair Mo"
+],
+"summary": "Answers offline mode queries over the union of two subtree intervals in a tree's Euler tour using Mo's algorithm with four moving endpoints. A custom sqrt-decomposed frequency structure supports add/delete of a value and returns the current maximum-frequency element, hard-wired to integer values in [0,N).",
+"scope": "specialized",
+"specialization": "subtree-pair (four-dimensional) offline queries; mode / maximum-frequency element only; integer values",
+"also": [],
+"same_as": [
+577
+]
+},
+{
+"id": 3704,
+"core": "merge-sort",
+"names": [
+"merge-sort",
+"merge sort",
+"mergesort",
+"MergeSort",
+"top-down merge sort",
+"divide-and-conquer sort"
+],
+"summary": "Textbook top-down merge sort that splits the inclusive range at its midpoint, recursively sorts both halves, and merges the sorted vector<int> halves into a fresh vector. The implementation is hard-wired to int values in a global array and requires callers to pass 0-based inclusive indices.",
+"scope": "specialized",
+"specialization": "integers only (vector<int> in a global array); inclusive 0-based index interface",
+"also": [],
+"same_as": [
+3704
+]
+},
+{
+"id": 1509,
+"core": "depth-first-search",
+"names": [
+"depth-first-search",
+"DFS",
+"depth-first search",
+"depth-first traversal",
+"recursive DFS",
+"graph traversal"
+],
+"summary": "Recursive depth-first search over an undirected adjacency-list graph, used here to enumerate connected components and print n-1 edges that link them. It is a plain unweighted traversal with a fixed 1-based vertex bound of N=1e5+9 and no iterative variant or extra bookkeeping.",
+"scope": "specialized",
+"specialization": "undirected graphs only; connected components; fixed N=1e5+9",
+"also": [],
+"same_as": [
+1509
+]
+},
+{
+"id": 637,
+"core": "persistent-queue",
+"names": [
+"persistent-queue",
+"persistent queue",
+"fully persistent queue",
+"persistent FIFO queue",
+"versioned queue",
+"persistent_queue"
+],
+"summary": "Implements a fully persistent FIFO queue by storing each version's contents in a path-copying persistent array backed by a fixed-size binary tree, giving O(log q) push and pop on any historical version. The file also exposes the generic persistent-array template with build/get/update and its main() solves Yosupo's persistent queue problem using 1-indexed version ids.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"persistent-array"
+],
+"same_as": [
+637,
+661
+]
+},
+{
+"id": 1331,
+"core": "balanced-bracket-tree",
+"names": [
+"balanced-bracket-tree",
+"balanced bracket tree",
+"bracket tree",
+"parentheses tree",
+"bracket sequence tree",
+"matched-bracket tree"
+],
+"summary": "Parses a balanced bracket sequence into a forest where each opening bracket is a node whose children are brackets directly inside it, then uses DFS to compute subtree sizes and sums size-1 over the smallest k subtrees. This is a single problem-specific solution for Codeforces 1821E rather than a reusable library, hard-wired to bracket characters and integer node ids with a fixed bound of N=2e5+9.",
+"scope": "specialized",
+"specialization": "balanced bracket sequences only; subtree-size sums for a single Codeforces task; fixed N=2e5+9",
+"also": [],
+"same_as": [
+1331
+]
+},
+{
+"id": 661,
+"core": "persistent-queue",
+"names": [
+"persistent-queue",
+"persistent queue",
+"fully persistent queue",
+"persistent FIFO queue",
+"versioned queue",
+"persistent_queue"
+],
+"summary": "Implements a fully persistent FIFO queue by storing each version's contents in a path-copying persistent array backed by a fixed-size binary tree, giving O(log q) push and pop on any historical version. The file also exposes the generic persistent-array template with build/get/update and its main() solves Yosupo's persistent queue problem using 1-indexed version ids.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"persistent-array"
+],
+"same_as": [
+637,
+661
+]
+},
+{
+"id": 3590,
+"core": "counting-sort",
+"names": [
+"counting-sort",
+"counting sort",
+"count sort",
+"distribution sort",
+"bucket sort for integers",
+"frequency sort"
+],
+"summary": "Reads n integers in the fixed range [0,100] into a frequency array and prints them in nondecreasing order by walking that array. It is the simplest counting-sort driver with a hard-coded MAX=100 and direct output instead of returning a sorted container.",
+"scope": "specialized",
+"specialization": "integer keys in [0, 100] only; hard-coded MAX=100",
+"also": [],
+"same_as": [
+3590
+]
+},
+{
+"id": 3412,
+"core": "online-z-algorithm",
+"names": [
+"online-z-algorithm",
+"online Z algorithm",
+"Z algorithm",
+"Z-function",
+"online Z-function",
+"incremental Z algorithm"
+],
+"summary": "Appends characters one at a time and for each new position i returns every j such that S[j..i-1] matches a prefix of S, while query(i) yields the Z value or the remaining suffix length. It tracks Z values plus a memo of still-active boxes with a monotone pointer p and is templated on the character type for incremental use in Codeforces 1286E.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3412
+]
+},
+{
+"id": 2248,
+"core": "maximum-weight-matching",
+"names": [
+"maximum-weight-matching",
+"maximum weight matching",
+"max weight matching",
+"MWPM",
+"general graph matching",
+"randomized weighted matching"
+],
+"summary": "Randomized O(n^3) algorithm for maximum-weight matching in a general non-bipartite graph, using SPFA-style alternating-path augmentation with a few random restarts and allowing non-perfect matchings. The driver first runs Floyd-Warshall all-pairs shortest paths and then matches odd-degree vertices to solve an Eulerian-orientation task, with n bounded by about 100.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2248
+]
+},
+{
+"id": 1982,
+"core": "mo-algorithm-with-updates",
+"names": [
+"mo-algorithm-with-updates",
+"Mo's algorithm with updates",
+"Mo's algorithm with modifications",
+"Mo's algorithm on tree with updates",
+"tree Mo with updates",
+"3D Mo"
+],
+"summary": "A generic templated Mo's algorithm on tree paths that adds a time dimension to support point updates, using heavy-light decomposition and LCA to turn each u-v path into O(log n) Euler-tour intervals. Users supply Add, Rem, Update and Get functors plus queries carrying operation ids, and the solver orders queries by three sqrt-style block keys.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1982
+]
+},
+{
+"id": 1593,
+"core": "dsu-on-tree",
+"names": [
+"dsu-on-tree",
+"DSU on tree",
+"sack",
+"small to large",
+"small-to-large merging",
+"subtree sack"
+],
+"summary": "Implements the sack or DSU-on-tree technique by recursing on light children with cleanup, keeping the heavy child's data, and adding the whole subtree to a global frequency counter to answer per-subtree queries in O(n log n). The code is hard-wired to counting node colors with ans[u] = cnt[u], and its main() is an unfinished stub that only reads t.",
+"scope": "specialized",
+"specialization": "subtree color-frequency counts only via hard-wired cnt and col arrays; main() is a stub",
+"also": [],
+"same_as": [
+1593
+]
+},
+{
+"id": 1656,
+"core": "hierholzer-algorithm",
+"names": [
+"hierholzer-algorithm",
+"Hierholzer's algorithm",
+"Euler path",
+"Eulerian path",
+"Euler circuit",
+"Eulerian trail"
+],
+"summary": "Finds an Euler path or circuit in an undirected graph with a Hierholzer-style DFS over unused edges, pushing vertices on reverse postorder to recover the trail after checking degree parity. The driver pairs odd-degree vertices through a dummy node to orient every edge for Codeforces 723E, and the vertex count is capped at N=420.",
+"scope": "specialized",
+"specialization": "undirected graphs only; fixed N=420; adds a dummy vertex to pair odd-degree nodes",
+"also": [],
+"same_as": [
+1656
+]
+}
+]

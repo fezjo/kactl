@@ -1,0 +1,62 @@
+[
+{
+"id": 351,
+"file": "multilib/data-structures/dynamic-segment-tree/other/brunomaletta__segTreeEsparsa2.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 763,
+"file": "multilib/data-structures/segment-tree-2d/other/brunomaletta__segTree2D.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 673,
+"file": "multilib/data-structures/persistent-segment-tree/other/brunomaletta__segTreePersistent.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 667,
+"file": "multilib/data-structures/persistent-segment-tree-lazy/other/brunomaletta__segTreePersistentComLazy.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 796,
+"file": "multilib/data-structures/segment-tree/NyaanNyaan__segment-tree.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 838,
+"file": "multilib/data-structures/segment-tree/other/brunomaletta__segTreeIterativaComLazy.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 623,
+"file": "multilib/data-structures/order-statistic-tree/other/brunomaletta__splitMergeSet.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 653,
+"file": "multilib/data-structures/persistent-implicit-treap/other/brunomaletta__treapPersistent.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 936,
+"file": "multilib/data-structures/treap/other/brunomaletta__treap.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 434,
+"file": "multilib/data-structures/implicit-treap/other/brunomaletta__treapImplicita.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 835,
+"file": "multilib/data-structures/segment-tree/other/bicsi__SegTree.h",
+"repo": "bicsi/kactl"
+},
+{
+"id": 624,
+"file": "multilib/data-structures/order-statistic-tree/other/brunomaletta__splitMergeSetLazy.cpp",
+"repo": "brunomaletta/Biblioteca"
+}
+]

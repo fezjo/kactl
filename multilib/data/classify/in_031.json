@@ -1,0 +1,62 @@
+[
+{
+"id": 88,
+"file": "multilib/combinatorial/modular-combinatorics/beet-aizu__combination.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2497,
+"file": "multilib/number-theory/modular-exponentiation/ei1333__mod-pow.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 2507,
+"file": "multilib/number-theory/modular-inverse/NyaanNyaan__inv-mod.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2512,
+"file": "multilib/number-theory/modular-inverse/maspypy__all_inverse.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 92,
+"file": "multilib/combinatorial/modular-combinatorics/other/bqi343__ModFact.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 2343,
+"file": "multilib/number-theory/extended-euclid/beet-aizu__extgcd.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2513,
+"file": "multilib/number-theory/modular-inverse/maspypy__mod_inv.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 157,
+"file": "multilib/combinatorial/stirling-numbers/beet-aizu__stirling1st.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 93,
+"file": "multilib/combinatorial/modular-combinatorics/other/bqi343__ModFactInt.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 2826,
+"file": "multilib/numerical/formal-power-series/beet-aizu__shift.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 2824,
+"file": "multilib/numerical/formal-power-series/beet-aizu__mod.cpp",
+"repo": "beet-aizu/library"
+},
+{
+"id": 90,
+"file": "multilib/combinatorial/modular-combinatorics/maspypy__modint_common.hpp",
+"repo": "maspypy/library"
+}
+]

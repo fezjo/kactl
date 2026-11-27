@@ -1,0 +1,62 @@
+[
+{
+"id": 142,
+"file": "multilib/combinatorial/q-analogue/maspypy__q_analogue.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3143,
+"file": "multilib/numerical/polynomial-mod-pow/maspypy__poly_mod_pow.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2359,
+"file": "multilib/number-theory/factorial-modulo/maspypy__factorial107.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2360,
+"file": "multilib/number-theory/factorial-modulo/maspypy__factorial998.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2928,
+"file": "multilib/numerical/lagrange-interpolation/maspypy__lagrange_interpolate_iota.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3133,
+"file": "multilib/numerical/polynomial-division/maspypy__poly_divmod.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3194,
+"file": "multilib/numerical/set-power-series-composition/maspypy__sps_composition.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3115,
+"file": "multilib/numerical/pascal-matrix-transform/maspypy__pascal.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3166,
+"file": "multilib/numerical/power-projection/maspypy__power_projection_of_sps.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2370,
+"file": "multilib/number-theory/floor-sum/maspypy__floor_sum_of_linear.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3038,
+"file": "multilib/numerical/montgomery-multiplication/maspypy__montgomery_modint.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3147,
+"file": "multilib/numerical/polynomial-roots/maspypy__find_roots_of_polynomial.hpp",
+"repo": "maspypy/library"
+}
+]

@@ -1,0 +1,236 @@
+[
+{
+"id": 45,
+"core": "derangement",
+"names": [
+"derangement",
+"derangements",
+"Montmort number",
+"subfactorial",
+"rencontres number",
+"permutation with no fixed points"
+],
+"summary": "Computes derangement numbers D[n], the number of permutations with no fixed points, modulo an arbitrary possibly composite MOD in O(n) time using the recurrence D[k] = k*D[k-1] + (-1)^k. This is a templated struct Montmort with indexed operator[] access, arranged so the modulus need not be prime.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+45,
+46,
+47
+]
+},
+{
+"id": 46,
+"core": "derangement",
+"names": [
+"derangement",
+"derangements",
+"Montmort number",
+"subfactorial",
+"rencontres number",
+"permutation with no fixed points"
+],
+"summary": "Computes the first N+1 Montmort/derangement numbers in O(N) time with the alternating recurrence dp[k] = k*dp[k-1] - 1 for odd k and +1 for even k. This is a minimal templated free function returning a vector by value and using plain signed arithmetic with no modulus, so it relies on type T to accommodate the growth.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+45,
+46,
+47
+]
+},
+{
+"id": 47,
+"core": "derangement",
+"names": [
+"derangement",
+"derangements",
+"Montmort number",
+"subfactorial",
+"rencontres number",
+"permutation with no fixed points"
+],
+"summary": "Precomputes derangement numbers up to N = 1e6+9 modulo 1e9+7 using d[i] = (i-1)*(d[i-1]+d[i-2]) and answers one query in O(1) after O(N) preprocessing. This is a standalone program for CSES 1717 with a hardcoded modulus, a hardcoded precomputation limit, and no reusable class or template.",
+"scope": "specialized",
+"specialization": "fixed modulus 1000000007, fixed precomputation limit N=1e6+9, single-query main",
+"also": [],
+"same_as": [
+45,
+46,
+47
+]
+},
+{
+"id": 2496,
+"core": "modular-exponentiation",
+"names": [
+"modular exponentiation",
+"binary exponentiation",
+"fast power",
+"exponentiation by squaring",
+"modular pow",
+"pow mod"
+],
+"summary": "Computes a^n mod MOD by binary exponentiation (exponentiation by squaring) in O(log n) time and O(1) extra space. This is a small templated free function that allows composite moduli and casts products to long long before reducing.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2496
+]
+},
+{
+"id": 2531,
+"core": "multiplicative-order",
+"names": [
+"multiplicative order",
+"order",
+"modular order",
+"ord",
+"element order",
+"multiplicative order modulo n"
+],
+"summary": "Computes the multiplicative order of x modulo MOD by starting from Euler's totient and repeatedly dividing out prime factors while x^(res/p) stays equal to 1. This templated function supports composite moduli, factors phi(MOD) by trial division, caches the factorization per modulus in static maps, and relies on an included modular-exponentiation helper from pow.cpp.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2531
+]
+},
+{
+"id": 2303,
+"core": "discrete-logarithm",
+"names": [
+"discrete logarithm",
+"discrete log",
+"baby-step giant-step",
+"BSGS",
+"modular logarithm",
+"index"
+],
+"summary": "Finds x >= 0 with a^x = b (mod MOD), returning MOD if no solution exists, and handles composite moduli with a gcd-reduction plus baby-step giant-step in O(sqrt(MOD)) time. This templated free function first strips the gcd cycle and then performs BSGS on the reduced modulus using an unordered_map, with long long intermediates.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2303
+]
+},
+{
+"id": 2510,
+"core": "modular-inverse",
+"names": [
+"modular inverse",
+"mod inverse",
+"multiplicative inverse",
+"inverse modulo",
+"modular multiplicative inverse",
+"extgcd inverse"
+],
+"summary": "Computes the modular inverse of a modulo MOD via the extended Euclidean algorithm, assuming a and MOD are coprime. This templated free function delegates to an included extgcd.cpp helper and normalizes the coefficient into the range [0, MOD).",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2510
+]
+},
+{
+"id": 2766,
+"core": "dual-number",
+"names": [
+"dual number",
+"dual numbers",
+"dual",
+"dual-number arithmetic",
+"infinitesimal number",
+"forward-mode autodiff"
+],
+"summary": "Defines a Dual struct holding a single value v with overloaded + and * operators, a minimal building block for dual-number style automatic-differentiation arithmetic. This is a small utility fragment rather than a complete algorithm: it has no separate infinitesimal component, no other operators, and merely combines the operands' stored values.",
+"scope": "specialized",
+"specialization": "minimal single-component utility type supporting only + and *, without full derivative tracking",
+"also": [],
+"same_as": [
+2766
+]
+},
+{
+"id": 2555,
+"core": "tetration",
+"names": [
+"tetration",
+"power tower",
+"iterated exponentiation",
+"hyper-4",
+"superexponentiation",
+"superpower"
+],
+"summary": "Computes the tetration (power tower) a^a^...^a of height n modulo an arbitrary possibly composite MOD using recursive Euler-totient reduction. This templated implementation additionally provides a variant taking a flag f that tracks whether any intermediate value reaches or exceeds its modulus, so results can be returned correctly beyond the reduced modulus.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2555
+]
+},
+{
+"id": 1349,
+"core": "breadth-first-search",
+"names": [
+"BFS",
+"breadth-first search",
+"breadth first search",
+"BFS distances",
+"level-order traversal",
+"unweighted shortest path"
+],
+"summary": "Performs BFS from a source s on an unweighted graph given as an adjacency list, returning the edge distance from s to every vertex or -1 for unreachable vertices in O(V+E) time. This is a simple standalone free function taking vector<vector<int>> and using a queue, with distances stored in a vector<int>.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1349
+]
+},
+{
+"id": 2469,
+"core": "modint",
+"names": [
+"modint",
+"modular integer",
+"mod int",
+"modular arithmetic type",
+"mint",
+"static modint"
+],
+"summary": "Provides a Mint<T, MOD> modular-integer type supporting +, -, *, /, unary negation, pow, inv, comb and equality, with MOD a compile-time template parameter defaulting to 1000000007. This is a static-mod class whose inv and comb rely on Fermat's little theorem, so it requires a prime modulus.",
+"scope": "specialized",
+"specialization": "prime modulus required for inv and comb via Fermat; MOD is a compile-time parameter defaulting to 1000000007",
+"also": [],
+"same_as": [
+2469
+]
+},
+{
+"id": 2368,
+"core": "floor-sum",
+"names": [
+"floor sum",
+"floor_sum",
+"sum of floors",
+"floor-linear sum",
+"AtCoder floor sum",
+"floor division sum"
+],
+"summary": "Computes sum over i=0 to n-1 of floor((a*i + b)/m) for non-negative a and b in O(log(a+m)) time using a recursive Euclidean-style reduction. This templated free function accepts arbitrary n, m, a, b, first factoring out the a/m and b/m contributions, and returns the sum in type T.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2368
+]
+}
+]

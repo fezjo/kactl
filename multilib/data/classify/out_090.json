@@ -1,0 +1,240 @@
+[
+{
+"id": 344,
+"core": "dynamic-lazy-segment-tree",
+"names": [
+"dynamic lazy segment tree",
+"dynamic segment tree",
+"implicit lazy segment tree",
+"pointer-based segment tree",
+"sparse lazy segment tree",
+"DLST"
+],
+"summary": "A pointer-based dynamic lazy segment tree supporting point get/set, range apply and range fold in O(log n) with respect to the coordinate bound, plus a destructive merge of two trees. It is parameterized by monoid and action function pointers and allocates nodes on demand, so untouched positions evaluate to the identity.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+344
+]
+},
+{
+"id": 846,
+"core": "skew-heap",
+"names": [
+"skew heap",
+"skewheap",
+"meldable heap",
+"skew meldable heap",
+"lazy skew heap",
+"min/max skew heap"
+],
+"summary": "A pointer-based skew heap providing meld, push, pop and lazy additive key updates in amortized O(log n) time. It is templated on value type and a min/max flag, and each node also carries an integer index field.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+846
+]
+},
+{
+"id": 429,
+"core": "treap",
+"names": [
+"treap",
+"randomized binary search tree",
+"RBST",
+"randomized treap",
+"keyed treap",
+"rbst segment tree"
+],
+"summary": "A randomized binary search tree keyed by an ordered key that maintains an aggregated sum and supports find, erase, split-by-key and merge in expected O(log n). It is a generic base parameterized by node type, key/value types and monoid/action function pointers, with lazy and shift tags applied conditionally through type traits.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+429
+]
+},
+{
+"id": 459,
+"core": "lazy-segment-tree",
+"names": [
+"lazy segment tree",
+"lazy segtree",
+"segment tree with lazy propagation",
+"lazy propagation segment tree",
+"segtree",
+"LST"
+],
+"summary": "A generic array-based lazy segment tree supporting range apply/query and point set/update/get in O(log n), plus max_right and min_left predicate searches. It is a base class parameterized by monoid/action function pointers and uses the iterative 2n layout with a separate lazy array.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+459,
+472
+]
+},
+{
+"id": 747,
+"core": "implicit-treap",
+"names": [
+"implicit treap",
+"implicit randomized treap",
+"lazy reversible treap",
+"reversible implicit treap",
+"rope",
+"lazy reversible BBST"
+],
+"summary": "A base/mixin that augments a balanced tree with implicit-sequence fold, reverse and lazy apply in O(log n) using split and merge. It is generic over the underlying tree and monoid/action functions and contains no node allocation or split/merge itself, so it is not a standalone structure.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+428,
+713,
+747
+]
+},
+{
+"id": 543,
+"core": "maximum-subarray",
+"names": [
+"maximum subarray",
+"maximum subarray sum",
+"max subarray",
+"max subarray sum monoid",
+"Kadane monoid",
+"maximum interval sum"
+],
+"summary": "A monoid node tracking sum, maximum/minimum subarray sum and prefix/suffix extrema with length, merging in O(1) to answer range max/min subarray-sum queries on a segment tree. This file is only a monoid utility/fragment, hard-wired to the non-empty max/min subarray-sum operation, and contains no tree implementation.",
+"scope": "specialized",
+"specialization": "non-empty maximum/minimum subarray-sum monoid for segment trees only",
+"also": [],
+"same_as": [
+543
+]
+},
+{
+"id": 1889,
+"core": "binary-lifting",
+"names": [
+"binary lifting",
+"LCA",
+"lowest common ancestor",
+"least common ancestor",
+"level ancestor",
+"binary lifting RMQ"
+],
+"summary": "Binary lifting over a rooted tree answers LCA and the maximum edge value along a path in O(log V). It is hard-wired to fixed arrays (MN = 100111, 22 levels), a max-only RMQ and the convention that the root has level -1.",
+"scope": "specialized",
+"specialization": "fixed-size tree (MN = 100111, 22 levels), max-on-path RMQ only",
+"also": [],
+"same_as": [
+1889
+]
+},
+{
+"id": 516,
+"core": "weight-balanced-tree",
+"names": [
+"weight balanced tree",
+"WBT",
+"lazy weight balanced tree",
+"lazy WBT",
+"implicit weight-balanced tree",
+"weight-balanced search tree"
+],
+"summary": "A lazy weight-balanced tree for implicit sequences supports split by position, merge, build, aggregate query and dump in O(log n), with optional persistence via a clone hook. It is parameterized by monoid/action functors and uses a VectorPool allocator, rebalancing by a factor-of-4 weight ratio.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+516
+]
+},
+{
+"id": 759,
+"core": "dynamic-2d-segment-tree",
+"names": [
+"dynamic 2D segment tree",
+"2D segment tree",
+"segment tree of treaps",
+"2D segment tree with treaps",
+"matrix segment tree",
+"dynamic 2D segtree"
+],
+"summary": "A dynamic 2D segment tree whose outer pointer-based segment tree over rows stores a randomized treap over columns, supporting point updates and rectangle gcd queries in expected O(log^2 n). It is hard-wired to 64-bit gcd aggregation and combines two distinct data structures, a segment tree and a treap.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"treap"
+],
+"same_as": [
+759
+]
+},
+{
+"id": 713,
+"core": "implicit-treap",
+"names": [
+"implicit treap",
+"implicit randomized treap",
+"lazy reversible treap",
+"reversible implicit treap",
+"rope",
+"lazy reversible RBST"
+],
+"summary": "A node-level data helper for a lazy reversible randomized binary search tree (implicit treap), providing toggle/reverse, lazy propagation, pull-up aggregation and dump in O(1) per node. It is a parameterized fragment with no split/merge or tree interface of its own.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+428,
+713,
+747
+]
+},
+{
+"id": 428,
+"core": "implicit-treap",
+"names": [
+"implicit treap",
+"implicit randomized treap",
+"lazy reversible treap",
+"reversible implicit treap",
+"rope",
+"lazy reversible RBST"
+],
+"summary": "A lazy reversible randomized binary search tree (implicit treap) on an RBST base supports range fold, reverse and lazy apply in expected O(log n) via split/merge. It is parameterized by monoid/action functions and a sum-transform used when reversing.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+428,
+713,
+747
+]
+},
+{
+"id": 472,
+"core": "lazy-segment-tree",
+"names": [
+"lazy segment tree",
+"lazy segtree",
+"segment tree with lazy propagation",
+"lazy propagation segment tree",
+"segtree",
+"LST"
+],
+"summary": "A generic lazy segment tree parameterized by an ActedMonoid supports build, point set/get/apply, range product/apply and a find_first predicate search in O(log n). It uses the iterative 2n layout with a separate lazy array and returns the monoid identity for empty ranges.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+459,
+472
+]
+}
+]

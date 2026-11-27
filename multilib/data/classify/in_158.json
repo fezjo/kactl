@@ -1,0 +1,62 @@
+[
+{
+"id": 974,
+"file": "multilib/data-structures/wavelet-tree/other/bqi343__Wavelet.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 3282,
+"file": "multilib/numerical/xor-basis/other/bqi343__XorBasis.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 1131,
+"file": "multilib/geometry/hull-diameter/other/bqi343__HullDiameter.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 1048,
+"file": "multilib/geometry/closest-pair/other/bqi343__ClosestPair__13.2_.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 3658,
+"file": "multilib/various/knapsack/other/bqi343__Knapsack.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 2571,
+"file": "multilib/number-theory/prime-counting/other/bqi343__primeCntOld.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 1061,
+"file": "multilib/geometry/convex-hull/other/bqi343__ConvexHull__13.2_.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 1060,
+"file": "multilib/geometry/convex-hull/other/bqi343__ConvexHullGraham.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 2577,
+"file": "multilib/number-theory/prime-factorization/other/bqi343__FactorBasic.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 1755,
+"file": "multilib/graph/heavy-light-decomposition/other/bqi343__HLD__10.3_.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 3048,
+"file": "multilib/numerical/multipoint-evaluation/other/bqi343__PolyMultipoint.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 3374,
+"file": "multilib/strings/lyndon-factorization/other/bqi343__LyndonFactor.h",
+"repo": "bqi343/cp-notebook"
+}
+]

@@ -1,0 +1,233 @@
+[
+{
+"id": 1347,
+"core": "breadth-first-search",
+"names": [
+"BFS",
+"breadth-first search",
+"breadth first search",
+"BFS restore",
+"breadth-first traversal"
+],
+"summary": "Runs BFS from a start vertex in an unweighted graph and returns for each vertex a (distance, parent) pair, enabling shortest-path restoration in O(V + E). Distinctive: the result encodes predecessors directly as pairs, using -1 for unreachable distances and -1 as the parent of the source.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1347,
+1359,
+1360
+]
+},
+{
+"id": 1518,
+"core": "dijkstra",
+"names": [
+"Dijkstra",
+"Dijkstra's algorithm",
+"dijkstra",
+"Dijkstra shortest path",
+"single-source shortest path"
+],
+"summary": "Computes single-source shortest distances together with predecessor pointers on a weighted graph using Dijkstra's algorithm backed by a RadixHeap. Distinctive: returns (distance, parent) pairs with {-1, -1} for unreachable vertices and relies on the monotone integer-key assumption of the radix heap.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1518,
+1519
+]
+},
+{
+"id": 1348,
+"core": "0-1-bfs",
+"names": [
+"0-1 BFS",
+"zero-one BFS",
+"BFS01",
+"deque BFS",
+"0/1 BFS"
+],
+"summary": "Solves single-source shortest paths on a graph whose edge costs are restricted to 0 or 1 using a deque-based 0-1 BFS in O(V + E). Distinctive: templated distance type T, zero-cost edges are pushed to the front and cost-1 edges to the back, with a visited array and -1 marking unreachable vertices.",
+"scope": "specialized",
+"specialization": "edge costs restricted to 0 or 1",
+"also": [],
+"same_as": [
+1348,
+1353
+]
+},
+{
+"id": 2066,
+"core": "shortest-path-reconstruction",
+"names": [
+"restore shortest path",
+"shortest path restoration",
+"path reconstruction",
+"shortest path recovery",
+"predecessor chain reconstruction"
+],
+"summary": "Reconstructs a shortest path from S to G given a weighted graph and an already computed distance array by walking backwards on a reverse graph, selecting predecessors satisfying d[u] + cost = d[v]. Distinctive: this is a path-restoration utility rather than a shortest-path finder \u2014 it requires externally supplied distances and reconstructs one path greedily by smallest predecessor distance.",
+"scope": "specialized",
+"specialization": "requires externally precomputed distances; reconstructs a single S-to-G path only",
+"also": [],
+"same_as": [
+2066
+]
+},
+{
+"id": 1519,
+"core": "dijkstra",
+"names": [
+"Dijkstra",
+"Dijkstra's algorithm",
+"dijkstra",
+"Dijkstra shortest path",
+"single-source shortest path"
+],
+"summary": "Computes single-source shortest distances on a weighted graph using Dijkstra's algorithm with a binary priority_queue in O(E log V). Distinctive: generic distance type T, returns only distances with -1 for unreachable vertices and does not track predecessors.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1518,
+1519
+]
+},
+{
+"id": 1353,
+"core": "0-1-bfs",
+"names": [
+"0-1 BFS",
+"zero-one BFS",
+"BFS01",
+"deque BFS",
+"0/1 BFS"
+],
+"summary": "Computes single-source shortest distances and parent pointers on a graph with 0/1 edge costs using deque-based 0-1 BFS in O(V + E). Distinctive: provides two overloads, a single-source version returning (dist, parent) and a multi-source version that additionally returns the root source of each vertex.",
+"scope": "specialized",
+"specialization": "edge costs restricted to 0 or 1",
+"also": [],
+"same_as": [
+1348,
+1353
+]
+},
+{
+"id": 1350,
+"core": "dials-algorithm",
+"names": [
+"Dial's algorithm",
+"Dials algorithm",
+"bucket queue Dijkstra",
+"bucket-queue shortest path",
+"Dial's method",
+"integer-weight Dijkstra"
+],
+"summary": "Computes single-source shortest paths on a graph with small nonnegative integer edge weights using circular bucket queues indexed by distance modulo (max_cost + 1), i.e. Dial's algorithm. Distinctive: despite the bfs name it is a weighted shortest-path algorithm whose bucket count is sized from the maximum edge cost rather than a plain FIFO queue.",
+"scope": "specialized",
+"specialization": "small nonnegative integer edge weights; bucket count derived from maximum edge cost",
+"also": [],
+"same_as": [
+1350
+]
+},
+{
+"id": 1360,
+"core": "breadth-first-search",
+"names": [
+"BFS",
+"breadth-first search",
+"breadth first search",
+"BFS using map",
+"map-keyed BFS"
+],
+"summary": "Runs BFS from a start to a target over a graph whose vertices are an arbitrary comparable type T stored in std::map, returning the shortest distance and reconstructed path in O((V + E) log V). Distinctive: vertices are keyed through std::map (extra logarithmic factor) and the search stops early upon reaching the target, returning {-1, {}} if unreachable.",
+"scope": "specialized",
+"specialization": "vertices of arbitrary comparable type T held in std::map, adding a log factor",
+"also": [],
+"same_as": [
+1347,
+1359,
+1360
+]
+},
+{
+"id": 1359,
+"core": "breadth-first-search",
+"names": [
+"BFS",
+"breadth-first search",
+"breadth first search",
+"multi-source BFS",
+"BFS with path restore"
+],
+"summary": "Provides unit-weight BFS shortest distances on a directed integer-indexed graph with support for multiple sources and path reconstruction to a target in O(V + E). Distinctive: a Graph struct wrapper offering overloads for single-source distances, multi-source distances, and (distance, path) to a target, with optional bidirectional edge insertion.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1347,
+1359,
+1360
+]
+},
+{
+"id": 1805,
+"core": "k-shortest-paths",
+"names": [
+"K shortest paths",
+"k-shortest-paths",
+"Yen's algorithm",
+"K shortest loopless paths",
+"k shortest path algorithm"
+],
+"summary": "Finds the K shortest simple paths from s to t in a directed weighted graph using an iterative prefix-fixing and edge-banning scheme with Dijkstra reruns. Distinctive: returns each path as (cost, vertex list, edge-id list), requires a directed graph, and bans previously used edges and vertices to keep paths loopless.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1805
+]
+},
+{
+"id": 3711,
+"core": "monge-shortest-path",
+"names": [
+"Monge shortest path",
+"monge-shortest-path",
+"Monge DAG shortest path",
+"divide-and-conquer DP optimization",
+"simple larsch",
+"D&C optimization"
+],
+"summary": "Computes shortest paths from vertex 0 in a complete DAG whose edge cost f(from, to) satisfies the Monge property, using divide-and-conquer optimization (simple larsch) in O(N log N) transition checks. Distinctive: the Monge cost is supplied as a std::function and the function returns only the distance array, without path restoration.",
+"scope": "specialized",
+"specialization": "complete DAG with Monge edge cost f(from,to); distances only, no path restoration",
+"also": [],
+"same_as": [
+3711,
+3712
+]
+},
+{
+"id": 3712,
+"core": "monge-shortest-path",
+"names": [
+"Monge shortest path",
+"monge-shortest-path",
+"Monge DAG shortest path",
+"divide-and-conquer DP optimization",
+"simple larsch",
+"D&C optimization"
+],
+"summary": "Computes Monge shortest paths on a complete DAG via divide-and-conquer (simple larsch) DP optimization, with tie-breaking on transition count and path restoration. Distinctive: a struct-based interface exposing dp/cnt/frm arrays and restore_path(), a minimize_cnt tie-break flag, and a commented-out alternative LARSCH-based implementation.",
+"scope": "specialized",
+"specialization": "complete DAG with Monge cost f(l,r); tracks predecessor and transition count for path restoration",
+"also": [],
+"same_as": [
+3711,
+3712
+]
+}
+]

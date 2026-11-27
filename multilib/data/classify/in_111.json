@@ -1,0 +1,62 @@
+[
+{
+"id": 461,
+"file": "multilib/data-structures/lazy-segment-tree/NyaanNyaan__lazysegtree.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 469,
+"file": "multilib/data-structures/lazy-segment-tree/atcoder__lazysegtree.hpp",
+"repo": "atcoder/ac-library"
+},
+{
+"id": 799,
+"file": "multilib/data-structures/segment-tree/NyaanNyaan__segtree.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 801,
+"file": "multilib/data-structures/segment-tree/atcoder__segtree.hpp",
+"repo": "atcoder/ac-library"
+},
+{
+"id": 510,
+"file": "multilib/data-structures/lazy-segment-tree/other/indy256__segment_tree.h",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 2083,
+"file": "multilib/graph/strongly-connected-components/NyaanNyaan__scc.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 554,
+"file": "multilib/data-structures/misc-data-structure/NyaanNyaan__internal_queue.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2088,
+"file": "multilib/graph/strongly-connected-components/atcoder__scc.hpp",
+"repo": "atcoder/ac-library"
+},
+{
+"id": 2446,
+"file": "multilib/number-theory/misc-number-theory/NyaanNyaan__math.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2449,
+"file": "multilib/number-theory/misc-number-theory/atcoder__math.hpp",
+"repo": "atcoder/ac-library"
+},
+{
+"id": 3441,
+"file": "multilib/strings/string-hashing-dynamic/NyaanNyaan__rolling-hash-on-segment-tree.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 772,
+"file": "multilib/data-structures/segment-tree-beats/NyaanNyaan__segment-tree-beats-abstract.hpp",
+"repo": "NyaanNyaan/library"
+}
+]

@@ -1,0 +1,62 @@
+[
+{
+"id": 112,
+"file": "multilib/combinatorial/partition-enumeration/other/indy256__Partitions.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 149,
+"file": "multilib/combinatorial/set-partition-generation/other/indy256__SetPartitions.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 198,
+"file": "multilib/data-structures/aggregate-queue/other/indy256__QueueMin.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 2141,
+"file": "multilib/graph/topological-sort/other/indy256__TopologicalSort.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 1662,
+"file": "multilib/graph/eulerian-path/other/indy256__EulerCycle.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 1510,
+"file": "multilib/graph/dfs/other/indy256__DfsNoRecursion.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 2101,
+"file": "multilib/graph/strongly-connected-components/other/indy256__StronglyConnectedComponents.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 1883,
+"file": "multilib/graph/lowest-common-ancestor/other/indy256__Lca.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 124,
+"file": "multilib/combinatorial/permutation-generation/other/indy256__Arrangements.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 674,
+"file": "multilib/data-structures/persistent-segment-tree/other/indy256__PersistentTree.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 3596,
+"file": "multilib/various/digit-dp/other/indy256__NumberIterator.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 558,
+"file": "multilib/data-structures/misc-data-structure/other/indy256__FenwickTreeExtended.java",
+"repo": "indy256/codelibrary"
+}
+]

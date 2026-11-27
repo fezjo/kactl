@@ -1,0 +1,62 @@
+[
+{
+"id": 1633,
+"file": "multilib/graph/eppstein-k-shortest-paths/other/brunomaletta__KShortestWalks.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 1699,
+"file": "multilib/graph/functional-graph/other/brunomaletta__functionalGraph.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 1683,
+"file": "multilib/graph/floyd-warshall/other/brunomaletta__floydWarshall.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 1978,
+"file": "multilib/graph/minimum-vertex-cover/other/brunomaletta__cover.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 1811,
+"file": "multilib/graph/kruskal-reconstruction-tree/other/brunomaletta__linetree.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 2129,
+"file": "multilib/graph/top-tree/other/brunomaletta__topTree.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 1756,
+"file": "multilib/graph/heavy-light-decomposition/other/brunomaletta__hldAresta.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 2156,
+"file": "multilib/graph/tree-center/other/brunomaletta__center.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 1879,
+"file": "multilib/graph/lowest-common-ancestor/other/brunomaletta__lcaComHld.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 2658,
+"file": "multilib/numerical/addition-chain/other/brunomaletta__additionChain.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 2242,
+"file": "multilib/graph/virtual-tree/other/brunomaletta__virtualTree.cpp",
+"repo": "brunomaletta/Biblioteca"
+},
+{
+"id": 2046,
+"file": "multilib/graph/replacement-paths/other/ShahjalalShohag__Shortest_Path_That_Doesnt_Pass_Through_Each_Edge.cpp",
+"repo": "ShahjalalShohag/code-library"
+}
+]

@@ -1,0 +1,244 @@
+[
+{
+"id": 1690,
+"core": "ford-fulkerson-algorithm",
+"names": [
+"ford-fulkerson-algorithm",
+"Ford-Fulkerson",
+"Ford-Fulkerson method",
+"augmenting path algorithm",
+"max flow via augmenting paths",
+"FF"
+],
+"summary": "Computes the maximum flow in a directed graph given as an integer capacity matrix by repeatedly finding DFS augmenting paths and pushing the path bottleneck, running in O(V^2 * flow) time. Distinctive: it augments by the full bottleneck df found by the recursive findPath and mutates the input matrix in place into residual capacities rather than building a separate residual graph.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1690,
+1691,
+1692,
+1694
+]
+},
+{
+"id": 1691,
+"core": "ford-fulkerson-algorithm",
+"names": [
+"ford-fulkerson-algorithm",
+"Ford-Fulkerson",
+"simple Ford-Fulkerson",
+"unit augmenting path algorithm",
+"augmenting path max flow",
+"DFS max flow"
+],
+"summary": "Computes maximum flow in a directed graph by repeatedly searching with DFS for an augmenting path and increasing flow by one unit per path, in O(V^2 * flow) time. Distinctive: it uses unit augmentation, decrementing each edge capacity by exactly one, and mutates the capacity matrix in place as the residual graph with a fresh visited array each iteration.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1690,
+1691,
+1692,
+1694
+]
+},
+{
+"id": 1692,
+"core": "ford-fulkerson-algorithm",
+"names": [
+"ford-fulkerson-algorithm",
+"Ford-Fulkerson",
+"simple Ford-Fulkerson",
+"augmenting path algorithm",
+"Kotlin Ford-Fulkerson",
+"unit augmentation max flow"
+],
+"summary": "Computes maximum flow via repeated DFS augmenting-path searches with one unit of flow added per augmentation, in O(V^2 * flow) time. Distinctive: the Kotlin implementation expresses the DFS as a DeepRecursiveFunction and drives augmentations with generateSequence, resetting the shared visited array before each search.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1690,
+1691,
+1692,
+1694
+]
+},
+{
+"id": 1694,
+"core": "ford-fulkerson-algorithm",
+"names": [
+"ford-fulkerson-algorithm",
+"Ford-Fulkerson",
+"simple Ford-Fulkerson",
+"augmenting path algorithm",
+"unit augmentation max flow",
+"Python Ford-Fulkerson"
+],
+"summary": "Computes maximum flow by repeatedly finding an augmenting path with a nested recursive DFS and adding one unit of flow, in O(V^2 * flow) time. Distinctive: the Python implementation keeps augment_path as an inner function over a capacity matrix and allocates a fresh visited list for each augmentation, mutating capacities in place.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1690,
+1691,
+1692,
+1694
+]
+},
+{
+"id": 1724,
+"core": "stoer-wagner-algorithm",
+"names": [
+"stoer-wagner-algorithm",
+"Stoer-Wagner",
+"global minimum cut",
+"global min cut",
+"minimum cut algorithm",
+"Stoer-Wagner min cut"
+],
+"summary": "Computes the global minimum cut of an undirected weighted graph in O(V^3) by repeatedly finding the most tightly connected last vertex in a maximum-weight ordering and contracting it into the previous vertex. Distinctive: it takes a mutable capacity matrix, folds contracted capacities back into it, and returns both the minimum cut capacity and the original vertices on one side of the cut.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1724
+]
+},
+{
+"id": 2017,
+"core": "prims-algorithm",
+"names": [
+"prims-algorithm",
+"Prim's algorithm",
+"Prim",
+"minimum spanning tree Prim",
+"MST Prim",
+"Prim's MST"
+],
+"summary": "Computes the total weight of a minimum spanning tree of a dense undirected graph given as an adjacency matrix in O(V^2) using Prim's algorithm with linear scans for the minimum-key vertex. Distinctive: it maintains only dist and prev arrays, returns just the accumulated weight rather than the tree, and has an empty main method.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2017
+]
+},
+{
+"id": 2080,
+"core": "steiner-tree",
+"names": [
+"steiner-tree",
+"Steiner tree",
+"minimum Steiner tree",
+"Dreyfus-Wagner algorithm",
+"Steiner tree DP",
+"subset DP Steiner tree"
+],
+"summary": "Computes the minimum-weight Steiner tree connecting a given set of terminals in an undirected graph in O(3^m * n + 2^m * n^2) using subset DP over terminals and vertices. Distinctive: it first runs Floyd-Warshall in place on the input matrix to get all-pairs shortest paths, then merges submasks and relaxes by shortest paths, returning only the final length rooted at the first terminal.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2080
+]
+},
+{
+"id": 1992,
+"core": "network-simplex",
+"names": [
+"network-simplex",
+"network simplex",
+"network simplex algorithm",
+"min cost circulation",
+"min-cost flow simplex",
+"NS algorithm"
+],
+"summary": "Solves minimum-cost circulation with capacities, lower bounds, and vertex supplies or demands using the network simplex algorithm, maintaining a spanning tree of basic edges and node potentials. Distinctive: it uses subtree DFS updates, a blocked-edge pivot search over batches of edges, 128-bit arithmetic for the cost, and throws on an infeasible instance.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1992
+]
+},
+{
+"id": 2937,
+"core": "newton-interpolation",
+"names": [
+"newton-interpolation",
+"Newton interpolation",
+"Newton's interpolation",
+"divided differences",
+"Newton polynomial",
+"Newton divided differences"
+],
+"summary": "Computes the divided differences of given points and evaluates the resulting Newton interpolating polynomial at a query x, both modulo a supplied modulus. Distinctive: it returns the coefficient array from getDividedDifferences separately from the interpolate routine and uses BigInteger modular inverses for the denominators.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2937
+]
+},
+{
+"id": 3334,
+"core": "longest-common-subsequence",
+"names": [
+"longest-common-subsequence",
+"longest common subsequence",
+"LCS",
+"LCS DP",
+"longest common subsequence DP",
+"subsequence LCS"
+],
+"summary": "Computes the longest common subsequence of two integer arrays and the Levenshtein edit distance between two strings, each in O(nm) time with full DP tables. Distinctive: it bundles the two independent string-distance routines in one class, reconstructing and returning the actual LCS elements while the edit-distance method returns only the distance.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"levenshtein-distance"
+],
+"same_as": [
+3334
+]
+},
+{
+"id": 3690,
+"core": "longest-palindromic-subsequence",
+"names": [
+"longest-palindromic-subsequence",
+"longest palindromic subsequence",
+"LPS",
+"maximum palindromic subsequence",
+"palindromic subsequence DP",
+"longest palindrome subsequence"
+],
+"summary": "Finds a longest palindromic subsequence of a string in O(n^2) time and O(n^2) space using DP that counts the minimum deletions needed to make each substring a palindrome. Distinctive: it backtracks through the DP to reconstruct and return the actual palindrome string, including a possible single middle character, rather than just its length.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3690
+]
+},
+{
+"id": 3536,
+"core": "z-function",
+"names": [
+"z-function",
+"Z-function",
+"Z algorithm",
+"z-algorithm",
+"Z array",
+"LCP array"
+],
+"summary": "Computes the Z-function of a string in linear time, where z[i] is the length of the longest common prefix of the string and its suffix starting at i. Distinctive: it uses the standard Z-box with l and r bounds, returns the full array with z[0] left at zero, and operates on a String via charAt.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3536
+]
+}
+]

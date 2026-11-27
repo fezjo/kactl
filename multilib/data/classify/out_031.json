@@ -1,0 +1,242 @@
+[
+{
+"id": 88,
+"core": "binomial-coefficient",
+"names": [
+"binomial-coefficient",
+"combination",
+"n choose k",
+"C(n,k)",
+"modular combination",
+"Granville factorial decomposition"
+],
+"summary": "Computes binomial coefficients C(n,k) modulo an arbitrary possibly composite modulus by recursively decomposing factorials with a Granville-style mod_fact and inverting via the extended Euclidean algorithm, after an O(sz) factorial precomputation. Distinctive: templated on the integer type and a compile-time maximum size sz, it works for non-prime moduli and includes a main() applying it to an AtCoder AGC043 combinatorics problem.",
+"scope": "specialized",
+"specialization": "binomial coefficients only, modulo an arbitrary possibly composite modulus, with a compile-time fixed maximum n (template parameter sz)",
+"also": [],
+"same_as": [
+88
+]
+},
+{
+"id": 2497,
+"core": "modular-exponentiation",
+"names": [
+"modular-exponentiation",
+"modular exponentiation",
+"binary exponentiation",
+"exponentiation by squaring",
+"fast power",
+"pow mod"
+],
+"summary": "Computes x to the n-th power modulo p by binary exponentiation in O(log n) multiplications. Distinctive: a single free function templated on any ring-like type T, taking the exponent as int64_t and the modulus as a reference argument with no static state.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2497
+]
+},
+{
+"id": 2507,
+"core": "modular-multiplicative-inverse",
+"names": [
+"modular-multiplicative-inverse",
+"modular inverse",
+"inverse modulo",
+"inv_mod",
+"extended Euclidean inverse",
+"multiplicative inverse mod m"
+],
+"summary": "Returns the modular inverse of a modulo m assuming gcd(a,m)=1, using an iterative extended Euclidean algorithm in O(log m), with 0 returned when m is 1. Distinctive: templated on the integer type, it normalizes negative a and documents that gcd(a,m) not equal to 1 causes division by zero.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2507,
+2513
+]
+},
+{
+"id": 2512,
+"core": "batch-inversion",
+"names": [
+"batch-inversion",
+"batch inversion",
+"all inverses",
+"all_inverse",
+"simultaneous modular inversion",
+"prefix-suffix inversion"
+],
+"summary": "Computes the inverse of every element of an array of n nonzero modular integers in O(n) using prefix products, one inverse of the full product, and suffix products. Distinctive: it asserts all inputs are nonzero, requires a modular integer type with inverse(), and returns a new result vector without modifying X.",
+"scope": "specialized",
+"specialization": "batch inversion of all elements of an array; requires a modular integer type with inverse() and all inputs nonzero",
+"also": [],
+"same_as": [
+2512
+]
+},
+{
+"id": 92,
+"core": "factorials-and-inverse-factorials",
+"names": [
+"factorials-and-inverse-factorials",
+"factorial precomputation",
+"fac/ifac",
+"combination",
+"binomial coefficient",
+"n choose k"
+],
+"summary": "Precomputes modular inverses, factorials, and inverse factorials up to N modulo a fixed prime MOD in O(N), then answers C(a,b) in O(1). Distinctive: a global anonymous struct F using ModInt arithmetic, it assumes 2 <= N <= MOD and uses the recurrence invs[i] = -(MOD/i)*invs[MOD%i].",
+"scope": "specialized",
+"specialization": "prime modulus only; factorials and inverse factorials precomputed up to a fixed N with N <= MOD",
+"also": [],
+"same_as": [
+90,
+92,
+93
+]
+},
+{
+"id": 2343,
+"core": "extended-euclidean-algorithm",
+"names": [
+"extended-euclidean-algorithm",
+"extended Euclidean algorithm",
+"extgcd",
+"extended gcd",
+"Bezout coefficients",
+"gcd with coefficients"
+],
+"summary": "Computes gcd(a,b) and Bezout coefficients (x,y) with ax+by=gcd(a,b) via the recursive extended Euclidean algorithm in O(log min(a,b)). Distinctive: templated on any integer type, it offers both a reference-output overload and a pair-returning overload, and seeks a solution minimizing |x|+|y| with |x|<=b and |y|<=a.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2343
+]
+},
+{
+"id": 2513,
+"core": "modular-multiplicative-inverse",
+"names": [
+"modular-multiplicative-inverse",
+"modular inverse",
+"mod_inv",
+"inverse modulo",
+"extended Euclidean inverse",
+"multiplicative inverse"
+],
+"summary": "Computes x with val*x congruent to 1 mod mod using an iterative extended Euclidean algorithm in O(log mod), taking the absolute value of the modulus and returning 0 when mod is 0. Distinctive: it uses long long arithmetic with a swap-based (a,b,u,v) update, normalizes negative values, and documents that gcd(val,mod)=1 is assumed.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2507,
+2513
+]
+},
+{
+"id": 157,
+"core": "stirling-numbers-of-the-first-kind",
+"names": [
+"stirling-numbers-of-the-first-kind",
+"Stirling numbers of the first kind",
+"Stirling1st",
+"signed Stirling numbers",
+"rising factorial coefficients",
+"c(n,k) Stirling"
+],
+"summary": "Computes Stirling numbers of the first kind modulo a given modulus as the coefficients of the rising factorial, using a divide-and-conquer product-tree formal power series construction. Distinctive: it derives from FormalPowerSeries<M>, builds the row through O(log n) polynomial doubling steps with factorial tables, and exposes results only via operator[] after build(n).",
+"scope": "specialized",
+"specialization": "Stirling numbers of the first kind only, modulo a given modulus, via formal power series",
+"also": [],
+"same_as": [
+157
+]
+},
+{
+"id": 93,
+"core": "factorials-and-inverse-factorials",
+"names": [
+"factorials-and-inverse-factorials",
+"factorial precomputation",
+"fac/ifac",
+"combination",
+"binomial coefficient",
+"int factorial mod prime"
+],
+"summary": "Precomputes modular inverses, factorials, and inverse factorials up to N modulo a fixed prime MOD in O(N), then answers C(a,b) in O(1) with 64-bit intermediate products. Distinctive: it is a Factorials struct with plain int arrays and an explicit genFac() initializer, assumes MOD prime and N < MOD, and casts to long long before multiplying.",
+"scope": "specialized",
+"specialization": "prime modulus only; factorials and inverse factorials precomputed up to a fixed N with N < MOD, stored in int arrays",
+"also": [],
+"same_as": [
+90,
+92,
+93
+]
+},
+{
+"id": 2826,
+"core": "polynomial-taylor-shift",
+"names": [
+"polynomial-taylor-shift",
+"Taylor shift",
+"polynomial shift",
+"formal power series shift",
+"f(x+c)",
+"FPS shift"
+],
+"summary": "Computes the Taylor shift f(x+c) of a formal power series from its coefficient list in O(n log n), using factorials, reversal, and a convolution. Distinctive: it is a member template of FormalPowerSeries<M> that depends on factorial tables from enumeration.cpp and the class mul() and pre() helpers.",
+"scope": "specialized",
+"specialization": "Taylor shift of a formal power series; requires factorial and inverse-factorial tables from FormalPowerSeries base",
+"also": [],
+"same_as": [
+2826
+]
+},
+{
+"id": 2824,
+"core": "polynomial-remainder",
+"names": [
+"polynomial-remainder",
+"polynomial modulo",
+"FPS mod",
+"formal power series remainder",
+"polynomial remainder",
+"FPS reduction"
+],
+"summary": "Computes the remainder of formal power series as modulo bs by subtracting div(as,bs)*bs, returning {0} when as is zero. Distinctive: it is a member of FormalPowerSeries<M> that shrinks both operands, relies on a separate div() implementation, and normalizes zero to the singleton {0}.",
+"scope": "specialized",
+"specialization": "polynomial/FPS remainder operation only; depends on a separate polynomial division routine",
+"also": [],
+"same_as": [
+2824
+]
+},
+{
+"id": 90,
+"core": "factorials-and-inverse-factorials",
+"names": [
+"factorials-and-inverse-factorials",
+"factorial precomputation",
+"combination",
+"binomial coefficient",
+"multinomial coefficient",
+"modular combinatorics"
+],
+"summary": "Provides a toolkit of modular combinatorics helpers: lazily cached factorial and inverse-factorial tables, modular inverses, binomial C(n,k), inverse binomial C_inv, negative binomial C_negative, multinomials, and a dense Pascal-table mode, all modulo a static mint modulus. Distinctive: it detects a modular integer type with a has_mod trait, caches tables in static vectors keyed by the modulus, and offers template flags large and dense to switch between factorial-based and table-based binomial computation.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"binomial-coefficient",
+"multinomial-coefficient",
+"negative-binomial-coefficient"
+],
+"same_as": [
+90,
+92,
+93
+]
+}
+]

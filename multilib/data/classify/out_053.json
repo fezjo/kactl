@@ -1,0 +1,264 @@
+[
+{
+"id": 191,
+"core": "sliding-window-aggregation-deque",
+"names": [
+"sliding window aggregation deque",
+"SWAG deque",
+"slide window aggregation deque",
+"deque operate aggregation",
+"sliding-window-aggregation-deque",
+"SWAG-deque"
+],
+"summary": "Supports push_front, push_back, pop_front, pop_back and an O(1) query returning the aggregate of all elements under a binary operation f with identity I. Distinctive: it is the deque variant of sliding window aggregation, using two stacks that are rebuilt from scratch when a pop hits an empty side, with f and I supplied as constructor arguments rather than a Monoid type.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+191,
+194,
+196
+]
+},
+{
+"id": 192,
+"core": "sliding-window-aggregation",
+"names": [
+"sliding window aggregation",
+"SWAG",
+"sliding-window-aggregation",
+"slide window aggregation",
+"queue operate aggregation",
+"aggregate queue"
+],
+"summary": "Provides push, pop and an O(1) query for the aggregate of all elements in the current window under a binary operation f with identity I. Distinctive: it is the queue (two-stack) version, pushing onto one stack and transferring elements to the other only when needed on pop, with f and I passed to the constructor.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+192,
+195,
+196,
+200,
+201
+]
+},
+{
+"id": 200,
+"core": "sliding-window-aggregation",
+"names": [
+"sliding window aggregation",
+"SWAG",
+"sliding-window-aggregation",
+"aggregate queue",
+"queue with aggregate",
+"monoid queue"
+],
+"summary": "A FIFO queue over a Monoid supporting push in O(1), amortized O(1) pop, and O(1) accumulate() of all queued elements. Distinctive: it is templated on a Monoid type using value_type/unit/mult instead of a function object, and tracks a front counter of remaining prefix entries inside a single deque, recomputing prefixes in place on rebuild.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+192,
+195,
+196,
+200,
+201
+]
+},
+{
+"id": 196,
+"core": "sliding-window-aggregation",
+"names": [
+"sliding window aggregation",
+"SWAG",
+"sliding-window-aggregation",
+"sliding window aggregation deque",
+"SWAG deque",
+"queue with aggregate"
+],
+"summary": "Contains Sliding_Window_Aggregation, a Monoid-based queue with push/pop/prod in amortized O(1), and Sliding_Window_Aggregation_Deque, a deque with push_front/push_back/pop_front/pop_back and prod. Distinctive: it bundles the queue and deque variants in one file, uses static Monoid::op/id with vector-based stacks, and notes in a comment that the deque version is noticeably slower and should be avoided when a queue suffices.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"sliding-window-aggregation-deque"
+],
+"same_as": [
+191,
+192,
+194,
+195,
+196,
+200,
+201
+]
+},
+{
+"id": 194,
+"core": "sliding-window-aggregation-deque",
+"names": [
+"deque operate aggregation",
+"sliding window aggregation deque",
+"SWAG deque",
+"deque with aggregate",
+"get_deque_operate_aggregation",
+"sliding-window-aggregation-deque"
+],
+"summary": "A deque supporting push_front, push_back, pop_front, pop_back and all_prod() in amortized O(1) under an associative operation f. Distinctive: each side is a vector of Node storing value and prefix aggregate, and when a pop empties one side the other side is split in half and rebuild() recomputes both aggregations.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+191,
+194,
+196
+]
+},
+{
+"id": 584,
+"core": "sliding-window-minimum",
+"names": [
+"sliding window minimum",
+"sliding-window-minimum",
+"slide window minimum",
+"monotonic deque window min",
+"moving window minimum",
+"sliding window min/max"
+],
+"summary": "Computes for each position i the minimum over the window [i-K, i) using a monotonic deque and returns an array of length N+1. Distinctive: it is a standalone function taking the whole vector, a comparison function f that selects the preferred value, and a fixed window width K, with dat[0] initialized to 0.",
+"scope": "specialized",
+"specialization": "fixed window width K over a whole array; one comparison-selected (minimum) value per position",
+"also": [],
+"same_as": [
+584,
+591,
+731
+]
+},
+{
+"id": 195,
+"core": "sliding-window-aggregation",
+"names": [
+"queue operate aggregation",
+"sliding window aggregation",
+"SWAG",
+"aggregate queue",
+"queue with aggregate",
+"get_queue_operate_aggregation"
+],
+"summary": "A queue supporting push, pop and all_prod() in amortized O(1) for an associative operation f given to the constructor. Distinctive: it uses two vector<Node> stacks holding value and prefix aggregate, and on pop when the output side is empty it transfers every element back from the input side while recomputing prefixes.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+192,
+195,
+196,
+200,
+201
+]
+},
+{
+"id": 852,
+"core": "two-heaps",
+"names": [
+"two heaps",
+"two priority queues",
+"sliding split sum",
+"double heap",
+"split multiset sums",
+"two-heaps median"
+],
+"summary": "Maintains a multiset split at rank k into a lower and an upper part, supporting insert/erase, slide(k), query(k) returning both part sums, and kth(k), with cost proportional to total k movement times log N. Distinctive: it is built from two Removable_Queue priority queues, a max-heap for the lower part and a min-heap for the upper part, and keeps running sums sl/sr instead of using a balanced tree.",
+"scope": "specialized",
+"specialization": "multiset of comparable values split at a chosen rank k; supports lower/upper sums and kth only",
+"also": [],
+"same_as": [
+852
+]
+},
+{
+"id": 591,
+"core": "sliding-window-minimum",
+"names": [
+"sliding window minimum",
+"monotonic deque",
+"monotone queue",
+"sliding window min/max",
+"deque for sliding window minimum",
+"sliding-window-minimum"
+],
+"summary": "Maintains a monotonic deque of (index, value) pairs supporting amortized O(1) push_back, push_front and pop_front, plus O(1) front() giving the sliding window minimum. Distinctive: it is parameterized by a Compare functor so less gives minima and greater gives maxima, expires elements by explicit index through pop_front(i), and uniquely allows pushing at both ends.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+584,
+591,
+731
+]
+},
+{
+"id": 201,
+"core": "sliding-window-aggregation",
+"names": [
+"aggregate queue",
+"sliding window aggregation",
+"SWAG",
+"queue with aggregate",
+"AggregateQueue",
+"two-stack aggregate queue"
+],
+"summary": "A FIFO queue with push, pop and get() returning the aggregate of all values under an associative operation f that need not be commutative or invertible, in amortized O(1). Distinctive: it is built from two vectors of {value, aggregate} pairs with f stored as std::function, and get() combines the output-side and input-side aggregates with f.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+192,
+195,
+196,
+200,
+201
+]
+},
+{
+"id": 731,
+"core": "sliding-window-minimum",
+"names": [
+"sliding window minimum",
+"range minimum offline",
+"monotonic deque range min",
+"sliding-window-minimum",
+"range min query batch",
+"offline sliding window min"
+],
+"summary": "Answers multiple range-minimum queries [l, r) over a fixed vector in a single pass with a monotonic deque of indices, returning the argmin index for each range. Distinctive: it is an offline batched builder where ranges are added with add_range() and resolved by build(), and the deque is cleared whenever the next range starts at or beyond the current right end.",
+"scope": "specialized",
+"specialization": "offline batch of range-min queries over a fixed array; returns argmin indices rather than values",
+"also": [],
+"same_as": [
+584,
+591,
+731
+]
+},
+{
+"id": 199,
+"core": "min-queue",
+"names": [
+"min queue",
+"minimum queue",
+"queue with minimum",
+"two-stack min queue",
+"min-queue",
+"queue_min"
+],
+"summary": "A FIFO queue with add_last/remove_first that also returns the minimum of all current elements in O(1) using two stacks of (value, running minimum) pairs. Distinctive: it is hard-wired to numeric comparison via std::min with numeric_limits<T>::max() as the empty-stack sentinel, and moves the entire input stack to the output stack on the first removal.",
+"scope": "specialized",
+"specialization": "minimum only; requires numeric T and numeric_limits<T>::max() sentinel",
+"also": [],
+"same_as": [
+199
+]
+}
+]

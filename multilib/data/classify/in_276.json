@@ -1,0 +1,62 @@
+[
+{
+"id": 2302,
+"file": "multilib/number-theory/discrete-logarithm/NyaanNyaan__mod-log.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2304,
+"file": "multilib/number-theory/discrete-logarithm/ei1333__mod-log.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 2305,
+"file": "multilib/number-theory/discrete-logarithm/maspypy__discrete_log.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2313,
+"file": "multilib/number-theory/discrete-root/NyaanNyaan__mod-kth-root.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2314,
+"file": "multilib/number-theory/discrete-root/maspypy__mod_kth_root.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2444,
+"file": "multilib/number-theory/misc-number-theory/NyaanNyaan__internal-math.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2493,
+"file": "multilib/number-theory/modint/other/spaghetti-source__modular_arithmetics.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 2521,
+"file": "multilib/number-theory/modular-multiplication/other/ngthanhtrung23__modulo.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 2586,
+"file": "multilib/number-theory/primitive-root/NyaanNyaan__primitive-root-ll.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3081,
+"file": "multilib/numerical/ntt/other/bicsi__NTT.h",
+"repo": "bicsi/kactl"
+},
+{
+"id": 2597,
+"file": "multilib/number-theory/quadratic-equation/NyaanNyaan__quadratic-equation.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2464,
+"file": "multilib/number-theory/modint/NyaanNyaan__modint.hpp",
+"repo": "NyaanNyaan/library"
+}
+]

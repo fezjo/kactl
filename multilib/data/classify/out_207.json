@@ -1,0 +1,223 @@
+[
+{
+"id": 1407,
+"core": "block-cut-tree",
+"names": [
+"block-cut tree",
+"block cut tree",
+"block-cut-tree",
+"BCC tree",
+"articulation-point tree",
+"block-cut graph"
+],
+"summary": "Builds a block-cut tree of an undirected graph from its articulation points and biconnected components, exposing mappings from original vertices to new node ids and an articulation-point test. Distinctive interface: holds a BiConnectedComponents instance, returns the auxiliary adjacency through operator[], and provides id(), is_arti(), and arti() accessors.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1407
+]
+},
+{
+"id": 2114,
+"core": "three-edge-connected-components",
+"names": [
+"three-edge-connected components",
+"3-edge-connected components",
+"3-edge connectivity",
+"triply connected components",
+"three-edge-connected-components"
+],
+"summary": "Computes the 3-edge-connected components of an undirected graph using an incremental-bridge-connectivity helper plus a DFS with union-find path absorption, exposing a component id per vertex via operator[]. Distinctive: inherits from Graph<T>, adds edges into the helper incrementally, and groups vertices through UnionFind into a group vector.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2114
+]
+},
+{
+"id": 1482,
+"core": "graph-connectivity",
+"names": [
+"graph connectivity",
+"is connected graph",
+"connectivity check",
+"DFS connectivity",
+"connected graph test"
+],
+"summary": "Checks whether an undirected graph is connected by running a recursive DFS from vertex 0 and testing that every vertex was visited. It is a small standalone utility that uses the ALL macro and assumes vertices are indexed 0 through n-1.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1482,
+1481
+]
+},
+{
+"id": 1809,
+"core": "kruskal-reconstruction-tree",
+"names": [
+"Kruskal reconstruction tree",
+"Kruskal tree",
+"merge tree",
+"process of merging tree",
+"union-find merge tree",
+"kruskal-reconstruction-tree"
+],
+"summary": "Builds the process-of-merging (Kruskal reconstruction) tree of a weighted graph by union-find merging components in ascending edge-weight order and introducing one auxiliary node per merge. Returns a WeightedGraph, the weights assigned to auxiliary nodes, and the root; extra edges not used in merging are simply skipped.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1809
+]
+},
+{
+"id": 2237,
+"core": "virtual-tree",
+"names": [
+"virtual tree",
+"auxiliary tree",
+"aux tree",
+"virtual tree build",
+"compressed tree"
+],
+"summary": "Constructs a virtual (auxiliary) tree for a given set of vertices using heavy-light decomposition order, LCA insertion between consecutive vertices, and a stack to link parent-to-child edges. Returns the directed adjacency and the mapping of aux-tree indices to original vertices, and returns an empty graph for an empty vertex set.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2237
+]
+},
+{
+"id": 2624,
+"core": "sieve-of-eratosthenes",
+"names": [
+"sieve of Eratosthenes",
+"segmented sieve",
+"prime sieve",
+"odd-only sieve",
+"Eratosthenes sieve"
+],
+"summary": "Enumerates all primes up to MAX with a segmented, odd-only Sieve of Eratosthenes, invoking a callback for each prime found. Distinctive: it precomputes base primes up to sqrt(MAX), scans odd numbers in blocks of size sqrt(MAX), and reports primes through func() instead of returning a list.",
+"scope": "specialized",
+"specialization": "segmented and odd numbers only; enumerates primes up to a bound via callback",
+"also": [],
+"same_as": [
+2624
+]
+},
+{
+"id": 1607,
+"core": "dynamic-diameter",
+"names": [
+"dynamic diameter",
+"dynamic tree diameter",
+"top tree diameter",
+"diameter under vertex updates",
+"dynamic-diameter"
+],
+"summary": "Maintains the diameter of a weighted tree under vertex-weight point updates in O(log n) using a static top tree over an auxiliary tree whose nodes subdivide the original edges. Distinctive: implements vertex-based compress/rake DP with tie-breaking by endpoint indices and builds the auxiliary tree by DFS with an edge-to-id map.",
+"scope": "specialized",
+"specialization": "tree diameter under vertex-weight updates only",
+"also": [],
+"same_as": [
+1607
+]
+},
+{
+"id": 1481,
+"core": "graph-connectivity",
+"names": [
+"connected components",
+"count connected components",
+"graph connectivity",
+"connected-components counting",
+"DFS components"
+],
+"summary": "Counts the connected components of an undirected graph with an iterative DFS over all vertices and derives a connectivity test from that count. Distinctive: provides count_connected_components() and is_connected_graph() as free functions using the REP macro and an explicit std::stack.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1481,
+1482
+]
+},
+{
+"id": 1438,
+"core": "cactus-detection",
+"names": [
+"cactus detection",
+"is cactus",
+"cactus graph test",
+"cactus check",
+"cactus-detection"
+],
+"summary": "Tests whether an undirected graph is a cactus, with a compile-time EDGE flag selecting the edge-disjoint-cycle variant based on a block-cut tree or the vertex-disjoint-cycle variant based on 2-edge-connected components. Distinctive: template<bool EDGE> switches between counting edges per biconnected component and counting cycles per 2-edge-connected component.",
+"scope": "specialized",
+"specialization": "cactus graphs only; two variants chosen by compile-time EDGE flag",
+"also": [],
+"same_as": [
+1438
+]
+},
+{
+"id": 2001,
+"core": "online-bridge-finding",
+"names": [
+"online bridges",
+"online bridge finding",
+"incremental bridge connectivity",
+"dynamic bridges",
+"online-bridge-finding"
+],
+"summary": "Maintains the number of bridges in an undirected graph under a sequence of edge insertions using DSUs for 2-edge-connected components and the bridge tree with LCA-based path compression. Distinctive: a 1-indexed global OnlineBridge object with add_edge() and a bridges counter, following the cp-algorithms online bridge approach.",
+"scope": "specialized",
+"specialization": "edge insertions only (no deletions); maintains only the bridge count",
+"also": [],
+"same_as": [
+2001
+]
+},
+{
+"id": 2309,
+"core": "baby-step-giant-step",
+"names": [
+"baby-step giant-step",
+"BSGS",
+"discrete logarithm",
+"meet-in-the-middle discrete log",
+"Shanks' algorithm",
+"baby-step-giant-step"
+],
+"summary": "Finds the least exponent p with root^p = x (mod MOD) in O(sqrt(MOD)) per query using meet-in-the-middle, i.e. baby-step giant-step. Distinctive: relies on a global ModInt MOD, requires gcd(MOD, root) = 1, and precomputes a hash map of baby steps with block size sqrt(MOD)+1.",
+"scope": "specialized",
+"specialization": "modular discrete log with global MOD and a base coprime to MOD",
+"also": [],
+"same_as": [
+2309
+]
+},
+{
+"id": 1725,
+"core": "stoer-wagner",
+"names": [
+"Stoer-Wagner",
+"Stoer Wagner",
+"global minimum cut",
+"minimum cut",
+"stoer-wagner algorithm"
+],
+"summary": "Computes the global minimum cut of an undirected weighted graph with the Stoer-Wagner algorithm, returning the cut weight and the vertex set of the best cut. Distinctive: operates in place on an adjacency-matrix weights object in O(N^3), merging the last-added vertex into the previous one in each phase.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1725
+]
+}
+]

@@ -1,0 +1,62 @@
+[
+{
+"id": 308,
+"file": "multilib/data-structures/dsu/NyaanNyaan__dsu.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 312,
+"file": "multilib/data-structures/dsu/atcoder__dsu.hpp",
+"repo": "atcoder/ac-library"
+},
+{
+"id": 315,
+"file": "multilib/data-structures/dsu/ei1333__union-find.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 319,
+"file": "multilib/data-structures/dsu/other/bicsi__DSU.h",
+"repo": "bicsi/kactl"
+},
+{
+"id": 310,
+"file": "multilib/data-structures/dsu/NyaanNyaan__union-find.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 311,
+"file": "multilib/data-structures/dsu/UnionFind.h",
+"repo": "kth/kactl"
+},
+{
+"id": 328,
+"file": "multilib/data-structures/dsu/other/kmyk__union_find_tree.hpp",
+"repo": "kmyk/competitive-programming-library"
+},
+{
+"id": 322,
+"file": "multilib/data-structures/dsu/other/hockyy__UnionFind.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 320,
+"file": "multilib/data-structures/dsu/other/bqi343__DSU__7.6_.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 330,
+"file": "multilib/data-structures/dsu/other/ngthanhtrung23__DisjointSet.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 318,
+"file": "multilib/data-structures/dsu/other/ShahjalalShohag__DSU.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 326,
+"file": "multilib/data-structures/dsu/other/indy256__disjoint_sets.cpp",
+"repo": "indy256/codelibrary"
+}
+]

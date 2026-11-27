@@ -1,0 +1,62 @@
+[
+{
+"id": 178,
+"file": "multilib/combinatorial/surreal-number/NyaanNyaan__surreal-number.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 3112,
+"file": "multilib/numerical/partizan-game/NyaanNyaan__partisan-game.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2490,
+"file": "multilib/number-theory/modint/other/ngthanhtrung23__DynamicModInt.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 1709,
+"file": "multilib/graph/game-on-graph/maspypy__graph_path_game.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2043,
+"file": "multilib/graph/red-blue-hackenbush/RedBlueHackenbush.h",
+"repo": "kth/kactl"
+},
+{
+"id": 3113,
+"file": "multilib/numerical/partizan-game/maspypy__number_and_star.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2563,
+"file": "multilib/number-theory/prime-counting/NyaanNyaan__prime-counting-faster.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2768,
+"file": "multilib/numerical/dyadic-rational/maspypy__dyadic_rational.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2462,
+"file": "multilib/number-theory/modint/NyaanNyaan__modint-2-61m1.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2562,
+"file": "multilib/number-theory/prime-counting/NyaanNyaan__black-algorithm.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2640,
+"file": "multilib/number-theory/summatory-totient/NyaanNyaan__sum-of-totient.hpp",
+"repo": "NyaanNyaan/library"
+},
+{
+"id": 2885,
+"file": "multilib/numerical/golden-section-search/NyaanNyaan__golden-section-search.hpp",
+"repo": "NyaanNyaan/library"
+}
+]

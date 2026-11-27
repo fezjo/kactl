@@ -1,0 +1,243 @@
+[
+{
+"id": 1172,
+"core": "line-projection",
+"names": [
+"line projection",
+"lineProj",
+"point-line projection",
+"orthogonal projection onto a line",
+"projection of point onto line",
+"reflection across line"
+],
+"summary": "Computes the orthogonal projection of point p onto the line through a and b, or the reflection of p across that line when refl is true, in O(1) using dot/cross products. It is templated over any point type providing perp(), cross() and dist2(), but integer points give a wrong answer when the desired result is non-integral and the intermediate triple products can overflow.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1172
+]
+},
+{
+"id": 3165,
+"core": "power-projection",
+"names": [
+"power projection",
+"power_projection",
+"pow enumerate",
+"pow-enumerate",
+"polynomial power projection",
+"power projection of polynomials"
+],
+"summary": "Computes ANS[i] = sum_j wt[j] * [x^j] f(x)^i for i = 0..m over GF(2) using a recursive divide-and-conquer reduction with bit-array convolutions. It is restricted to binary polynomials represented as Bit_Array and requires wt and f to have equal length.",
+"scope": "specialized",
+"specialization": "binary GF(2) polynomials represented as Bit_Array",
+"also": [],
+"same_as": [
+3163,
+3164,
+3165
+]
+},
+{
+"id": 3164,
+"core": "power-projection",
+"names": [
+"power projection",
+"power_projection",
+"pow enumerate",
+"pow-enumerate",
+"polynomial power projection",
+"power projection of polynomials"
+],
+"summary": "Computes sum_j wt[j] * [x^j] f(x)^i for all i = 0..m with a recursive NTT-based algorithm, plus a second Garner-based multi-prime variant. Both routines require f[0] == 0 and equal-length wt and f, and rely on modint types with NTT-friendly moduli.",
+"scope": "specialized",
+"specialization": "requires f[0] == 0 and NTT-friendly modular arithmetic",
+"also": [],
+"same_as": [
+3163,
+3164,
+3165
+]
+},
+{
+"id": 3163,
+"core": "power-projection",
+"names": [
+"power projection",
+"power_projection",
+"pow enumerate",
+"pow-enumerate",
+"polynomial power projection",
+"power projection of polynomials"
+],
+"summary": "Enumerates [x^n] f(x)^i g(x) for i = 0..m in O(M(n) log n) using recursive NTT doublings on FormalPowerSeries. It is templated over the coefficient modulus, accepts an optional multiplier g (default 1) and count m (default n), and handles both f[0] == 0 and f[0] != 0.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3163,
+3164,
+3165
+]
+},
+{
+"id": 1466,
+"core": "chromatic-number",
+"names": [
+"chromatic number",
+"chromatic_number",
+"graph coloring number",
+"minimum number of colors",
+"chromatic number via inclusion-exclusion",
+"graph colouring number"
+],
+"summary": "Computes the chromatic number of an undirected graph in O(N 2^N) by counting independent sets and testing inclusion-exclusion sums modulo random primes, and also computes the chromatic polynomial in O(N^2 2^N) via power projection plus multipoint interpolation. It stores adjacency as bitmasks, uses the TRIAL template parameter to choose the number of random prime trials, and caps the polynomial version at MAX_N vertices.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"chromatic-polynomial"
+],
+"same_as": [
+1466
+]
+},
+{
+"id": 1827,
+"core": "maximum-matching-in-line-graph",
+"names": [
+"maximum matching in line graph",
+"maximum_matching_of_line_graph",
+"line graph maximum matching",
+"maximum edge pairing",
+"pairing adjacent edges",
+"maximum matching of edge adjacency graph"
+],
+"summary": "Finds a maximum matching in the line graph of an undirected graph, i.e. a largest set of edge pairs where paired edges share an endpoint and each edge is used once, in O(N + M) via a DFS spanning tree and greedy pairing of child edges. It requires an undirected, prepared graph and returns pairs of matched edge ids, pairing an edge to the parent only when no two child edges remain.",
+"scope": "specialized",
+"specialization": "undirected graphs only; line graphs (pairs of edges sharing a vertex)",
+"also": [],
+"same_as": [
+1827
+]
+},
+{
+"id": 3670,
+"core": "local-search",
+"names": [
+"local search",
+"local_search",
+"hill climbing",
+"iterative improvement",
+"geometric median",
+"Fermat point"
+],
+"summary": "Searches for the point minimizing the sum of distances to three given points, the geometric median or Fermat point, by randomized local search over floating-point coordinates. The file also bundles a long double Point class with ccw, angle, directed angle, point-to-line and point-to-segment distance helpers.",
+"scope": "specialized",
+"specialization": "three input points, long double floating-point coordinates",
+"also": [],
+"same_as": [
+3670
+]
+},
+{
+"id": 3174,
+"core": "quaternion",
+"names": [
+"quaternion",
+"quaternions",
+"quaternion library",
+"quaternion rotation",
+"3D rotation quaternion",
+"Hurwitz quaternion"
+],
+"summary": "Provides quaternion arithmetic and 3D rotation operations (conjugate, inverse, multiplication, rotation by a quaternion, minimal and basis rotations) using long double. It also implements power-iteration eigenbasis extraction for a 3x3 positive semidefinite matrix and a GCD for Hurwitz quaternions, representing quaternions as std::array<T,4> in (x, y, z, s) order.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"principal-component-analysis",
+"hurwitz-quaternion-gcd"
+],
+"same_as": [
+3174
+]
+},
+{
+"id": 1207,
+"core": "perpendicular-bisector",
+"names": [
+"perpendicular bisector",
+"perpendicular_bisector",
+"bisector of segment",
+"mid-normal",
+"orthogonal bisector",
+"line equidistant from two points"
+],
+"summary": "Returns the line ax + by + c = 0 that is the perpendicular bisector of segment AB, computed in O(1) from 2*(B-A) and the difference of squared coordinate norms. It is templated over the coordinate type and asserts that A and B are distinct.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1207
+]
+},
+{
+"id": 1226,
+"core": "point-classification",
+"names": [
+"point classification",
+"PointClassification",
+"point-line side test",
+"classify point against vector",
+"left-right-behind-beyond test",
+"point position classification"
+],
+"summary": "Classifies a point p relative to a vector a into one of seven positions (left, right, behind, beyond, origin, destination, between) in O(1) using the cross-product sign and squared-distance comparisons. This C++ version works only with integer (long long) coordinates and includes a trivial main() usage example.",
+"scope": "specialized",
+"specialization": "integer coordinates only (long long)",
+"also": [],
+"same_as": [
+1225,
+1226
+]
+},
+{
+"id": 1225,
+"core": "point-classification",
+"names": [
+"point classification",
+"PointClassification",
+"point-line side test",
+"classify point against vector",
+"left-right-behind-beyond test",
+"point position classification"
+],
+"summary": "Classifies a point p relative to a vector a into one of seven positions (left, right, behind, beyond, origin, destination, between) in O(1) using the cross-product sign and squared-distance comparisons. This Java version exposes the classifier as a static method and works only with integer (long) coordinates.",
+"scope": "specialized",
+"specialization": "integer coordinates only (long)",
+"also": [],
+"same_as": [
+1225,
+1226
+]
+},
+{
+"id": 2342,
+"core": "extended-euclidean-algorithm",
+"names": [
+"extended Euclidean algorithm",
+"extended Euclid",
+"exgcd",
+"extended gcd",
+"egcd",
+"Bezout coefficients"
+],
+"summary": "Finds x and y such that a*x + b*y = d = gcd(a, b) and returns {x, y, d} using the iterative extended Euclidean algorithm in O(log min(a,b)) steps. It operates on arbitrary-precision BigInteger values and updates the Bezout coefficients alongside the running remainders.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2342
+]
+}
+]

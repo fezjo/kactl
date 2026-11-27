@@ -1,0 +1,238 @@
+[
+{
+"id": 181,
+"core": "unlabeled-tree-counting",
+"names": [
+"count unlabeled trees",
+"unlabeled tree counting",
+"A000081",
+"A000055",
+"P\u00f3lya generating function",
+"unlabeled rooted tree count"
+],
+"summary": "Counts unlabeled rooted trees (OEIS A000081) and, via a rooted-to-unrooted dissymmetry formula, unlabeled unrooted trees (OEIS A000055) for all sizes up to N, using the generating function f(x)=x\u00b7prod over n of (1+x^n+x^{2n}+...)^{f_n} solved coefficient-by-coefficient with Online_Exp. Distinctively the single templated function count_unlabeled_tree(N, rooted) returns the whole coefficient vector at once and switches between rooted and unrooted counts with a boolean flag.",
+"scope": "specialized",
+"specialization": "counts unlabeled rooted or unrooted trees only, parameterized by a modint type",
+"also": [],
+"same_as": [
+181
+]
+},
+{
+"id": 183,
+"core": "unlabeled-tree-enumeration",
+"names": [
+"enumerate unlabeled trees",
+"unlabeled tree enumeration",
+"non-isomorphic tree enumeration",
+"free tree enumeration",
+"A000055",
+"enumerate_unlabeled_tree"
+],
+"summary": "Enumerates all non-isomorphic unrooted trees on n vertices (and, with enumerate_unlabeled_rooted_tree, all rooted ones), emitting each tree as a list of edges via a callback that can request early termination. Distinctively it encodes rooted subtrees as 32-bit bracket-sequence integers and builds unrooted trees from two rooted halves around a one- or two-vertex centroid, limiting n to at most 32.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+182,
+183
+]
+},
+{
+"id": 182,
+"core": "unlabeled-tree-enumeration",
+"names": [
+"enumerate asymmetric trees",
+"asymmetric unlabeled tree enumeration",
+"rigid tree enumeration",
+"A000220",
+"trees without nontrivial automorphisms",
+"enumerate_asymmetric_unlabeled_tree"
+],
+"summary": "Enumerates all unlabeled unrooted trees on n vertices that have no nontrivial automorphism (OEIS A000220), outputting each as an edge list through a callback with early termination. Distinctively it reuses the rooted-tree bracket-sequence enumeration but forces strictly increasing child indices and, for two-centroid trees, pairs distinct halves, which excludes every symmetric tree; n is limited to 32.",
+"scope": "specialized",
+"specialization": "asymmetric trees only (trivial automorphism group), at most 32 vertices",
+"also": [],
+"same_as": [
+182,
+183
+]
+},
+{
+"id": 3101,
+"core": "online-formal-power-series-logarithm",
+"names": [
+"online FPS log",
+"online polynomial logarithm",
+"online series logarithm",
+"online_log",
+"Online_Log",
+"formal power series logarithm online"
+],
+"summary": "Given coefficients f[i] sequentially, returns coefficient i of log(f), computed as inv(i) times Online_Division of i*f_i by f. Distinctively it stores all supplied coefficients in f, asserts f[0] == 1 and sequential indices, and returns 0 for i == 0.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3101
+]
+},
+{
+"id": 3100,
+"core": "online-formal-power-series-inverse",
+"names": [
+"online FPS inverse",
+"online polynomial inverse",
+"online multiplicative inverse of series",
+"online_inv",
+"Online_Inv",
+"formal power series inverse online"
+],
+"summary": "Given coefficients f[i] sequentially, returns coefficient i of the multiplicative inverse f^{-1} of the formal power series, via Online_Division with numerator 1. Distinctively it requires f[0] == 1 and asserts that queries arrive in increasing index order.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3100
+]
+},
+{
+"id": 3092,
+"core": "online-convolution",
+"names": [
+"online convolution",
+"online polynomial multiplication",
+"online FPS product",
+"online_convolution",
+"incremental convolution",
+"Online_Convolution"
+],
+"summary": "Given coefficients a[i] and b[i] one index at a time, returns the coefficient of the product at that index, using NTT blocks cached per power-of-two size for O(N log N) amortized work per step. Distinctively query(i, a_i, b_i) asserts sequential indices and requires an NTT-friendly mint (mint::can_ntt()).",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3092,
+3093,
+3094
+]
+},
+{
+"id": 3099,
+"core": "online-formal-power-series-exponential",
+"names": [
+"online FPS exp",
+"online polynomial exponential",
+"online exponential generating function",
+"online_exp_garner",
+"Online_Exp_Garner",
+"formal power series exponential online"
+],
+"summary": "Given coefficients f[i] sequentially, returns coefficient i of exp(f), using the Newton-type recurrence exp(f)_i = (1/i) * sum_{k=1}^{i} k f_k exp(f)_{i-k} with Online_Convolution_Garner. Distinctively it works over an arbitrary output modulus via Garner CRT, requires f[0] == 0, and asserts sequential indices.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3099
+]
+},
+{
+"id": 3102,
+"core": "online-formal-power-series-power",
+"names": [
+"online FPS power",
+"online polynomial power",
+"online f^K",
+"online_pow",
+"Online_Pow",
+"formal power series power online"
+],
+"summary": "Given coefficients f[i] sequentially, returns coefficient i of f(x)^K for a fixed exponent K supplied to the constructor, using the derivative identity K*f'/f convolved with f^K via Online_Division and Online_Convolution. Distinctively it requires f[0] == 1 and sequential indices, and caches the logarithmic derivative g = f'/f.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3102
+]
+},
+{
+"id": 3097,
+"core": "online-formal-power-series-division",
+"names": [
+"online FPS division",
+"online polynomial division",
+"online series quotient",
+"online_division",
+"Online_Division",
+"formal power series division online"
+],
+"summary": "Given numerator and denominator coefficients f[i], g[i] one index at a time, returns coefficient i of the quotient f/g, using the recurrence F_i = f_i - sum_{j>0} F_{i-j} g_j implemented via Online_Convolution. Distinctively it asserts sequential indices and requires g[0] == 1.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3097
+]
+},
+{
+"id": 3094,
+"core": "online-convolution",
+"names": [
+"online squaring",
+"online square of series",
+"online FPS square",
+"online_square",
+"incremental squaring",
+"Online_Square"
+],
+"summary": "Given coefficients a[i] sequentially, returns the coefficient of a(x)^2 at that index, exploiting a^2 = a*a with one cached NTT block per level instead of two. Distinctively query(i, a_i) only handles squaring (not general products) and requires mint::can_ntt().",
+"scope": "specialized",
+"specialization": "squaring only (a*a), not general convolution; requires NTT-friendly modulus",
+"also": [],
+"same_as": [
+3092,
+3093,
+3094
+]
+},
+{
+"id": 3093,
+"core": "online-convolution",
+"names": [
+"online convolution with Garner CRT",
+"CRT online convolution",
+"arbitrary-modulus online convolution",
+"online_convolution_garner",
+"three-prime convolution",
+"Online_Convolution_Garner"
+],
+"summary": "Computes the same online convolution as Online_Convolution but supports an arbitrary output modulus by running three NTT convolutions modulo the fixed primes 167772161, 469762049, 754974721 and reconstructing each coefficient with Garner CRT. Distinctively it wraps three Online_Convolution instances and needs no can_ntt() on the output mint.",
+"scope": "specialized",
+"specialization": "fixed NTT primes with Garner CRT reconstruction for an arbitrary output modulus",
+"also": [],
+"same_as": [
+3092,
+3093,
+3094
+]
+},
+{
+"id": 2830,
+"core": "formal-power-series-exponential",
+"names": [
+"FPS exp",
+"polynomial exponential",
+"exponential of formal power series",
+"fps_exp",
+"series exponential",
+"Newton iteration exponential"
+],
+"summary": "Computes all coefficients of exp(f) for a polynomial f with f[0] == 0, choosing between an O(N\u00b7k) sparse recurrence over the k nonzero derivative terms and an O(N log N) NTT-based Newton iteration depending on the density of f. Distinctively fps_exp dispatches at a fixed term-count threshold (320 with an NTT-capable modulus, 3000 otherwise) to fps_exp_sparse or fps_exp_dense.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2830
+]
+}
+]

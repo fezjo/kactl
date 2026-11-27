@@ -1,0 +1,21 @@
+[
+{
+"id": 3404,
+"core": "booths-algorithm",
+"names": [
+"booths-algorithm",
+"Booth's algorithm",
+"min rotation",
+"minimal rotation",
+"lexicographically smallest rotation",
+"minimal cyclic shift"
+],
+"summary": "Computes the index of the lexicographically smallest rotation of a string in O(n) time via Booth's two-pointer comparison. This implementation takes the string by value, concatenates it with itself in place, and returns the starting index of the minimal rotation.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3404
+]
+}
+]

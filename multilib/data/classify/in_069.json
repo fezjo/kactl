@@ -1,0 +1,62 @@
+[
+{
+"id": 237,
+"file": "multilib/data-structures/consecutive-pairs/other/bqi343__ConsecutivePairs.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 542,
+"file": "multilib/data-structures/max-query/other/bqi343__MaxQuery.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 3311,
+"file": "multilib/strings/all-pairs-lcp/maspypy__all_pairs_lcp.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 447,
+"file": "multilib/data-structures/interval-set/other/ngthanhtrung23__RangeSet.h",
+"repo": "ngthanhtrung23/ACM_Notebook_new"
+},
+{
+"id": 399,
+"file": "multilib/data-structures/fenwick-tree/other/bqi343__BIT.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 836,
+"file": "multilib/data-structures/segment-tree/other/bqi343__SegmentTree__9.2_.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 349,
+"file": "multilib/data-structures/dynamic-segment-tree/other/bqi343__SparseSeg__9.2_.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 371,
+"file": "multilib/data-structures/fenwick-tree-2d/other/bqi343__BitNd.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 287,
+"file": "multilib/data-structures/disjoint-sparse-table/other/bqi343__RangeQuery.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 401,
+"file": "multilib/data-structures/fenwick-tree/other/bqi343__BIToff.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 1278,
+"file": "multilib/geometry/rectangle-union/other/bqi343__RectUnion.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 579,
+"file": "multilib/data-structures/mo-algorithm/other/bqi343__Mo__15.1_.h",
+"repo": "bqi343/cp-notebook"
+}
+]

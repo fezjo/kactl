@@ -1,0 +1,62 @@
+[
+{
+"id": 2654,
+"file": "multilib/numerical/adaptive-simpson/other/bicsi__IntegrateAdaptive.h",
+"repo": "bicsi/kactl"
+},
+{
+"id": 2656,
+"file": "multilib/numerical/adaptive-simpson/other/hockyy__IntegrateAdaptive.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 2655,
+"file": "multilib/numerical/adaptive-simpson/other/bqi343__IntegrateAdaptive.h",
+"repo": "bqi343/cp-notebook"
+},
+{
+"id": 2657,
+"file": "multilib/numerical/adaptive-simpson/other/indy256__SimpsonIntegration.java",
+"repo": "indy256/codelibrary"
+},
+{
+"id": 3219,
+"file": "multilib/numerical/simpson-rule/other/hockyy__Integrate.h",
+"repo": "hockyy/kactl"
+},
+{
+"id": 3214,
+"file": "multilib/numerical/simpson-rule/Integrate.h",
+"repo": "kth/kactl"
+},
+{
+"id": 2878,
+"file": "multilib/numerical/gauss-lobatto-integration/other/spaghetti-source__integrate.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 3139,
+"file": "multilib/numerical/polynomial-integration/maspypy__integrate.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 3215,
+"file": "multilib/numerical/simpson-rule/other/ShahjalalShohag__Integration__Simpsons_.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3256,
+"file": "multilib/numerical/tanh-sinh-quadrature/other/spaghetti-source__integrate_DE.cc",
+"repo": "spaghetti-source/algorithm"
+},
+{
+"id": 3185,
+"file": "multilib/numerical/romberg-integration/other/ShahjalalShohag__Integration__Romberg_.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2884,
+"file": "multilib/numerical/golden-section-search/GoldenSectionSearch.h",
+"repo": "kth/kactl"
+}
+]

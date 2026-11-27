@@ -1,0 +1,255 @@
+[
+{
+"id": 1368,
+"core": "bipartite-coloring",
+"names": [
+"bipartite-coloring",
+"bipartite coloring",
+"two-coloring",
+"bipartiteness test",
+"bipartite check",
+"bipartite decomposition"
+],
+"summary": "Checks whether an undirected graph is bipartite and returns the sizes of both color classes for each connected component using a BFS two-coloring in O(n+m) time. The class offers add_edge and build, returns an empty result as soon as an edge connects two vertices with the same color, and is essentially bipartite coloring with per-component counts.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1368,
+1369,
+1372
+]
+},
+{
+"id": 1372,
+"core": "bipartite-coloring",
+"names": [
+"bipartite-coloring",
+"bipartite coloring",
+"two-coloring",
+"bipartiteness test",
+"DFS coloring",
+"bipartite vertex coloring"
+],
+"summary": "Two-colors a 0-indexed undirected graph with DFS and reports whether a valid bipartition exists along with the coloring using 1-based colors. It is a standalone function that throws an exception on a conflicting edge and returns {false, {}} in that case, running in O(n+m) time.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1368,
+1369,
+1372
+]
+},
+{
+"id": 1369,
+"core": "bipartite-coloring",
+"names": [
+"bipartite-coloring",
+"bipartite vertex coloring",
+"two-coloring",
+"parity DSU coloring",
+"weighted bipartite coloring",
+"bipartiteness test"
+],
+"summary": "Computes a bipartition of an undirected graph with per-edge parity constraints by a DSU over 2n vertices that merges same-side and opposite-side classes according to edge-cost parity, in near-linear time. It asserts an undirected prepared graph, returns an empty vector when the parity constraints are contradictory, and can force every edge weight to 1 through the weight_one flag.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1368,
+1369,
+1372
+]
+},
+{
+"id": 1621,
+"core": "bipartite-edge-coloring",
+"names": [
+"bipartite-edge-coloring",
+"bipartite edge coloring",
+"edge coloring bipartite graph",
+"minimum edge coloring bipartite",
+"Konig edge coloring",
+"delta edge coloring"
+],
+"summary": "Colors the edges of a bipartite graph with a minimum number of colors equal to the maximum degree by greedily taking free colors and resolving conflicts with Kempe-chain dfs in O(nm) time. It is a 1-indexed namespace with fixed capacity N=5002 and at most 204 colors that expects the two vertex parts as separate ids and returns the number of colors used.",
+"scope": "specialized",
+"specialization": "bipartite graphs with the two parts supplied as separate 1-indexed vertex ids; fixed array limits N=5002 and at most 204 colors",
+"also": [],
+"same_as": [
+1618,
+1621,
+1622
+]
+},
+{
+"id": 1618,
+"core": "bipartite-edge-coloring",
+"names": [
+"bipartite-edge-coloring",
+"bipartite edge coloring",
+"edge coloring of bipartite graph",
+"minimum edge coloring bipartite",
+"regular bipartite edge coloring",
+"Konig line coloring"
+],
+"summary": "Colors the edges of a bipartite graph with \u0394 colors by embedding it in a \u0394-regular bipartite graph and recursively splitting the edge set with Eulerian trails when \u0394 is even and a perfect matching via bipartite flow when \u0394 is odd. The class provides add_edge(a,b) and solve(), uses union-find to contract low-degree vertices while building the regular graph, and has no fixed size limit.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1618,
+1621,
+1622
+]
+},
+{
+"id": 1370,
+"core": "almost-bipartite-coloring",
+"names": [
+"almost-bipartite-coloring",
+"near bipartite coloring",
+"bipartite coloring with one edge removed",
+"make bipartite by deleting one edge",
+"odd cycle edge removal",
+"almost bipartite"
+],
+"summary": "Finds a two-coloring that makes a graph bipartite after removing at most one edge, using DFS-tree DP that counts monochromatic edges and re-roots to locate the single edge whose deletion removes all conflicts. It runs in O(n+m), returns the coloring when the number of bad edges is at most one, and returns an empty vector when no single edge suffices.",
+"scope": "specialized",
+"specialization": "graphs that can be made bipartite by deleting at most one edge; returns an empty result otherwise",
+"also": [],
+"same_as": [
+1370
+]
+},
+{
+"id": 1622,
+"core": "bipartite-edge-coloring",
+"names": [
+"bipartite-edge-coloring",
+"bipartite edge coloring",
+"edge coloring bipartite graph",
+"Benq edge coloring",
+"regular bipartite edge coloring",
+"minimum edge coloring bipartite"
+],
+"summary": "Computes a minimum edge coloring of a regular bipartite graph by recursively splitting edge sets into two halves with an Euler tour and using a matching obtained from a binary-counter construction when k is odd. This faster Benq-style implementation uses a templated fixed capacity, requires an n-by-k regular bipartite graph with 1-indexed edge ids, and returns the edge chromatic number together with the colors.",
+"scope": "specialized",
+"specialization": "regular bipartite graphs only (all degrees equal k on both sides); fixed capacity N=1e5+9 with 1-indexed edge ids",
+"also": [],
+"same_as": [
+1618,
+1621,
+1622
+]
+},
+{
+"id": 1379,
+"core": "bipartite-matching",
+"names": [
+"bipartite-matching",
+"bipartite matching",
+"Hopcroft-Karp",
+"maximum bipartite matching",
+"HK algorithm",
+"bipartite maximum matching"
+],
+"summary": "Computes a maximum bipartite matching with Hopcroft-Karp BFS layering and DFS augmentation in O(E\u221aV) time, and also derives minimum vertex cover, maximum independent set, minimum edge cover, and a Dulmage-Mendelsohn decomposition. The constructor either obtains the side coloring from edge-weight parity using an included DSU-based bipartite coloring routine or accepts a given coloring, and the query methods read the stored match and dist arrays.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"dulmage-mendelsohn-decomposition",
+"bipartite-vertex-coloring",
+"minimum-vertex-cover",
+"maximum-independent-set",
+"minimum-edge-cover"
+],
+"same_as": [
+1375,
+1379
+]
+},
+{
+"id": 2133,
+"core": "topological-sort",
+"names": [
+"topological-sort",
+"topological sort",
+"toposort",
+"Kahn's algorithm",
+"indegree-based topological sort",
+"topological ordering"
+],
+"summary": "Produces a topological order of a directed acyclic graph with Kahn's algorithm by repeatedly removing zero-indegree vertices from a queue in O(n+m) time. The class exposes add_edge and build, returns an empty vector if a cycle is present, and uses a used array so every vertex is enqueued at most once.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2133
+]
+},
+{
+"id": 1375,
+"core": "bipartite-matching",
+"names": [
+"bipartite-matching",
+"bipartite matching",
+"maximum bipartite matching",
+"bipartite flow",
+"Dinic bipartite matching",
+"flow-based bipartite matching"
+],
+"summary": "Wraps an AtCoder mf_graph (Dinic) with source and sink edges of capacity 1 to compute a maximum bipartite matching and derives minimum vertex cover, maximum independent set, and minimum edge cover from the residual graph. The sizes of the left and right parts are fixed at construction, add_edge is overridden to join left to right, and each query lazily runs the flow once and reuses it.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"dinic-max-flow",
+"minimum-vertex-cover",
+"maximum-independent-set",
+"minimum-edge-cover"
+],
+"same_as": [
+1375,
+1379
+]
+},
+{
+"id": 1623,
+"core": "vizing-algorithm",
+"names": [
+"vizing-algorithm",
+"Vizing's algorithm",
+"Vizing algorithm",
+"edge coloring simple graph",
+"simple graph edge coloring",
+"delta plus one edge coloring"
+],
+"summary": "Implements Vizing's algorithm to edge-color a simple graph with at most \u0394+1 colors in O(nm) time using fan augmenting and Kempe-chain recoloring. It is restricted to simple graphs with 1-indexed vertices and fixed capacity N=2009, reports the number of colors used, and does not guarantee an optimal \u0394 coloring.",
+"scope": "specialized",
+"specialization": "simple graphs only (no multi-edges); at most \u0394+1 colors rather than the optimum; fixed capacity N=2009 and 1-indexed vertices",
+"also": [],
+"same_as": [
+1623
+]
+},
+{
+"id": 1468,
+"core": "graph-coloring",
+"names": [
+"graph-coloring",
+"graph coloring",
+"vertex coloring",
+"chromatic number",
+"minimum coloring",
+"backtracking coloring"
+],
+"summary": "Finds the minimum number of colors for an undirected graph and stores an optimal coloring using a greedy degree-based vertex ordering and exponential backtracking over connected components. It is an exact but exponential-time Java implementation whose main also contains a brute-force colorSlow routine used only for randomized self-testing.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+1468
+]
+}
+]

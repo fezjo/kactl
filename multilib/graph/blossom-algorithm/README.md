@@ -1,0 +1,25 @@
+# blossom-algorithm
+
+graph · 3 at the top level (kactl / tier 1) · 12 in `other/` (tier 2)
+
+Edmonds' blossom algorithm computes a maximum-cardinality matching in a general (non-bipartite) undirected graph by contracting odd cycles (blossoms) to expose augmenting paths. Use it when bipartite matching is insufficient; typical complexity is O(V^3) or O(VE) depending on the variant.
+
+Also called: edmonds-blossom, general-matching, maximum-matching, max-matching, non-bipartite-matching, blossom
+
+| file | source | scope | notes | original |
+|---|---|---|---|---|
+| [GeneralMatchingBlossom.h](GeneralMatchingBlossom.h) | kth/kactl | general |  | [content/graph/GeneralMatchingBlossom.h](../../../content/graph/GeneralMatchingBlossom.h) |
+| [ei1333__gabow-edmonds.hpp](ei1333__gabow-edmonds.hpp) | ei1333/library | general |  | [graph/flow/gabow-edmonds.hpp](https://github.com/ei1333/library/blob/5b877b0d84925a027fafa142d3550f3b74efc0ea/graph/flow/gabow-edmonds.hpp) |
+| [maspypy__maximum_matching.hpp](maspypy__maximum_matching.hpp) | maspypy/library | general |  | [graph/maximum_matching.hpp](https://github.com/maspypy/library/blob/107abac23c1bf6037ce592f882b79fbb564a1c2a/graph/maximum_matching.hpp) |
+| [other/ShahjalalShohag__Blossom_Algorithm.cpp](other/ShahjalalShohag__Blossom_Algorithm.cpp) | ShahjalalShohag/code-library | general |  | [Graph Theory/Blossom Algorithm.cpp](https://github.com/ShahjalalShohag/code-library/blob/0884be6ab81fce26b8bba76d6013b3fcaadd92fd/Graph%20Theory/Blossom%20Algorithm.cpp) |
+| [other/ShahjalalShohag__Matching_Game_On_A_Graph.cpp](other/ShahjalalShohag__Matching_Game_On_A_Graph.cpp) | ShahjalalShohag/code-library | general |  | [Game Theory/Matching Game On A Graph.cpp](https://github.com/ShahjalalShohag/code-library/blob/0884be6ab81fce26b8bba76d6013b3fcaadd92fd/Game%20Theory/Matching%20Game%20On%20A%20Graph.cpp) |
+| [other/bqi343__GeneralMatchBlossom.h](other/bqi343__GeneralMatchBlossom.h) | bqi343/cp-notebook | general |  | [Implementations/content/graphs (12)/Matching/GeneralMatchBlossom.h](https://github.com/bqi343/cp-notebook/blob/292c614b7b83c355b188234966b3b336bc009f16/Implementations/content/graphs%20(12)/Matching/GeneralMatchBlossom.h) |
+| [other/bqi343__GeneralMatchBlossom_Alt.h](other/bqi343__GeneralMatchBlossom_Alt.h) | bqi343/cp-notebook | general |  | [Implementations/content/graphs (12)/Matching/GeneralMatchBlossom_Alt.h](https://github.com/bqi343/cp-notebook/blob/292c614b7b83c355b188234966b3b336bc009f16/Implementations/content/graphs%20(12)/Matching/GeneralMatchBlossom_Alt.h) |
+| [other/bqi343__GeneralMatchBlossom_Old.h](other/bqi343__GeneralMatchBlossom_Old.h) | bqi343/cp-notebook | general |  | [Implementations/content/graphs (12)/Matching/GeneralMatchBlossom_Old.h](https://github.com/bqi343/cp-notebook/blob/292c614b7b83c355b188234966b3b336bc009f16/Implementations/content/graphs%20(12)/Matching/GeneralMatchBlossom_Old.h) |
+| [other/brunomaletta__blossom.cpp](other/brunomaletta__blossom.cpp) | brunomaletta/Biblioteca | general |  | [Codigo/Grafos/blossom.cpp](https://github.com/brunomaletta/Biblioteca/blob/967190dc9973782e9feb3328691ead3168b47f87/Codigo/Grafos/blossom.cpp) |
+| [other/dacin21__Edmond_blossom.cpp](other/dacin21__Edmond_blossom.cpp) | dacin21/dacin21_codebook | general |  | [matching/Edmond_blossom.cpp](https://github.com/dacin21/dacin21_codebook/blob/87ebbeddab3f09fbfe8e52366458ffbc1b342da4/matching/Edmond_blossom.cpp) |
+| [other/dacin21__Edmond_blossom_faster.cpp](other/dacin21__Edmond_blossom_faster.cpp) | dacin21/dacin21_codebook | general |  | [matching/Edmond_blossom_faster.cpp](https://github.com/dacin21/dacin21_codebook/blob/87ebbeddab3f09fbfe8e52366458ffbc1b342da4/matching/Edmond_blossom_faster.cpp) |
+| [other/indy256__MaxGeneralMatchingV3.java](other/indy256__MaxGeneralMatchingV3.java) | indy256/codelibrary | general |  | [java/graphs/matchings/MaxGeneralMatchingV3.java](https://github.com/indy256/codelibrary/blob/3f9b810e4043260aab8127465fc392c0a81c21b4/java/graphs/matchings/MaxGeneralMatchingV3.java) |
+| [other/ngthanhtrung23__GeneralMatching.h](other/ngthanhtrung23__GeneralMatching.h) | ngthanhtrung23/ACM_Notebook_new | general |  | [Graph/Matching/GeneralMatching.h](https://github.com/ngthanhtrung23/ACM_Notebook_new/blob/4bd4c2e20d4504a5465c400c90861aed369f2c1c/Graph/Matching/GeneralMatching.h) |
+| [other/sharaelong__GeneralMatching.h](other/sharaelong__GeneralMatching.h) | sharaelong/kactl (rewrite of the kactl file) | specialized: fixed MAX_N=500, 1-based vertex indices, randomized greedy initialization with a fixed seed |  | [content/graph/GeneralMatching.h](https://github.com/sharaelong/kactl/blob/c1070b8644b4f6bdd0dc40b947b08de87c7c6064/content/graph/GeneralMatching.h) |
+| [other/spaghetti-source__gabow_edmonds.cc](other/spaghetti-source__gabow_edmonds.cc) | spaghetti-source/algorithm | general |  | [graph/gabow_edmonds.cc](https://github.com/spaghetti-source/algorithm/blob/4fdac8202e26def25c1baf9127aaaed6a2c9f7c7/graph/gabow_edmonds.cc) |

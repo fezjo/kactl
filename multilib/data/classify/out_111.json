@@ -1,0 +1,250 @@
+[
+{
+"id": 461,
+"core": "lazy-segment-tree",
+"names": [
+"lazy segment tree",
+"lazy-segtree",
+"lazy segtree",
+"lazy-segment-tree",
+"lazy propagation segment tree",
+"AtCoder lazy_segtree"
+],
+"summary": "Generic lazy segment tree with point set/get, range product, all-product, point and range apply of a lazy map, and max_right/min_left searches in O(log n). This is Nyaan's copy of AtCoder's lazy_segtree parameterized by plain function pointers for op, e, mapping, composition, and id.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+461,
+469,
+510
+]
+},
+{
+"id": 469,
+"core": "lazy-segment-tree",
+"names": [
+"lazy segment tree",
+"lazy-segtree",
+"lazy segtree",
+"lazy-segment-tree",
+"AtCoder lazy_segtree",
+"segment tree with lazy propagation"
+],
+"summary": "Generic lazy segment tree with point set/get, range product, all-product, point and range apply, and max_right/min_left searches in O(log n). This is ac-library's version using C++17 auto non-type template parameters with static_asserts for the operations, so lambdas and function objects work instead of only function pointers.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+461,
+469,
+510
+]
+},
+{
+"id": 799,
+"core": "segment-tree",
+"names": [
+"segment tree",
+"segment-tree",
+"segtree",
+"seg tree",
+"AtCoder segtree",
+"range query tree"
+],
+"summary": "Generic segment tree over any monoid supporting point set/get, range product, all-product, and max_right/min_left searches in O(log n). This is Nyaan's copy of AtCoder's segtree parameterized by function pointers op and e, with no lazy propagation.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+799,
+801
+]
+},
+{
+"id": 801,
+"core": "segment-tree",
+"names": [
+"segment tree",
+"segment-tree",
+"segtree",
+"seg tree",
+"AtCoder segtree",
+"monoid segment tree"
+],
+"summary": "Generic segment tree over any monoid supporting point set/get, range product, all-product, and max_right/min_left searches in O(log n). This is ac-library's version using C++17 auto non-type template parameters for op and e and marking the query methods const.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+799,
+801
+]
+},
+{
+"id": 510,
+"core": "lazy-segment-tree",
+"names": [
+"lazy segment tree",
+"lazy-segment-tree",
+"segment tree with lazy propagation",
+"range-add segment tree",
+"segtree",
+"lazy propagation tree"
+],
+"summary": "Lazy segment tree hardwired to range-add updates answering range maximum and range sum queries, plus a find_first-style search, all in O(log n) per operation. Each node stores mx, sum, and a pending add value, and the tree uses an array-based node layout with explicit push and pull.",
+"scope": "specialized",
+"specialization": "range-add updates only; aggregates max and sum only; long long values",
+"also": [],
+"same_as": [
+461,
+469,
+510
+]
+},
+{
+"id": 2083,
+"core": "strongly-connected-components",
+"names": [
+"strongly connected components",
+"strongly-connected-components",
+"SCC",
+"scc",
+"Kosaraju",
+"Tarjan"
+],
+"summary": "Provides an scc_graph wrapper with add_edge(int,int) and scc() returning the strongly connected components of a directed graph as a vector of vectors. It is a thin interface that delegates all work to internal::scc_graph, with the decomposition algorithm itself living in a separate header.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2083,
+2088
+]
+},
+{
+"id": 554,
+"core": "queue",
+"names": [
+"queue",
+"simple queue",
+"simple_queue",
+"FIFO queue",
+"vector-backed queue",
+"linear queue"
+],
+"summary": "A minimal vector-backed FIFO queue simple_queue supporting reserve, size, empty, push, front, pop, and clear in amortized O(1). It is a small internal utility fragment rather than a standalone algorithm and does not reclaim popped elements until clear is called.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+554
+]
+},
+{
+"id": 2088,
+"core": "strongly-connected-components",
+"names": [
+"strongly connected components",
+"strongly-connected-components",
+"SCC",
+"scc",
+"Kosaraju's algorithm",
+"Tarjan's algorithm"
+],
+"summary": "Provides an scc_graph wrapper with add_edge(int,int) and scc() returning strongly connected components as a vector of vectors. This is ac-library's thin interface delegating to internal::scc_graph with explicit constructors, while the decomposition algorithm is in a separate header.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2083,
+2088
+]
+},
+{
+"id": 2446,
+"core": "chinese-remainder-theorem",
+"names": [
+"CRT",
+"Chinese Remainder Theorem",
+"chinese-remainder-theorem",
+"Chinese remaindering",
+"CRT algorithm",
+"remainder theorem"
+],
+"summary": "Number-theory bundle providing modular exponentiation pow_mod in O(log n), modular inverse inv_mod in O(log m), Chinese remainder theorem crt over k congruences in O(k log m), and floor_sum. This is Nyaan's copy of AtCoder's math.hpp, using Barrett reduction in pow_mod and a fully inline recursive floor_sum that also normalizes negative a and b.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"modular-exponentiation",
+"modular-inverse",
+"floor-sum"
+],
+"same_as": [
+2446,
+2449
+]
+},
+{
+"id": 2449,
+"core": "chinese-remainder-theorem",
+"names": [
+"CRT",
+"Chinese Remainder Theorem",
+"chinese-remainder-theorem",
+"Chinese remaindering",
+"CRT algorithm",
+"remainder theorem"
+],
+"summary": "Number-theory bundle providing modular exponentiation pow_mod in O(log n), modular inverse inv_mod in O(log m), Chinese remainder theorem crt over k congruences in O(k log m), and floor_sum. This is ac-library's version using Barrett reduction, where floor_sum asserts n and m below 2^32 and delegates the core work to internal::floor_sum_unsigned.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"modular-exponentiation",
+"modular-inverse",
+"floor-sum"
+],
+"same_as": [
+2446,
+2449
+]
+},
+{
+"id": 3441,
+"core": "rolling-hash",
+"names": [
+"rolling hash",
+"rolling-hash",
+"Rabin-Karp hash",
+"polynomial hash",
+"dynamic rolling hash",
+"rolling hash on segment tree"
+],
+"summary": "Maintains a rolling hash of a string under point updates and answers whether two substrings are equal via same(l1,r1,l2,r2) in O(log n) using an AtCoder segtree. This is Nyaan's specialized wrapper with a single hash basis BASE_NUM = 1 and only equality comparison exposed, not raw hash extraction.",
+"scope": "specialized",
+"specialization": "single hash basis (BASE_NUM=1); only substring equality queries with point updates",
+"also": [],
+"same_as": [
+3441
+]
+},
+{
+"id": 772,
+"core": "segment-tree-beats",
+"names": [
+"segment tree beats",
+"segment-tree-beats",
+"Segment Tree Beats!",
+"beats",
+"abstract segment tree beats",
+"segment tree beats method"
+],
+"summary": "Abstract segment-tree-beats framework: a Beats<Node> template that applies a range update with lazy push/update hooks supplied by the Node type, supporting range apply and range query in O(log n) with beats-style amortization. This is Nyaan's generic version where the concrete beats logic push, update, and apply-returning-success is provided by the user through the Node template parameter.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+772
+]
+}
+]

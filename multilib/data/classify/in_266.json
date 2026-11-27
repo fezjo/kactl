@@ -1,0 +1,62 @@
+[
+{
+"id": 2257,
+"file": "multilib/number-theory/all-lcm/maspypy__all_lcm.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2402,
+"file": "multilib/number-theory/lcm-convolution/maspypy__lcm_convolution.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2323,
+"file": "multilib/number-theory/divisors/maspypy__divisors.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2403,
+"file": "multilib/number-theory/lcm-of-fibonacci-numbers/other/ShahjalalShohag__LCM_of_Fibonacci_Numbers.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2417,
+"file": "multilib/number-theory/linear-sieve/other/ShahjalalShohag__Sieve_Linear.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2617,
+"file": "multilib/number-theory/sieve-of-eratosthenes/other/ShahjalalShohag__Sieve.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2416,
+"file": "multilib/number-theory/linear-sieve/other/ShahjalalShohag__Linear_Sieve_for_Multiplicative_Functions.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 2428,
+"file": "multilib/number-theory/miller-rabin/other/ShahjalalShohag__Miller_Rabin.cpp",
+"repo": "ShahjalalShohag/code-library"
+},
+{
+"id": 3181,
+"file": "multilib/numerical/reeds-sloane/maspypy__reeds_sloane.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2575,
+"file": "multilib/number-theory/prime-factorization/ei1333__prime-factor.hpp",
+"repo": "ei1333/library"
+},
+{
+"id": 2386,
+"file": "multilib/number-theory/gaussian-integers/maspypy__gaussian_integers.hpp",
+"repo": "maspypy/library"
+},
+{
+"id": 2603,
+"file": "multilib/number-theory/segmented-sieve-factorization/maspypy__factor_interval.hpp",
+"repo": "maspypy/library"
+}
+]

@@ -1,0 +1,322 @@
+[
+{
+"id": 38,
+"core": "cycle-decomposition",
+"names": [
+"cycle decomposition",
+"permutation cycle decomposition",
+"cycle-decomposition",
+"cycle decomposition of a permutation",
+"dynamic cycle decomposition",
+"permutation cycles"
+],
+"summary": "Maintains the cycle decomposition of a permutation of N elements under swap(i,j), answering the cycle id and position of an element in O(log N) amortized time with splay splits and merges. Distinctive: each cycle is stored as a SplayTree_Basic<int> sequence, swaps join or split sequences and n_comp tracks the current number of cycles.",
+"scope": "specialized",
+"specialization": "permutations of [0,N) only; supports swap-based cycle join/split plus cycle id and within-cycle index queries",
+"also": [],
+"same_as": [
+38
+]
+},
+{
+"id": 896,
+"core": "implicit-splay-tree",
+"names": [
+"implicit splay tree",
+"implicit-splay-tree",
+"sequence splay tree",
+"splay tree with split and merge",
+"implicit-key splay tree",
+"splay rope"
+],
+"summary": "Defines the basic node policy for the generic implicit splay tree, holding a value of type S, subtree size and a lazy reversal flag for O(log n) amortized sequence operations. Distinctive: this file is only the Node_Basic<S> definition and SplayTree_Basic<S> alias, with get/set and reverse but no aggregate or lazy action, meant to be plugged into the SplayTree engine.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+888,
+893,
+894,
+895,
+896,
+897,
+898,
+899,
+902,
+905
+]
+},
+{
+"id": 893,
+"core": "implicit-splay-tree",
+"names": [
+"implicit splay tree",
+"implicit-splay-tree",
+"sequence splay tree",
+"splay tree with split and merge",
+"implicit-key splay tree",
+"splay rope"
+],
+"summary": "Generic position-indexed splay tree engine parameterised by a Node type, offering splay, split, merge, split3/split4, kth access, array build, get/set and inorder traversal in O(log n) amortized time. Distinctive: it supplies only the tree mechanics and delegates payload, aggregation and lazy behaviour to the supplied Node, with nodes allocated from a Node_Pool.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+888,
+893,
+894,
+895,
+896,
+897,
+898,
+899,
+902,
+905
+]
+},
+{
+"id": 901,
+"core": "splay-tree",
+"names": [
+"splay tree",
+"splaytree",
+"self-adjusting binary search tree",
+"ordered splay tree",
+"splay tree set",
+"splay BST"
+],
+"summary": "Implements a keyed splay tree ordered set with insert, count, lower_bound, order_of_key, find_by_order, min and erase, all in O(log n) amortized time. Distinctive: it is a pointer-based BST keyed by a comparable T with subtree sizes, and it explicitly disables copying while freeing nodes in the destructor.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+901
+]
+},
+{
+"id": 898,
+"core": "implicit-splay-tree",
+"names": [
+"implicit splay tree",
+"implicit-splay-tree",
+"sequence splay tree",
+"splay tree with split and merge",
+"implicit-key splay tree",
+"splay rope"
+],
+"summary": "Defines an implicit splay tree node that maintains forward and reversed monoid products of each subtree alongside sizes and a lazy reverse flag. Distinctive: this fragment supplies Node_Monoid<Monoid> and SplayTree_Monoid<Monoid>, with get, set, multiply and reverse, and handles non-commutative monoids by tracking rev_prod.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+888,
+893,
+894,
+895,
+896,
+897,
+898,
+899,
+902,
+905
+]
+},
+{
+"id": 895,
+"core": "implicit-splay-tree",
+"names": [
+"implicit splay tree",
+"implicit-splay-tree",
+"sequence splay tree",
+"splay tree with split and merge",
+"implicit-key splay tree",
+"splay rope"
+],
+"summary": "Defines an implicit splay tree node supporting lazy application of actions to elements, with subtree sizes and a lazy reverse flag. Distinctive: this fragment supplies Node_AS<ActedSet> and SplayTree_ActedSet<ActedSet>, where apply combines actions through Monoid_A::op and no value aggregate is stored.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+888,
+893,
+894,
+895,
+896,
+897,
+898,
+899,
+902,
+905
+]
+},
+{
+"id": 897,
+"core": "implicit-splay-tree",
+"names": [
+"implicit splay tree",
+"implicit-splay-tree",
+"sequence splay tree",
+"splay tree with split and merge",
+"implicit-key splay tree",
+"splay rope"
+],
+"summary": "Defines an implicit splay tree node that maintains one monoid product per subtree together with sizes and lazy reversal. Distinctive: this fragment supplies Node_CM<Monoid> and SplayTree_Commutative_Monoid<Monoid> and assumes the monoid is commutative, since only a single product is stored and swapped on reversal.",
+"scope": "specialized",
+"specialization": "monoid must be commutative; no reversed product is maintained",
+"also": [],
+"same_as": [
+888,
+893,
+894,
+895,
+896,
+897,
+898,
+899,
+902,
+905
+]
+},
+{
+"id": 902,
+"core": "implicit-splay-tree",
+"names": [
+"implicit splay tree",
+"implicit-splay-tree",
+"sequence splay tree",
+"splay tree with split and merge",
+"implicit-key splay tree",
+"splay rope"
+],
+"summary": "Implicit splay tree over a sequence with index access, split, join, push_back, range add with lazy propagation, subtree sums and lazy reversal in O(log n) amortized time and linear construction. Distinctive: it is hard-wired to a numeric T supporting += with a subtree sum field, and it disables copy construction.",
+"scope": "specialized",
+"specialization": "numeric T with addition; only range add, range sum and reversal are supported",
+"also": [],
+"same_as": [
+888,
+893,
+894,
+895,
+896,
+897,
+898,
+899,
+902,
+905
+]
+},
+{
+"id": 894,
+"core": "implicit-splay-tree",
+"names": [
+"implicit splay tree",
+"implicit-splay-tree",
+"sequence splay tree",
+"splay tree with split and merge",
+"implicit-key splay tree",
+"splay rope"
+],
+"summary": "Defines an implicit splay tree node combining lazy actions with a maintained monoid product of subtree values for O(log n) amortized range apply and range product queries. Distinctive: this fragment supplies Node_AM<ActedMonoid> and SplayTree_ActedMonoid<ActedMonoid>, static_asserts Monoid_X::commute and pushes actions to both the element and the product using subtree size.",
+"scope": "specialized",
+"specialization": "value monoid must be commutative (static_assert); action monoid provided by ActedMonoid",
+"also": [],
+"same_as": [
+888,
+893,
+894,
+895,
+896,
+897,
+898,
+899,
+902,
+905
+]
+},
+{
+"id": 899,
+"core": "implicit-splay-tree",
+"names": [
+"implicit splay tree",
+"implicit-splay-tree",
+"sequence splay tree",
+"splay tree with split and merge",
+"implicit-key splay tree",
+"splay rope"
+],
+"summary": "Provides an implicit balanced binary search tree based on splay rotations, with nodeAt by position, merge, split, insert at a position and inorder traversal in O(log n) amortized time. Distinctive: this compact fragment stores int values and leaves update and prop as stubs for the user, with the code up to splay noted as reusable for a link-cut tree.",
+"scope": "specialized",
+"specialization": "stores int values only; no concrete aggregate or lazy operation is implemented",
+"also": [],
+"same_as": [
+888,
+893,
+894,
+895,
+896,
+897,
+898,
+899,
+902,
+905
+]
+},
+{
+"id": 888,
+"core": "implicit-splay-tree",
+"names": [
+"implicit splay tree",
+"implicit-splay-tree",
+"sequence splay tree",
+"splay tree with split and merge",
+"implicit-key splay tree",
+"splay rope"
+],
+"summary": "Abstract splay tree base providing splay, split, merge, build, insert and erase by position in O(log n) amortized time. Distinctive: it is written for link-cut tree auxiliary trees with an is_root test for path-parent pointers and pure virtual update and push, so concrete node types must be supplied.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+888,
+893,
+894,
+895,
+896,
+897,
+898,
+899,
+902,
+905
+]
+},
+{
+"id": 905,
+"core": "implicit-splay-tree",
+"names": [
+"implicit splay tree",
+"implicit-splay-tree",
+"sequence splay tree",
+"splay tree with split and merge",
+"implicit-key splay tree",
+"splay rope"
+],
+"summary": "Implements an index-based implicit splay tree with kth access, insert and erase in O(log n) amortized time and also includes a randomized binary search tree built by random merge and split for comparison. Distinctive: the splay tree uses top-down k-th splaying with node sizes, while the secondary tree stores no priorities and chooses merge roots randomly.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"randomized-binary-search-tree"
+],
+"same_as": [
+888,
+893,
+894,
+895,
+896,
+897,
+898,
+899,
+902,
+905
+]
+}
+]

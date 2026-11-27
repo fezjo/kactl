@@ -1,0 +1,238 @@
+[
+{
+"id": 2770,
+"core": "faulhaber-formula",
+"names": [
+"Faulhaber's formula",
+"Faulhaber formula",
+"power sum polynomial",
+"Bernoulli sum formula",
+"sum of powers",
+"Faulhaber"
+],
+"summary": "Given a formal power series f representing the general term a_n = f(n), it computes the polynomial for the prefix sums b_i = sum_{j<=i} a_j using Bernoulli numbers in O(N log N) time. The implementation takes a Binomial table and a Bernoulli EGF, flips the sign of the first Bernoulli coefficient, and obtains the result through a single series convolution.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2770
+]
+},
+{
+"id": 2776,
+"core": "2d-ntt",
+"names": [
+"2D NTT",
+"2D FFT",
+"two-dimensional NTT",
+"two-dimensional FFT",
+"2D convolution",
+"fft2d"
+],
+"summary": "Applies forward and inverse NTT along both dimensions of a matrix of polynomials and multiplies two bivariate polynomials in O(HW log(HW)) time. It asserts that both dimensions are powers of two, skips zero rows, and includes naive and partially naive fallbacks for small convolution cases.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+2776
+]
+},
+{
+"id": 2850,
+"core": "fps-trigonometric-functions",
+"names": [
+"FPS trigonometric functions",
+"power series sine and cosine",
+"fps sin cos",
+"circular functions",
+"complex exponential of a power series",
+"formal power series exp(i f)"
+],
+"summary": "Computes the formal power series for the real and imaginary parts of exp(i f), namely the cosine and sine of a given series with zero constant term, by Newton iteration in O(N log N). It provides two code paths, a plain FPS-based one and an NTT-accelerated one for large degrees, and returns the truncated pair (re, im).",
+"scope": "specialized",
+"specialization": "computes only sine/cosine (complex exponential) of a formal power series",
+"also": [],
+"same_as": [
+2850
+]
+},
+{
+"id": 2917,
+"core": "fast-polynomial-interpolation",
+"names": [
+"Fast polynomial interpolation",
+"subproduct tree interpolation",
+"fast Lagrange interpolation",
+"multipoint evaluation",
+"subproduct tree",
+"fast interpolate"
+],
+"summary": "Builds a subproduct tree over distinct points to support multipoint evaluation and interpolation of a polynomial from its values in O(N log^2 N) time. It precomputes NTT roots, requires all x coordinates to be distinct, and exposes separate multiEval and interpolate methods.",
+"scope": "multi",
+"specialization": "",
+"also": [
+"multipoint-evaluation",
+"subproduct-tree"
+],
+"same_as": [
+2917
+]
+},
+{
+"id": 3057,
+"core": "newton-method",
+"names": [
+"Newton's method",
+"Newton iteration",
+"Newton method for formal power series",
+"Hensel lifting",
+"quadratic convergence iteration"
+],
+"summary": "Solves G(f) = 0 modulo x^deg for a formal power series by recursively doubling the precision and applying f <- f - g/g', where the callback returns both g(f) and its derivative. It is templated on any FPS type, accepts either an initial series or a constant, and shifts by the leading zero offset of the derivative before inverting.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3057
+]
+},
+{
+"id": 3701,
+"core": "meet-in-the-middle",
+"names": [
+"Meet in the middle",
+"MITM",
+"split and merge",
+"bi-directional search",
+"subset sum meet-in-the-middle",
+"half enumeration"
+],
+"summary": "Counts subsets of an array with sum at most T by splitting into two halves, generating sorted subset-sum lists of size 2^{N/2} via merge, and combining them with a two-pointer scan in O(2^{N/2}) time. It handles negative values and the source notes that the same split can be adapted to closest-sum or xor problems.",
+"scope": "specialized",
+"specialization": "counting subsets of integer values with sum at most T (N about 40)",
+"also": [],
+"same_as": [
+3701
+]
+},
+{
+"id": 3418,
+"core": "palindromic-tree",
+"names": [
+"Palindromic tree",
+"Eertree",
+"palindrome tree",
+"palindromic automaton",
+"suffix palindromic tree",
+"eertree"
+],
+"summary": "Maintains a palindromic tree online, adding a character in O(1) amortized time while storing longest palindromic suffixes and suffix-palindrome links. It fixes the alphabet to 26 lowercase letters and includes series-link DP that also yields a shortest palindrome decomposition of each prefix in O(n log n) time.",
+"scope": "specialized",
+"specialization": "fixed alphabet of 26 lowercase letters; includes shortest-palindrome-decomposition DP",
+"also": [],
+"same_as": [
+3418
+]
+},
+{
+"id": 3323,
+"core": "distinct-subsequence-count",
+"names": [
+"Number of distinct subsequences",
+"distinct subsequences",
+"count different subsequences",
+"unique subsequences",
+"subsequence counting",
+"distinct subsequence counting"
+],
+"summary": "Counts the number of distinct non-empty subsequences of a container in O(N) expected time by keeping, for each symbol, its last contribution in a hash map. It is templated over the container value type and a modint type, using an UnerasableHashMap for amortized O(1) updates and subtracting the empty subsequence at the end.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3323
+]
+},
+{
+"id": 3064,
+"core": "ntt",
+"names": [
+"NTT",
+"Number Theoretic Transform",
+"radix-4 NTT",
+"modular FFT",
+"FFT over finite field",
+"NTT mod 2^64-2^32+1"
+],
+"summary": "Implements a radix-4 number theoretic transform and its inverse together with a custom modint for the 64-bit prime 2^64-2^32+1. Roots are precomputed up to level 32 using primitive root 7 and modular reduction via __uint128_t.",
+"scope": "specialized",
+"specialization": "fixed modulus 18446744069414584321 (2^64-2^32+1), primitive root 7",
+"also": [],
+"same_as": [
+3064,
+3067,
+3069
+]
+},
+{
+"id": 3067,
+"core": "ntt",
+"names": [
+"NTT",
+"Number Theoretic Transform",
+"radix-4 NTT",
+"64-bit NTT",
+"modular FFT",
+"FFT over finite field"
+],
+"summary": "Implements a templated radix-4 number theoretic transform and inverse, finding the primitive root of an arbitrary 64-bit modulus and precomputing twiddle factors up to ctz(mod-1). The fft4 and ifft4 routines use radix-4 butterflies with radix-2 handling for odd levels, falling back to a two-point transform at level 1.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3064,
+3067,
+3069
+]
+},
+{
+"id": 3066,
+"core": "arbitrary-length-ntt",
+"names": [
+"Arbitrary length NTT",
+"mixed-radix NTT",
+"Cooley-Tukey NTT",
+"Rader NTT",
+"FFT of arbitrary length modulo a prime",
+"arbitrary length FFT"
+],
+"summary": "Supports NTT of any length dividing mod-1 by decomposing the transform with Cooley-Tukey over prime factors and using Rader's method for prime sublengths. It selects a suitable length, precomputes roots, uses a direct DFT for sizes at most 64, and caches RaderNTT objects for prime sizes.",
+"scope": "general",
+"specialization": "",
+"also": [],
+"same_as": [
+3066
+]
+},
+{
+"id": 3069,
+"core": "ntt",
+"names": [
+"NTT",
+"Number Theoretic Transform",
+"radix-4 NTT",
+"C++11 NTT",
+"modular FFT",
+"FFT over finite field"
+],
+"summary": "Implements a templated radix-4 number theoretic transform and inverse for any modulus whose primitive root is 3, with precomputed twiddle factors and ntt/intt wrappers that normalize the inverse by n. The butterfly code follows the radix-4 scheme with a two-point base case and radix-2 handling for odd levels, taking the modulus and primitive root from the modint type.",
+"scope": "specialized",
+"specialization": "primitive root fixed to 3 for the modint's NTT-friendly modulus",
+"also": [],
+"same_as": [
+3064,
+3067,
+3069
+]
+}
+]
